@@ -20,14 +20,20 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:"Geist";src:url("../fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Piazzolla";src:url("../fonts/Piazzolla-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Piazzolla";src:url("../fonts/Piazzolla-Italic-Variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("../fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
-/* Paleta de la marca (hueso, salvia, verde, verde hondo). main.js/comun.js mezcla --bg y --tinta entre los
-   bloques que traen data-paleta="fondo,tinta"; estos son los valores sin JS. */
+/* Paleta de la marca: dos bases (verde hondo y hueso, con salvia y verde como sus tintes) y un acento.
+   --sol es el acento: sale del "sol" de crusol y va SOLO en el botón que pide algo por correo (la acción
+   principal de cada página) y en "Pedir muestra" del menú. Nada más lo usa (regla 2+1 de pagina-comercio).
+   main.js/comun.js mezcla --bg y --tinta entre los bloques que traen data-paleta="fondo,tinta". */
 :root{
-  --hueso:#F4F2EC; --salvia:#A9C4B6; --verde:#154A39; --hondo:#0B2A20; --luz:#3FD39A;
-  --bg:var(--hueso); --tinta:var(--hondo); --suave:rgba(11,42,32,.72); --raya:rgba(11,42,32,.2);
-  --pad:clamp(18px,4vw,64px); --canal:0px;
+  --hueso:#F4F2EC; --salvia:#A9C4B6; --verde:#154A39; --hondo:#0B2A20;
+  --sol:#F2B33D; --sol-2:#DE9C22;
+  --bg:var(--hueso); --tinta:var(--hondo); --suave:rgba(11,42,32,.8); --raya:rgba(11,42,32,.2);
+  /* en horizontal, el contenido no se mete bajo la muesca (viewport-fit=cover) */
+  --pad:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --canal:0px;
 }
 /* Transición entre páginas de crusol: el navegador funde una en otra y la pieza con el mismo nombre
    (la captura de cada puerta) crece hasta su lugar en la subpágina */
@@ -37,39 +43,61 @@
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
-body{font-family:"Geist",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--tinta);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg);scrollbar-color:rgba(11,42,32,.45) var(--hueso)}
+/* Dos letras con trabajos distintos (28 nov 2026): Piazzolla para lo que se lee (crusol escribe cartas),
+   Geist para lo que es interfaz: menú, botones, etiquetas, fichas y pie. */
+body{font-family:"Piazzolla",Georgia,serif;font-optical-sizing:auto;font-size:17.5px;line-height:1.58;color:var(--tinta);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a,button,summary,label{touch-action:manipulation}
+/* lo que es control no se selecciona al dejar el dedo; el texto sí */
+.btn,.nav a,button,summary,.quiero label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 ::selection{background:var(--verde);color:var(--hueso)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;z-index:30;background:var(--hondo);color:var(--hueso);padding:10px 14px}
+.salto{position:absolute;left:12px;top:12px;z-index:30;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--hondo);color:var(--hueso);transform:translateY(-200%)}
+.salto:focus{transform:none}
 p{text-wrap:pretty}
-h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3{font-weight:640;letter-spacing:-.01em;text-wrap:balance}
+.nav,.marca,.btn,.lnk,.pie,.firma,.ficha,.correo,summary,.salto,.ventana,.demo-barra{font-family:"Geist",system-ui,sans-serif}
+.pie p{font-family:"Piazzolla",Georgia,serif;font-size:15px}
 .sobre{position:relative;z-index:2}
 
 /* Botón de la marca: etiqueta + celda con ícono */
-.btn{display:inline-flex;align-items:stretch;text-decoration:none;font-weight:600;background:var(--hondo);color:var(--hueso);border-radius:4px;overflow:hidden;transition:background-color .25s}
-.btn span{padding:14px 18px 13px}
-.btn i{display:grid;place-items:center;width:48px;background:var(--verde);transition:background-color .25s,color .25s}
-.btn svg{width:19px;height:19px}
-.btn:hover i{background:var(--luz);color:var(--hondo)}
+.btn{display:inline-flex;align-items:stretch;min-height:48px;text-decoration:none;font-weight:600;background:var(--hondo);color:var(--hueso);border-radius:4px;overflow:hidden;transition:background-color .2s ease-out,transform .16s ease-out}
+.btn span{display:flex;align-items:center;padding:13px 18px 12px}
+.btn i{display:grid;place-items:center;width:48px;background:var(--verde);transition:background-color .2s ease-out,color .2s ease-out}
+.btn svg{width:19px;height:19px;transition:transform .2s ease-out}
 .btn.claro{background:var(--hueso);color:var(--hondo)}
 .btn.claro i{background:var(--salvia)}
-.lnk{font-weight:600;text-underline-offset:6px;text-decoration-thickness:1.5px}
-.lnk:hover{text-decoration-thickness:3px}
+/* La acción principal: pedir algo por correo. Es lo único en sol. */
+.btn.accion,.btn[data-correo]{background:var(--sol);color:var(--hondo)}
+.btn.accion i,.btn[data-correo] i{background:var(--sol-2);color:var(--hondo)}
+@media (hover:hover){
+  .btn:hover i{background:var(--hondo);color:var(--hueso)}
+  .btn.claro:hover i{background:var(--hondo);color:var(--hueso)}
+  .btn:not(.claro):not(.accion):not([data-correo]):hover i{background:var(--salvia);color:var(--hondo)}
+  .btn:hover svg{transform:translateX(2px)}
+}
+.btn:active{transform:scale(.97)}
+/* el anillo de foco toma la tinta del bloque, no la del botón (en un botón claro sobre verde se perdía) */
+.btn:focus-visible{outline-color:var(--tinta)}
+.lnk{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color .2s ease-out}
+.lnk:hover{text-decoration-color:currentColor}
+p>.lnk:only-child,.lnk:not(p .lnk){display:inline-flex;align-items:center;min-height:44px}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:22px}
 
 /* Barra de arriba */
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:1.2rem;letter-spacing:-.03em}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:650;font-size:1.2rem;letter-spacing:-.03em}
 .marca svg{width:24px;height:24px}
-.nav{display:flex;gap:clamp(14px,2.2vw,30px);font-size:15px;font-weight:500}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);font-size:15px;font-weight:500}
 .nav a{text-decoration:none}
 .nav a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 /* el único pendiente de la barra: pedir la muestra (lleva marco para que se vea que es el botón) */
-.nav .fijo{padding:7px 12px;border:1.5px solid currentColor;border-radius:4px;white-space:nowrap}
-.nav .fijo:hover{text-decoration:none;background:var(--tinta);color:var(--bg)}
+.nav .fijo{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--sol);color:var(--hondo);font-weight:600;border-radius:4px;white-space:nowrap;transition:background-color .2s ease-out,transform .16s ease-out}
+.nav .fijo:hover{text-decoration:none;background:var(--sol-2)}
+.nav .fijo:active{transform:scale(.97)}
+.nav .fijo:focus-visible{outline-color:var(--tinta)}
 
 /* La ruta: línea punteada que baja por la izquierda y se dibuja al bajar */
 .ruta{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + var(--canal));overflow-x:clip}
@@ -83,8 +111,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 .punto{position:absolute;left:calc(var(--canal)/-2 - 9px);top:calc(clamp(4.5rem,9vw,8rem) + .45em);width:18px;height:18px;border-radius:50%;border:2px solid var(--tinta);background:var(--bg);transition:background-color .3s}
 .parada:first-of-type .punto{top:calc(clamp(2.5rem,5vw,4rem) + .45em)}
 .parada.paso .punto{background:var(--tinta)}
-.parada h2{font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.05;max-width:20ch}
-.parada h3{font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.15;letter-spacing:-.02em}
+.parada h2{font-size:clamp(1.35rem,1.9vw,1.7rem);line-height:1.2;max-width:26ch}
+.parada h3{font-size:clamp(1.12rem,1.4vw,1.25rem);line-height:1.25}
 .texto{margin-top:1rem;max-width:36rem;color:var(--suave)}
 .texto strong{color:var(--tinta);font-weight:600}
 
@@ -118,7 +146,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 /* Dudas */
 details{border-top:1px solid var(--raya)}
 details:last-child{border-bottom:1px solid var(--raya)}
-summary{cursor:pointer;list-style:none;padding:14px 40px 13px 0;font-weight:600;position:relative}
+summary{cursor:pointer;list-style:none;padding:14px 40px 13px 0;font-weight:600;position:relative;font-family:"Piazzolla",Georgia,serif;font-weight:640}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
 details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
@@ -126,17 +154,19 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 
 /* Cierre y pie */
 .contacto{position:relative;padding:clamp(5rem,9vw,8rem) var(--pad) 1.8rem calc(var(--pad) + var(--canal));display:flex;flex-direction:column;overflow-x:clip}
-.grande{display:block;width:fit-content;font-size:clamp(3rem,9vw,8.5rem);font-weight:500;letter-spacing:-.05em;line-height:.9;text-decoration:none;transition:color .2s}
-.grande:hover{color:var(--luz)}
+.grande{display:block;width:fit-content;font-size:clamp(2rem,4.5vw,3.6rem);font-weight:600;letter-spacing:-.015em;line-height:1;text-decoration:none;transition:color .2s}
+.grande:hover{color:var(--salvia)}
 .con-copy{margin-top:1.4rem;max-width:33rem;font-size:1.1rem;color:var(--suave)}
 .correo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:1.4rem;font-family:"Geist Mono",monospace;font-size:1.02rem}
-.correo button{font:inherit;font-family:"Geist",sans-serif;font-weight:600;font-size:14.5px;color:inherit;background:none;border:1px solid currentColor;border-radius:4px;padding:8px 14px;cursor:pointer;min-height:36px}
-.correo button:hover{color:var(--luz)}
+.correo button{font:inherit;font-family:"Geist",sans-serif;font-weight:600;font-size:14.5px;color:inherit;background:none;border:1.5px solid currentColor;border-radius:4px;padding:0 16px;cursor:pointer;min-height:44px;transition:background-color .2s ease-out,color .2s ease-out,transform .16s ease-out}
+@media (hover:hover){.correo button:hover{background:var(--tinta);color:var(--bg)}}
+.correo button:active{transform:scale(.97)}
 .pie{margin-top:auto;padding-top:clamp(4rem,8vw,6rem);display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.5fr));gap:2rem 3.5vw;font-size:14.5px}
 .pie>*{padding-top:18px;border-top:1px solid var(--raya)}
 .pie b{display:block;font-weight:600;margin-bottom:8px}
 .pie p{color:var(--suave);max-width:34ch}
 .pie a{display:block;text-decoration:none;padding:3px 0;color:var(--suave)}
+@media (pointer:coarse){.pie a{display:flex;align-items:center;min-height:44px;padding:0}}
 .pie a:hover,.pie a[aria-current]{color:var(--tinta);text-decoration:underline;text-underline-offset:5px}
 .firma{margin-top:2rem;font-size:13.5px;color:var(--suave)}
 /* En las subpáginas el cierre ya pregunta lo suyo: el pie no repite el "Escríbeme" gigante, solo deja el correo */
@@ -145,15 +175,16 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 .contacto.corto .pie{padding-top:clamp(2.5rem,5vw,3.5rem)}
 
 /* Cortina al abrir un demo (cada demo la termina de subir al cargar) */
-#cortina{position:fixed;inset:0;z-index:50;background:var(--hondo);display:grid;place-items:center;transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1);pointer-events:none}
-#cortina.baja{transform:none;pointer-events:auto}
+/* escondida de verdad mientras no baja: si no, asoma en capturas de página completa y lectores de pantalla */
+#cortina{position:fixed;inset:0;z-index:50;background:var(--hondo);display:grid;place-items:center;transform:translateY(101%);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s;pointer-events:none}
+#cortina.baja{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s;pointer-events:auto}
 #cortina svg{width:52px;height:52px;animation:gira 1.4s cubic-bezier(.7,0,.2,1) infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 
 /* ---------- Subpáginas: encabezado ---------- */
 .sub-top{padding:18px var(--pad)}
 .sub-cab{padding:clamp(2.5rem,7vh,5rem) var(--pad) 0 calc(var(--pad) + var(--canal))}
-.sub-cab h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1;font-weight:500;letter-spacing:-.045em;max-width:14em}
+.sub-cab h1{font-size:clamp(1.75rem,2.7vw,2.4rem);line-height:1.15;font-weight:640;letter-spacing:-.012em;max-width:20em}
 .sub-cab .texto{font-size:1.1rem;max-width:38rem}
 
 @media (max-width:819px){
@@ -168,6 +199,8 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .btn:active,.nav .fijo:active,.correo button:active{transform:none}
+  .btn:hover svg{transform:none}
   .js .revela{clip-path:none;transition:none}
 }
 @media print{#gl,#carga,#cortina{display:none}}
@@ -265,7 +298,7 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
   <div class="pie sobre">
     <div>
       <b>crusol</b>
-      <p>Páginas web hechas con el material de tu empresa, fichas de Google Maps, pedidos en línea y sistemas. Contesto en crusolmx@gmail.com de lunes a viernes, de 9 a 19 h (hora del centro de México).</p>
+      <p>Páginas web hechas con el material de tu empresa, fichas de Google Maps, pedidos en línea y sistemas. Contesto en crusolmx@gmail.com de lunes a viernes, de 9 a 19&nbsp;h (hora del centro de México).</p>
     </div>
     <nav aria-label="Servicios">
       <b>Servicios</b>
@@ -289,7 +322,7 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
     </nav>
     <nav aria-label="Información">
       <b>Información</b>
-      <a href="../">Inicio</a>
+      <a href=".././">Inicio</a>
       <a href="../#muestra">Pedir una muestra</a>
       <a href="../privacidad.html">Aviso de privacidad</a>
     </nav>

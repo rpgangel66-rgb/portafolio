@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>crusol, te enseño la página de tu empresa antes de cobrarte</title>
+<title>crusol | Páginas web para empresas, con muestra antes de cobrar</title>
 <meta name="description" content="Angel Cruz hace páginas web con el material que tu empresa ya publicó: logo, fotos, menú y precios. Antes de cobrarte te manda una muestra en video. También arregla fichas de Google Maps y programa sistemas.">
 <link rel="canonical" href="https://crusol.com.mx/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="crusol: la muestra de una página web en un celular">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "crusol", "url": "https://crusol.com.mx/", "logo": "https://crusol.com.mx/apple-touch-icon.png", "image": "https://crusol.com.mx/og/og-crusol.jpg", "description": "Páginas web hechas con el material de cada empresa, con muestra en video antes de cobrar; fichas de Google Maps, pedidos en línea y sistemas internos.", "email": "crusolmx@gmail.com", "founder": {"@type": "Person", "name": "Angel Cruz"}, "areaServed": {"@type": "Country", "name": "México"}, "knowsLanguage": "es-MX", "sameAs": ["https://www.facebook.com/people/Crusol-P%C3%A1ginas-Web/61594746690802/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "crusol", "url": "https://crusol.com.mx/", "logo": "https://crusol.com.mx/apple-touch-icon.png", "image": "https://crusol.com.mx/og/og-crusol.jpg", "description": "Páginas web hechas con el material de cada empresa, con muestra en video antes de cobrar; fichas de Google Maps, pedidos en línea y sistemas internos.", "email": "crusolmx@gmail.com", "founder": {"@type": "Person", "name": "Angel Cruz"}, "areaServed": {"@type": "Country", "name": "México"}, "knowsLanguage": "es-MX", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "19:00"}], "sameAs": ["https://www.facebook.com/people/Crusol-P%C3%A1ginas-Web/61594746690802/"]}</script>
 <meta name="theme-color" content="#0B2A20">
 <meta name="author" content="Angel Cruz">
 <link rel="manifest" href="site.webmanifest">
@@ -25,18 +25,25 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Piazzolla-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @font-face{font-family:"Geist";src:url("fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Piazzolla";src:url("fonts/Piazzolla-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Piazzolla";src:url("fonts/Piazzolla-Italic-Variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
-/* Paleta de la marca (hueso, salvia, verde, verde hondo). main.js/comun.js mezcla --bg y --tinta entre los
-   bloques que traen data-paleta="fondo,tinta"; estos son los valores sin JS. */
+/* Paleta de la marca: dos bases (verde hondo y hueso, con salvia y verde como sus tintes) y un acento.
+   --sol es el acento: sale del "sol" de crusol y va SOLO en el botón que pide algo por correo (la acción
+   principal de cada página) y en "Pedir muestra" del menú. Nada más lo usa (regla 2+1 de pagina-comercio).
+   main.js/comun.js mezcla --bg y --tinta entre los bloques que traen data-paleta="fondo,tinta". */
 :root{
-  --hueso:#F4F2EC; --salvia:#A9C4B6; --verde:#154A39; --hondo:#0B2A20; --luz:#3FD39A;
-  --bg:var(--hueso); --tinta:var(--hondo); --suave:rgba(11,42,32,.72); --raya:rgba(11,42,32,.2);
-  --pad:clamp(18px,4vw,64px); --canal:0px;
+  --hueso:#F4F2EC; --salvia:#A9C4B6; --verde:#154A39; --hondo:#0B2A20;
+  --sol:#F2B33D; --sol-2:#DE9C22;
+  --bg:var(--hueso); --tinta:var(--hondo); --suave:rgba(11,42,32,.8); --raya:rgba(11,42,32,.2);
+  /* en horizontal, el contenido no se mete bajo la muesca (viewport-fit=cover) */
+  --pad:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --canal:0px;
 }
 /* Transición entre páginas de crusol: el navegador funde una en otra y la pieza con el mismo nombre
    (la captura de cada puerta) crece hasta su lugar en la subpágina */
@@ -46,39 +53,61 @@
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
-body{font-family:"Geist",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--tinta);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg);scrollbar-color:rgba(11,42,32,.45) var(--hueso)}
+/* Dos letras con trabajos distintos (28 nov 2026): Piazzolla para lo que se lee (crusol escribe cartas),
+   Geist para lo que es interfaz: menú, botones, etiquetas, fichas y pie. */
+body{font-family:"Piazzolla",Georgia,serif;font-optical-sizing:auto;font-size:17.5px;line-height:1.58;color:var(--tinta);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a,button,summary,label{touch-action:manipulation}
+/* lo que es control no se selecciona al dejar el dedo; el texto sí */
+.btn,.nav a,button,summary,.quiero label{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 ::selection{background:var(--verde);color:var(--hueso)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.salto{position:absolute;left:-999px}.salto:focus{left:12px;top:12px;z-index:30;background:var(--hondo);color:var(--hueso);padding:10px 14px}
+.salto{position:absolute;left:12px;top:12px;z-index:30;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--hondo);color:var(--hueso);transform:translateY(-200%)}
+.salto:focus{transform:none}
 p{text-wrap:pretty}
-h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h1,h2,h3{font-weight:640;letter-spacing:-.01em;text-wrap:balance}
+.nav,.marca,.btn,.lnk,.pie,.firma,.ficha,.correo,summary,.salto,.ventana,.demo-barra{font-family:"Geist",system-ui,sans-serif}
+.pie p{font-family:"Piazzolla",Georgia,serif;font-size:15px}
 .sobre{position:relative;z-index:2}
 
 /* Botón de la marca: etiqueta + celda con ícono */
-.btn{display:inline-flex;align-items:stretch;text-decoration:none;font-weight:600;background:var(--hondo);color:var(--hueso);border-radius:4px;overflow:hidden;transition:background-color .25s}
-.btn span{padding:14px 18px 13px}
-.btn i{display:grid;place-items:center;width:48px;background:var(--verde);transition:background-color .25s,color .25s}
-.btn svg{width:19px;height:19px}
-.btn:hover i{background:var(--luz);color:var(--hondo)}
+.btn{display:inline-flex;align-items:stretch;min-height:48px;text-decoration:none;font-weight:600;background:var(--hondo);color:var(--hueso);border-radius:4px;overflow:hidden;transition:background-color .2s ease-out,transform .16s ease-out}
+.btn span{display:flex;align-items:center;padding:13px 18px 12px}
+.btn i{display:grid;place-items:center;width:48px;background:var(--verde);transition:background-color .2s ease-out,color .2s ease-out}
+.btn svg{width:19px;height:19px;transition:transform .2s ease-out}
 .btn.claro{background:var(--hueso);color:var(--hondo)}
 .btn.claro i{background:var(--salvia)}
-.lnk{font-weight:600;text-underline-offset:6px;text-decoration-thickness:1.5px}
-.lnk:hover{text-decoration-thickness:3px}
+/* La acción principal: pedir algo por correo. Es lo único en sol. */
+.btn.accion,.btn[data-correo]{background:var(--sol);color:var(--hondo)}
+.btn.accion i,.btn[data-correo] i{background:var(--sol-2);color:var(--hondo)}
+@media (hover:hover){
+  .btn:hover i{background:var(--hondo);color:var(--hueso)}
+  .btn.claro:hover i{background:var(--hondo);color:var(--hueso)}
+  .btn:not(.claro):not(.accion):not([data-correo]):hover i{background:var(--salvia);color:var(--hondo)}
+  .btn:hover svg{transform:translateX(2px)}
+}
+.btn:active{transform:scale(.97)}
+/* el anillo de foco toma la tinta del bloque, no la del botón (en un botón claro sobre verde se perdía) */
+.btn:focus-visible{outline-color:var(--tinta)}
+.lnk{font-weight:600;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color .2s ease-out}
+.lnk:hover{text-decoration-color:currentColor}
+p>.lnk:only-child,.lnk:not(p .lnk){display:inline-flex;align-items:center;min-height:44px}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:22px}
 
 /* Barra de arriba */
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.marca{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;font-size:1.2rem;letter-spacing:-.03em}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:650;font-size:1.2rem;letter-spacing:-.03em}
 .marca svg{width:24px;height:24px}
-.nav{display:flex;gap:clamp(14px,2.2vw,30px);font-size:15px;font-weight:500}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);font-size:15px;font-weight:500}
 .nav a{text-decoration:none}
 .nav a:hover,.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
 /* el único pendiente de la barra: pedir la muestra (lleva marco para que se vea que es el botón) */
-.nav .fijo{padding:7px 12px;border:1.5px solid currentColor;border-radius:4px;white-space:nowrap}
-.nav .fijo:hover{text-decoration:none;background:var(--tinta);color:var(--bg)}
+.nav .fijo{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--sol);color:var(--hondo);font-weight:600;border-radius:4px;white-space:nowrap;transition:background-color .2s ease-out,transform .16s ease-out}
+.nav .fijo:hover{text-decoration:none;background:var(--sol-2)}
+.nav .fijo:active{transform:scale(.97)}
+.nav .fijo:focus-visible{outline-color:var(--tinta)}
 
 /* La ruta: línea punteada que baja por la izquierda y se dibuja al bajar */
 .ruta{position:relative;padding:0 var(--pad) 0 calc(var(--pad) + var(--canal));overflow-x:clip}
@@ -92,8 +121,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 .punto{position:absolute;left:calc(var(--canal)/-2 - 9px);top:calc(clamp(4.5rem,9vw,8rem) + .45em);width:18px;height:18px;border-radius:50%;border:2px solid var(--tinta);background:var(--bg);transition:background-color .3s}
 .parada:first-of-type .punto{top:calc(clamp(2.5rem,5vw,4rem) + .45em)}
 .parada.paso .punto{background:var(--tinta)}
-.parada h2{font-size:clamp(1.7rem,2.8vw,2.5rem);line-height:1.05;max-width:20ch}
-.parada h3{font-size:clamp(1.2rem,1.7vw,1.45rem);line-height:1.15;letter-spacing:-.02em}
+.parada h2{font-size:clamp(1.35rem,1.9vw,1.7rem);line-height:1.2;max-width:26ch}
+.parada h3{font-size:clamp(1.12rem,1.4vw,1.25rem);line-height:1.25}
 .texto{margin-top:1rem;max-width:36rem;color:var(--suave)}
 .texto strong{color:var(--tinta);font-weight:600}
 
@@ -127,7 +156,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 /* Dudas */
 details{border-top:1px solid var(--raya)}
 details:last-child{border-bottom:1px solid var(--raya)}
-summary{cursor:pointer;list-style:none;padding:14px 40px 13px 0;font-weight:600;position:relative}
+summary{cursor:pointer;list-style:none;padding:14px 40px 13px 0;font-weight:600;position:relative;font-family:"Piazzolla",Georgia,serif;font-weight:640}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;margin-top:-7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
 details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
@@ -135,17 +164,19 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 
 /* Cierre y pie */
 .contacto{position:relative;padding:clamp(5rem,9vw,8rem) var(--pad) 1.8rem calc(var(--pad) + var(--canal));display:flex;flex-direction:column;overflow-x:clip}
-.grande{display:block;width:fit-content;font-size:clamp(3rem,9vw,8.5rem);font-weight:500;letter-spacing:-.05em;line-height:.9;text-decoration:none;transition:color .2s}
-.grande:hover{color:var(--luz)}
+.grande{display:block;width:fit-content;font-size:clamp(2rem,4.5vw,3.6rem);font-weight:600;letter-spacing:-.015em;line-height:1;text-decoration:none;transition:color .2s}
+.grande:hover{color:var(--salvia)}
 .con-copy{margin-top:1.4rem;max-width:33rem;font-size:1.1rem;color:var(--suave)}
 .correo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:1.4rem;font-family:"Geist Mono",monospace;font-size:1.02rem}
-.correo button{font:inherit;font-family:"Geist",sans-serif;font-weight:600;font-size:14.5px;color:inherit;background:none;border:1px solid currentColor;border-radius:4px;padding:8px 14px;cursor:pointer;min-height:36px}
-.correo button:hover{color:var(--luz)}
+.correo button{font:inherit;font-family:"Geist",sans-serif;font-weight:600;font-size:14.5px;color:inherit;background:none;border:1.5px solid currentColor;border-radius:4px;padding:0 16px;cursor:pointer;min-height:44px;transition:background-color .2s ease-out,color .2s ease-out,transform .16s ease-out}
+@media (hover:hover){.correo button:hover{background:var(--tinta);color:var(--bg)}}
+.correo button:active{transform:scale(.97)}
 .pie{margin-top:auto;padding-top:clamp(4rem,8vw,6rem);display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.5fr));gap:2rem 3.5vw;font-size:14.5px}
 .pie>*{padding-top:18px;border-top:1px solid var(--raya)}
 .pie b{display:block;font-weight:600;margin-bottom:8px}
 .pie p{color:var(--suave);max-width:34ch}
 .pie a{display:block;text-decoration:none;padding:3px 0;color:var(--suave)}
+@media (pointer:coarse){.pie a{display:flex;align-items:center;min-height:44px;padding:0}}
 .pie a:hover,.pie a[aria-current]{color:var(--tinta);text-decoration:underline;text-underline-offset:5px}
 .firma{margin-top:2rem;font-size:13.5px;color:var(--suave)}
 /* En las subpáginas el cierre ya pregunta lo suyo: el pie no repite el "Escríbeme" gigante, solo deja el correo */
@@ -154,15 +185,16 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 .contacto.corto .pie{padding-top:clamp(2.5rem,5vw,3.5rem)}
 
 /* Cortina al abrir un demo (cada demo la termina de subir al cargar) */
-#cortina{position:fixed;inset:0;z-index:50;background:var(--hondo);display:grid;place-items:center;transform:translateY(101%);transition:transform .6s cubic-bezier(.7,0,.2,1);pointer-events:none}
-#cortina.baja{transform:none;pointer-events:auto}
+/* escondida de verdad mientras no baja: si no, asoma en capturas de página completa y lectores de pantalla */
+#cortina{position:fixed;inset:0;z-index:50;background:var(--hondo);display:grid;place-items:center;transform:translateY(101%);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s;pointer-events:none}
+#cortina.baja{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s;pointer-events:auto}
 #cortina svg{width:52px;height:52px;animation:gira 1.4s cubic-bezier(.7,0,.2,1) infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 
 /* ---------- Subpáginas: encabezado ---------- */
 .sub-top{padding:18px var(--pad)}
 .sub-cab{padding:clamp(2.5rem,7vh,5rem) var(--pad) 0 calc(var(--pad) + var(--canal))}
-.sub-cab h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1;font-weight:500;letter-spacing:-.045em;max-width:14em}
+.sub-cab h1{font-size:clamp(1.75rem,2.7vw,2.4rem);line-height:1.15;font-weight:640;letter-spacing:-.012em;max-width:20em}
 .sub-cab .texto{font-size:1.1rem;max-width:38rem}
 
 @media (max-width:819px){
@@ -177,9 +209,16 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .btn:active,.nav .fijo:active,.correo button:active{transform:none}
+  .btn:hover svg{transform:none}
   .js .revela{clip-path:none;transition:none}
 }
 @media print{#gl,#carga,#cortina{display:none}}
+
+/* Portada v5 (28 nov 2026): la portada es una carta de Angel. Así vende crusol de verdad: escribe él, solo por
+   correo, y manda la muestra en video. Por eso no hay título de exhibición: lo más grande es el asunto, el video va
+   como adjunto, Segundo Turno como anexo y los demás servicios como posdata. La carta va en Piazzolla (serif de
+   lectura); Geist queda para lo que es interfaz (menú, botones, etiquetas del correo, formulario). */
 
 /* Colores del caso (Segundo Turno, bar ficticio de la galería): los de su tarjeta de checador */
 :root{
@@ -187,172 +226,210 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
   --s-tinta:#1E1B16;   /* tinta de lo preimpreso */
   --s-rojo:#C3362B;    /* tinta roja del reloj checador */
   --s-overol:#22344A;  /* azul del overol */
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --col:36rem;         /* medida de la carta: unas 68 letras por renglón */
 }
-
-/* Cada bloque trae su color fijo. La paleta que se mezclaba al bajar se quitó en la portada: entre el verde
-   de crusol y el color del caso pasaba por un gris lodoso. */
-.t-hondo{background:#0B2A20;--tinta:#F4F2EC;--suave:rgba(244,242,236,.74);--raya:rgba(244,242,236,.2);color:var(--tinta)}
-.t-verde{background:#154A39;--tinta:#F4F2EC;--suave:rgba(244,242,236,.78);--raya:rgba(244,242,236,.22);color:var(--tinta)}
-.t-hueso{background:#F4F2EC;--tinta:#0B2A20;--suave:rgba(11,42,32,.74);--raya:rgba(11,42,32,.18);color:var(--tinta)}
-.t-manila{background:var(--s-manila);--tinta:#1E1B16;--suave:rgba(30,27,22,.78);--raya:rgba(30,27,22,.22);color:var(--tinta)}
+.t-hondo{background:#0B2A20;--tinta:#F4F2EC;--suave:rgba(244,242,236,.8);--raya:rgba(244,242,236,.2);color:var(--tinta)}
+.t-hondo ::selection{background:var(--salvia);color:var(--hondo)}
+.t-hueso{background:#F4F2EC;--tinta:#0B2A20;--suave:rgba(11,42,32,.8);--raya:rgba(11,42,32,.18);color:var(--tinta)}
+.t-manila{background:var(--s-manila);--tinta:#1E1B16;--suave:rgba(30,27,22,.84);--raya:rgba(30,27,22,.22);color:var(--tinta)}
 .t-manila ::selection{background:var(--s-rojo);color:var(--s-manila)}
 
-/* ---------- Portada: la oferta y la prueba en la misma pantalla ---------- */
-.portada{position:relative;padding:18px var(--pad) 0;color:var(--tinta)}
-.portada .top{position:relative;z-index:3}
-.portada-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:2rem 5vw;align-items:end;padding-top:clamp(2.5rem,9svh,6.5rem)}
-.portada h1{font-size:clamp(2.6rem,5.6vw,5.7rem);line-height:.98;font-weight:550;letter-spacing:-.047em;max-width:10.5em}
-.portada .bajada{margin-top:1.4rem;max-width:34rem;font-size:1.13rem;line-height:1.5;color:var(--suave)}
-.portada .acciones{margin-top:1.9rem}
-.nota{font-size:14px;color:var(--suave)}
-.portada-txt{padding-bottom:clamp(3rem,11svh,7.5rem)}
-/* El celular baja más que el texto y se mete al bloque rosa de abajo: la muestra conecta las dos partes */
-.tel-c{justify-self:center;width:min(300px,100%);margin-bottom:calc(-1 * clamp(9rem,26svh,15rem));position:relative;z-index:2}
-.tel{position:relative;padding:9px;border-radius:40px;background:#0E0E0E;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 50px 90px -40px rgba(0,0,0,.75),0 18px 30px -18px rgba(0,0,0,.5)}
-.tel video,.tel img{display:block;width:100%;aspect-ratio:432/936;object-fit:cover;object-position:top;border-radius:31px;background:var(--s-overol)}
-.tel-btn{position:absolute;right:20px;bottom:20px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(14,14,14,.82);color:#fff;font:600 13.5px "Geist",sans-serif;cursor:pointer;transition:transform .16s ease-out}
+/* ---------- Barra de arriba: corta, en verde; la carta empieza enseguida ---------- */
+.arriba{padding:14px var(--pad)}
+
+/* ---------- La carta ---------- */
+.carta-g{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,var(--col)) minmax(0,1fr);column-gap:clamp(1.4rem,3vw,3rem);padding:clamp(2.4rem,6vw,4.5rem) var(--pad) clamp(3rem,6vw,5rem)}
+.meta{grid-column:1/3;margin:0;display:grid;grid-template-columns:subgrid;row-gap:.55rem;padding-bottom:1.3rem;border-bottom:1px solid var(--raya)}
+.meta>div{display:contents}
+.meta dt{font:500 13.5px/1.9 "Geist",sans-serif;color:var(--suave);text-align:right}
+.meta dd{margin:0;font-size:16.5px;line-height:1.55}
+.meta .de{font-family:"Geist",sans-serif;font-size:15px}
+.meta .de span{color:var(--suave)}
+.meta h1{font-size:clamp(1.65rem,2.5vw,2.35rem);line-height:1.14;font-weight:620;letter-spacing:-.012em;font-variation-settings:"opsz" 36;max-width:21em;text-wrap:balance}
+.adjunto-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 10px;border:1px solid var(--raya);border-radius:6px;font:500 14px "Geist",sans-serif;color:var(--tinta);text-decoration:none;transition:border-color .2s ease}
+.adjunto-chip svg{width:16px;height:16px;color:var(--suave)}
+.adjunto-chip small{font-size:13px;color:var(--suave);font-weight:400}
+.adjunto-chip .nombre{white-space:nowrap}
+@media (max-width:699px){.adjunto-chip{flex-wrap:wrap;row-gap:0;padding:6px 12px 6px 10px}.adjunto-chip small{flex-basis:100%;padding-left:24px}}
+@media (hover:hover) and (pointer:fine){.adjunto-chip:hover{border-color:var(--tinta)}}
+
+.cuerpo{grid-column:2;padding-top:1.6rem}
+.cuerpo p{font-size:clamp(17.5px,1.35vw,19.5px);line-height:1.62;margin-top:1em;max-width:var(--col)}
+.cuerpo p:first-child{margin-top:0}
+.cuerpo .acciones{margin-top:1.6rem}
+.cuerpo .nota{font:400 14.5px/1.4 "Geist",sans-serif;color:var(--suave);margin:0}
+.cuerpo .sigue{color:var(--suave)}
+
+/* el adjunto: el video de la muestra en un celular, a la derecha de la carta */
+.adjunto{grid-column:3;grid-row:1/span 2;justify-self:center;align-self:start;width:min(250px,100%);margin:0}
+.tel{position:relative;padding:8px;border-radius:36px;background:#0E0E0E;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 40px 70px -36px rgba(11,42,32,.55),0 14px 26px -16px rgba(11,42,32,.4)}
+.tel video{display:block;width:100%;aspect-ratio:432/936;object-fit:cover;object-position:top;border-radius:28px;background:var(--s-overol)}
+.tel-btn{position:absolute;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:rgba(14,14,14,.84);color:#fff;font:600 13.5px "Geist",sans-serif;cursor:pointer;transition:transform .16s var(--ease-out)}
 .tel-btn:active{transform:scale(.97)}
 .tel-btn[hidden]{display:none}
 .tel-btn svg{width:14px;height:14px}
-/* el pie ya cae sobre el bloque del caso: va en su tinta */
-.tel-pie{margin-top:14px;font-size:13.5px;line-height:1.4;color:rgba(30,27,22,.8);max-width:30ch}
+.adjunto figcaption{margin-top:12px;font:400 13.5px/1.4 "Geist",sans-serif;color:var(--suave)}
 
-/* ---------- El caso: cómo pienso una página (en los colores de Segundo Turno) ---------- */
-.caso{padding:clamp(3rem,6vw,4.5rem) var(--pad) clamp(4rem,8vw,7rem)}
-.caso-cab{max-width:40rem}
-.caso h2,.mas h2,.trato h2,.pide h2,.dudas h2{font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1.04;font-weight:600;letter-spacing:-.035em}
-.caso-cab p{margin-top:1rem;color:var(--suave);max-width:36rem}
-/* en escritorio el texto del caso corre junto al celular, que baja hasta aquí; la tabla empieza ya abajo de él */
-@media (min-width:900px){.caso-cab{max-width:min(40rem,52vw);min-height:calc(clamp(9rem,26svh,15rem) - clamp(3rem,6vw,4.5rem) - 1rem)}}
-.libro{margin-top:clamp(2.5rem,5vw,4rem);max-width:74rem}
-.libro-cab,.fila{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) minmax(0,17rem);gap:1rem clamp(1.2rem,3vw,3rem);align-items:center}
-.libro-cab{padding-bottom:.6rem;font-size:13.5px;font-weight:600;color:var(--suave)}
+/* ---------- Anexo: cómo pensé Segundo Turno (en sus colores, como hoja aparte) ---------- */
+.anexo{padding:clamp(3rem,6vw,4.5rem) var(--pad) clamp(3.5rem,7vw,6rem)}
+.anexo-cab{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,var(--col));column-gap:clamp(1.4rem,3vw,3rem)}
+.anexo-cab>*{grid-column:2}
+.anexo h2,.carta-g h2,.pd h2,.responde h2,.dudas h2{font-size:clamp(1.25rem,1.6vw,1.45rem);line-height:1.25;font-weight:640;letter-spacing:-.01em}
+.anexo-cab p{margin-top:.7rem;font-size:clamp(17px,1.25vw,18.5px);line-height:1.6;color:var(--suave)}
+.anexo-cab .lnk{font-family:"Geist",sans-serif}
+.libro{margin-top:clamp(2rem,4vw,3rem);max-width:74rem}
+.libro-cab,.fila{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,16rem);gap:1rem clamp(1.2rem,3vw,3rem);align-items:center}
+.libro-cab{padding-bottom:.6rem;font:600 13px "Geist",sans-serif;color:var(--suave)}
 .fila{padding:1.15rem 0;border-top:1px solid var(--raya)}
 .fila:last-child{border-bottom:1px solid var(--raya)}
-.fila h3{font-size:1.06rem;font-weight:600;letter-spacing:-.015em;line-height:1.3}
-.fila p{font-size:15.5px;color:var(--suave);max-width:40ch;margin-top:.2rem}
-.hex{font-family:"Geist Mono",monospace;font-size:13px;font-weight:500;color:var(--tinta)}
+.fila h3{font-size:1.1rem;font-weight:640;line-height:1.3}
+.fila p{font-size:16.5px;line-height:1.5;color:var(--suave);max-width:42ch;margin-top:.2rem}
 .fila .vis img{width:100%;border-radius:4px;box-shadow:0 18px 34px -24px rgba(30,27,22,.7)}
+.fila .vis picture{display:block}
 .fila .chico{max-width:13rem}
 .muestras{display:flex;gap:8px}
-.muestras span{flex:1;aspect-ratio:1;border-radius:4px;display:grid;align-items:end;padding:6px;font:500 11.5px "Geist Mono",monospace;box-shadow:inset 0 0 0 1px rgba(30,27,22,.18)}
-.sin-fotos{display:grid;place-items:center;aspect-ratio:4/3;border:1.5px dashed rgba(30,27,22,.4);border-radius:4px;font-weight:600;font-size:15px;color:var(--suave);text-align:center;padding:1rem}
-.fila .resuelve{font-size:15.5px;line-height:1.45;color:var(--tinta);padding-left:.9rem;border-left:3px solid var(--s-rojo);max-width:30ch;margin-top:0}
+.muestras span{flex:1;min-width:0;aspect-ratio:1;border-radius:4px;display:grid;align-items:end;padding:6px;font:500 11.5px "Geist Mono",monospace;box-shadow:inset 0 0 0 1px rgba(30,27,22,.18)}
+.sin-fotos{display:grid;place-items:center;aspect-ratio:4/3;border:1.5px dashed rgba(30,27,22,.4);border-radius:4px;font:600 15px "Geist",sans-serif;color:var(--suave);text-align:center;padding:1rem}
+.fila .resuelve{font-style:italic;font-size:16.5px;line-height:1.45;color:var(--tinta);max-width:30ch;margin-top:0}
+.llega{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.4rem clamp(2rem,5vw,5rem);align-items:start;margin-top:clamp(2.8rem,6vw,4.5rem);max-width:74rem}
+.llega h3{font-size:1.1rem;font-weight:640;line-height:1.3}
+.llega p{margin-top:.6rem;color:var(--suave);max-width:34rem;font-size:16.5px}
+.mensaje{position:relative;background:#FFFDF6;color:var(--s-tinta);padding:18px 20px 16px;border-radius:4px 16px 16px 16px;box-shadow:0 1px 0 rgba(30,27,22,.08),0 24px 46px -30px rgba(30,27,22,.6);font:400 16px/1.5 "Geist",sans-serif;max-width:30rem;white-space:pre-line}
+.mensaje-pie{margin-top:10px;font:400 13.5px "Geist",sans-serif;color:var(--suave)}
 
-/* El mensaje que le llega, tal cual lo arma su página */
-.llega{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6rem clamp(2rem,5vw,5rem);align-items:start;margin-top:clamp(3.5rem,7vw,6rem);max-width:74rem}
-.llega h3{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
-.llega p{margin-top:.8rem;color:var(--suave);max-width:34rem}
-.mensaje{position:relative;background:#FFFDF6;color:var(--s-tinta);padding:20px 22px 18px;border-radius:4px 16px 16px 16px;box-shadow:0 1px 0 rgba(30,27,22,.08),0 24px 46px -30px rgba(30,27,22,.6);font-size:16.5px;line-height:1.5;max-width:31rem;white-space:pre-line}
-.mensaje-pie{margin-top:10px;font-size:13.5px;color:var(--suave)}
+/* ---------- Sigue la carta: cómo trabajaríamos ---------- */
+.sigue-g{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,var(--col));column-gap:clamp(1.4rem,3vw,3rem);padding:clamp(3rem,6vw,4.5rem) var(--pad) 0}
+.sigue-g>*{grid-column:2}
+.pasos{margin:1rem 0 0;padding-left:1.4em;display:grid;gap:.9rem}
+.pasos li{font-size:clamp(17px,1.3vw,19px);line-height:1.55;padding-left:.3em}
+.pasos li::marker{font-weight:640;color:var(--suave)}
+.pasos b{font-weight:640}
+.cumplo{margin-top:2rem}
+.cumplo ul{margin:.9rem 0 0;padding-left:1.2em;display:grid;gap:.75rem}
+.cumplo li{font-size:clamp(17px,1.3vw,19px);line-height:1.55}
+.cumplo li::marker{color:var(--suave)}
+.firma-carta{margin-top:2.4rem;font-size:clamp(17.5px,1.35vw,19.5px);line-height:1.5}
+.firma-carta b{display:block;margin-top:.9rem;font-weight:640}
+.firma-carta span{display:block;font:400 14.5px "Geist",sans-serif;color:var(--suave);margin-top:.2rem}
 
-/* ---------- Lo demás que hago ---------- */
-.mas{padding:clamp(4.5rem,9vw,8rem) var(--pad) clamp(3rem,6vw,5rem)}
-.mas>p{margin-top:1rem;color:var(--suave);max-width:36rem}
-.servicios{list-style:none;padding:0;margin-top:clamp(2rem,4vw,3rem)}
-.servicio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:1.2rem clamp(1.5rem,4vw,4rem);padding:clamp(1.6rem,3vw,2.4rem) 0;border-top:1px solid var(--raya);align-items:start}
+/* ---------- P.D.: lo demás que hago (puertas con su vista previa) ---------- */
+.pd{padding:clamp(3.5rem,7vw,5.5rem) var(--pad) clamp(3rem,6vw,5rem)}
+.pd-cab{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,var(--col));column-gap:clamp(1.4rem,3vw,3rem)}
+.pd-cab>*{grid-column:2}
+.pd-cab p{margin-top:.5rem;font-size:clamp(17px,1.25vw,18.5px);color:var(--suave)}
+.servicios{list-style:none;padding:0;margin-top:clamp(1.6rem,3vw,2.4rem)}
+.servicio{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:1.2rem clamp(1.5rem,4vw,4rem);padding:clamp(1.4rem,2.6vw,2rem) 0;border-top:1px solid var(--raya);align-items:start}
 .servicio:last-child{border-bottom:1px solid var(--raya)}
-.servicio h3{font-size:clamp(1.25rem,1.9vw,1.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.12}
-.servicio p{color:var(--suave);max-width:38ch}
-.servicio p strong{color:var(--tinta);font-weight:600}
-.servicio .lnk{display:inline-block;margin-top:.9rem}
+.servicio h3{font-size:1.2rem;font-weight:640;line-height:1.25}
+.servicio p{color:var(--suave);max-width:40ch;font-size:16.5px;line-height:1.55}
+.servicio p strong{color:var(--tinta);font-weight:640}
+.servicio .lnk{margin-top:.5rem;font-family:"Geist",sans-serif;font-size:15.5px}
 .servicio .vista{display:block;text-decoration:none;color:inherit}
+.servicio .vista picture{display:block}
 .servicio .vista img{border-radius:6px;box-shadow:0 26px 50px -34px rgba(11,42,32,.65)}
 .servicio .vista.cel-v{width:min(40%,160px)}
 .servicio .vista.cel-v img{border-radius:18px;border:6px solid #141414}
-.ficha.mini{padding:16px 18px 14px;box-shadow:0 26px 50px -34px rgba(11,42,32,.6);max-width:26rem}
+.ficha.mini{padding:16px 18px 14px;box-shadow:0 26px 50px -34px rgba(11,42,32,.6);max-width:26rem;font-family:"Geist",sans-serif}
 .ficha.mini dl{font-size:14px;gap:9px 14px}
+.servicio .vista>*{transition:transform .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.servicio:has(a:hover) .vista>*{transform:translateY(-2px)}}
 
-/* ---------- Cómo trabajo y mis reglas ---------- */
-.trato{padding:clamp(4.5rem,9vw,8rem) var(--pad)}
-.trato-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem clamp(2rem,6vw,6rem);margin-top:clamp(2rem,4vw,3rem)}
-.pasos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:1.4rem;align-content:start}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:2.4rem 1fr;column-gap:.7rem}
-.pasos li::before{content:counter(p);grid-row:span 2;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:1.5px solid currentColor;font-weight:600;font-size:14px}
-.pasos b{font-weight:600}
-.pasos p{grid-column:2;color:var(--suave);font-size:15.5px;max-width:42ch}
-.reglas{align-self:start;border-left:2px solid var(--salvia);padding-left:clamp(1.2rem,2.4vw,2rem)}
-.reglas h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
-.reglas ul{list-style:none;padding:0;margin-top:1rem;display:grid;gap:1.1rem}
-.reglas li{font-size:16px;line-height:1.45;max-width:38ch}
-
-/* ---------- Pide tu muestra: el correo se escribe mientras llenas ---------- */
-.pide{padding:clamp(4.5rem,9vw,8rem) var(--pad) clamp(3rem,6vw,5rem)}
-.pide-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem clamp(2rem,5vw,5rem);margin-top:clamp(1.6rem,3vw,2.4rem);align-items:start}
-.pide-g>div>p{color:var(--suave);max-width:34rem}
-.campo{display:block;margin-top:1.4rem;font-weight:600;font-size:15px}
+/* ---------- Contéstame: la respuesta se escribe mientras llenas ---------- */
+.responde{padding:clamp(3.5rem,7vw,5.5rem) var(--pad) clamp(3rem,6vw,5rem)}
+.responde-g{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2.5rem clamp(2rem,5vw,5rem);margin-top:1rem;align-items:start}
+.responde-g>div>p{color:var(--suave);max-width:34rem;font-size:clamp(17px,1.25vw,18.5px)}
+.campo{display:block;margin-top:1.4rem;font:600 15px "Geist",sans-serif}
 .campo small{font-weight:400;color:var(--suave);font-size:14px}
-.campo input,.campo textarea{display:block;width:100%;margin-top:6px;padding:10px 0 9px;border:0;border-bottom:1.5px solid var(--raya);border-radius:0;background:transparent;font:inherit;font-size:17px;font-weight:400;color:var(--tinta);caret-color:var(--verde);transition:border-color .2s}
+.campo input,.campo textarea{display:block;width:100%;margin-top:6px;padding:10px 0 9px;border:0;border-bottom:1.5px solid var(--raya);border-radius:0;background:transparent;font:400 18px "Piazzolla",Georgia,serif;color:var(--tinta);caret-color:var(--verde);transition:border-color .2s}
 .campo textarea{resize:vertical;min-height:2.6em}
+.campo input::placeholder{color:rgba(11,42,32,.66);opacity:1}
 .campo input:focus,.campo textarea:focus{outline:0;border-bottom-color:var(--tinta)}
 .campo input:focus-visible,.campo textarea:focus-visible{box-shadow:0 2px 0 0 var(--tinta)}
 .quiero{border:0;padding:0;margin:1.6rem 0 0}
-.quiero legend{font-weight:600;font-size:15px;padding:0}
+.quiero legend{font:600 15px "Geist",sans-serif;padding:0}
 .quiero .ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:.7rem}
-.quiero label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1.5px solid var(--raya);border-radius:4px;font-size:15px;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.quiero label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border:1.5px solid var(--raya);border-radius:4px;font:500 15px "Geist",sans-serif;cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
 .quiero input{position:absolute;opacity:0;pointer-events:none}
 @media (hover:hover){.quiero label:hover{border-color:var(--tinta)}}
 .quiero label:has(input:checked){background:var(--hondo);border-color:var(--hondo);color:var(--hueso)}
 .quiero label:has(input:focus-visible){outline:3px solid var(--verde);outline-offset:2px}
-/* la carta: así se va el correo */
+/* la respuesta: así se va el correo */
 .carta{position:sticky;top:24px;background:#FBFAF7;color:var(--hondo);border-radius:4px;padding:22px 24px 20px;box-shadow:0 1px 0 rgba(11,42,32,.08),0 30px 56px -34px rgba(11,42,32,.5)}
-.carta-cab{font-size:13.5px;line-height:1.6;color:rgba(11,42,32,.7);padding-bottom:12px;border-bottom:1px solid rgba(11,42,32,.14)}
-.carta-cab b{color:var(--hondo);font-weight:600}
-.carta-cuerpo{margin-top:14px;font-size:15.5px;line-height:1.55;white-space:pre-line;min-height:9.5em}
-.carta-cuerpo .vacio{color:rgba(11,42,32,.45)}
+.carta-cab{font:400 13.5px/1.6 "Geist",sans-serif;color:rgba(11,42,32,.8);padding-bottom:12px;border-bottom:1px solid rgba(11,42,32,.14)}
+.carta-cab b{color:var(--hondo);font-weight:600;overflow-wrap:anywhere}
+.carta-cuerpo{margin-top:14px;font-size:16.5px;line-height:1.55;white-space:pre-line;min-height:9.5em;overflow-wrap:anywhere}
+.carta-cuerpo .vacio{color:rgba(11,42,32,.66)}
 .carta .btn{margin-top:1.2rem}
 .carta .btn[aria-disabled="true"]{opacity:.7}
-.carta-nota{margin-top:.75rem;font-size:13.5px;color:rgba(11,42,32,.7)}
-.aviso{margin-top:.6rem;font-size:14px;font-weight:600;color:#9A3A1E;min-height:1.4em}
-.directo{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(11,42,32,.14);font-size:14.5px;color:rgba(11,42,32,.7)}
+.carta-nota{margin-top:.75rem;font:400 13.5px/1.45 "Geist",sans-serif;color:rgba(11,42,32,.8)}
+.aviso{margin-top:.6rem;font:600 14px "Geist",sans-serif;color:#9A3A1E;min-height:1.4em}
+.directo{margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(11,42,32,.14);font:400 14.5px "Geist",sans-serif;color:rgba(11,42,32,.8)}
 .directo .correo{margin-top:.4rem;font-size:15.5px}
 
-/* ---------- Dudas ---------- */
-.dudas{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:1.6rem clamp(2rem,6vw,6rem);padding:clamp(3rem,6vw,5rem) var(--pad) clamp(4.5rem,9vw,8rem)}
-.dudas .lista{max-width:46rem}
+/* ---------- Lo que más me preguntan ---------- */
+.dudas{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,var(--col));column-gap:clamp(1.4rem,3vw,3rem);padding:clamp(1rem,3vw,2rem) var(--pad) clamp(4rem,8vw,6.5rem)}
+.dudas>*{grid-column:2}
+.dudas .lista{margin-top:1rem}
+.dudas summary{font-size:clamp(17px,1.25vw,18.5px)}
+.dudas details p{font-size:16.5px}
 
-/* ---------- Cierre ---------- */
 .contacto.final{padding-top:clamp(1rem,3vw,2rem)}
 .contacto.final .pie{padding-top:clamp(2.5rem,5vw,4rem)}
 
-/* botones: se hunden al apretar */
-.btn{transition:background-color .25s,transform .16s ease-out}
-.btn:active{transform:scale(.97)}
+/* Entrada (una vez, al cargar): el asunto manda; el cuerpo lo sigue con menos recorrido; el adjunto llega al final */
+.js .meta h1,.js .cuerpo,.js .adjunto{transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
+.js:not(.listo) .meta h1{opacity:0;transform:translateY(12px)}
+.js:not(.listo) .cuerpo{opacity:0;transform:translateY(8px)}
+.js:not(.listo) .adjunto{opacity:0;transform:translateY(20px)}
+.js .cuerpo{transition-delay:.09s}
+.js .adjunto{transition-delay:.16s}
 
-/* Entrada: lo único que se mueve al cargar es la portada (el texto sube, el celular llega después) */
-.js .portada h1,.js .portada .bajada,.js .portada .acciones,.js .tel-c{transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-.js:not(.listo) .portada h1,.js:not(.listo) .portada .bajada,.js:not(.listo) .portada .acciones{opacity:0;transform:translateY(18px)}
-.js:not(.listo) .tel-c{opacity:0;transform:translateY(48px)}
-.js .portada .bajada{transition-delay:.08s}
-.js .portada .acciones{transition-delay:.14s}
-.js .tel-c{transition-delay:.22s}
+/* Barra de abajo en celular: "Pedir mi muestra" a la mano cuando el botón de la carta ya se fue */
+.barra-pide{display:none}
+@media (max-width:819px){
+  .barra-pide{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,42,32,.96);color:#F4F2EC;box-shadow:0 -12px 30px -18px rgba(0,0,0,.6);transform:translateY(110%);visibility:hidden;transition:transform .2s var(--ease-out),visibility 0s .2s}
+  .barra-pide.ve{transform:none;visibility:visible;transition:transform .3s var(--ease-drawer),visibility 0s}
+  .barra-pide .btn{flex:1;justify-content:space-between}
+  .barra-pide p{font:400 13.5px/1.3 "Geist",sans-serif;color:rgba(244,242,236,.8);max-width:11ch}
+  body:has(.barra-pide.ve) .contacto.final{padding-bottom:calc(1.8rem + 76px)}
+}
 
-@media (max-width:899px){
-  .portada-g{grid-template-columns:1fr;padding-top:2.2rem}
-  .portada-txt{padding-bottom:2.2rem}
-  .tel-c{width:min(64vw,280px);margin-bottom:calc(-1 * min(62vw,270px))}
-  .caso{padding-top:calc(min(62vw,270px) + 2.5rem)}
+@media (max-width:999px){
+  .carta-g{grid-template-columns:minmax(0,1fr) minmax(0,15rem)}
+  .meta{grid-column:1/-1;grid-template-columns:5.2rem minmax(0,1fr);column-gap:1rem}
+  .cuerpo{grid-column:1}
+  .adjunto{grid-column:2;grid-row:2;justify-self:end;margin-top:1.6rem;width:min(210px,100%)}
+  .anexo-cab,.sigue-g,.pd-cab,.dudas{grid-template-columns:minmax(0,1fr)}
+  .anexo-cab>*,.sigue-g>*,.pd-cab>*,.dudas>*{grid-column:1}
+}
+@media (max-width:699px){
+  .carta-g{grid-template-columns:minmax(0,1fr)}
+  .meta{grid-template-columns:4.4rem minmax(0,1fr);column-gap:.8rem}
+  .meta dt{text-align:left}
+  .adjunto{grid-column:1;grid-row:auto;justify-self:center;margin-top:2.4rem;width:min(62vw,250px)}
   .libro-cab{display:none}
   .fila{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
   .fila>div:last-child{grid-column:1/-1}
-  .llega,.servicio,.trato-g,.pide-g,.dudas{grid-template-columns:1fr}
+  .llega,.servicio,.responde-g{grid-template-columns:1fr}
   .servicio .vista{max-width:28rem}
   .carta{position:relative;top:auto}
-  .reglas{border-left:0;padding-left:0;border-top:2px solid var(--salvia);padding-top:1.4rem}
 }
-@media (max-width:819px){
-  .portada .nav a:not(.fijo){display:none}
-}
+@media (max-width:599px){.muestras{flex-direction:column;gap:6px}.muestras span{aspect-ratio:auto;min-height:40px;align-items:center;padding:0 10px}}
+@media (max-width:819px){.arriba .nav a:not(.fijo){display:none}}
 @media (prefers-reduced-motion:reduce){
-  .js:not(.listo) .portada h1,.js:not(.listo) .portada .bajada,.js:not(.listo) .portada .acciones,.js:not(.listo) .tel-c{opacity:1;transform:none}
-  .btn:active,.tel-btn:active{transform:none}
+  .js:not(.listo) .meta h1,.js:not(.listo) .cuerpo,.js:not(.listo) .adjunto{opacity:1;transform:none}
+  .tel-btn:active{transform:none}
+  .servicio .vista>*{transition:none}
+  .barra-pide,.barra-pide.ve{transform:none;opacity:0;transition:opacity .2s ease,visibility 0s .2s}
+  .barra-pide.ve{opacity:1;transition:opacity .2s ease,visibility 0s}
 }
 </style>
 </head>
 <body>
-<a class="salto" href="#caso">Saltar al contenido</a>
+<a class="salto" href="#carta">Saltar a la carta</a>
 
-<header class="portada t-hondo" id="inicio">
+<header class="arriba t-hondo" id="inicio">
   <div class="top">
     <a class="marca" href="./" aria-label="crusol, inicio">
       <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M46 4L4 4A42 42 0 0 0 46 46ZM54 96L96 96A42 42 0 0 0 54 54ZM4 54L46 54A42 42 0 0 1 4 96Z"/><path fill="#A9C4B6" d="M96 46L54 46A42 42 0 0 1 96 4Z"/></svg>
@@ -366,17 +443,30 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
       <a class="fijo" href="#muestra">Pedir muestra</a>
     </nav>
   </div>
+</header>
 
-  <div class="portada-g">
-    <div class="portada-txt">
-      <h1>Te enseño la página de tu empresa antes de cobrarte</h1>
-      <p class="bajada">Me pasas la liga de tu Facebook, tu Instagram o tu ficha de Google. Con el logo, las fotos y los precios que ya publicaste armo una muestra y te la mando en video. Si te gusta, la publicamos a nombre de tu empresa.</p>
+<main>
+<article class="t-hueso" id="carta" aria-labelledby="asunto">
+  <div class="carta-g">
+    <dl class="meta">
+      <div><dt>De</dt><dd class="de">Angel Cruz <span>&lt;crusolmx@gmail.com&gt;</span></dd></div>
+      <div><dt>Para</dt><dd>Quien lleva una empresa y todavía no tiene su página</dd></div>
+      <div><dt>Asunto</dt><dd><h1 id="asunto">Te enseño la página de tu empresa antes de cobrarte</h1></dd></div>
+      <div><dt>Adjunto</dt><dd><a class="adjunto-chip" href="#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg><span class="nombre">muestra-segundo-turno.mp4</span> <small>22 segundos</small></a></dd></div>
+    </dl>
+
+    <div class="cuerpo">
+      <p>Hola:</p>
+      <p>Soy Angel Cruz y hago páginas web para empresas. Antes de cobrarte, te enseño la tuya.</p>
+      <p>Me pasas la liga de tu Facebook, tu Instagram o tu ficha de Google. Con el logo, las fotos y los precios que ya publicaste armo una muestra y te la mando en video, como la que va adjunta. Si te gusta, la publicamos a nombre de tu empresa. Si no, lo dejamos ahí y no me debes nada.</p>
       <div class="acciones">
-        <a class="btn claro" href="#muestra" data-goatcounter-click="portada-pedir"><span>Pedir mi muestra</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></i></a>
-        <p class="nota">La muestra no se cobra.<br>Soy Angel Cruz y hablas conmigo de principio a fin.</p>
+        <a class="btn accion" href="#muestra" data-goatcounter-click="portada-pedir"><span>Pedir mi muestra</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></i></a>
+        <p class="nota">La muestra no se cobra.</p>
       </div>
+      <p class="sigue">La del video es Segundo Turno, un bar que inventé para enseñarte cómo trabajo sin publicar el material de ningún cliente. En el anexo te cuento de dónde salió cada parte.</p>
     </div>
-    <figure class="tel-c">
+
+    <figure class="adjunto">
       <div class="tel">
         <video id="video" muted loop playsinline preload="metadata" poster="caso/turno/turno-poster.jpg" aria-label="Video de Segundo Turno en un celular: el horario en su tarjeta de checador, el menú con precios de primer turno y la reservación que se marca en tu tarjeta">
           <source src="caso/turno/turno-celular.mp4" type="video/mp4">
@@ -384,42 +474,40 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
         </video>
         <button class="tel-btn" id="telBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>Ver el video</span></button>
       </div>
-      <figcaption class="tel-pie">Segundo Turno, un bar inventado para enseñarte cómo trabajo, grabado en un celular.</figcaption>
+      <figcaption>Segundo Turno es un bar inventado, grabado en un celular.</figcaption>
     </figure>
   </div>
-</header>
+</article>
 
-<main>
-<section class="caso t-manila" id="caso" aria-labelledby="caso-t">
-  <div class="caso-cab">
-    <h2 id="caso-t">Cómo pienso una página</h2>
-    <p>Segundo Turno es un bar inventado. Lo hice para enseñarte cómo trabajo sin publicar el material de ningún cliente: cada decisión sale de cómo vende el lugar y de lo que necesita quien llega.</p>
+<section class="anexo t-manila" id="caso" aria-labelledby="caso-t">
+  <div class="anexo-cab">
+    <h2 id="caso-t">Anexo: cómo pensé la página de Segundo Turno</h2>
+    <p>Cada parte sale de cómo vende el lugar y de lo que necesita quien llega. Con tu empresa hago lo mismo, con tu material.</p>
     <p><a class="lnk" href="sitios/turno/">Abrir Segundo Turno</a></p>
   </div>
-
   <div class="libro" role="table" aria-label="Cada decisión de la página de Segundo Turno, por qué y qué resuelve">
     <div class="libro-cab" role="row"><span role="columnheader">En su página</span><span role="columnheader">Por qué</span><span role="columnheader">Qué resuelve</span></div>
 
     <div class="fila" role="row">
-      <div class="vis" role="cell"><img src="caso/turno/tarjeta.jpg" width="870" height="1000" alt="La tarjeta de checador de Segundo Turno con la entrada y la salida de cada día y el sello: Hoy, entrada a las 6 pm" loading="lazy"></div>
+      <div class="vis" role="cell"><picture><source srcset="caso/turno/tarjeta.webp" type="image/webp"><img src="caso/turno/tarjeta.jpg" width="870" height="1000" alt="La tarjeta de checador de Segundo Turno con la entrada y la salida de cada día y el sello: Hoy, entrada a las 6 pm" loading="lazy"></picture></div>
       <div role="cell"><h3>La portada es su tarjeta de checador</h3><p>El bar está en una nave donde se hacían troqueles y su gente llega al salir del turno. La tarjeta es lo que te dan en la puerta.</p></div>
       <div role="cell"><p class="resuelve">El horario de toda la semana, y si hoy ya abrieron, sin tener que buscarlo.</p></div>
     </div>
 
     <div class="fila" role="row">
-      <div class="vis" role="cell"><img src="caso/turno/turno.jpg" width="844" height="600" alt="Tarjeta del menú en primer turno: Horno 3 de $178 a $148, Overol de $164 a $134" loading="lazy"></div>
+      <div class="vis" role="cell"><picture><source srcset="caso/turno/turno.webp" type="image/webp"><img src="caso/turno/turno.jpg" width="844" height="600" alt="Tarjeta del menú en primer turno: Horno 3 de $178 a $148, Overol de $164 a $134" loading="lazy"></picture></div>
       <div role="cell"><h3>El precio cambia con el turno</h3><p>De 6 a 9 es el primer turno y los cócteles de la casa cuestan $30 menos. La página sabe qué hora es en Monterrey y abre en el turno que toca.</p></div>
       <div role="cell"><p class="resuelve">El cliente ve cuánto va a pagar según la hora a la que llega.</p></div>
     </div>
 
     <div class="fila" role="row">
-      <div class="vis" role="cell"><img src="caso/turno/entrada.jpg" width="840" height="790" alt="Tarjeta de entrada a nombre de Mariana, 4 personas, con la marca del reloj: VIE 04 DIC 21:30" loading="lazy"></div>
+      <div class="vis" role="cell"><picture><source srcset="caso/turno/entrada.webp" type="image/webp"><img src="caso/turno/entrada.jpg" width="840" height="790" alt="Tarjeta de entrada a nombre de Mariana, 4 personas, con la marca del reloj: VIE 04 DIC 21:30" loading="lazy"></picture></div>
       <div role="cell"><h3>Reservar es checar entrada</h3><p>Eliges la noche, la hora y cuántos van, y el reloj lo marca en tu tarjeta.</p></div>
       <div role="cell"><p class="resuelve">Al bar le llega por WhatsApp todo lo que necesita para apartar la mesa.</p></div>
     </div>
 
     <div class="fila" role="row">
-      <div class="vis" role="cell"><div class="muestras chico"><span style="background:#22344A;color:#F3E9CF">#22344A</span><span style="background:#EEDFB5">#EEDFB5</span><span style="background:#C3362B;color:#EEDFB5">#C3362B</span></div></div>
+      <div class="vis" role="cell"><div class="muestras chico"><span style="background:#22344A;color:#F3E9CF">#22344A</span><span style="background:#EEDFB5">#EEDFB5</span><span style="background:#C3362B;color:#fff">#C3362B</span></div></div>
       <div role="cell"><h3>Colores y letra</h3><p>El azul del overol, la cartulina manila y la tinta roja del reloj. La letra angosta es la de lo preimpreso en la tarjeta; la de puntos, la que imprime el reloj.</p></div>
       <div role="cell"><p class="resuelve">Que la página no se pueda confundir con la de otro bar.</p></div>
     </div>
@@ -430,7 +518,6 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
       <div role="cell"><p class="resuelve">Con tu empresa van tus fotos, tu logo y tu menú, como los publicas tú.</p></div>
     </div>
   </div>
-
   <div class="llega">
     <div>
       <h3>Y así le llega una reservación</h3>
@@ -447,9 +534,34 @@ A nombre de: Mariana
   </div>
 </section>
 
-<section class="mas t-hueso" id="mas" aria-labelledby="mas-t">
-  <h2 id="mas-t">Lo demás que hago</h2>
-  <p>A veces lo que urge no es la página. Esto también lo hago, y todo se puede probar.</p>
+<section class="t-hueso" id="trato" aria-labelledby="trato-t">
+  <div class="sigue-g">
+    <h2 id="trato-t">Así trabajaríamos</h2>
+    <ol class="pasos">
+      <li><b>Me mandas la liga o el nombre</b> de tu ficha de Google, tu Facebook, tu Instagram o tu página.</li>
+      <li><b>Junto lo que ya publicaste:</b> logo, fotos, menú o catálogo, precios y horario. Si algo no lo encuentro, te lo pregunto.</li>
+      <li><b>Te mando la muestra en video</b> en unos días. Si quieres probarla tú, te paso la liga privada para tu celular.</li>
+      <li><b>Si te gusta, te paso la cotización</b> por escrito y separada por partes, para que elijas por dónde empezar.</li>
+      <li><b>La publicamos a nombre de tu empresa:</b> dominio, alojamiento y ficha de Google en cuentas tuyas. Después, los cambios de precios, fotos y horarios me los pides por correo.</li>
+    </ol>
+    <div class="cumplo">
+      <h2>Y esto te lo cumplo siempre</h2>
+      <ul>
+        <li>Si yo te escribo primero, son máximo tres mensajes. Si me dices que no, ya no te vuelvo a escribir.</li>
+        <li>La muestra es privada. No la publico ni la enseño sin tu permiso.</li>
+        <li>Uso tus fotos y tus datos. No pongo fotos de banco haciéndolas pasar por tuyas, ni reseñas inventadas.</li>
+        <li>Las claves y el dominio son de tu empresa. Si un día quieres que otra persona la mantenga, se la pasas sin pedirme permiso.</li>
+      </ul>
+    </div>
+    <p class="firma-carta">Un saludo,<b>Angel Cruz</b><span>crusol, páginas web y sistemas</span></p>
+  </div>
+</section>
+
+<section class="pd t-hueso" id="mas" aria-labelledby="mas-t">
+  <div class="pd-cab">
+    <h2 id="mas-t">P.D. Si lo que urge no es la página</h2>
+    <p>También hago esto, y todo se puede probar:</p>
+  </div>
   <ul class="servicios">
     <li class="servicio">
       <h3>Tu ficha de Google Maps</h3>
@@ -473,7 +585,7 @@ A nombre de: Mariana
         <p>Lo que tu cliente arma en tu página te llega escrito: por WhatsApp, como cotización o como cita en tu agenda.</p>
         <a class="lnk" href="pedidos/">Cómo llegan los pedidos</a>
       </div>
-      <a class="vista cel-v" href="pedidos/" aria-hidden="true" tabindex="-1"><img style="view-transition-name:vt-pedidos" src="img/nogal-celular.jpg" width="780" height="1688" alt="" loading="lazy"></a>
+      <a class="vista cel-v" href="pedidos/" aria-hidden="true" tabindex="-1"><picture><source srcset="img/nogal-celular.webp" type="image/webp"><img style="view-transition-name:vt-pedidos" src="img/nogal-celular.jpg" width="780" height="1688" alt="" loading="lazy"></picture></a>
     </li>
     <li class="servicio">
       <h3>Sistemas para tu oficina</h3>
@@ -481,7 +593,7 @@ A nombre de: Mariana
         <p>Para lo que hoy vive en hojas de cálculo y mensajes. Hay cinco demos que puedes usar: cotizador, tablero de dirección, requisiciones, agenda y seguimiento de taller.</p>
         <a class="lnk" href="sistemas/">Ver los sistemas</a>
       </div>
-      <a class="vista" href="sistemas/" aria-hidden="true" tabindex="-1"><img style="view-transition-name:vt-sistemas" src="img/sis-tablero.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+      <a class="vista" href="sistemas/" aria-hidden="true" tabindex="-1"><picture><source srcset="img/sis-tablero.webp" type="image/webp"><img style="view-transition-name:vt-sistemas" src="img/sis-tablero.jpg" width="1280" height="800" alt="" loading="lazy"></picture></a>
     </li>
     <li class="servicio">
       <h3>Sitios de ejemplo</h3>
@@ -489,41 +601,19 @@ A nombre de: Mariana
         <p>Cinco sitios de empresas ficticias que funcionan completos: un bar, un café, una panadería, una marca de sodas y un distribuidor de equipo de seguridad. Las muestras de empresas reales no se publican sin su permiso.</p>
         <a class="lnk" href="sitios/">Abrir los sitios</a>
       </div>
-      <a class="vista" href="sitios/" aria-hidden="true" tabindex="-1"><img src="img/hornos-escritorio.jpg" width="1280" height="800" alt="" loading="lazy"></a>
+      <a class="vista" href="sitios/" aria-hidden="true" tabindex="-1"><picture><source srcset="img/hornos-escritorio.webp" type="image/webp"><img src="img/hornos-escritorio.jpg" width="1280" height="800" alt="" loading="lazy"></picture></a>
     </li>
   </ul>
 </section>
 
-<section class="trato t-verde" id="trato" aria-labelledby="trato-t">
-  <h2 id="trato-t">Cómo trabajo</h2>
-  <div class="trato-g">
-    <ol class="pasos">
-      <li><b>Me mandas la liga o el nombre</b><p>De tu ficha de Google, tu Facebook, tu Instagram o tu página.</p></li>
-      <li><b>Junto lo que ya publicaste</b><p>Logo, fotos, menú o catálogo, precios y horario. Si algo no lo encuentro, te lo pregunto.</p></li>
-      <li><b>Te mando la muestra en video</b><p>En unos días, con tu material. Si quieres probarla tú, te paso la liga privada para tu celular.</p></li>
-      <li><b>Si te gusta, te paso la cotización</b><p>Por escrito y separada por partes, para que elijas por dónde empezar.</p></li>
-      <li><b>La publicamos a nombre de tu empresa</b><p>Dominio, alojamiento y ficha de Google en cuentas tuyas. Después, los cambios de precios, fotos y horarios me los pides por correo.</p></li>
-    </ol>
-    <div class="reglas">
-      <h3>Lo que siempre cumplo</h3>
-      <ul>
-        <li>Si yo te escribo primero, son máximo tres mensajes. Si me dices que no, ya no te vuelvo a escribir.</li>
-        <li>La muestra es privada. No la publico ni la enseño sin tu permiso.</li>
-        <li>Uso tus fotos y tus datos. No pongo fotos de banco haciéndolas pasar por tuyas, ni reseñas inventadas.</li>
-        <li>Las claves y el dominio son de tu empresa. Si un día quieres que otra persona la mantenga, se la pasas sin pedirme permiso.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="pide t-hueso" id="muestra" aria-labelledby="pide-t">
-  <h2 id="pide-t">Pide tu muestra</h2>
-  <form class="pide-g" id="pide" novalidate>
+<section class="responde t-hueso" id="muestra" aria-labelledby="pide-t">
+  <h2 id="pide-t">Contéstame con tu empresa</h2>
+  <form class="responde-g" id="pide" novalidate>
     <div>
-      <p>Con el nombre y una liga me basta para empezar. Se abre tu correo con todo ya escrito; en esta página no se guarda nada.</p>
-      <label class="campo">Nombre de tu empresa<input id="fEmpresa" name="empresa" type="text" autocomplete="organization" required></label>
-      <label class="campo">Dónde la encuentro <small>(Google Maps, Facebook, Instagram o tu página)</small><input id="fLiga" name="liga" type="text" inputmode="url" autocomplete="url" placeholder="facebook.com/tuempresa"></label>
-      <label class="campo">Qué vendes <small>(opcional)</small><textarea id="fVende" name="vende" rows="2"></textarea></label>
+      <p>Con el nombre y una liga me basta para empezar. Se abre tu correo con la respuesta ya escrita; en esta página no se guarda nada.</p>
+      <label class="campo">Nombre de tu empresa<input id="fEmpresa" name="empresa" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="120" required></label>
+      <label class="campo">Dónde la encuentro <small>(Google Maps, Facebook, Instagram o tu página)</small><input id="fLiga" name="liga" type="text" inputmode="url" autocomplete="url" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="300" placeholder="facebook.com/tuempresa"></label>
+      <label class="campo">Qué vendes <small>(opcional)</small><textarea id="fVende" name="vende" rows="2" maxlength="400"></textarea></label>
       <fieldset class="quiero">
         <legend>Qué te gustaría primero</legend>
         <div class="ops">
@@ -538,9 +628,9 @@ A nombre de: Mariana
     <aside class="carta" aria-labelledby="carta-t">
       <p class="carta-cab" id="carta-t">Para: <b>crusolmx@gmail.com</b><br>Asunto: <b id="cAsunto">Quiero una muestra</b></p>
       <p class="carta-cuerpo" id="cCuerpo" aria-live="polite"></p>
-      <a class="btn" id="cManda" href="mailto:crusolmx@gmail.com" data-goatcounter-click="muestra-correo"><span>Mandar por correo</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></i></a>
+      <a class="btn accion" id="cManda" href="mailto:crusolmx@gmail.com" data-goatcounter-click="muestra-correo"><span>Mandar por correo</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></i></a>
       <p class="aviso" id="cAviso" role="status"></p>
-      <p class="carta-nota" id="atiendo">Contesto de lunes a viernes, de 9 a 19 h (hora del centro de México), en un día hábil.</p>
+      <p class="carta-nota" id="atiendo">Contesto de lunes a viernes, de 9 a 19&nbsp;h (hora del centro de México), en un día hábil.</p>
       <div class="directo">
         Si prefieres escribir tú:
         <p class="correo"><span id="correo-txt">crusolmx@gmail.com</span><button type="button" id="copiar">Copiar</button></p>
@@ -550,7 +640,7 @@ A nombre de: Mariana
 </section>
 
 <section class="dudas t-hueso" id="dudas" aria-labelledby="dudas-t">
-  <h2 id="dudas-t">Dudas</h2>
+  <h2 id="dudas-t">Lo que más me preguntan</h2>
   <div class="lista">
     <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites: no cuesta lo mismo arreglar una ficha que hacer una página con catálogo o un sistema. Después de la muestra te mando la cotización por escrito, separada por partes.</p></details>
     <details><summary>¿Y si no me gusta la muestra?</summary><p>No pasa nada y no me debes nada. Me dices qué cambiarías, o lo dejamos ahí.</p></details>
@@ -566,7 +656,7 @@ A nombre de: Mariana
   <div class="pie sobre">
     <div>
       <b>crusol</b>
-      <p>Páginas web hechas con el material de tu empresa, fichas de Google Maps, pedidos en línea y sistemas. Contesto en crusolmx@gmail.com de lunes a viernes, de 9 a 19 h (hora del centro de México).</p>
+      <p>Páginas web hechas con el material de tu empresa, fichas de Google Maps, pedidos en línea y sistemas. Contesto en crusolmx@gmail.com de lunes a viernes, de 9 a 19&nbsp;h (hora del centro de México).</p>
     </div>
     <nav aria-label="Servicios">
       <b>Servicios</b>
@@ -590,7 +680,7 @@ A nombre de: Mariana
     </nav>
     <nav aria-label="Información">
       <b>Información</b>
-      <a href="">Inicio</a>
+      <a href="./">Inicio</a>
       <a href="#muestra">Pedir una muestra</a>
       <a href="privacidad.html">Aviso de privacidad</a>
     </nav>
@@ -598,8 +688,12 @@ A nombre de: Mariana
   <p class="firma sobre">© 2026 crusol. Diseñado y programado por Angel Cruz.</p>
 
 </footer>
+<div class="barra-pide" id="barraPide">
+  <a class="btn accion" href="#muestra" tabindex="-1" data-goatcounter-click="barra-pedir"><span>Pedir mi muestra</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></i></a>
+  <p>La muestra no se cobra</p>
+</div>
 <div id="cortina" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="#F4F2EC" d="M46 4L4 4A42 42 0 0 0 46 46ZM54 96L96 96A42 42 0 0 0 54 54ZM4 54L46 54A42 42 0 0 1 4 96Z"/><path fill="#A9C4B6" d="M96 46L54 46A42 42 0 0 1 96 4Z"/></svg></div>
-<script>(()=>{var r=e=>document.querySelector(e),k=(e,t=0,n=1)=>Math.min(n,Math.max(t,e)),T=(e,t,n)=>{let o=k((n-e)/(t-e));return o*o*(3-2*o)},d=matchMedia("(prefers-reduced-motion: reduce)").matches,b=document.documentElement,j="crusolmx@gmail.com",g=(e,t)=>"mailto:"+j+"?subject="+encodeURIComponent(e)+"&body="+encodeURIComponent(t),M={general:g("Solicitud de propuesta",`Hola Angel:
+<script>(()=>{var a=e=>document.querySelector(e),k=(e,t=0,n=1)=>Math.min(n,Math.max(t,e)),D=(e,t,n)=>{let o=k((n-e)/(t-e));return o*o*(3-2*o)},d=matchMedia("(prefers-reduced-motion: reduce)").matches,b=document.documentElement,P="crusolmx@gmail.com",g=(e,t)=>"mailto:"+P+"?subject="+encodeURIComponent(e)+"&body="+encodeURIComponent(t),M={general:g("Solicitud de propuesta",`Hola Angel:
 
 Me interesa una propuesta para mi empresa.
 
@@ -633,8 +727,8 @@ Me interesa un sistema para nuestra operaci\xF3n.
 Empresa: 
 Qu\xE9 hacemos hoy en hojas de c\xE1lculo o mensajes: 
 Cu\xE1ntas personas lo usar\xEDan: 
-`)};document.querySelectorAll("[data-correo]").forEach(e=>{e.href=M[e.dataset.correo]||M.general});var q=r("#copiar");q&&q.addEventListener("click",e=>{let t=()=>{e.target.textContent="Copiado",setTimeout(()=>{e.target.textContent="Copiar"},1800)},n=()=>{let o=getSelection(),a=document.createRange();a.selectNodeContents(r("#correo-txt")),o.removeAllRanges(),o.addRange(a),e.target.textContent="Selecci\xF3nalo y c\xF3pialo"};navigator.clipboard?navigator.clipboard.writeText(j).then(t,n):n()});try{let e=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",weekday:"short",hour:"numeric",hour12:!1}).formatToParts(new Date),t=a=>e.find(l=>l.type===a).value,n=parseInt(t("hour"),10)%24,o=r("#atiendo");o&&!["Sat","Sun"].includes(t("weekday"))&&n>=9&&n<19&&(o.textContent="Estoy atendiendo ahora: lunes a viernes, de 9 a 19 h (hora del centro de M\xE9xico).")}catch{}var S=e=>[1,3,5].map(t=>parseInt(e.slice(t,t+2),16)),u=[...document.querySelectorAll("[data-paleta]")].map(e=>{let[t,n]=e.dataset.paleta.split(",");return{el:e,b:S(t),t:S(n)}}),D=(e,t,n)=>e.map((o,a)=>Math.round(o+(t[a]-o)*n)),I=e=>{let[t,n,o]=e.map(a=>(a/=255,a<=.03928?a/12.92:Math.pow((a+.055)/1.055,2.4)));return .2126*t+.7152*n+.0722*o},R=(e,t)=>{let n=I(e),o=I(t);return(Math.max(n,o)+.05)/(Math.min(n,o)+.05)},$=r(".ruta"),O=r(".trazo"),Q=[...document.querySelectorAll(".parada")],z=document.querySelector('meta[name="theme-color"]'),C=0;function H(){if(C=0,!u.length)return;let e=innerHeight,t=0;for(let c=0;c<u.length;c++)u[c].el.getBoundingClientRect().top<=e*.5&&(t=c);let n=u[t],o=u[Math.min(t+1,u.length-1)],a=o===n?0:T(e*.95,e*.5,o.el.getBoundingClientRect().top),l=D(n.b,o.b,a),s=R(n.t,l)>=R(o.t,l)?n.t:o.t;if(b.style.setProperty("--bg",`rgb(${l})`),b.style.setProperty("--tinta",`rgb(${s})`),b.style.setProperty("--suave",`rgba(${s},.74)`),b.style.setProperty("--raya",`rgba(${s},.22)`),z&&(z.content=`rgb(${l})`),$&&O){let c=$.getBoundingClientRect();O.style.setProperty("--avance",d?1:k((e*.55-c.top)/c.height).toFixed(4));for(let i of Q){let p=i.querySelector(".punto");p&&i.classList.toggle("paso",d||p.getBoundingClientRect().top<e*.55)}}}var N=()=>{C||(C=requestAnimationFrame(H))};addEventListener("scroll",N,{passive:!0});addEventListener("resize",N);H();var B=e=>{let t=e.tagName==="IMG"?e:e.querySelector("img"),n=()=>e.classList.add("visto");if(!t||t.complete&&t.naturalWidth)return n();t.loading="eager",t.addEventListener("load",n,{once:!0}),t.addEventListener("error",n,{once:!0}),setTimeout(n,4e3)};if("IntersectionObserver"in window&&!d){let e=new IntersectionObserver(n=>{for(let o of n)o.isIntersecting&&(B(o.target),e.unobserve(o.target))},{rootMargin:"0px 0px -12% 0px"});document.querySelectorAll(".revela").forEach(n=>e.observe(n));let t=new IntersectionObserver(n=>{for(let o of n)o.isIntersecting&&(o.target.loading="eager",t.unobserve(o.target))},{rootMargin:"900px 0px"});document.querySelectorAll('img[loading="lazy"]').forEach(n=>t.observe(n))}else document.querySelectorAll(".revela").forEach(e=>e.classList.add("visto"));if(matchMedia("(min-width:820px) and (hover:hover)").matches&&"IntersectionObserver"in window){let e=new IntersectionObserver(t=>{for(let n of t){if(!n.isIntersecting)continue;let o=n.target;e.unobserve(o);let a=+o.dataset.w,l=+o.dataset.h,s=document.createElement("iframe");s.src=o.dataset.vivo,s.width=a,s.height=l,s.title=o.dataset.titulo||"P\xE1gina de muestra en vivo",s.loading="lazy";let c=()=>{s.style.transform=`scale(${o.clientWidth/a})`};s.addEventListener("load",()=>{let i=o.querySelector("img");i&&(i.style.visibility="hidden")}),o.appendChild(s),c(),new ResizeObserver(c).observe(o)}},{rootMargin:"500px"});document.querySelectorAll(".marco[data-vivo]").forEach(t=>e.observe(t))}var y=r("#cortina"),G=e=>{try{let t=new URL(e.href,location.href);return/\/(sitios|sistemas)\/[^/]+\//.test(t.pathname)}catch{return!1}};document.addEventListener("click",e=>{let t=e.target.closest("a[href]");!t||!y||d||!G(t)||e.metaKey||e.ctrlKey||e.shiftKey||e.button||t.target==="_blank"||(e.preventDefault(),y.classList.add("baja"),setTimeout(()=>{location.href=t.href},620))});addEventListener("pageshow",()=>{y&&y.classList.remove("baja")});var U=document.documentElement;requestAnimationFrame(()=>requestAnimationFrame(()=>U.classList.add("listo")));var m=r("#video"),h=r("#telBtn");if(m){let e=!d,t=()=>{let n=m.play();n&&n.catch&&n.catch(o=>{o.name==="NotAllowedError"&&(h.hidden=!1)})};m.addEventListener("playing",()=>{h.hidden=!0}),d&&(h.hidden=!1),h.addEventListener("click",()=>{e=!0,h.hidden=!0,m.controls=!0,t()}),"IntersectionObserver"in window?new IntersectionObserver(([n])=>{n.isIntersecting&&e?t():n.isIntersecting||m.pause()},{threshold:.25}).observe(m):e&&t()}var F="crusolmx@gmail.com",f=r("#pide");if(f){let e=r("#fEmpresa"),t=r("#fLiga"),n=r("#fVende"),o=r("#cCuerpo"),a=r("#cAsunto"),l=r("#cManda"),s=r("#cAviso"),c=()=>{let i=e.value.trim(),p=t.value.trim(),w=n.value.trim(),E=f.querySelector('input[name="quiero"]:checked'),L=i?`Quiero una muestra para ${i}`:"Quiero una muestra",A=["Hola Angel:","",`Quiero una muestra de p\xE1gina para ${i||"[nombre de tu empresa]"}.`,p?`Nos encuentras aqu\xED: ${p}`:null,w?`Vendemos: ${w}`:null,E?`Lo que me gustar\xEDa primero: ${E.value.charAt(0).toLowerCase()+E.value.slice(1)}.`:null,"","Gracias."].filter(v=>v!==null).join(`
-`);a.textContent=L,o.replaceChildren(...A.split("[nombre de tu empresa]").flatMap((v,P)=>{if(!P)return[document.createTextNode(v)];let x=document.createElement("span");return x.className="vacio",x.textContent="el nombre de tu empresa",[x,document.createTextNode(v)]})),l.href=`mailto:${F}?subject=${encodeURIComponent(L)}&body=${encodeURIComponent(A)}`,l.setAttribute("aria-disabled",i?"false":"true"),i&&(s.textContent="")};f.addEventListener("input",c),f.addEventListener("change",c),f.addEventListener("submit",i=>i.preventDefault()),l.addEventListener("click",i=>{e.value.trim()||(i.preventDefault(),s.textContent="Escribe el nombre de tu empresa para mandarlo.",e.focus())}),c()}})();
+`)};document.querySelectorAll("[data-correo]").forEach(e=>{e.href=M[e.dataset.correo]||M.general});var A=a("#copiar");A&&A.addEventListener("click",e=>{let t=()=>{e.target.textContent="Copiado",setTimeout(()=>{e.target.textContent="Copiar"},1800)},n=()=>{let o=getSelection(),r=document.createRange();r.selectNodeContents(a("#correo-txt")),o.removeAllRanges(),o.addRange(r),e.target.textContent="Selecci\xF3nalo y c\xF3pialo"};navigator.clipboard?navigator.clipboard.writeText(P).then(t,n):n()});try{let e=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",weekday:"short",hour:"numeric",hour12:!1}).formatToParts(new Date),t=r=>e.find(s=>s.type===r).value,n=parseInt(t("hour"),10)%24,o=a("#atiendo");o&&!["Sat","Sun"].includes(t("weekday"))&&n>=9&&n<19&&(o.textContent="Estoy atendiendo ahora: lunes a viernes, de 9 a 19 h (hora del centro de M\xE9xico).")}catch{}var q=e=>[1,3,5].map(t=>parseInt(e.slice(t,t+2),16)),u=[...document.querySelectorAll("[data-paleta]")].map(e=>{let[t,n]=e.dataset.paleta.split(",");return{el:e,b:q(t),t:q(n)}}),Q=(e,t,n)=>e.map((o,r)=>Math.round(o+(t[r]-o)*n)),S=e=>{let[t,n,o]=e.map(r=>(r/=255,r<=.03928?r/12.92:Math.pow((r+.055)/1.055,2.4)));return .2126*t+.7152*n+.0722*o},R=(e,t)=>{let n=S(e),o=S(t);return(Math.max(n,o)+.05)/(Math.min(n,o)+.05)},$=a(".ruta"),O=a(".trazo"),G=[...document.querySelectorAll(".parada")],z=document.querySelector('meta[name="theme-color"]'),w=0;function j(){if(w=0,!u.length)return;let e=innerHeight,t=0;for(let l=0;l<u.length;l++)u[l].el.getBoundingClientRect().top<=e*.5&&(t=l);let n=u[t],o=u[Math.min(t+1,u.length-1)],r=o===n?0:D(e*.95,e*.5,o.el.getBoundingClientRect().top),s=Q(n.b,o.b,r),i=R(n.t,s)>=R(o.t,s)?n.t:o.t;if(b.style.setProperty("--bg",`rgb(${s})`),b.style.setProperty("--tinta",`rgb(${i})`),b.style.setProperty("--suave",`rgba(${i},.74)`),b.style.setProperty("--raya",`rgba(${i},.22)`),z&&(z.content=`rgb(${s})`),$&&O){let l=$.getBoundingClientRect();O.style.setProperty("--avance",d?1:k((e*.55-l.top)/l.height).toFixed(4));for(let c of G){let p=c.querySelector(".punto");p&&c.classList.toggle("paso",d||p.getBoundingClientRect().top<e*.55)}}}var H=()=>{w||(w=requestAnimationFrame(j))};addEventListener("scroll",H,{passive:!0});addEventListener("resize",H);j();var U=e=>{let t=e.tagName==="IMG"?e:e.querySelector("img"),n=()=>e.classList.add("visto");if(!t||t.complete&&t.naturalWidth)return n();t.loading="eager",t.addEventListener("load",n,{once:!0}),t.addEventListener("error",n,{once:!0}),setTimeout(n,4e3)};if("IntersectionObserver"in window&&!d){let e=new IntersectionObserver(n=>{for(let o of n)o.isIntersecting&&(U(o.target),e.unobserve(o.target))},{rootMargin:"0px 0px -12% 0px"});document.querySelectorAll(".revela").forEach(n=>e.observe(n));let t=new IntersectionObserver(n=>{for(let o of n)o.isIntersecting&&(o.target.loading="eager",t.unobserve(o.target))},{rootMargin:"900px 0px"});document.querySelectorAll('img[loading="lazy"]').forEach(n=>t.observe(n))}else document.querySelectorAll(".revela").forEach(e=>e.classList.add("visto"));if(matchMedia("(min-width:820px) and (hover:hover)").matches&&"IntersectionObserver"in window){let e=new IntersectionObserver(t=>{for(let n of t){if(!n.isIntersecting)continue;let o=n.target;e.unobserve(o);let r=+o.dataset.w,s=+o.dataset.h,i=document.createElement("iframe");i.src=o.dataset.vivo,i.width=r,i.height=s,i.title=o.dataset.titulo||"P\xE1gina de muestra en vivo",i.loading="lazy";let l=()=>{i.style.transform=`scale(${o.clientWidth/r})`};i.addEventListener("load",()=>{let c=o.querySelector("img");c&&(c.style.visibility="hidden")}),o.appendChild(i),l(),new ResizeObserver(l).observe(o)}},{rootMargin:"500px"});document.querySelectorAll(".marco[data-vivo]").forEach(t=>e.observe(t))}var y=a("#cortina"),F=e=>{try{let t=new URL(e.href,location.href);return/\/(sitios|sistemas)\/[^/]+\//.test(t.pathname)}catch{return!1}};document.addEventListener("click",e=>{let t=e.target.closest("a[href]");!t||!y||d||!F(t)||e.metaKey||e.ctrlKey||e.shiftKey||e.button||t.target==="_blank"||(e.preventDefault(),y.classList.add("baja"),setTimeout(()=>{location.href=t.href},620))});addEventListener("pageshow",()=>{y&&y.classList.remove("baja")});var K=document.documentElement;requestAnimationFrame(()=>requestAnimationFrame(()=>K.classList.add("listo")));var m=a("#video"),f=a("#telBtn");if(m){let e=!d,t=()=>{let n=m.play();n&&n.catch&&n.catch(o=>{o.name==="NotAllowedError"&&(f.hidden=!1)})};m.addEventListener("playing",()=>{f.hidden=!0}),d&&(f.hidden=!1),f.addEventListener("click",()=>{e=!0,f.hidden=!0,m.controls=!0,t()}),"IntersectionObserver"in window?new IntersectionObserver(([n])=>{n.isIntersecting&&e?t():n.isIntersecting||m.pause()},{threshold:.25}).observe(m):e&&t()}var N=a("#barraPide"),T=a(".cuerpo .acciones");if(N&&T&&"IntersectionObserver"in window){let e=[a("#muestra"),a("#contacto")].filter(Boolean),t=!1,n=new Set,o=()=>N.classList.toggle("ve",t&&n.size===0);new IntersectionObserver(([s])=>{t=!s.isIntersecting&&s.boundingClientRect.top<0,o()}).observe(T);let r=new IntersectionObserver(s=>{s.forEach(i=>i.isIntersecting?n.add(i.target):n.delete(i.target)),o()},{rootMargin:"0px 0px -25% 0px"});e.forEach(s=>r.observe(s))}var V="crusolmx@gmail.com",h=a("#pide");if(h){let e=a("#fEmpresa"),t=a("#fLiga"),n=a("#fVende"),o=a("#cCuerpo"),r=a("#cAsunto"),s=a("#cManda"),i=a("#cAviso"),l=()=>{let c=e.value.trim(),p=t.value.trim(),C=n.value.trim(),E=h.querySelector('input[name="quiero"]:checked'),L=c?`Quiero una muestra para ${c}`:"Quiero una muestra",I=["Hola Angel:","",`Quiero una muestra de p\xE1gina para ${c||"[nombre de tu empresa]"}${/[.!?]$/.test(c)?"":"."}`,p?`Nos encuentras aqu\xED: ${p}`:null,C?`Vendemos: ${C}`:null,E?`Lo que me gustar\xEDa primero: ${E.value.charAt(0).toLowerCase()+E.value.slice(1)}.`:null,"","Gracias."].filter(v=>v!==null).join(`
+`);r.textContent=L,o.replaceChildren(...I.split("[nombre de tu empresa]").flatMap((v,B)=>{if(!B)return[document.createTextNode(v)];let x=document.createElement("span");return x.className="vacio",x.textContent="el nombre de tu empresa",[x,document.createTextNode(v)]})),s.href=`mailto:${V}?subject=${encodeURIComponent(L)}&body=${encodeURIComponent(I)}`,s.setAttribute("aria-disabled",c?"false":"true"),c&&(i.textContent="")};h.addEventListener("input",l),h.addEventListener("change",l),h.addEventListener("submit",c=>c.preventDefault()),s.addEventListener("click",c=>{e.value.trim()||(c.preventDefault(),i.textContent="Escribe el nombre de tu empresa para mandarlo.",e.focus())}),l()}})();
 </script>
 <script data-goatcounter="https://angelweb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
