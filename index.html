@@ -272,14 +272,19 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 .adjunto figcaption{margin-top:12px;font:400 13.5px/1.4 "Geist",sans-serif;color:var(--suave)}
 
 /* ---------- Anexo: cómo pensé Segundo Turno (en sus colores, como hoja aparte) ---------- */
-.anexo{padding:clamp(3rem,6vw,4.5rem) var(--pad) clamp(3.5rem,7vw,6rem)}
-.anexo-cab{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,var(--col));column-gap:clamp(1.4rem,3vw,3rem)}
-.anexo-cab>*{grid-column:2}
+/* El anexo es una hoja de cartulina aparte, del ancho de lo que trae, sobre el papel de la carta.
+   La luz es la de la lámpara de Segundo Turno (su color "lámpara", #F3E9CF) cayendo sobre la cartulina:
+   el degradado sale de su material, no es adorno. */
+.anexo{padding:clamp(1.5rem,4vw,3rem) var(--pad) clamp(3.5rem,7vw,6rem)}
+.hoja{max-width:80rem;margin-inline:auto;padding:clamp(2rem,4.5vw,3.75rem) clamp(1.25rem,4.5vw,3.75rem) clamp(2.25rem,5vw,4rem);border-radius:3px;
+  background:radial-gradient(85% 65% at 26% -6%,rgba(250,243,224,.95) 0%,rgba(243,233,207,.6) 36%,rgba(243,233,207,0) 68%),linear-gradient(180deg,#EEDFB5 0%,#E8D6A5 100%);
+  box-shadow:0 1px 0 rgba(30,27,22,.06),0 2px 6px -2px rgba(30,27,22,.12),0 42px 70px -46px rgba(30,27,22,.55)}
+.anexo-cab{max-width:var(--col)}
 .anexo h2,.carta-g h2,.pd h2,.responde h2,.dudas h2{font-size:clamp(1.25rem,1.6vw,1.45rem);line-height:1.25;font-weight:640;letter-spacing:-.01em}
 .anexo-cab p{margin-top:.7rem;font-size:clamp(17px,1.25vw,18.5px);line-height:1.6;color:var(--suave)}
 .anexo-cab .lnk{font-family:"Geist",sans-serif}
-.libro{margin-top:clamp(2rem,4vw,3rem);max-width:74rem}
-.libro-cab,.fila{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,16rem);gap:1rem clamp(1.2rem,3vw,3rem);align-items:center}
+.libro{margin-top:clamp(2rem,4vw,3rem)}
+.libro-cab,.fila{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr) minmax(0,17rem);gap:1rem clamp(1.4rem,3.2vw,3.25rem);align-items:center}
 .libro-cab{padding-bottom:.6rem;font:600 13px "Geist",sans-serif;color:var(--suave)}
 .fila{padding:1.15rem 0;border-top:1px solid var(--raya)}
 .fila:last-child{border-bottom:1px solid var(--raya)}
@@ -287,12 +292,12 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 .fila p{font-size:16.5px;line-height:1.5;color:var(--suave);max-width:42ch;margin-top:.2rem}
 .fila .vis img{width:100%;border-radius:4px;box-shadow:0 18px 34px -24px rgba(30,27,22,.7)}
 .fila .vis picture{display:block}
-.fila .chico{max-width:13rem}
+.fila .chico{max-width:16rem}
 .muestras{display:flex;gap:8px}
 .muestras span{flex:1;min-width:0;aspect-ratio:1;border-radius:4px;display:grid;align-items:end;padding:6px;font:500 11.5px "Geist Mono",monospace;box-shadow:inset 0 0 0 1px rgba(30,27,22,.18)}
-.sin-fotos{display:grid;place-items:center;aspect-ratio:4/3;border:1.5px dashed rgba(30,27,22,.4);border-radius:4px;font:600 15px "Geist",sans-serif;color:var(--suave);text-align:center;padding:1rem}
+.sin-fotos{display:grid;place-items:center;aspect-ratio:16/7;border:1.5px dashed rgba(30,27,22,.4);border-radius:4px;font:600 15px "Geist",sans-serif;color:var(--suave);text-align:center;padding:1rem}
 .fila .resuelve{font-style:italic;font-size:16.5px;line-height:1.45;color:var(--tinta);max-width:30ch;margin-top:0}
-.llega{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.4rem clamp(2rem,5vw,5rem);align-items:start;margin-top:clamp(2.8rem,6vw,4.5rem);max-width:74rem}
+.llega{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:1.4rem clamp(1.4rem,3.2vw,3.25rem);align-items:start;margin-top:clamp(2.8rem,6vw,4.5rem)}
 .llega h3{font-size:1.1rem;font-weight:640;line-height:1.3}
 .llega p{margin-top:.6rem;color:var(--suave);max-width:34rem;font-size:16.5px}
 .mensaje{position:relative;background:#FFFDF6;color:var(--s-tinta);padding:18px 20px 16px;border-radius:4px 16px 16px 16px;box-shadow:0 1px 0 rgba(30,27,22,.08),0 24px 46px -30px rgba(30,27,22,.6);font:400 16px/1.5 "Geist",sans-serif;max-width:30rem;white-space:pre-line}
@@ -400,8 +405,8 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
   .meta{grid-column:1/-1;grid-template-columns:5.2rem minmax(0,1fr);column-gap:1rem}
   .cuerpo{grid-column:1}
   .adjunto{grid-column:2;grid-row:2;justify-self:end;margin-top:1.6rem;width:min(210px,100%)}
-  .anexo-cab,.sigue-g,.pd-cab,.dudas{grid-template-columns:minmax(0,1fr)}
-  .anexo-cab>*,.sigue-g>*,.pd-cab>*,.dudas>*{grid-column:1}
+  .sigue-g,.pd-cab,.dudas{grid-template-columns:minmax(0,1fr)}
+  .sigue-g>*,.pd-cab>*,.dudas>*{grid-column:1}
 }
 @media (max-width:699px){
   .carta-g{grid-template-columns:minmax(0,1fr)}
@@ -409,11 +414,13 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
   .meta dt{text-align:left}
   .adjunto{grid-column:1;grid-row:auto;justify-self:center;margin-top:2.4rem;width:min(62vw,250px)}
   .libro-cab{display:none}
-  .fila{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .fila{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
   .fila>div:last-child{grid-column:1/-1}
   .llega,.servicio,.responde-g{grid-template-columns:1fr}
   .servicio .vista{max-width:28rem}
   .carta{position:relative;top:auto}
+  .anexo{padding-inline:0}
+  .hoja{border-radius:0;padding-inline:var(--pad)}
 }
 @media (max-width:599px){.muestras{flex-direction:column;gap:6px}.muestras span{aspect-ratio:auto;min-height:40px;align-items:center;padding:0 10px}}
 @media (max-width:819px){.arriba .nav a:not(.fijo){display:none}}
@@ -479,7 +486,8 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
   </div>
 </article>
 
-<section class="anexo t-manila" id="caso" aria-labelledby="caso-t">
+<section class="anexo t-hueso" id="caso" aria-labelledby="caso-t">
+ <div class="hoja t-manila">
   <div class="anexo-cab">
     <h2 id="caso-t">Anexo: cómo pensé la página de Segundo Turno</h2>
     <p>Cada parte sale de cómo vende el lugar y de lo que necesita quien llega. Con tu empresa hago lo mismo, con tu material.</p>
@@ -532,6 +540,7 @@ A nombre de: Mariana
       <p class="mensaje-pie">El mensaje cambia con la noche, la hora y cuántos van.</p>
     </div>
   </div>
+ </div>
 </section>
 
 <section class="t-hueso" id="trato" aria-labelledby="trato-t">
