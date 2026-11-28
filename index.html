@@ -235,6 +235,20 @@ details p{padding:0 0 15px;color:var(--suave);font-size:15.5px}
 .t-manila{background:var(--s-manila);--tinta:#1E1B16;--suave:rgba(30,27,22,.84);--raya:rgba(30,27,22,.22);color:var(--tinta)}
 .t-manila ::selection{background:var(--s-rojo);color:var(--s-manila)}
 
+/* ---------- El papel de la carta no es blanco plano: lo ilumina la luz de crusol ----------
+   Un solo fondo para toda la carta (de la portada a las dudas): el hueso de base, la salvia del logo como luz
+   arriba (detrás del video) y a media página, y un poco de sol abajo, donde va la respuesta. Los bloques de
+   la carta son transparentes para que el fondo corra entero. Suave a propósito: el texto sigue arriba de 7:1. */
+main{background:
+  radial-gradient(72rem 52rem at 98% 2rem,rgba(169,196,182,.78),rgba(169,196,182,0) 72%),
+  radial-gradient(48rem 34rem at 18% 0,rgba(250,246,234,.9),rgba(250,246,234,0) 70%),
+  radial-gradient(64rem 50rem at -8% 37%,rgba(169,196,182,.5),rgba(169,196,182,0) 72%),
+  radial-gradient(70rem 52rem at 106% 60%,rgba(169,196,182,.42),rgba(169,196,182,0) 72%),
+  radial-gradient(66rem 50rem at 104% 82%,rgba(242,179,61,.3),rgba(242,179,61,0) 72%),
+  radial-gradient(60rem 44rem at 4% 99%,rgba(169,196,182,.45),rgba(169,196,182,0) 72%),
+  linear-gradient(180deg,#F3F1EA 0%,#E8EEE6 45%,#F3ECDD 100%)}
+main .t-hueso{background:transparent}
+
 /* ---------- Barra de arriba: corta, en verde; la carta empieza enseguida ---------- */
 .arriba{padding:14px var(--pad)}
 
