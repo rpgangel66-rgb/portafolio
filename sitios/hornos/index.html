@@ -122,6 +122,13 @@ button,input,select{font:inherit;color:inherit}
 .btn svg{width:20px;height:20px}
 .nota .chico{font-size:14px;color:var(--cafe)}
 .nota.cerrada .nota-cuerpo{display:none}
+/* 29 nov 2026: la nota es la bolsa de estraza donde va tu pan: papel kraft con su fibra y la boca cortada en zigzag */
+.nota{background:#D2B48A repeating-linear-gradient(92deg,rgba(255,255,255,.05) 0 2px,rgba(0,0,0,.035) 2px 3px,transparent 3px 7px);color:#2A1D13;border-radius:0 0 3px 3px}
+.nota::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px;background:conic-gradient(from 135deg at top,#D2B48A 90deg,#0000 0) bottom/16px 9px repeat-x;pointer-events:none}
+.nota-cab small,.nota .vacia,.nota .chico{color:#5A4530}
+.nota ul{border-top-color:rgba(42,29,19,.45)}
+.nota li{border-bottom-color:rgba(42,29,19,.18)}
+.nota select,.nota .campo{background-color:#FBF5EA;border-color:rgba(42,29,19,.4)}
 .nota .flecha{transition:transform .25s var(--ease)}
 .nota:not(.cerrada) .flecha{transform:rotate(180deg)}
 
