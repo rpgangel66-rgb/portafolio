@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <!--
@@ -32,6 +32,7 @@
 
   <!-- LostWiki: la wiki de internet viejo que se corrompe y abre el juego -->
   <section id="s-wiki" class="scene on">
+    <div id="wk-paint" class="wk-paint"></div>
     <div class="wk">
       <div class="wk-top">
         <a class="wk-logo" href="#">
@@ -205,6 +206,7 @@
       <div class="tape-bar"><i id="tape-fill"></i></div>
       <p id="rv-err" class="rv-err" hidden>la cinta está dañada (falta el audio)</p>
       <p id="rv-end" class="rv-end" hidden>eso es todo por ahora.<br>la rola completa sale muy pronto.</p>
+      <p id="rv-ritual" class="rv-ritual" hidden>lo despertaste.<br>no le digas a nadie.<br>(bueno, a @kiddwero sí)</p>
       <div class="rv-ctrl">
         <button id="b-pp" class="btn">❚❚ PAUSA</button>
         <button id="b-rew" class="btn btn-ghost">◀◀ otra vez</button>
@@ -233,6 +235,6 @@
 <div class="scan" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <noscript><p style="color:#fff;font:20px monospace;padding:24px">la cinta necesita JavaScript.</p></noscript>
-<script src="main.js?v=21"></script>
+<script src="main.js?v=22"></script>
 </body>
 </html>

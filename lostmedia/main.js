@@ -475,7 +475,7 @@ async function sceneFirma() {
   const t = $('#firma-t');
   await sleep(500);
   t.classList.add('on');
-  await sleep(1900);
+  await sleep(2600);
   t.classList.remove('on');
   await sleep(600);
 }
@@ -573,13 +573,14 @@ const Chat = {
    PASILLOS · primera persona, blanco y negro, con ruido
    ========================================================= */
 const Maze = (() => {
-  const CW = 12, CH = 12, GW = CW * 2 + 1, GH = CH * 2 + 1;
+  // MW×MH es el laberinto; a la derecha hay 4 columnas más para la habitación oculta
+  const CW = 12, CH = 12, MW = CW * 2 + 1, MH = CH * 2 + 1, GW = MW + 4, GH = MH;
   const FOG = 6.5;
   const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const CALM_LINES = ['aquí está tranquilo.', 'sigue.', 'no te detengas.', 'ya casi.'];
   let cv, ctx, W, H, img, buf32, zbuf, spot, planeLen, noiseFrames = [];
   let mmWrap, mmCv, mmCtx, mmBtn, mmBound = false, seen;
-  let grid, path, offDist, calmSet, calmIdx, room, exit, pathIdx, clipQ = [], bloodMap, stalker;
+  let grid, path, offDist, calmSet, calmIdx, room, exit, pathIdx, clipQ = [], bloodMap, stalker, hid;
   let tex = {}, faceTex = new Map(), sprites = [], mannequins = [], arrowFaces = [], monitoFaces = [];
   let raf = 0, last = 0, done, drone, ampT = 0;
   const keys = {}, joy = { fwd: 0, turn: 0, look: 0 };
@@ -593,8 +594,11 @@ const Maze = (() => {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  const isWall = (x, y) => x < 0 || y < 0 || x >= GW || y >= GH || grid[y][x] === 1;
+  // 1 = pared, 2 = pared falsa (se ve como pared pero se puede atravesar)
+  const isWall = (x, y) => x < 0 || y < 0 || x >= GW || y >= GH || grid[y][x] !== 0;
+  const isSolid = (x, y) => x < 0 || y < 0 || x >= GW || y >= GH || grid[y][x] === 1;
   const inRoom = (x, y) => x >= room.x0 && x <= room.x1 && y >= room.y0 && y <= room.y1;
+  const inHid = (x, y) => !!hid && x >= hid.x0 && x <= hid.x1 && y >= hid.y0 && y <= hid.y1;
 
   function bfs(sources) {
     const dist = new Int16Array(GW * GH).fill(-1), prev = new Int32Array(GW * GH).fill(-1), q = [];
@@ -797,6 +801,60 @@ const Maze = (() => {
       return { n, c: new Uint32Array(x.getImageData(0, 0, n, n).data.slice().buffer) };
     } catch { return base; }
   }
+  // pentagrama rojo pintado en el piso de la habitación oculta (lit: ya despertó)
+  function pentaTex(floor, lit) {
+    const n = 192, c = document.createElement('canvas');
+    c.width = c.height = n;
+    const x = c.getContext('2d'), id = x.createImageData(n, n), d = new Uint32Array(id.data.buffer), fn = floor.n;
+    for (let yy = 0; yy < n; yy++) for (let xx = 0; xx < n; xx++) d[yy * n + xx] = floor.c[(yy % fn) * fn + (xx % fn)];
+    x.putImageData(id, 0, 0);
+    const cx = n / 2, cy = n / 2, r = n * 0.36;
+    x.save();
+    x.strokeStyle = lit ? '#ff2a1a' : '#7a0b0b';
+    x.shadowColor = lit ? 'rgba(255, 40, 20, .95)' : 'rgba(60, 0, 0, .6)';
+    x.shadowBlur = lit ? 10 : 3;
+    x.lineWidth = 4;
+    x.lineJoin = 'round';
+    x.beginPath(); x.arc(cx, cy, r * 1.12, 0, Math.PI * 2); x.stroke();
+    x.beginPath(); x.arc(cx, cy, r * 1.22, 0, Math.PI * 2); x.stroke();
+    x.beginPath();
+    for (let k = 0; k <= 5; k++) {
+      const a = -Math.PI / 2 + k * ((4 * Math.PI) / 5);
+      const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+      if (k) x.lineTo(px, py); else x.moveTo(px, py);
+    }
+    x.stroke();
+    // velas en las puntas
+    for (let k = 0; k < 5; k++) {
+      const a = -Math.PI / 2 + k * ((2 * Math.PI) / 5);
+      x.fillStyle = lit ? '#ffd27a' : '#d9cfb8';
+      x.fillRect(cx + Math.cos(a) * r * 1.34 - 3, cy + Math.sin(a) * r * 1.34 - 3, 6, 6);
+    }
+    x.restore();
+    try { return { n, c: new Uint32Array(x.getImageData(0, 0, n, n).data.slice().buffer) }; } catch { return floor; }
+  }
+  // instrucciones escritas con gis en la pared del fondo de la habitación oculta
+  function ritualTex(base, R) {
+    const n = base.n, c = document.createElement('canvas');
+    c.width = c.height = n;
+    const x = c.getContext('2d'), id = x.createImageData(n, n);
+    new Uint32Array(id.data.buffer).set(base.c);
+    x.putImageData(id, 0, 0);
+    const lines = [['PARA DESPERTARLO:', 29, '#c81616'], ['1. párate en la estrella', 23], ['2. da 3 vueltas', 23], ['3. no le digas a nadie', 23]];
+    x.textAlign = 'center';
+    x.shadowColor = 'rgba(0, 0, 0, .85)';
+    x.shadowBlur = 3;
+    lines.forEach(([t, size, col], k) => {
+      x.save();
+      x.translate(n / 2 + (R() - 0.5) * 6, n * (0.2 + k * 0.15));
+      x.rotate((R() - 0.5) * 0.06);
+      x.font = `bold ${(size * n) / 256}px 'Comic Sans MS', 'Marker Felt', cursive`;
+      x.fillStyle = col || 'rgba(235, 232, 220, .92)';
+      x.fillText(t, 0, 0);
+      x.restore();
+    });
+    try { return { n, c: new Uint32Array(x.getImageData(0, 0, n, n).data.slice().buffer) }; } catch { return base; }
+  }
   function prelight(image, maxH = 170, color = false) {
     if (!image) return null;
     const s = Math.min(1, maxH / image.naturalHeight);
@@ -850,16 +908,16 @@ const Maze = (() => {
     }
     // unas vueltas extra para que no sea puro callejón sin salida
     for (let k = 0, opened = 0; k < 300 && opened < 4; k++) {
-      const x = 1 + ((R() * (GW - 2)) | 0), y = 1 + ((R() * (GH - 2)) | 0);
+      const x = 1 + ((R() * (MW - 2)) | 0), y = 1 + ((R() * (MH - 2)) | 0);
       if (grid[y][x] !== 1) continue;
       if ((x % 2 === 0 && y % 2 === 1 && !grid[y][x - 1] && !grid[y][x + 1]) || (x % 2 === 1 && y % 2 === 0 && !grid[y - 1][x] && !grid[y + 1][x])) {
         grid[y][x] = 0;
         opened++;
       }
     }
-    room = { x0: GW - 6, y0: GH - 6, x1: GW - 2, y1: GH - 2 };
+    room = { x0: MW - 6, y0: MH - 6, x1: MW - 2, y1: MH - 2 };
     for (let y = room.y0; y <= room.y1; y++) for (let x = room.x0; x <= room.x1; x++) grid[y][x] = 0;
-    exit = { x: GW - 2, y: GH - 2 };
+    exit = { x: MW - 2, y: MH - 2 };
 
     const { prev } = bfs([[1, 1]]);
     path = [];
@@ -867,6 +925,20 @@ const Maze = (() => {
     offDist = bfs(path.map((p) => [p.x, p.y])).dist;
     pathIdx = new Int16Array(GW * GH).fill(-1);
     path.forEach((p, i) => { pathIdx[p.y * GW + p.x] = i; });
+
+    // habitación oculta: detrás del muro derecho, al fondo del callejón más escondido de esa orilla
+    let best = null;
+    for (let y = 3; y <= MH - 10; y += 2) {
+      const d = offDist[y * GW + MW - 2];
+      if (d > 0 && (!best || d > best.d)) best = { y, d };
+    }
+    hid = null;
+    if (best) {
+      const y = best.y;
+      hid = { x0: MW, x1: MW + 2, y0: y - 1, y1: y + 1, cx: MW + 1, cy: y, door: { x: MW - 1, y } };
+      for (let yy = hid.y0; yy <= hid.y1; yy++) for (let xx = hid.x0; xx <= hid.x1; xx++) grid[yy][xx] = 0;
+      grid[y][MW - 1] = 2;
+    }
 
     calmSet = new Set();
     calmIdx = new Map();
@@ -981,6 +1053,13 @@ const Maze = (() => {
       addPoster({ x, y }, CONFIG.posters[pi++ % CONFIG.posters.length]);
     }
 
+    // la habitación oculta: pentagrama en el piso e instrucciones en la pared del fondo
+    if (hid) {
+      tex.penta = pentaTex(tex.floor, false);
+      tex.pentaOn = pentaTex(tex.floor, true);
+      faceTex.set(faceKey(hid.x1 + 1, hid.cy, 1, 0), ritualTex(tex.wall, R));
+    }
+
     // apariciones y maniquíes
     sprites = [];
     clipQ = [0.1, 0.27, 0.47, 0.66, 0.78, 0.92].map((f, k) => ({ at: pathIdx[(outside[Math.floor(outside.length * f)].y) * GW + outside[Math.floor(outside.length * f)].x], src: CONFIG.clips[k % CONFIG.clips.length] }));
@@ -1008,7 +1087,7 @@ const Maze = (() => {
     // maniquíes quietos regados por los pasillos
     const halls = [];
     for (let y = 1; y < GH; y += 2) for (let x = 1; x < GW; x += 2) {
-      if (!isWall(x, y) && !inRoom(x, y) && !calmSet.has(y * GW + x) && x + y > 6) halls.push([x, y]);
+      if (!isWall(x, y) && !inRoom(x, y) && !inHid(x, y) && !calmSet.has(y * GW + x) && x + y > 6) halls.push([x, y]);
     }
     for (let k = 0; k < 16 && halls.length; k++) {
       const [x, y] = halls.splice((R() * halls.length) | 0, 1)[0];
@@ -1072,6 +1151,7 @@ const Maze = (() => {
     const plx = -dy * planeLen, ply = dx * planeLen, fl = st.flick * st.light;
     const half = H / 2 + st.bob;
     // piso y techo
+    const PT = hid && (st.ritual ? tex.pentaOn : tex.penta), pn = PT ? PT.n : 0;
     const rx0 = dx - plx, ry0 = dy - ply, rx1 = dx + plx, ry1 = dy + ply;
     for (let y = 0; y < H; y++) {
       const floor = y > half, p = floor ? y - half : half - y, row = y * W;
@@ -1084,6 +1164,10 @@ const Maze = (() => {
       for (let x = 0; x < W; x++) {
         const cx = fx | 0, cy = fy | 0;
         if (cx >= room.x0 && cx <= room.x1 && cy >= room.y0 && cy <= room.y1) pixC(row + x, RT.c[(((fy * rn) | 0) & rm) * rn + (((fx * rn) | 0) & rm)], rl * 1.2);
+        else if (floor && PT && cx >= hid.x0 && cx <= hid.x1 && cy >= hid.y0 && cy <= hid.y1) {
+          const u = Math.min(pn - 1, (((fx - hid.x0) / 3) * pn) | 0), v = Math.min(pn - 1, (((fy - hid.y0) / 3) * pn) | 0);
+          pixC(row + x, PT.c[v * pn + u], Math.max(f2 * spot[row + x] * 1.8, st.ritual ? 0.75 * fog : 0));
+        }
         else pixC(row + x, tc[(((fy * tn) | 0) & m) * tn + (((fx * tn) | 0) & m)], f2 * spot[row + x] * 1.8);
         fx += sx; fy += sy;
       }
@@ -1250,6 +1334,7 @@ const Maze = (() => {
       for (let x = 0; x < GW; x++) {
         if (grid[y][x]) continue;
         const explored = seen[y * GW + x];
+        if (inHid(x, y) && !explored) continue;
         if (explored) mmCtx.fillStyle = inRoom(x, y) ? 'rgba(92, 160, 235, .82)' : 'rgba(196, 212, 186, .76)';
         else mmCtx.fillStyle = inRoom(x, y) ? 'rgba(70, 110, 165, .24)' : 'rgba(115, 134, 110, .17)';
         mmCtx.fillRect(x * cell, y * cell, cell, cell);
@@ -1262,6 +1347,14 @@ const Maze = (() => {
     const pulse = 0.45 + 0.55 * Math.abs(Math.sin(performance.now() / 360));
     mmCtx.fillStyle = `rgba(255, 38, 38, ${pulse.toFixed(2)})`;
     mmCtx.fillRect(exit.x * cell - 1, exit.y * cell - 1, cell + 2, cell + 2);
+    // punto azul: la habitación oculta
+    if (hid) {
+      const bp = 0.5 + 0.5 * Math.abs(Math.sin(performance.now() / 520));
+      mmCtx.fillStyle = `rgba(60, 140, 255, ${bp.toFixed(2)})`;
+      mmCtx.beginPath();
+      mmCtx.arc((hid.cx + 0.5) * cell, (hid.cy + 0.5) * cell, cell * 0.75, 0, Math.PI * 2);
+      mmCtx.fill();
+    }
     // cono de visión y posición del jugador
     const px = st.x * cell, py = st.y * cell;
     mmCtx.fillStyle = 'rgba(168, 255, 190, .28)';
@@ -1320,8 +1413,8 @@ const Maze = (() => {
     const sp = 2.3 * fwd * dt, r = 0.22;
     const ox = st.x, oy = st.y;
     const nx = st.x + Math.cos(st.a) * sp, ny = st.y + Math.sin(st.a) * sp;
-    if (!isWall((nx + Math.sign(nx - st.x) * r) | 0, st.y | 0)) st.x = nx;
-    if (!isWall(st.x | 0, (ny + Math.sign(ny - st.y) * r) | 0)) st.y = ny;
+    if (!isSolid((nx + Math.sign(nx - st.x) * r) | 0, st.y | 0)) st.x = nx;
+    if (!isSolid(st.x | 0, (ny + Math.sign(ny - st.y) * r) | 0)) st.y = ny;
     const movedDist = Math.hypot(st.x - ox, st.y - oy);
     if (movedDist > 0.001) {
       st.walk += movedDist * 4.4;
@@ -1335,6 +1428,25 @@ const Maze = (() => {
     revealSeen(st.x, st.y);
 
     const cx = st.x | 0, cy = st.y | 0, ci = cy * GW + cx;
+    // habitación oculta: parado en la estrella, 3 vueltas completas lo despiertan
+    if (inHid(cx, cy)) {
+      if (!st.inHid) { st.inHid = true; if (!st.ritual) say('aquí no debías entrar.', 2200); A.thump(42, 0.5); }
+      if (!st.ritual && cx === hid.cx && cy === hid.cy) {
+        st.spin += Math.atan2(Math.sin(st.a - st.lastA), Math.cos(st.a - st.lastA));
+        if (Math.abs(st.spin) >= Math.PI * 6) {
+          st.ritual = true;
+          store.set('lm_ritual', '1');
+          const deforme = CONFIG.caraDeforme.map((s) => IMGS[s]).filter(Boolean);
+          if (deforme.length) { st.sadImg = deforme[deforme.length - 1]; st.sad = 0.35; }
+          A.thump(36, 1);
+          A.scream(0.7);
+          tear();
+          if (navigator.vibrate) navigator.vibrate([80, 40, 200]);
+          setTimeout(() => say('ya despertó.', 2600), 600);
+        }
+      } else st.spin = 0;
+    } else st.inHid = false;
+    st.lastA = st.a;
     const calm = calmSet.has(ci), here = inRoom(cx, cy);
     let target = calm ? 0.02 : here ? 0.08 : Math.min(0.8, 0.18 + Math.max(0, offDist[ci]) * 0.16);
 
@@ -1666,7 +1778,7 @@ const Maze = (() => {
       const first = path[1] || { x: 2, y: 1 };
       Object.assign(st, {
         x: 1.5, y: 1.5, a: Math.atan2(first.y - 1, first.x - 1), walk: 0, stepDist: 0, bob: 0, noise: 0.25, calm: 0, flick: 1, light: 1,
-        mode: 'play', moved: false, inRoom: false, lastCalm: -1, saidLost: false, flash: 0, flashImg: null, sinceFlash: 0, sad: 0, sadImg: null, sadN: 0, sinceSad: 0, nextSad: 16 + Math.random() * 8, band: 0, caughtImg: null, rush: 1, rushLunge: false, rushHold: 0, sustos: 0, sinceSusto: 0, lostClip: false, maxPi: 0, trail: [], stalkStep: 0,
+        mode: 'play', moved: false, inRoom: false, lastCalm: -1, saidLost: false, flash: 0, flashImg: null, sinceFlash: 0, sad: 0, sadImg: null, sadN: 0, sinceSad: 0, inHid: false, spin: 0, lastA: 0, ritual: false, nextSad: 16 + Math.random() * 8, band: 0, caughtImg: null, rush: 1, rushLunge: false, rushHold: 0, sustos: 0, sinceSusto: 0, lostClip: false, maxPi: 0, trail: [], stalkStep: 0,
       });
       revealSeen(st.x, st.y);
       if (mmWrap) { mmWrap.classList.remove('collapsed'); mmWrap.hidden = false; }
@@ -1693,7 +1805,7 @@ const Maze = (() => {
       });
     },
     _st: st,
-    _info: () => ({ path, exit, room, GW, grid, faces: [...faceTex.keys()], arrows: arrowFaces, monitos: monitoFaces, seen, mannequins, stalker }),
+    _info: () => ({ path, exit, room, hid, GW, grid, faces: [...faceTex.keys()], arrows: arrowFaces, monitos: monitoFaces, seen, mannequins, stalker }),
   };
 })();
 
@@ -1768,6 +1880,7 @@ async function screamer() {
 function reveal() {
   show('s-reveal');
   store.set('lm_visto', '1');
+  $('#rv-ritual').hidden = !Maze._st.ritual;
   setOsd(true, 'PLAY ▶');
   $('#rv-song').textContent = CONFIG.cancion;
   $('#rv-artist').textContent = CONFIG.artista;
@@ -1891,28 +2004,55 @@ const Wiki = (() => {
   }
   const loud = () => A.ctx && A.ctx.state === 'running';
 
-  // se corrompe sola con el tiempo: limpia al principio, cada vez peor, y al final abre el juego
+  // se corrompe sola con el tiempo: limpia al principio, cada vez peor, y al final abre el juego.
+  // Va a tirones, como compu vieja: se traba con el reloj de arena y se vuelve a dibujar por pedazos
   async function decay(k) {
-    const wk = $('.wk'), sc = $('#s-wiki'), foto = $('#wk-foto'), marq = $('.wk-marq');
+    const wk = $('.wk'), sc = $('#s-wiki'), foto = $('#wk-foto'), marq = $('.wk-marq'), paint = $('#wk-paint');
     const wait = (s) => sleep(s * 1000 * k);
+    // se congela: reloj de arena, la marquesina se detiene y nada responde
+    async function hang(s) {
+      sc.classList.add('lag');
+      try { marq.stop(); } catch {}
+      await wait(s);
+      try { marq.start(); } catch {}
+      sc.classList.remove('lag');
+    }
+    // se vuelve a dibujar de arriba a abajo en franjas, cada una cuando quiere
+    async function repaint(bands, bg) {
+      paint.style.background = bg || '#fff';
+      paint.style.clipPath = 'inset(0 0 0 0)';
+      paint.classList.add('on');
+      sc.classList.add('lag');
+      for (let i = 1; i <= bands; i++) {
+        await sleep((70 + Math.random() * 230) * Math.max(k, 0.6));
+        paint.style.clipPath = `inset(${(i / bands) * 100}% 0 0 0)`;
+      }
+      paint.classList.remove('on');
+      sc.classList.remove('lag');
+    }
     collect();
     await wait(30); // 0-30 s: todo normal
     for (let i = 0; i < 10; i++) { // 30-40 s: letras que cambian y la foto parpadea
       mangle(1 + (i >> 1));
       if (i === 4 || i === 8) { foto.src = i === 4 ? 'img/s-ojo.jpg' : 'img/s-mascara.jpg'; setTimeout(() => { foto.src = 'img/kiddwero-foto.jpg'; }, 150); }
-      await wait(1);
+      if (i === 6) await hang(1.1);
+      await wait(0.6 + Math.random() * 0.8);
     }
-    // 40 s: ya se nota
+    // 40 s: se traba y al volver ya se nota
+    await hang(1.6);
     wk.classList.add('c1');
     marq.textContent = '★ no debiste entrar ★ no debiste entrar ★ no debiste entrar ★ no debiste entrar ★';
     document.title = 'KIDDWERO - L░stWiki';
+    await repaint(7);
     for (let i = 0; i < 10; i++) { // 40-45 s
       mangle(4 + i * 2);
       if (i === 3 || i === 7) { foto.src = 'img/s-mascara.jpg'; setTimeout(() => { foto.src = 'img/kiddwero-foto.jpg'; }, 220); }
       if (loud() && i % 2 === 0) A.burst(60, 0.2);
-      await wait(0.5);
+      if (i === 5) await hang(0.9);
+      await wait(0.3 + Math.random() * 0.5);
     }
-    // 45 s: el texto se reescribe solo
+    // 45 s: se congela otra vez y regresa reescrita, dibujándose a pedazos
+    await hang(1.8);
     wk.classList.add('c2');
     sc.classList.add('c2');
     document.body.classList.add('c2');
@@ -1922,10 +2062,12 @@ const Wiki = (() => {
     foto.src = 'img/s-mascara.jpg';
     collect();
     if (loud()) { A.thump(45, 0.6); A.setBase(0.06); }
+    await repaint(10, '#000');
     for (let i = 0; i < 16; i++) { // 45-48 s
       mangle(25);
       if (i % 3 === 0) tear();
-      await wait(0.19);
+      if (i === 8) await hang(0.7);
+      await wait(0.15 + Math.random() * 0.35);
     }
     // 48 s: se cae a pedazos y a los ~50 s sale la ventana que abre el juego
     wk.classList.add('c3');
@@ -1933,7 +2075,7 @@ const Wiki = (() => {
       el.style.transform = `translate(${(Math.random() - 0.5) * 70}px, ${Math.random() * 60}px) rotate(${(Math.random() - 0.5) * 10}deg)`;
     });
     if (loud()) A.burst(900, 0.5);
-    await sleep(1200);
+    await sleep(1800);
     trailOn = false;
     document.body.classList.remove('wk-mode', 'c2');
     if (loud()) A.setBase(0);
