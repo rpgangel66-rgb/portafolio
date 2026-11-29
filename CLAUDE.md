@@ -85,3 +85,5 @@ Sitio de **crusol**, estudio de Angel Cruz: software a la medida, automatizació
 - Antes de entregar cambios, probar en escritorio y en celular (sin scroll horizontal).
 - Sin etiquetas sobre los títulos (nada de "№ 02 · Catálogo"), sin numeración que no sea una secuencia real, sin una palabra de otro color en el titular, un solo botón principal por pantalla y sin " · " de relleno. Aplica al portafolio y a los demos.
 - Las fotos de banco solo se toleran en demos de empresas ficticias y con su crédito; en la página de un cliente real, nunca.
+
+- 29 nov 2026, Nogal y Mitra (Angel: le gustan sus modelos 3D, "al ser un producto es agradable a la vista"): Nogal con menos granos (24 en escritorio, 12 en celular) y solo entre la portada y los cafés, y un sello "Tostado el ..." en cada bolsa con el último martes o viernes (hora de Monterrey). Mitra con la repisa del refri en "Arma tu caja": las cinco latas en 3D (`#repisa`, `repisa()` en su main.js); tocar una la mete a la caja con un brinco. Fuentes en `crusolsitios/cafe-prueba/src/` y `demos-ficticios/mitra/src/`.
