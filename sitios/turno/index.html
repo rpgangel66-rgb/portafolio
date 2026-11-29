@@ -4,209 +4,173 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Segundo Turno, coctelería y comedor de noche en el Centro de Monterrey (demo de crusol)</title>
-<meta name="description" content="Sitio de demostración de un bar ficticio, hecho por crusol: coctelería en una nave de troqueles del Centro, la carta que baja de precio en primer turno y la mesa que se aparta por WhatsApp.">
+<meta name="description" content="Sitio de demostración de un bar ficticio, hecho por crusol: escoges a qué hora llegas y ves cuánto cuesta cada cóctel a esa hora, qué suena y si la cocina sigue abierta; la mesa se aparta por WhatsApp.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#16202F">
+<meta name="theme-color" content="#0E141E">
 <meta property="og:title" content="Segundo Turno, coctelería y comedor de noche">
-<meta property="og:description" content="Demo de crusol con un bar ficticio: de 6 a 9 es el primer turno y la casa cobra $30 menos.">
+<meta property="og:description" content="Demo de crusol con un bar ficticio: ¿a qué hora llegas? De 6 a 9 los de la casa cuestan $30 menos.">
 <meta property="og:image" content="https://crusol.com.mx/img/turno-escritorio.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316202F'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23EFE2C2' stroke-width='2.4'/%3E%3Cpath d='M16 9v7l5 3' fill='none' stroke='%23C8382C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="fotos/nave.webp" as="image" type="image/webp" media="(min-width: 700px)">
-<link rel="preload" href="fotos/nave-chica.webp" as="image" type="image/webp" media="(max-width: 699px)">
+<link rel="preload" href="fotos/barra.webp" as="image" type="image/webp">
 <style>
-@font-face{font-family:"Sofia Sans Extra Condensed";src:url("../../fonts/demos/sofia-sans-extra-condensed-800.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url("../../fonts/demos/sofia-sans-extra-condensed-900.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url("../../fonts/demos/sofia-sans-extra-condensed-800.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Sofia Sans";src:url("../../fonts/demos/sofia-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Sofia Sans";src:url("../../fonts/demos/sofia-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Sofia Sans";src:url("../../fonts/demos/sofia-sans-800.woff2") format("woff2");font-weight:800;font-display:swap}
-/* Segundo Turno es un bar ficticio en una nave donde se hacían troqueles. La letra angosta es la del esténcil
-   pintado en el ladrillo de la nave; el color sale de la propia nave. */
+/* Segundo Turno es un bar ficticio en una nave de troqueles. Toda la página la mueve una pregunta: ¿a qué hora llegas?
+   La hora decide el turno (el precio), lo que suena, si hay cocina y la foto de la nave a esa hora.
+   La letra angosta es la del esténcil pintado en el ladrillo. */
 :root{
-  --noche:#16202F;      /* el azul de las columnas de acero de la nave, de noche: el fondo */
-  --noche-2:#1D2A3D;    /* el mismo azul con la luz de la barra: superficies */
+  --noche:#0E141E;      /* la nave a oscuras */
+  --acero:#16202F;      /* el azul de las columnas: el tablero de la carta */
   --manila:#EFE2C2;     /* la cartulina de las tarjetas del checador: la tinta */
-  --manila-2:#C9BC9E;   /* texto secundario sobre el azul (8.6:1) */
-  --rojo:#C8382C;       /* la pintura de seguridad de la prensa: solo la acción principal */
+  --manila-2:#C9BC9E;
+  --rojo:#C8382C;       /* el rojo de seguridad de la prensa: solo apartar */
   --rojo-2:#AC2C22;
-  --raya:rgba(239,226,194,.18);
-  --pad:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
-  --ancho:1280px;
+  --turno1:#E9B35F;     /* la luz ámbar de las lámparas: primer turno */
+  --raya:rgba(239,226,194,.2);
   --ease:cubic-bezier(.23,1,.32,1);
   --cond:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
   --texto:"Sofia Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;background:var(--noche);scroll-behavior:smooth;scrollbar-color:#3A4A62 var(--noche)}
-body{font:400 17px/1.55 var(--texto);color:var(--manila);background:var(--noche);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-img{display:block;max-width:100%;height:auto}
-button,input,select{font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%;background:var(--noche)}
+body{font:400 17px/1.45 var(--texto);color:var(--manila);background:var(--noche);min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
 ::selection{background:var(--manila);color:var(--noche)}
 :focus-visible{outline:2px solid var(--manila);outline-offset:3px}
 input{caret-color:var(--rojo)}
 [hidden]{display:none!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums}
-.envuelve{max-width:var(--ancho);margin:0 auto;padding:0 var(--pad)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
 
-.cbar{background:#0B2A20;color:#C3D3CA;font:400 13.5px/1.4 var(--texto);padding:8px var(--pad);display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap}
+.cbar{background:#0B2A20;color:#C3D3CA;font:400 13.5px/1.4 var(--texto);padding:7px 18px;display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
 .cbar b{color:#F6F5F0;font-weight:600}
 .cbar a{color:#F6F5F0}
 
-/* Encabezado: lo que se usa (cuándo abren, a dónde ir, apartar). La marca está pintada en la nave, en la foto. */
-.cab{position:sticky;top:0;z-index:20;background:var(--noche);border-bottom:1px solid var(--raya)}
-.cab .envuelve{display:flex;align-items:center;gap:22px;min-height:60px}
-.cab .ahora{font-weight:600;color:var(--manila);display:flex;align-items:center;gap:9px;min-width:0}
-.cab .ahora i{width:8px;height:8px;border-radius:50%;background:var(--manila-2);flex:none}
-.cab .ahora.abierto i{background:#7BC59A;box-shadow:0 0 0 4px rgba(123,197,154,.18)}
-.cab nav{margin-left:auto;display:flex;gap:4px}
-.cab nav a{text-decoration:none;padding:10px 12px;color:var(--manila-2);background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:12px calc(100% - 8px);background-repeat:no-repeat;transition:color .2s,background-size .3s var(--ease)}
-.cab nav a:hover{color:var(--manila);background-size:calc(100% - 24px) 1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:0;border-radius:4px;background:var(--rojo);color:#FFF6EA;font:800 16px/1 var(--texto);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color .2s,transform .16s var(--ease)}
-.btn:hover{background:var(--rojo-2)}
-.btn:active{transform:scale(.97)}
-.btn svg{width:19px;height:19px;flex:none}
-.cab .btn{min-height:42px;padding:10px 18px;font-size:15px}
+/* La noche: la foto de la nave a la hora elegida, y encima la hora, el turno y la carta */
+.noche{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-rows:auto 1fr auto;gap:20px 48px;padding:22px clamp(18px,3.4vw,48px) 22px;isolation:isolate;min-height:min(640px,calc(100svh - 34px));height:calc(100svh - 34px);max-height:880px}
+.fotos{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#1B140E}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease)}
+.fotos img.va{opacity:1}
+.fotos::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,30,.88) 0%,rgba(14,20,30,.62) 38%,rgba(14,20,30,.25) 62%,rgba(14,20,30,.55) 100%),linear-gradient(0deg,rgba(14,20,30,.92) 0%,rgba(14,20,30,0) 42%)}
 
-/* Portada: la nave entera, sin nada encima; debajo, qué es, dónde está y cuándo abre */
-.nave{position:relative;height:min(60svh,640px);min-height:380px;overflow:hidden;background:#241A12}
-.nave img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.portada .envuelve{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 64px;padding-top:34px;padding-bottom:clamp(56px,7vw,96px);align-items:end}
-h1{font:900 clamp(2.4rem,4.6vw,4.3rem)/.95 var(--cond);letter-spacing:-.005em;text-transform:none;max-width:15em;text-wrap:balance}
-.portada .lado{display:grid;gap:14px;justify-items:start}
-.portada .lado p{color:var(--manila-2);max-width:30em;text-wrap:pretty}
-.portada .lado b{color:var(--manila);font-weight:600}
+.arriba{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+.arriba h1{font:800 24px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.arriba p{color:var(--manila-2);font-size:15.5px}
+.arriba p b{color:var(--manila);font-weight:600}
 
-h2{font:900 clamp(2rem,3.4vw,3rem)/.95 var(--cond);letter-spacing:-.005em;text-wrap:balance}
-.cabeza{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:34px}
-.cabeza p{color:var(--manila-2);max-width:34em;text-wrap:pretty;margin-top:10px}
+.hora{align-self:center;padding:4px 0}
+.hora .pregunta{font:600 19px/1.2 var(--texto);color:var(--manila-2);margin-top:18px}
+.hora output{display:block;font:900 clamp(5.5rem,min(13vw,19svh),11rem)/.82 var(--cond);letter-spacing:-.01em;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+.hora output small{font-size:.32em;letter-spacing:.02em;margin-left:.12em}
+.hora .turno{font:800 30px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--turno1);transition:color .3s}
+.hora .turno.t2{color:var(--manila)}
+.hora .turno.t3{color:#F08A7E}
+.hora .que{margin-top:8px;font-size:18.5px;max-width:28em;text-wrap:pretty}
+.hora dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px;font-size:16px}
+.hora dt{color:var(--manila-2)}
+.hora dd{font-weight:600}
 
-/* La carta */
-.carta{padding:clamp(64px,8vw,112px) 0 clamp(56px,7vw,96px);border-top:1px solid var(--raya)}
-.turnos{display:inline-flex;border:1px solid var(--raya);border-radius:4px;padding:3px;gap:3px;flex:none}
-.turnos button{border:0;background:none;border-radius:3px;padding:9px 14px;min-height:44px;text-align:left;cursor:pointer;color:var(--manila-2);line-height:1.15;transition:background-color .2s,color .2s}
-.turnos button b{display:block;font:800 17px/1.1 var(--cond);letter-spacing:.02em;color:inherit}
-.turnos button small{font-size:13px}
-.turnos button[aria-pressed="true"]{background:var(--manila);color:var(--noche)}
-.vasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
-.vaso figure{overflow:hidden;border-radius:4px;background:#241A12;aspect-ratio:4/5}
-.vaso img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.vaso:hover img{transform:scale(1.03)}
-.vaso .renglon{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
-.vaso h3{font:800 25px/1 var(--cond);letter-spacing:.01em}
-.vaso p{color:var(--manila-2);font-size:15.5px;margin-top:5px;text-wrap:pretty}
-.precio{font:800 19px/1 var(--texto);white-space:nowrap}
-.precio s{color:var(--manila-2);font-weight:400;font-size:15px;margin-right:6px;text-decoration-thickness:1.5px}
-.precio.baja ins{text-decoration:none;color:#F3B9A9}
-.listas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 64px;margin-top:clamp(48px,6vw,72px)}
-.listas h3{font:800 22px/1 var(--cond);letter-spacing:.03em;margin-bottom:6px}
-.listas ul{list-style:none;padding:0}
-.listas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--raya)}
-.listas li b{font-weight:600}
-.listas li span.d{grid-column:1;color:var(--manila-2);font-size:15.5px}
-.listas li .precio{grid-row:1;grid-column:2;font-size:17px}
-.nota-turno{margin-top:18px;color:var(--manila-2);font-size:15.5px}
+/* La carta a esa hora: el pizarrón de la barra */
+.carta{grid-row:2;grid-column:2;align-self:center;background:rgba(22,32,47,.94);border:1px solid var(--raya);padding:18px 20px 16px}
+.carta h2{font:800 25px/1 var(--cond);letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.carta h2 small{font:400 14px var(--texto);letter-spacing:0;text-transform:none;color:var(--manila-2)}
+.carta ul{list-style:none;padding:0;margin-top:10px}
+.carta li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--raya)}
+.carta li.sin-foto{grid-template-columns:minmax(0,1fr) auto}
+.carta li img{width:40px;height:40px;object-fit:cover;border-radius:2px;grid-row:span 2}
+.carta li b{font-weight:600;line-height:1.15}
+.carta li .d{grid-column:2;font-size:14px;color:var(--manila-2);line-height:1.25}
+.carta li.sin-foto .d{grid-column:1}
+.carta .p{grid-row:1;grid-column:3;text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.carta li.sin-foto .p{grid-column:2}
+.carta .p s{font-weight:400;color:var(--manila-2);font-size:14px;margin-right:5px}
+.carta .p.baja ins{text-decoration:none;color:var(--turno1)}
+.carta .pie{font-size:13.5px;color:var(--manila-2);margin-top:8px}
 
-/* La barra a sangre, y abajo el comedor y la semana */
-.barra-foto{height:min(64svh,620px);min-height:320px;overflow:hidden;background:#241A12}
-.barra-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.noche{padding:clamp(56px,7vw,96px) 0;display:grid}
-.noche .envuelve{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
-.comal{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:start}
-.comal figure{overflow:hidden;border-radius:4px;aspect-ratio:1;background:#241A12}
-.comal figure img{width:100%;height:100%;object-fit:cover}
-.semana{list-style:none;padding:0;margin-top:8px}
-.semana li{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--raya);align-items:baseline}
-.semana .dia{font:800 21px/1 var(--cond);letter-spacing:.04em}
-.semana li p{color:var(--manila-2);font-size:15.5px;grid-column:2}
-.semana .horas{grid-column:3;grid-row:1;color:var(--manila-2);font-size:15.5px;white-space:nowrap}
-.semana li.hoy .dia{color:#F3B9A9}
-.semana li.descanso{color:var(--manila-2)}
-.semana .hoy-m{font:600 12.5px/1 var(--texto);border:1px solid currentColor;border-radius:3px;padding:3px 6px;margin-left:8px;color:#F3B9A9;vertical-align:2px}
-
-/* Checa tu entrada: el reloj de la puerta y la reservación */
-.entrada{padding:clamp(64px,8vw,112px) 0;background:var(--noche-2)}
-.entrada .envuelve{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:start}
-.entrada figure{overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:#241A12}
-.entrada figure img{width:100%;height:100%;object-fit:cover}
-.forma{display:grid;gap:22px}
-.forma .et{display:block;font-weight:600;margin-bottom:9px}
-.noches{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0}
-.noches label{position:relative;display:grid;gap:1px;min-width:88px;padding:9px 13px;border:1px solid var(--raya);border-radius:4px;cursor:pointer;transition:border-color .2s,background-color .2s}
-.noches label b{font:800 18px/1.1 var(--cond);letter-spacing:.03em}
-.noches label span{font-size:13.5px;color:var(--manila-2)}
+/* Abajo: la noche, la regla de horas y la mesa */
+.abajo{grid-column:1/-1;display:grid;gap:14px}
+.noches{display:flex;gap:6px;flex-wrap:wrap;border:0;padding:0}
+.noches label{position:relative;padding:8px 13px;border:1px solid var(--raya);border-radius:3px;cursor:pointer;line-height:1.15;background:rgba(14,20,30,.55);transition:background-color .2s,border-color .2s}
+.noches label b{font:800 17px/1 var(--cond);letter-spacing:.04em;display:block}
+.noches label span{font-size:13px;color:var(--manila-2)}
 .noches input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .noches label:has(input:checked){background:var(--manila);color:var(--noche);border-color:var(--manila)}
 .noches label:has(input:checked) span{color:#3B4659}
 .noches label:has(input:focus-visible){outline:2px solid var(--manila);outline-offset:2px}
-.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-select,.campo{width:100%;min-height:48px;padding:11px 14px;border:1px solid rgba(239,226,194,.35);border-radius:4px;background:var(--noche);font-size:16px}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EFE2C2' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:40px}
-.campo::placeholder{color:#8F96A3}
-.contador{display:flex;align-items:center;border:1px solid rgba(239,226,194,.35);border-radius:4px;min-height:48px;width:max-content}
-.contador button{width:48px;height:46px;border:0;background:none;cursor:pointer;font-size:20px;transition:background-color .15s}
+
+/* La regla: una franja por turno y una manija que se arrastra */
+.regla{position:relative;padding-top:6px}
+.franjas{position:relative;height:30px;display:flex;border:1px solid var(--raya);overflow:hidden;border-radius:3px}
+.franjas span{display:flex;align-items:center;padding:0 10px;font:800 14px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.franjas .f1{background:rgba(233,179,95,.28);color:#F6D7A3}
+.franjas .f2{background:rgba(239,226,194,.14)}
+.franjas .f3{background:rgba(240,138,126,.22);color:#F7C4BC}
+.regla input{position:absolute;left:0;right:0;top:0;width:100%;height:42px;margin:0;opacity:0;cursor:pointer}
+.manija{position:absolute;top:0;width:4px;height:42px;background:var(--manila);border-radius:2px;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 0 4px rgba(14,20,30,.5);transition:left .15s var(--ease)}
+.regla input:focus-visible ~ .manija{box-shadow:0 0 0 3px var(--noche),0 0 0 5px var(--manila)}
+.horas{position:relative;height:20px;margin-top:6px;font-size:13.5px;color:var(--manila-2)}
+.horas span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.horas span:first-child{transform:none}
+.horas span:last-child{transform:translateX(-100%)}
+
+.mesa{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contador{display:flex;align-items:center;border:1px solid rgba(239,226,194,.35);border-radius:3px;height:50px;background:rgba(14,20,30,.6)}
+.contador button{width:46px;height:48px;border:0;background:none;cursor:pointer;font-size:20px}
 .contador button:hover{background:rgba(239,226,194,.08)}
-.contador output{min-width:3ch;text-align:center;font-weight:800;font-size:18px}
-.resumen{border-top:1px solid var(--raya);padding-top:18px;display:grid;gap:14px;justify-items:start}
-.resumen p{color:var(--manila-2);text-wrap:pretty}
-.resumen p b{color:var(--manila);font-weight:600}
+.contador output{min-width:5.6em;text-align:center;font-weight:600}
+.campo{height:50px;padding:0 14px;border:1px solid rgba(239,226,194,.35);border-radius:3px;background:rgba(14,20,30,.6);font-size:16px;width:220px}
+.campo::placeholder{color:#8F96A3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border:0;border-radius:3px;background:var(--rojo);color:#FFF6EA;font:800 17px/1 var(--texto);cursor:pointer;white-space:nowrap;transition:background-color .2s,transform .16s var(--ease)}
+.btn:hover{background:var(--rojo-2)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.mesa .nota{font-size:14px;color:var(--manila-2);flex:1;min-width:14em}
 
-/* Cómo llegar: la dirección grande, el horario de la semana y lo que se pregunta en la puerta */
-.llegar{padding:clamp(64px,8vw,104px) 0 clamp(40px,5vw,64px)}
-.llegar .calle{font:900 clamp(2.6rem,7vw,6rem)/.92 var(--cond);letter-spacing:-.01em;display:inline-block;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 3px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .5s var(--ease)}
-.llegar .calle:hover{background-size:100% 3px}
-.llegar .bajo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:40px}
-.llegar h3{font:800 20px/1 var(--cond);letter-spacing:.04em;margin-bottom:10px}
-.llegar .bajo p,.llegar dd{color:var(--manila-2);font-size:15.5px}
-.llegar dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
-.llegar dt{font-weight:600}
-.pie{border-top:1px solid var(--raya);padding:22px 0 30px;color:var(--manila-2);font-size:14px}
-.pie .envuelve{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+/* Debajo de la noche: la semana y cómo llegar, en una franja */
+.semana{background:var(--acero);padding:28px clamp(18px,3.4vw,48px) 30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.4fr);gap:18px 26px}
+.semana div b{font:800 21px/1 var(--cond);letter-spacing:.05em;display:block;text-transform:uppercase}
+.semana div span{display:block;font-weight:600;margin-top:6px}
+.semana div p{font-size:14.5px;color:var(--manila-2);margin-top:3px}
+.semana div.hoy b{color:var(--turno1)}
+.semana .llegar a{font:800 22px/1.05 var(--cond);letter-spacing:.03em;color:var(--manila);text-decoration:none;border-bottom:1px solid var(--raya)}
+.semana .llegar a:hover{border-color:var(--manila)}
+.pie{padding:16px clamp(18px,3.4vw,48px) 22px;font-size:13.5px;color:var(--manila-2);background:var(--acero);border-top:1px solid var(--raya)}
 
-/* Barra de abajo en celular */
-.barra-celu{display:none}
-
-/* Entrada: la foto se abre de abajo hacia arriba y el texto llega después, una sola vez */
 @media (prefers-reduced-motion:no-preference){
-  .nave img{animation:abre 1.1s var(--ease) both}
-  .portada .envuelve > *{animation:sube .8s var(--ease) both}
-  .portada .envuelve > :nth-child(2){animation-delay:.08s}
-  @keyframes abre{from{clip-path:inset(12% 0 0 0);transform:scale(1.04)}to{clip-path:inset(0);transform:none}}
-  @keyframes sube{from{opacity:0;transform:translateY(14px)}}
+  .hora output{animation:entra .9s var(--ease) both}
+  .hora .turno,.hora .que,.hora dl{animation:entra .9s var(--ease) both;animation-delay:.12s}
+  .carta{animation:entra .9s var(--ease) both;animation-delay:.22s}
+  @keyframes entra{from{opacity:0;transform:translateY(16px)}}
+  .hora output.cambia{animation:golpe .32s var(--ease)}
+  @keyframes golpe{from{transform:translateY(5px)}}
 }
 
-@media (max-width:1000px){
-  .vasos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .noche .envuelve,.entrada .envuelve{grid-template-columns:minmax(0,1fr)}
-  .comal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-  .entrada figure{aspect-ratio:16/10}
+@media (max-width:980px){
+  .noche{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding-top:16px;min-height:0;height:auto;max-height:none}
+  .fotos{bottom:auto;height:min(56svh,520px)}
+  .fotos::after{background:linear-gradient(0deg,var(--noche) 0%,rgba(14,20,30,.4) 55%,rgba(14,20,30,.55) 100%)}
+  .hora{padding:min(9svh,80px) 0 0}
+  .hora .pregunta{margin-top:12px}
+  .hora .que{font-size:16.5px}
+  .hora dl{margin-top:10px}
+  .carta{grid-row:auto;grid-column:auto;margin-top:18px;background:var(--acero)}
+  .abajo{margin-top:14px;grid-row:3}
+  .semana{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .semana .llegar{grid-column:1/-1}
 }
-@media (max-width:700px){
-  body{font-size:16.5px}
-  .cab nav{display:none}
-  .cab .btn{min-height:40px;padding:9px 14px;font-size:14.5px;margin-left:auto;white-space:nowrap}
-  .cab .btn .largo{display:none}
-  .cab .ahora{font-size:14.5px;line-height:1.25}
-  .cab .envuelve{min-height:52px}
-  .nave{height:38svh;min-height:250px}
-  .nave img{object-position:58% 20%}
-  .portada .envuelve{grid-template-columns:minmax(0,1fr);padding-top:20px;gap:16px}
-  .vasos{gap:24px 14px}
-  .vaso h3{font-size:22px}
-  .vaso .renglon{flex-direction:column;gap:4px}
-  .listas{grid-template-columns:minmax(0,1fr)}
-  .comal{grid-template-columns:minmax(0,1fr)}
-  .comal figure{aspect-ratio:4/3}
-  .barra-foto{height:44svh}
-  .dos{grid-template-columns:minmax(0,1fr)}
-  .llegar .bajo{grid-template-columns:minmax(0,1fr)}
-  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
-  .barra-celu{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:12px;align-items:center;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));background:var(--noche);border-top:1px solid var(--raya);transition:transform .3s var(--ease),visibility .3s}
-  .barra-celu.fuera{transform:translateY(110%);visibility:hidden}
-  .barra-celu p{flex:1;min-width:0;font-size:14px;color:var(--manila-2);line-height:1.3}
-  .barra-celu p b{display:block;color:var(--manila);font-weight:600}
+@media (max-width:620px){
+  .hora output{font-size:6.6rem}
+  .hora .turno{font-size:25px}
+  .mesa{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  .campo{width:100%}
+  .mesa .btn{grid-column:1/-1;width:100%}
+  .mesa .nota{grid-column:1/-1}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body data-demo="Coctelería y comedor de noche">
@@ -218,138 +182,63 @@ function go(){if(go.d)return;go.d=1;setTimeout(function(){c.style.transform="tra
 if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);setTimeout(go,1800);
 addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})();</script>
 <div class="cbar">
-  <span><b>Sitio de demostración</b> con un bar ficticio. Los precios y horarios son de ejemplo y las fotos están hechas con IA.</span>
+  <span><b>Sitio de demostración</b> con un bar ficticio. Precios y horario de ejemplo; las fotos están hechas con IA.</span>
   <span>Hecho por <a href="../../" target="_top">crusol</a></span>
 </div>
 
-<header class="cab">
-  <div class="envuelve">
-    <p class="ahora" id="ahora"><i aria-hidden="true"></i><span id="estado">Entrada a las 6 pm</span></p>
-    <nav aria-label="Secciones">
-      <a href="#carta">La carta</a>
-      <a href="#semana">Esta semana</a>
-      <a href="#llegar">Cómo llegar</a>
-    </nav>
-    <a class="btn" href="#entrada"><span>Apartar<span class="largo"> mesa</span></span></a>
+<main class="noche" id="noche">
+  <div class="fotos" aria-hidden="true">
+    <img src="fotos/barra.webp" alt="" data-turno="1" class="va">
+    <img src="fotos/nave.webp" alt="" data-turno="2" loading="lazy">
+    <img src="fotos/baile.webp" alt="" data-turno="3" loading="lazy">
   </div>
-</header>
 
-<main>
-<section class="portada" aria-labelledby="t1">
-  <div class="nave">
-    <picture>
-      <source media="(max-width: 699px)" srcset="fotos/nave-chica.webp" type="image/webp">
-      <source srcset="fotos/nave.webp" type="image/webp">
-      <img src="fotos/nave.jpg" width="1600" height="1067" alt="La nave de Segundo Turno de noche: muros de ladrillo con el nombre pintado en blanco, la prensa de troqueles verde detrás de la barra de zinc y las lámparas encendidas" fetchpriority="high">
-    </picture>
-  </div>
-  <div class="envuelve">
-    <h1 id="t1">Coctelería y comedor de noche en la nave de troqueles de Washington</h1>
-    <div class="lado">
-      <p>De 1946 a 1998 aquí se hacían troqueles. De 6 a 9 es el <b>primer turno</b> y los de la casa cuestan $30 menos; los viernes y sábados hay tiempo extra hasta las 2.</p>
-      <a class="btn" href="#entrada" id="cta-portada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Apartar mesa</a>
+  <header class="arriba">
+    <h1>Segundo Turno <span class="vh">, coctelería y comedor de noche</span></h1>
+    <p>Coctelería y comedor en la nave de troqueles de Washington 1015 Ote. <b id="estado"></b></p>
+  </header>
+
+  <section class="hora" aria-labelledby="pregunta">
+    <fieldset class="noches" id="noches"><legend class="vh">Noche</legend></fieldset>
+    <p class="pregunta" id="pregunta"><label for="rango">¿A qué hora llegas?</label></p>
+    <output id="horaGrande" for="rango" aria-live="polite">7:30<small>pm</small></output>
+    <p class="turno" id="turno">Primer turno</p>
+    <p class="que" id="que"></p>
+    <dl>
+      <dt>Suena</dt><dd id="suena"></dd>
+      <dt>Cocina</dt><dd id="cocina"></dd>
+    </dl>
+  </section>
+
+  <section class="carta" aria-labelledby="t-carta">
+    <h2 id="t-carta">La carta <small id="cartaHora">a las 7:30 pm</small></h2>
+    <ul id="carta"></ul>
+  </section>
+
+  <form class="abajo" id="forma" novalidate aria-label="Apartar mesa">
+    <div class="regla">
+      <div class="franjas" id="franjas" aria-hidden="true"></div>
+      <input type="range" id="rango" min="18" max="23.5" step="0.5" value="19.5" aria-describedby="turno">
+      <span class="manija" id="manija" aria-hidden="true"></span>
+      <div class="horas" id="horas" aria-hidden="true"></div>
     </div>
-  </div>
-</section>
-
-<section class="carta" id="carta" aria-labelledby="t-carta">
-  <div class="envuelve">
-    <div class="cabeza">
-      <div>
-        <h2 id="t-carta">La carta, según el turno en que llegues</h2>
-        <p id="avisoTurno">De 6 a 9 los cócteles de la casa cuestan $30 menos y el tarro, $49.</p>
+    <div class="mesa">
+      <div class="contador" role="group" aria-label="Personas">
+        <button type="button" id="menos" aria-label="Una persona menos">−</button>
+        <output id="personas" aria-live="polite">2 personas</output>
+        <button type="button" id="mas" aria-label="Una persona más">+</button>
       </div>
-      <div class="turnos" role="group" aria-label="Precios de la carta">
-        <button type="button" data-turno="primero" aria-pressed="false"><b>Primer turno</b><small id="t1-horas">6 a 9 pm</small></button>
-        <button type="button" data-turno="segundo" aria-pressed="true"><b>Segundo turno</b><small>9 pm al cierre</small></button>
-      </div>
+      <input class="campo" id="quien" autocomplete="name" placeholder="A nombre de" aria-label="A nombre de" maxlength="40">
+      <button type="submit" class="btn" id="mandar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg><span id="mandarTxt">Apartar mesa a las 7:30 pm</span></button>
+      <p class="nota">Se abre WhatsApp con la noche, la hora y cuántos van. Mesas de 2 a 12.</p>
     </div>
-    <div class="vasos" id="vasos"></div>
-    <div class="listas" id="listas"></div>
-    <p class="nota-turno">Cócteles de 180 ml. Los "sin turno" no llevan alcohol.</p>
-  </div>
-</section>
-
-<div class="barra-foto">
-  <picture>
-    <source media="(max-width: 699px)" srcset="fotos/barra-chica.webp" type="image/webp">
-    <source srcset="fotos/barra.webp" type="image/webp">
-    <img src="fotos/barra.jpg" width="1400" height="933" alt="Detrás de la barra: el cantinero con camisa azul de trabajo mueve un cóctel en el vaso mezclador; atrás, las botellas y la prensa verde" loading="lazy">
-  </picture>
-</div>
-
-<section class="noche" id="semana" aria-labelledby="t-semana">
-  <div class="envuelve">
-    <div class="comal">
-      <figure><picture><source srcset="fotos/comal.webp" type="image/webp"><img src="fotos/comal.jpg" width="760" height="760" alt="Machacado con huevo en tortilla de harina, salsa roja y un tarro de cerveza sobre la barra de zinc" loading="lazy"></picture></figure>
-      <div class="listas" id="comedor" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
-    </div>
-    <div>
-      <h2 id="t-semana">Esta semana en la nave</h2>
-      <ul class="semana" id="rol"></ul>
-    </div>
-  </div>
-</section>
-
-<section class="entrada" id="entrada" aria-labelledby="t-entrada">
-  <div class="envuelve">
-    <figure><picture><source srcset="fotos/checador.webp" type="image/webp"><img src="fotos/checador.jpg" width="760" height="760" alt="El reloj checador de la fábrica en la entrada, junto al tarjetero con las tarjetas de cartulina" loading="lazy"></picture></figure>
-    <form class="forma" id="forma" novalidate>
-      <div>
-        <h2 id="t-entrada">Checa tu entrada</h2>
-        <p style="color:var(--manila-2);margin-top:10px;max-width:34em">El reloj de la puerta es el de la fábrica. Aparta mesa para la noche que vienes y te contestamos por WhatsApp con tu mesa.</p>
-      </div>
-      <fieldset class="noches" id="noches"><legend class="et">Noche</legend></fieldset>
-      <div class="dos">
-        <div><label class="et" for="hora">Hora</label><select id="hora"></select></div>
-        <div><span class="et" id="et-personas">Personas</span>
-          <div class="contador" role="group" aria-labelledby="et-personas">
-            <button type="button" id="menos" aria-label="Una persona menos">−</button>
-            <output id="personas" class="num" aria-live="polite">2</output>
-            <button type="button" id="mas" aria-label="Una persona más">+</button>
-          </div>
-        </div>
-      </div>
-      <div><label class="et" for="quien">A nombre de</label><input class="campo" id="quien" autocomplete="name" placeholder="Tu nombre" maxlength="40"></div>
-      <div class="resumen">
-        <p id="resumen" aria-live="polite"></p>
-        <button type="submit" class="btn" id="mandar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>Mandar por WhatsApp</button>
-        <p style="font-size:14.5px">Mesas de 2 a 12. Para grupos más grandes o una cena de empresa, escríbenos y armamos la nave.</p>
-      </div>
-    </form>
-  </div>
-</section>
-
-<section class="llegar" id="llegar" aria-labelledby="t-llegar">
-  <div class="envuelve">
-    <h2 id="t-llegar" class="vh">Cómo llegar</h2>
-    <a class="calle" href="https://www.google.com/maps/search/?api=1&query=Washington+Oriente+Centro+Monterrey" target="_blank" rel="noopener">Washington 1015 Ote.,<br>Centro, Monterrey</a>
-    <div class="bajo">
-      <div><h3>La puerta</h3><p>La de lámina verde junto al taller de rótulos. Si ves la chimenea de ladrillo, ya llegaste. Estacionamiento en la esquina con Zaragoza, $40 la noche.</p></div>
-      <div><h3>Horario</h3><dl id="horario"></dl></div>
-      <div><h3>En la puerta</h3><p>Mayores de 18, con identificación. Efectivo y tarjeta; la propina no va incluida.</p></div>
-    </div>
-  </div>
-</section>
+  </form>
 </main>
 
-<footer class="pie">
-  <div class="envuelve">
-    <span>Segundo Turno es un bar ficticio: el lugar, la carta, los precios y el horario son de ejemplo, y las fotos están hechas con IA.</span>
-    <span>Al apartar se abre WhatsApp con tu mensaje escrito; no se manda nada solo.</span>
-  </div>
-</footer>
+<section class="semana" aria-label="La semana y cómo llegar" id="semana"></section>
+<footer class="pie">Segundo Turno es un bar ficticio: el lugar, la carta, los precios y el horario son de ejemplo, y las fotos están hechas con IA.</footer>
 
-<div class="barra-celu fuera" id="barraCelu">
-  <p id="barraTxt"><b>Primer turno de 6 a 9</b>Los de la casa, $30 menos</p>
-  <a class="btn" href="#entrada" tabindex="-1">Apartar mesa</a>
-</div>
-
-<script>(()=>{var o=(a,e=document)=>e.querySelector(a),L=a=>"$"+a.toLocaleString("es-MX"),c=a=>String(a).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"),i={0:[17,23],3:[18,24],4:[18,24],5:[18,26],6:[18,26]},u=3,E=["domingo","lunes","martes","mi\xE9rcoles","jueves","viernes","s\xE1bado"],M=["Dom","Lun","Mar","Mi\xE9","Jue","Vie","S\xE1b"],O=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],g=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Monterrey",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date).map(a=>[a.type,a.value])),q=new Date(Date.UTC(+g.year,+g.month-1,+g.day)),d=+g.hour+ +g.minute/60,C=a=>new Date(q.getTime()+a*864e5),r=a=>{let e=Math.floor(a)%24,n=Math.round(a%1*60);return`${e===0?12:e>12?e-12:e}${n?":"+String(n).padStart(2,"0"):""} ${e<12?"am":"pm"}`},$=q.getUTCDay(),f=i[($+6)%7],l=i[$],D=!1,j="segundo",m;if(f&&f[1]>24&&d<f[1]-24)D=!0,m=`Tiempo extra hasta las ${r(f[1])}`;else if(l&&d>=l[0]&&d<l[1])D=!0,d<l[0]+u?(j="primero",m=`Abierto. Primer turno hasta las ${r(l[0]+u)}`):m=`Abierto hasta las ${r(l[1])}`;else if(l&&d<l[0])m=`Hoy abrimos a las ${r(l[0])}`;else{let a=1;for(;!i[C(a).getUTCDay()];)a++;let e=C(a).getUTCDay();m=`${l?"Ya cerramos.":"Hoy descansamos."} Abrimos ${a===1?"ma\xF1ana":"el "+E[e]} a las ${r(i[e][0])}`}o("#estado").textContent=m;o("#ahora").classList.toggle("abierto",D);var H=i[$]||i[3];o("#t1-horas").textContent=`${r(H[0]).replace(" pm","")} a ${r(H[0]+u)}`;var J=[["Horno 3","Mezcal espad\xEDn, naranja quemada, piloncillo y sal de gusano.",178,148,"horno3","Horno 3: mezcal con hielo grande y c\xE1scara de naranja flameada en vaso corto"],["Overol","Ginebra, pepino, t\xF3nica de toronja y pimienta rosa.",164,134,"overol","Overol: vaso alto con t\xF3nica de toronja, hielo, pimienta rosa y una rebanada de toronja"],["Soldadura fr\xEDa","Tequila blanco, lim\xF3n, jarabe de serrano y sal de chile.",158,128,"soldadura","Soldadura fr\xEDa: copa con tequila, lim\xF3n y una rodaja de serrano, media orilla con sal de chile"],["Paro t\xE9cnico","Mezcal, Campari, vermut rojo y chile morita.",188,158,"paro","Paro t\xE9cnico: c\xF3ctel rojo oscuro en vaso corto con hielo y c\xE1scara de naranja"]],W=[["M\xE1s de la casa",[["Lingote","Tequila reposado, miel de agave tostada, bitter de cacao",186,156],["Rebaba","Whisky, jarabe de nuez, c\xE1scara de naranja",192,162],["Checador","Ron a\xF1ejo, caf\xE9 de olla en fr\xEDo, canela",172,142]]],["Tarros y sin turno",[["Tarro de la casa","Lager clara, 400 ml",72,49],["La rayita","Tarro de la casa y un caballito de mezcal",129,99],["Agua de la jarra","Jamaica con jengibre, 500 ml",58],["Paro t\xE9cnico sin turno","Campari sin alcohol, toronja, morita",96]]]],B=["Del comal y la plancha",[["Machacado con huevo","En tortilla de harina, 2 piezas",112],["Lonche de barbacoa","Bolillo dorado, salsa de molcajete",118],["Taquitos de trompo","4 piezas, pi\xF1a asada y cebolla",109],["Frijoles charros","En jarrito, con chicharr\xF3n",64],["Chicharr\xF3n de rib eye","250 g, guacamole y tortillas",189]]],U=(a,e,n)=>n&&e?`<span class="precio baja num"><s><span class="vh">antes </span>${L(a)}</s><ins><span class="vh">en primer turno </span>${L(e)}</ins></span>`:`<span class="precio num">${L(a)}</span>`,x=([a,e],n)=>`<div><h3>${c(a)}</h3><ul>${e.map(([t,s,b,v])=>`<li><b>${c(t)}</b>${U(b,v,n)}<span class="d">${c(s)}</span></li>`).join("")}</ul></div>`,S=j;function R(){let a=S==="primero";o("#vasos").innerHTML=J.map(([n,t,s,b,v,F])=>`<article class="vaso">
-    <figure><picture><source srcset="fotos/${v}.webp" type="image/webp"><img src="fotos/${v}.jpg" width="760" height="760" alt="${c(F)}" loading="lazy"></picture></figure>
-    <div class="renglon"><h3>${c(n)}</h3>${U(s,b,a)}</div>
-    <p>${c(t)}</p>
-  </article>`).join(""),o("#listas").innerHTML=W.map(n=>x(n,a)).join("");let e=i[$]||i[3];o("#avisoTurno").textContent=a?`De ${r(e[0])} a ${r(e[0]+u)} los c\xF3cteles de la casa cuestan $30 menos y el tarro, $49.`:j==="primero"?"Ahorita es primer turno: vale el otro precio.":"Precios de las 9 pm al cierre. De 6 a 9 los de la casa cuestan $30 menos.",document.querySelectorAll("[data-turno]").forEach(n=>n.setAttribute("aria-pressed",String(n.dataset.turno===S)))}document.querySelectorAll("[data-turno]").forEach(a=>a.addEventListener("click",()=>{S=a.dataset.turno,R()}));R();o("#comedor").innerHTML=x(B,!1)+'<p class="nota-turno" style="margin-top:12px">Hasta media hora antes de cerrar.</p>';var G=[[3,"Rockola abierta","La m\xFAsica la pones t\xFA, con las fichas que se piden en la barra."],[4,"Trova del taller","En vivo desde las 9, sin cover."],[5,"Tiempo extra","Vinilo norte\xF1o y cumbia desde las 10, hasta las 2."],[6,"Tiempo extra","Selector invitado desde las 10, hasta las 2."],[0,"Comedor de domingo","Lonches de barbacoa al 2x1 hasta que se acaben."],[1,"Descanso",""],[2,"Descanso",""]];o("#rol").innerHTML=G.map(([a,e,n])=>{let t=i[a];return`<li class="${a===$?"hoy":""}${t?"":" descanso"}"><span class="dia">${M[a]}</span><b>${c(e)}${a===$?'<span class="hoy-m">Hoy</span>':""}</b><span class="horas num">${t?`${r(t[0])} a ${r(t[1])}`:""}</span>${n?`<p>${c(n)}</p>`:""}</li>`}).join("");o("#horario").innerHTML=[[[3,4],"Mi\xE9 y jue"],[[5,6],"Vie y s\xE1b"],[[0],"Dom"],[[1,2],"Lun y mar"]].map(([a,e])=>{let n=i[a[0]];return`<dt>${e}</dt><dd class="num">${n?`${r(n[0])} a ${r(n[1])}`:"descanso"}</dd>`}).join("");var T=[];for(let a=0;T.length<5&&a<12;a++){let e=C(a),n=i[e.getUTCDay()];!n||a===0&&d>=n[1]-1.5||T.push({n:a,f:e,h:n,k:e.getUTCDay()})}o("#noches").insertAdjacentHTML("beforeend",T.map((a,e)=>{let n=a.n===0?"Hoy":a.n===1?"Ma\xF1ana":M[a.k];return`<label><input type="radio" name="noche" value="${e}"${e===0?" checked":""}><b>${n}</b><span class="num">${M[a.k].toLowerCase()} ${a.f.getUTCDate()} ${O[a.f.getUTCMonth()]}</span></label>`}).join(""));var p=o("#hora"),w=o("#quien"),h=2,A=()=>T[+o("input[name=noche]:checked").value];function k(){let a=A(),e=+p.value||21,n=a.n===0?Math.max(a.h[0],Math.ceil((d+.5)*2)/2):a.h[0],t=[];for(let s=n;s<=a.h[1]-1.5;s+=.5)t.push(s);p.innerHTML=t.map(s=>`<option value="${s}">${r(s)}${s<a.h[0]+u?" (primer turno)":""}</option>`).join(""),p.value=String(t.includes(e)?e:t.includes(21)?21:t[0])}function y(){let a=A(),e=+p.value,n=a.n===0?"hoy":a.n===1?"ma\xF1ana":`el ${E[a.k]} ${a.f.getUTCDate()}`,t=w.value.trim();o("#resumen").innerHTML=`Mesa para <b>${h} ${h===1?"persona":"personas"}</b>, <b>${c(n)} a las ${r(e)}</b>${t?`, a nombre de <b>${c(t)}</b>`:""}.${e<a.h[0]+u?" Llegas en primer turno.":""}`}o("#noches").addEventListener("change",()=>{k(),y()});p.addEventListener("change",y);w.addEventListener("input",y);var I=a=>{h=Math.max(2,Math.min(12,h+a)),o("#personas").textContent=h,y()};o("#menos").addEventListener("click",()=>I(-1));o("#mas").addEventListener("click",()=>I(1));k();y();o("#forma").addEventListener("submit",a=>{a.preventDefault();let e=A(),n=+p.value,t=w.value.trim(),b=`Hola, Segundo Turno. Quiero apartar mesa ${e.n===0?"hoy":e.n===1?"ma\xF1ana":`el ${E[e.k]} ${e.f.getUTCDate()} de ${O[e.f.getUTCMonth()]}`} a las ${r(n)} para ${h} personas${t?`, a nombre de ${t}`:""}.`;window.open("https://wa.me/?text="+encodeURIComponent(b),"_blank","noopener")});var Q=o("#barraCelu");j==="primero"?o("#barraTxt").innerHTML=`<b>Primer turno hasta las ${r(H[0]+u)}</b>Los de la casa, $30 menos`:o("#barraTxt").innerHTML=`<b>${c(m)}</b>Washington 1015 Ote., Centro`;var z=!1,P=!1,V=()=>Q.classList.toggle("fuera",!z||P);new IntersectionObserver(([a])=>{z=!a.isIntersecting&&a.boundingClientRect.top<0,V()}).observe(o("#cta-portada"));new IntersectionObserver(([a])=>{P=a.isIntersecting,V()},{threshold:.15}).observe(o("#entrada"));})();
+<script>(()=>{var n=(a,e=document)=>e.querySelector(a),D=a=>"$"+a.toLocaleString("es-MX"),S=a=>String(a).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"),F=matchMedia("(prefers-reduced-motion: reduce)").matches,p={0:[17,23],3:[18,24],4:[18,24],5:[18,26],6:[18,26]},T=3,y=24,E=["domingo","lunes","martes","mi\xE9rcoles","jueves","viernes","s\xE1bado"],w=["Dom","Lun","Mar","Mi\xE9","Jue","Vie","S\xE1b"],q=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],g=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Monterrey",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date).map(a=>[a.type,a.value])),O=new Date(Date.UTC(+g.year,+g.month-1,+g.day)),i=+g.hour+ +g.minute/60,R=a=>new Date(O.getTime()+a*864e5),C=O.getUTCDay(),k=a=>(Math.floor(a)%12===1?"a la ":"a las ")+r(a),V=a=>(Math.floor(a)%12===1?"hasta la ":"hasta las ")+r(a),r=(a,e=!0)=>{let t=Math.floor(a)%24,o=Math.round(a%1*60);return`${t===0?12:t>12?t-12:t}${o?":"+String(o).padStart(2,"0"):""}${e?t<12?" am":" pm":""}`},v=p[(C+6)%7],m=p[C],f="";if(v&&v[1]>24&&i<v[1]-24)f=`Abierto hasta las ${r(v[1])}.`;else if(m&&i>=m[0]&&i<m[1])f=`Abierto hasta las ${r(m[1])}.`;else if(m&&i<m[0])f=`Hoy abrimos a las ${r(m[0])}.`;else{let a=1;for(;!p[R(a).getUTCDay()];)a++;let e=R(a).getUTCDay();f=`${m?"Ya cerramos.":"Hoy descansamos."} Abrimos ${a===1?"ma\xF1ana":"el "+E[e]} a las ${r(p[e][0])}.`}n("#estado").textContent=f;var B={3:[[0,"Rockola abierta: la m\xFAsica la pones t\xFA, con fichas de la barra"]],4:[[0,"Rockola abierta"],[21,"Trova del taller, en vivo y sin cover"]],5:[[0,"Rockola abierta"],[22,"Vinilo norte\xF1o y cumbia, hasta las 2"]],6:[[0,"Rockola abierta"],[22,"Selector invitado, hasta las 2"]],0:[[0,"Comedor de domingo: lonches de barbacoa al 2x1 hasta que se acaben"]]},J=(a,e)=>(B[a]||[[0,"Rockola abierta"]]).filter(([t])=>e>=t).at(-1)[1],Q=[["Horno 3","Mezcal espad\xEDn, naranja quemada, piloncillo",178,148,"horno3"],["Overol","Ginebra, pepino, t\xF3nica de toronja",164,134,"overol"],["Soldadura fr\xEDa","Tequila blanco, lim\xF3n, serrano",158,128,"soldadura"],["Paro t\xE9cnico","Mezcal, Campari, vermut rojo, morita",188,158,"paro"],["Tarro de la casa","Lager clara, 400 ml",72,49],["Lonche de barbacoa","Bolillo dorado, salsa de molcajete",118,null,null,"cocina"],["Machacado con huevo","En tortilla de harina, 2 piezas",112,null,"comal","cocina"]],u=[];for(let a=0;u.length<5&&a<12;a++){let e=R(a),t=p[e.getUTCDay()];!t||a===0&&i>=t[1]-1||u.push({n:a,f:e,h:t,k:e.getUTCDay()})}n("#noches").insertAdjacentHTML("beforeend",u.map((a,e)=>`<label><input type="radio" name="noche" value="${e}"${e===0?" checked":""}><b>${a.n===0?"Hoy":a.n===1?"Ma\xF1ana":w[a.k]}</b><span class="num">${w[a.k].toLowerCase()} ${a.f.getUTCDate()} ${q[a.f.getUTCMonth()]}</span></label>`).join(""));var h=n("#rango"),d=u[0],U=0,P=(a,e)=>e<a.h[0]+T?1:e<y?2:3;function X(){let a=d,e=a.h[0],t=a.h[1]-.5,o=a.h[1]-e;h.min=e,h.max=t;let l=[[e,e+T,"f1","Primer turno"],[e+T,Math.min(y,a.h[1]),"f2","Segundo turno"]];a.h[1]>y&&l.push([y,a.h[1],"f3","Tiempo extra"]),n("#franjas").innerHTML=l.map(([s,L,b,j])=>`<span class="${b}" style="width:${(L-s)/o*100}%">${j}</span>`).join("");let c=[];for(let s=e;s<=a.h[1];s++)c.push(`<span style="left:${(s-e)/o*100}%">${r(s,s===e||s===a.h[1])}</span>`);n("#horas").innerHTML=c.join("")}function I(a){let e=d,t=+h.value,o=P(e,t),l=e.h[1]-e.h[0];n("#manija").style.left=`${(t-e.h[0])/l*100}%`;let c=n("#horaGrande");c.innerHTML=`${r(t,!1)}<small>${Math.floor(t)%24<12?"am":"pm"}</small>`,a&&!F&&(c.classList.remove("cambia"),c.offsetWidth,c.classList.add("cambia"));let s=n("#turno");s.textContent=o===1?"Primer turno":o===2?"Segundo turno":"Tiempo extra",s.className="turno t"+o;let L=r(e.h[0]+T);n("#que").textContent=o===1?`Los c\xF3cteles de la casa cuestan $30 menos y el tarro $49, hasta las ${L}. Hay mesa casi siempre.`:o===2?e.k===4&&t>=21?"La nave se llena con la trova. Para m\xE1s de 4, mejor aparta.":"Precio normal y la nave a media luz. Para m\xE1s de 4, mejor aparta.":"Despu\xE9s de las 12 se baila entre las mesas. La barra cierra a las 2.",h.setAttribute("aria-valuetext",`${r(t)}, ${s.textContent.toLowerCase()}`),n("#suena").textContent=J(e.k,t);let b=e.h[1]-.5;n("#cocina").textContent=t<b?`abierta ${V(b)}`:"ya cerr\xF3; queda la barra";let j=o===1,G=t<b;n("#cartaHora").textContent=k(t),n("#carta").innerHTML=Q.filter($=>G||$[5]!=="cocina").map(([$,W,A,H,x])=>{let _=j&&H?`<span class="p baja num"><s><span class="vh">antes </span>${D(A)}</s><ins>${D(H)}</ins></span>`:`<span class="p num">${D(A)}</span>`;return`<li${x?"":' class="sin-foto"'}>${x?`<img src="fotos/${x}.webp" alt="" width="44" height="44" loading="lazy">`:""}<b>${S($)}</b>${_}<span class="d">${S(W)}</span></li>`}).join(""),o!==U&&(document.querySelectorAll(".fotos img").forEach($=>$.classList.toggle("va",+$.dataset.turno===o)),U=o),n("#mandarTxt").textContent=`Apartar mesa ${k(t)}`}function z(a,e){d=u[a],X();let t=d.h[0],o=d.h[1]-.5,l=e??+h.value;d.n===0&&l<i&&(l=Math.ceil(i*2)/2),h.value=String(Math.min(o,Math.max(t,l))),I(!1)}n("#noches").addEventListener("change",a=>z(+a.target.value));h.addEventListener("input",()=>I(!0));var Y=u[0].n===0&&i>=u[0].h[0];z(0,Y?Math.ceil(i*2)/2:u[0].h[0]+1.5);var M=2,N=a=>{M=Math.max(2,Math.min(12,M+a)),n("#personas").textContent=`${M} personas`};n("#menos").addEventListener("click",()=>N(-1));n("#mas").addEventListener("click",()=>N(1));n("#forma").addEventListener("submit",a=>{a.preventDefault();let e=d,t=+h.value,o=n("#quien").value.trim(),c=`Hola, Segundo Turno. Quiero apartar mesa ${e.n===0?"hoy":e.n===1?"ma\xF1ana":`el ${E[e.k]} ${e.f.getUTCDate()} de ${q[e.f.getUTCMonth()]}`} ${k(t)} para ${M} personas${o?`, a nombre de ${o}`:""}.${P(e,t)===1?" Llegamos en primer turno.":""}`;window.open("https://wa.me/?text="+encodeURIComponent(c),"_blank","noopener")});var Z=[[3,"Rockola abierta"],[4,"Trova del taller"],[5,"Tiempo extra"],[6,"Tiempo extra"],[0,"Comedor de domingo"]];n("#semana").innerHTML=Z.map(([a,e])=>`<div${a===C?' class="hoy"':""}><b>${w[a]}${a===C?" (hoy)":""}</b><span>${S(e)}</span><p class="num">${r(p[a][0])} a ${r(p[a][1])}</p></div>`).join("")+'<div class="llegar"><a href="https://www.google.com/maps/search/?api=1&query=Washington+Oriente+Centro+Monterrey" target="_blank" rel="noopener">Washington 1015 Ote., Centro</a><p>La puerta de l\xE1mina verde junto al taller de r\xF3tulos. Lunes y martes descansamos. Mayores de 18.</p></div>';})();
 </script>
 <script>if(window.self!==window.top)window.goatcounter={no_onload:true};</script>
 <script data-goatcounter="https://angelweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
