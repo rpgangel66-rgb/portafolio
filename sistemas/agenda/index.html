@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Demo de sistema: agenda de citas en línea para consultorios, salones y veterinarias, con empresas ficticias. Hecho por crusol.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B6E74">
+<meta name="theme-color" content="#0b2a20">
 <style>
 @font-face{font-family:"Manrope";src:url("../../fonts/demos/manrope-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Manrope";src:url("../../fonts/demos/manrope-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
@@ -42,6 +42,7 @@
 @font-face{font-family:"Nunito";src:url("../../fonts/demos/nunito-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Nunito";src:url("../../fonts/demos/nunito-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Nunito";src:url("../../fonts/demos/nunito-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Kalam";src:url("../../fonts/demos/kalam-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("../../fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 /* ===== temas por giro ===== */
 :root{
@@ -722,12 +723,12 @@ html[data-g="salon"] .rsid .facts{justify-content:flex-start}
 @media (max-width:900px){
   .rs{display:block;min-height:0}
   .rsl{position:relative;top:0;height:auto;min-height:0;padding:30px 18px 28px}
-  .rsum{display:none}
+  .rsum,.carnet{display:none}
   .rsid h2{font-size:34px}
   .rsid p{font-size:15px}
-  html[data-g="salon"] .rsl{min-height:440px}
+  html[data-g="salon"] .rsl{min-height:0}
   html[data-g="salon"] .rsid h2{font-size:54px}
-  html[data-g="vet"] .rsl{padding-bottom:230px}
+  html[data-g="vet"] .rsl{padding-bottom:28px}
   html[data-g="vet"] .rsimg{width:min(64%,300px);inset:auto -6% -14% auto}
   .rsr{padding:26px 16px 0}
   .rsf{margin-bottom:24px}
@@ -750,6 +751,41 @@ html[data-g="salon"] .rsid .facts{justify-content:flex-start}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* sin etiquetas sobre los títulos */
 .hero .kick,.rsid .kick,.rsh .kick{display:none!important}
+
+/* ===== Recepción y carnet de citas (29 nov 2026) ===== */
+.rsl{color:var(--ink);background:var(--mesa);justify-content:center;gap:clamp(28px,4vh,44px)}
+.rsl .rsimg,.rsl .rsov{display:none}
+.rsid .facts li{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:color-mix(in srgb,var(--ink) 28%,transparent);color:inherit}
+.nxt{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0;font-weight:600}
+.nxt i{box-shadow:none;animation:none;background:var(--ok)}
+.carnet{position:relative;width:min(420px,100%);padding:20px 22px 18px;background:#FFFDF7;color:#22201C;border-radius:6px;transform:rotate(-1.2deg);
+  box-shadow:0 1px 0 rgba(0,0,0,.06),0 2px 6px -2px rgba(0,0,0,.12),0 28px 50px -30px rgba(0,0,0,.5)}
+.cn-cab{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1.5px solid #22201C}
+.cn-cab b{display:block;font:var(--fhw) 16px/1.2 var(--fh);letter-spacing:var(--fls)}
+.cn-cab div span{font-size:12.5px;color:#6B655C}
+.cn-m{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--brand);color:#fff;font:700 12.5px var(--font)}
+.cn-f{margin-left:auto;font:500 12.5px "Geist Mono",monospace;color:#6B655C;white-space:nowrap}
+.cn-l{margin:6px 0 0}
+.cn-l div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);align-items:end;gap:10px;padding:9px 0 3px;border-bottom:1px dashed rgba(34,32,28,.3)}
+.cn-l dt{font-size:12.5px;color:#6B655C;padding-bottom:3px}
+.cn-l dd{margin:0;font:400 19px/1.25 "Kalam",cursive;color:#1F3A8A;overflow-wrap:anywhere}
+.cn-l dd.vacio{color:transparent}
+.cn-n{margin:10px 0 0;font-size:12.5px;color:#6B655C}
+.sello{position:absolute;right:18px;bottom:44px;padding:6px 12px;border:2.5px solid var(--ok);border-radius:6px;color:var(--ok);font:700 15px/1 var(--font);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-9deg);opacity:.88;
+  animation:sello .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sello{from{opacity:0;transform:rotate(-9deg) scale(1.5)}}
+html[data-g="dental"]{--mesa:#DDE7E4}
+html[data-g="dental"] .mark{background:var(--brand)}
+html[data-g="dental"] .rsid h2{color:var(--ink)}
+html[data-g="salon"]{--mesa:#1B1714}
+html[data-g="salon"] .rsl{color:#F2ECE3;justify-content:center}
+html[data-g="salon"] .carnet{border-radius:0;background:#FBF8F3;transform:none;border-top:3px solid #A8664F}
+html[data-g="salon"] .cn-m{border-radius:0;background:#1B1714}
+html[data-g="vet"]{--mesa:#F3C969}
+html[data-g="vet"] .rsl::before,html[data-g="vet"] .rsl::after{display:none}
+html[data-g="vet"] .carnet{border:2px solid var(--ink);border-radius:14px;box-shadow:var(--sh);transform:rotate(-1.5deg)}
+html[data-g="vet"] .cn-cab{border-bottom-width:2px}
+@media (prefers-reduced-motion:reduce){.sello{animation:none}}
 </style>
 <style id="aud-cbar">.cbar a,.cbar button{display:inline-block;padding:6px 0;min-height:24px}</style>
 </head>
@@ -975,17 +1011,19 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     if(n===3)return cap(rel(bk.d))+" · "+fT(bk.t);
     if(n===4){var t=String(bk.fm.tel).replace(/\D/g,"");return bk.fm.n.trim()+(b.pet&&bk.fm.pet?" · "+bk.fm.pet.trim():"")+" · "+t.slice(0,2)+" •••• "+t.slice(-4)}
     return ""}
+  /* 29 nov 2026: sin foto de banco ni vidrio. El panel es el mostrador de recepción y el resumen es el carnet de
+     citas de papel que se llena a mano mientras eliges; al reservar le cae el sello. */
   function leftPane(){var b=biz(),x=b.hr,f=firstFree(b.svcs[0].id,"any"),ul=h("ul.facts");x.facts.forEach(function(t){ul.appendChild(h("li",t))});
-    return h("aside.rsl",h("img.rsimg",{src:x.img,alt:x.alt}),h("div.rsov"),
+    return h("aside.rsl",
       h("div.rsid",h("span.kick",x.kick),h("h2",x.t),h("p",x.s),ul,f?h("div.nxt",h("i"),"Próximo horario: "+rel(f.d).split(",")[0]+", "+fT(f.t)):null),
-      h("div.rsum",{id:"rsum","aria-live":"polite"}))}
-  function updSum(){var el=document.getElementById("rsum");if(!el)return;el.textContent="";
+      h("div.carnet",{id:"rsum","aria-live":"polite"}))}
+  function updSum(){var el=document.getElementById("rsum");if(!el)return;el.textContent="";var b=biz();
     var a=bk.step===6?byF(bk.done):null,s=a?svc(a.s):bk.s&&svc(bk.s),p=a?pro(a.p):bk.ap?pro(bk.ap):bk.p&&bk.p!=="any"?pro(bk.p):null,d=a?a.d:bk.step>=3?bk.d:null,t=a?a.t:bk.t,dep=s?depOf(s):0;
-    el.appendChild(h("div.rsh2",h("span.cap",a?(a.st==="pend"?"Horario apartado":"Cita confirmada"):"Tu cita"),a?h("b.num",a.f):null));
-    if(!s){el.appendChild(h("p.e","Elige un servicio para empezar. Aquí verás el resumen de tu cita."));return}
-    el.appendChild(h("div.sv",h("b",s.n),h("span",s.u+" min")));
-    el.appendChild(kv([["Con",p?p.n:bk.p==="any"?"Primer disponible":null],["Día",d?cap(rel(d)):null],["Hora",d&&t!=null?fT(t)+" a "+fT(t+s.u):null]]));
-    el.appendChild(h("div.tot",h("span","Total"),h("b.num",money(s.p)),h("small",dep?"Anticipo de "+money(dep)+", se descuenta del total":"Sin anticipo")))}
+    el.appendChild(h("div.cn-cab",h("span.cn-m",b.m),h("div",h("b",b.n),h("span","Carnet de citas")),a?h("span.cn-f.num","N.º "+a.f):null));
+    var filas=[["Servicio",s?s.n+", "+s.u+" min":""],["Con",p?p.n:bk.p==="any"&&s?"El primero que esté libre":""],["Día",d?cap(rel(d)):""],["Hora",d&&t!=null?fT(t)+" a "+fT(t+s.u):""],["Total",s?money(s.p):""]];
+    var dl=h("dl.cn-l");filas.forEach(function(r){dl.appendChild(h("div",h("dt",r[0]),h("dd"+(r[1]?"":".vacio"),r[1]||"\u00a0")))});el.appendChild(dl);
+    el.appendChild(h("p.cn-n",!s?"Se llena mientras eliges a la derecha.":dep?"Anticipo de "+money(dep)+", se descuenta del total.":"Sin anticipo."));
+    if(a)el.appendChild(h("span.sello",a.st==="pend"?"Apartada":"Confirmada"))}
   function mbar(){var s=svc(bk.s);return h("div.mbar",h("div",h("b",s.n),h("span",bk.step>=3&&bk.d&&bk.t!=null?cap(rel(bk.d).split(",")[0])+" · "+fT(bk.t):s.u+" min")),h("strong.num",money(s.p)))}
   function policy(){var b=biz(),ul=h("ul");
     ["Para apartar tu horario pedimos un anticipo del 30 % del servicio (mínimo $100). Se descuenta del total el día de tu cita.",

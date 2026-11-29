@@ -103,6 +103,8 @@ svg{flex:none}
 .stats>div:first-child{border-left:0}
 .stats small{display:block;font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px;white-space:nowrap}
 .stats .fl{font-size:22px}
+.pl{font:600 14px/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats .pl{display:block;font:800 28px/1 var(--dsp);letter-spacing:.01em}
 .reg{height:58px;padding:0 20px}
 .flt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .flt button{border:1px solid var(--line);background:transparent;color:var(--text2);padding:8px 12px;font:600 12px/1 var(--font);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
@@ -537,8 +539,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
 
   /* ---------- letras que giran ---------- */
   var CH="ABCDEFGHIJKLMNOPRSTUVXYZ0123456789";
+  /* 29 nov 2026: las letras que giran solo en el reloj y en la etapa; las cifras y la entrega van en texto quieto */
+  function plano(){return h("span.pl")}
   function flap(n,cls){var s=h("span.fl"+(cls?"."+cls:""),{"aria-hidden":"true"});for(var i=0;i<n;i++){var c=document.createElement("i");c.textContent=" ";c.dataset.v=" ";s.appendChild(c)}return s}
-  function setF(s,txt,delay){var n=s.children.length;txt=String(txt).toUpperCase();while(txt.length<n)txt+=" ";txt=txt.slice(0,n);
+  function setF(s,txt,delay){if(s.classList.contains("pl")){s.textContent=String(txt).trim()||"--:--";return}var n=s.children.length;txt=String(txt).toUpperCase();while(txt.length<n)txt+=" ";txt=txt.slice(0,n);
     for(var i=0;i<n;i++)(function(c,to,i){if(c.dataset.v===to)return;c.dataset.v=to;clearTimeout(c._t);var k=0,m=2+Math.floor(Math.random()*5);
       function paint(ch){c.textContent=ch===" "?" ":ch;if(!RM)c.className=c.className==="fa"?"fb":"fa"}
       function step(){if(k++<m){paint(CH[Math.floor(Math.random()*CH.length)]);c._t=setTimeout(step,72)}else paint(to)}
@@ -566,7 +570,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
   var flt="all",sel=null,note="",B=null,rows={};
   function boardInit(){var box=document.getElementById("vT");box.textContent="";rows={};B={};
     var st=h("div.stats");
-    [["act","En taller",2],["wait","Por autorizar",2],["ready","Listos",2],["late","Demorados",2],["avg","Días prom.",3]].forEach(function(x){var f=flap(x[2]);B[x[0]]=f;st.appendChild(h("div",h("small",x[1]),f))});
+    [["act","En taller",2],["wait","Por autorizar",2],["ready","Listos",2],["late","Demorados",2],["avg","Días prom.",3]].forEach(function(x){var f=plano();B[x[0]]=f;st.appendChild(h("div",h("small",x[1]),f))});
     var hd=h("div.hd",h("div.t",h("small","Tablero de servicio · en vivo"),h("h2","En servicio")),h("span.sp"),st,h("button.btn.pri.reg",{type:"button",onclick:openNew},svg("plus"),"Registrar vehículo"));
     B.flt=h("div.flt",{role:"group","aria-label":"Filtrar por etapa"});
     B.rows=h("div.rows",{role:"list","aria-label":"Vehículos en el taller"});
@@ -575,7 +579,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     box.appendChild(h("div.wrap",hd,B.flt,bd,h("div.tick",h("b",svg("chat"),"Avisos"),h("div.tr",B.ti)),h("p.note",svg("chat"),"Cada cambio de etapa le manda un WhatsApp al cliente con su folio. Haz clic en un vehículo para moverlo de etapa.")));
     boardSync(true)}
   function mkRow(v){var r={},el=h("div.row",{role:"listitem",tabindex:"0"});
-    r.tm=h("span.tm");r.fo=h("span.fo");r.pl=h("span.plate");r.vh=h("span.vh");r.cl=h("span.cl");r.tc=h("span.tc");r.et=flap(13);r.en=flap(10);r.st=h("span.stt");r.sr=h("span.sr");
+    r.tm=h("span.tm");r.fo=h("span.fo");r.pl=h("span.plate");r.vh=h("span.vh");r.cl=h("span.cl");r.tc=h("span.tc");r.et=flap(13);r.en=plano();r.st=h("span.stt");r.sr=h("span.sr");
     [r.tm,r.fo,h("span.pc",r.pl),r.vh,r.cl,r.tc,h("span.ec",r.et),h("span.nc",r.en),r.st,r.sr].forEach(function(x){el.appendChild(x)});
     el.onclick=function(){sel=v.f;note="";boardSync();rDrawer()};
     el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.onclick()}};
