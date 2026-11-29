@@ -469,6 +469,17 @@ async function sceneCard() {
   A.hum(false);
 }
 
+// un momento en negro con la firma de Angel, antes de KIDDWERO PRESENTA
+async function sceneFirma() {
+  show('s-firma');
+  const t = $('#firma-t');
+  await sleep(500);
+  t.classList.add('on');
+  await sleep(1900);
+  t.classList.remove('on');
+  await sleep(600);
+}
+
 // pantalla de carga del juego encontrado (se traba en 87%)
 async function sceneBoot() {
   show('s-boot');
@@ -1834,6 +1845,7 @@ async function run() {
   await snow(200);
   await sceneCard();
   await snow(250);
+  await sceneFirma();
   await playTape();
   await snow(300, 0.5);
   await sceneBoot();
