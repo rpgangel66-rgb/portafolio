@@ -28,6 +28,9 @@ const CONFIG = {
   // el screamer va pasando por estas imágenes en orden (la foto de kiddwero se queda más tiempo)
   // niños con máscaras de carnaval, Dinamarca, años 30 (Biblioteca Real Danesa, dominio público, vía Wikimedia Commons)
   screamer: ['img/s-mascara.jpg'],
+  // fotos de kiddwero: la cara se deforma hasta quedar en pura boca (en orden).
+  // Salen de golpe mientras caminas, como en Sad Satan, cada vez más deformes; la última se guarda para el screamer
+  caraDeforme: ['img/cara-1.png', 'img/cara-2.png', 'img/cara-3.png', 'img/cara-4.png', 'img/cara-5.png'],
   caraFinal: 'img/cara-mascara.png',  // la cara que aparece frente a ti al voltear de regreso
   // sustos rápidos si te metes muy hondo en un callejón sin salida (máx. 2 por partida)
   sustos: ['img/s-ninos.jpg', 'img/s-maniqui.jpg', 'img/s-nino.jpg'],
@@ -61,7 +64,7 @@ function loadImg(src) {
 }
 const IMGS = {};
 const imgsReady = Promise.all(
-  [...new Set([...CONFIG.posters, ...CONFIG.monitos, ...CONFIG.apariciones, ...CONFIG.maniquies, ...CONFIG.screamer, ...CONFIG.sustos, CONFIG.tapiz, CONFIG.caraFinal, CONFIG.acosador, ...Object.values(CONFIG.texturas)])]
+  [...new Set([...CONFIG.posters, ...CONFIG.monitos, ...CONFIG.apariciones, ...CONFIG.maniquies, ...CONFIG.screamer, ...CONFIG.caraDeforme, ...CONFIG.sustos, CONFIG.tapiz, CONFIG.caraFinal, CONFIG.acosador, ...Object.values(CONFIG.texturas)])]
     .map((s) => loadImg(s).then((i) => { IMGS[s] = i; }))
 );
 
@@ -1141,6 +1144,12 @@ const Maze = (() => {
       ctx.drawImage(p.levels[p.levels.length - 1], (W - p.w * s) / 2, (H - p.h * s) / 2, p.w * s, p.h * s);
       ctx.globalAlpha = 1;
     }
+    // la cara de kiddwero se cuela de golpe, con un tartamudeo a la mitad
+    if (st.sad > 0 && st.sadImg && (st.sad > 0.13 || st.sad < 0.07)) {
+      const im = st.sadImg, s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * (1.03 + Math.random() * 0.07);
+      const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+      ctx.drawImage(im, (W - dw) / 2 + (Math.random() - 0.5) * 10, (H - dh) / 2 + (Math.random() - 0.5) * 6, dw, dh);
+    }
     // te alcanzó o se abalanza hacia ti al final
     if (st.caughtImg) {
       const p = st.caughtImg, k = st.rush;
@@ -1376,6 +1385,20 @@ const Maze = (() => {
       if (pool.length) { st.flashImg = pool[(Math.random() * pool.length) | 0].p; st.flash = 0.09; A.burst(120, 0.55); }
     }
     st.flash = Math.max(0, st.flash - dt);
+    // Sad Satan: cada 20-35 s la cara sale una fracción de segundo, una etapa más deforme cada vez
+    const deforme = CONFIG.caraDeforme.map((s) => IMGS[s]).filter(Boolean);
+    st.sinceSad += dt;
+    if (st.sad <= 0 && st.sadN < deforme.length - 1 && !st.inRoom && st.sinceSad > st.nextSad) {
+      st.sadImg = deforme[st.sadN++];
+      st.sad = 0.2;
+      st.sinceSad = 0;
+      st.nextSad = 20 + Math.random() * 15;
+      A.thump(40, 0.6);
+      A.burst(200, 0.75);
+      if (navigator.vibrate) navigator.vibrate(60);
+      if (mmWrap) mmWrap.hidden = true;
+    }
+    if (st.sad > 0) { st.sad -= dt; if (st.sad <= 0) { st.sadImg = null; tear(); if (mmWrap) mmWrap.hidden = false; } }
 
     // cuarto de maniquíes: se mueven cuando no los ves
     let near = 0;
@@ -1632,7 +1655,7 @@ const Maze = (() => {
       const first = path[1] || { x: 2, y: 1 };
       Object.assign(st, {
         x: 1.5, y: 1.5, a: Math.atan2(first.y - 1, first.x - 1), walk: 0, stepDist: 0, bob: 0, noise: 0.25, calm: 0, flick: 1, light: 1,
-        mode: 'play', moved: false, inRoom: false, lastCalm: -1, saidLost: false, flash: 0, flashImg: null, sinceFlash: 0, band: 0, caughtImg: null, rush: 1, rushLunge: false, rushHold: 0, sustos: 0, sinceSusto: 0, lostClip: false, maxPi: 0, trail: [], stalkStep: 0,
+        mode: 'play', moved: false, inRoom: false, lastCalm: -1, saidLost: false, flash: 0, flashImg: null, sinceFlash: 0, sad: 0, sadImg: null, sadN: 0, sinceSad: 0, nextSad: 16 + Math.random() * 8, band: 0, caughtImg: null, rush: 1, rushLunge: false, rushHold: 0, sustos: 0, sinceSusto: 0, lostClip: false, maxPi: 0, trail: [], stalkStep: 0,
       });
       revealSeen(st.x, st.y);
       if (mmWrap) { mmWrap.classList.remove('collapsed'); mmWrap.hidden = false; }
@@ -1673,7 +1696,9 @@ async function screamer() {
   setOsd(false);
   const baseImgs = CONFIG.screamer.map((s) => IMGS[s]).filter(Boolean);
   const faceImg = IMGS[CONFIG.caraFinal] || baseImgs[0];
-  const mainImg = baseImgs[0] || faceImg;
+  // la cara de kiddwero termina de deformarse en el screamer: pasa por todas las etapas y se queda en la boca
+  const melt = CONFIG.caraDeforme.map((s) => IMGS[s]).filter(Boolean);
+  const mainImg = melt[melt.length - 1] || baseImgs[0] || faceImg;
   if (!mainImg) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   A.scream(1.25);
@@ -1690,7 +1715,8 @@ async function screamer() {
       const w = cv.width, h = cv.height;
       // alterna la foto principal y acercamientos violentos de la cara hacia la pantalla
       const useFace = !reduced && ((f % 7 === 0) || (p > 0.35 && p < 0.55 && f % 3 === 0) || (p > 0.72 && f % 4 < 2));
-      const img = (useFace ? faceImg : mainImg) || mainImg;
+      const meltImg = melt.length > 1 && p < 0.32 ? melt[Math.min(melt.length - 1, Math.floor((p / 0.32) * melt.length))] : null;
+      const img = meltImg || (useFace && p > 0.32 ? faceImg : mainImg) || mainImg;
       // se acerca cada vez más recio con embestidas bruscas hacia adelante
       const surge = reduced ? 1.05 + p * 0.35 : 1.08 + p * 1.25 + (Math.sin(p * Math.PI * 11) ** 2) * 0.28 + (useFace ? 0.32 : 0);
       const s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * surge;
