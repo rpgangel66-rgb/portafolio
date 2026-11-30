@@ -24,7 +24,7 @@
 :root{
   --ink:#0d0e0f;      /* base 1: el negro de la camioneta */
   --paper:#f1efe9;    /* base 2: el muro blanco del local */
-  --accent:#c8f03c;   /* acento: solo el botón de WhatsApp */
+  --accent:#c8f03c;   /* acento: la pila de microfibras verdes del estante; solo el botón de WhatsApp */
   --mute:#a19f99; --line:rgba(241,239,233,.16);
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -47,7 +47,7 @@ img{max-width:100%;display:block}
 
 /* encabezado */
 header{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top);transition:background .3s}
-.solid header{background:rgba(13,14,15,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.solid header{background:var(--ink);box-shadow:0 1px 0 var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-weight:800;font-stretch:140%;letter-spacing:.02em;text-decoration:none;font-size:18px}
 nav{display:flex;gap:28px;align-items:center}
@@ -73,18 +73,14 @@ h1,.big{font-size:clamp(46px,8.6vw,132px)}
 .done .swap .b{opacity:1;transform:none;filter:none}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .lead{max-width:36ch;color:#d9d7d0;font-size:clamp(16px,1.4vw,19px)}
-.meter{position:absolute;z-index:2;right:16px;top:50%;translate:0 -50%;width:2px;height:120px;background:var(--line);border-radius:2px}
-.meter i{position:absolute;inset:0 0 auto;height:100%;background:var(--paper);transform-origin:top;transform:scaleY(0)}
+.donde{font-size:15px;color:var(--mute);margin-top:-8px}
 .hint{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;transition:opacity .3s}
-.hint b{display:inline-block;width:18px;height:28px;border:1.5px solid var(--mute);border-radius:10px;position:relative}
-.hint b::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;background:var(--mute);border-radius:2px;animation:wheel 1.6s var(--ease) infinite}
-@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
 .done .hint{opacity:0}
 .ia{position:absolute;z-index:2;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:12px;color:rgba(241,239,233,.55)}
 
 /* el parabrisas: el pedido se apunta en el vidrio */
 .s{padding:clamp(72px,10vw,136px) 0;position:relative;background:var(--ink)}
-.s h2{font-size:clamp(32px,4.4vw,54px);margin-bottom:14px}
+.s h2{font-size:clamp(26px,2.8vw,36px);font-stretch:115%;line-height:1.05;margin-bottom:10px}
 .s .sub{color:var(--mute);max-width:44ch}
 .pedido{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:44px}
 @media (max-width:900px){.pedido{grid-template-columns:1fr}}
@@ -142,12 +138,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 .float{position:fixed;z-index:30;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:none;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 @media (max-width:760px){.float{display:inline-flex;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s var(--ease),transform .25s var(--ease)}.solid .float{opacity:1;pointer-events:auto;transform:none}.enpedido .float{opacity:0;pointer-events:none}header .cta{display:none}.hint{display:none}.ia{right:auto;left:16px;bottom:10px}}
 
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .reveal,.swap>*{transition:none}
-  .reveal{opacity:1;transform:none}
-  .hint b::after,.crayon.nuevo span{animation:none}
+  .swap>*{transition:none}
+  .crayon.nuevo span{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -169,7 +162,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     <div class="stage" id="stage">
       <img class="poster" id="poster" src="cortina/sucia-d.webp" srcset="cortina/sucia-m.webp 1000w, cortina/sucia-d.webp 2000w" sizes="100vw" alt="Camioneta negra cubierta de lodo dentro del local" fetchpriority="high">
       <canvas id="cv" aria-hidden="true"></canvas>
-      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
       <div class="copy">
         <div class="wrap">
           <div class="swap">
@@ -177,13 +169,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
             <p class="h big b" aria-hidden="true">Así<br>se va.</p>
           </div>
           <p class="lead">Lavado, encerado y detallado en [CIUDAD]. Lo dejas en la mañana y lo recoges limpio el mismo día.</p>
+          <p class="donde">[DIRECCIÓN]. Abrimos [HORARIO].</p>
           <div class="row">
             <a class="cta wa" href="https://wa.me/[WHATSAPP]?text=Hola,%20quiero%20agendar%20un%20lavado" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
               Agendar por WhatsApp
             </a>
             <a class="ghost" href="#pedido">Ver precios</a>
-            <span class="hint" aria-hidden="true"><b></b>Baja para lavarla</span>
+            <span class="hint" aria-hidden="true">Baja para lavarla</span>
           </div>
         </div>
       </div>
@@ -193,14 +186,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 
   <section class="s" id="pedido">
     <div class="wrap">
-      <h2 class="h reveal">Te lo apuntamos en el parabrisas</h2>
-      <p class="sub reveal">Escoge tu vehículo y el servicio. Por WhatsApp te contestamos con la hora y te avisamos cuando esté listo.</p>
+      <h2 class="h">Te lo apuntamos en el parabrisas</h2>
+      <p class="sub">Así se apunta cada pedido, con crayón, para que nadie se equivoque de servicio. Por WhatsApp te damos hora y te avisamos cuando esté listo.</p>
       <div class="pedido">
-        <figure class="vidrio reveal">
+        <figure class="vidrio">
           <img src="cortina/limpia-d.webp" alt="Frente de la camioneta limpia con el pedido escrito con crayón en el parabrisas" loading="lazy" decoding="async">
           <p class="crayon" id="crayon" aria-live="polite"><span>Completo</span><span>Camioneta</span><span class="pr">[PRECIO]</span></p>
         </figure>
-        <form id="form" class="reveal">
+        <form id="form">
           <fieldset>
             <legend>Vehículo</legend>
             <div class="opc">
@@ -225,14 +218,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 
   <section class="s light" id="ubicacion">
     <div class="wrap">
-      <h2 class="h reveal">Dónde estamos</h2>
-      <p class="sub reveal">[REFERENCIA: p. ej. a una cuadra de …]</p>
-      <dl class="info reveal">
+      <h2 class="h">Dónde estamos</h2>
+      <p class="sub">[REFERENCIA: p. ej. a una cuadra de …]</p>
+      <dl class="info">
         <div><dt>Dirección</dt><dd>[DIRECCIÓN]</dd></div>
         <div><dt>Horario</dt><dd>[HORARIO]</dd></div>
         <div><dt>Teléfono</dt><dd><a href="tel:[TELÉFONO]">[TELÉFONO]</a></dd></div>
       </dl>
-      <a class="ghost reveal" href="https://maps.google.com/?q=[DIRECCIÓN]" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      <a class="ghost" href="https://maps.google.com/?q=[DIRECCIÓN]" target="_blank" rel="noopener">Abrir en Google Maps</a>
     </div>
   </section>
 </main>
@@ -257,7 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     { id: 'exterior',   nombre: 'Lavado exterior',          vidrio: 'Exterior',   desc: 'Carrocería, rines, llantas y vidrios. Secado a mano con microfibra.', precio: { auto: '[PRECIO]', camioneta: '[PRECIO]', pickup: '[PRECIO]' } },
     { id: 'completo',   nombre: 'Lavado completo',          vidrio: 'Completo',   desc: 'Exterior más aspirado, tablero, puertas y vidrios por dentro.',       precio: { auto: '[PRECIO]', camioneta: '[PRECIO]', pickup: '[PRECIO]' } },
     { id: 'encerado',   nombre: 'Encerado y pulido',        vidrio: 'Encerado',   desc: 'Quita rayas finas y deja una capa de cera que dura [DURACIÓN].',      precio: { auto: '[PRECIO]', camioneta: '[PRECIO]', pickup: '[PRECIO]' } },
-    { id: 'interiores', nombre: 'Detallado de interiores',  vidrio: 'Interiores', desc: 'Lavado de asientos y alfombras, plásticos y quitamos olores.',        precio: { auto: '[PRECIO]', camioneta: '[PRECIO]', pickup: '[PRECIO]' } },
+    { id: 'interiores', nombre: 'Detallado de interiores',  vidrio: 'Interiores', desc: 'Lavamos asientos y alfombras, limpiamos plásticos y quitamos olores.',        precio: { auto: '[PRECIO]', camioneta: '[PRECIO]', pickup: '[PRECIO]' } },
   ];
   const FOCO_X = 0.74; // en celular: dónde queda la camioneta (0 izquierda, 1 derecha)
 
@@ -283,7 +276,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   /* ===== La cortina de agua ===== */
   const scene = document.getElementById('scene'), stage = document.getElementById('stage');
   const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
-  const poster = document.getElementById('poster'), meter = document.getElementById('meter');
+  const poster = document.getElementById('poster');
   const off = document.createElement('canvas'), octx = off.getContext('2d');
   const msk = document.createElement('canvas'), mctx = msk.getContext('2d');
   const MS = 10; // la máscara se dibuja 10 veces más chica: al estirarla queda el borde suave sin filtros caros
@@ -397,7 +390,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
     if (q !== antes || forzar) {
       pinta(Math.min(1, Math.max(0, (q - .03) / .8)));
       poster.style.opacity = 0;
-      meter.style.transform = `scaleY(${q})`;
       document.body.classList.toggle('done', q > .74);
     }
     if (q !== objetivo) raf = requestAnimationFrame(() => dibuja());
@@ -425,9 +417,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   // en celular, el botón flotante se esconde mientras se ve el botón del pedido
   new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('enpedido', e.isIntersecting))).observe(mandar);
 
-  // aparición suave de secciones
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
 </script>
 </body>
