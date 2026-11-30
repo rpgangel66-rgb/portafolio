@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Repaso del final, Interpersonal Skills</title>
-<meta name="description" content="Repaso para el examen final de Interpersonal Skills in Organizations, capítulos 1 a 15: glosario, listas y preguntas del curso con su respuesta.">
+<meta name="description" content="Repaso para el examen final de Interpersonal Skills in Organizations, capítulos 1 a 15: conceptos, listas y preguntas del curso con su respuesta.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
 <link rel="preload" as="font" type="font/woff2" href="fonts/literata.woff2" crossorigin>
 <style>
-/* Formato: un libro de texto. Cada capítulo abre como en el libro, el glosario va corrido como en sus páginas,
-   las listas y las trampas van al margen y las preguntas cierran el capítulo como autoevaluación. */
+/* Formato: un libro de texto, una página por capítulo. Los números de arriba cambian de página; nada se desliza. */
 @font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:Literata;src:url(fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -26,71 +25,76 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#211e17; --rojo:#f08a7e; --marca:#6b5c12; color-scheme:dark}}
-:root[data-theme="dark"]{--papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#211e17; --rojo:#f08a7e; --marca:#6b5c12; color-scheme:dark}
+  --papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --rojo:#f08a7e; --marca:#6b5c12; color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --rojo:#f08a7e; --marca:#6b5c12; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--texto);font-optical-sizing:auto;
-  padding:0 max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
-.hoja{max-width:1000px;margin:0 auto}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--texto);font-optical-sizing:auto}
 h1,h2{font-weight:650;margin:0;text-wrap:balance}
 [hidden]{display:none!important}
-
-/* portada */
-.portada{padding:48px 0 28px;max-width:44rem}
-.curso{font:600 15px/1.4 var(--ui);color:var(--gris);margin:0 0 14px}
-h1{font-size:clamp(32px,5.4vw,50px);line-height:1.08;letter-spacing:-.01em}
-.portada p{margin:16px 0 0}
-.portada .fuente{color:var(--gris);font-size:16px}
-
-/* barra: búsqueda, práctica y el índice de capítulos */
-.barra{position:sticky;top:0;z-index:5;background:var(--papel);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--linea);display:grid;gap:10px}
-.controles{display:flex;gap:8px}
-.controles input{flex:1 1 0;min-width:0;width:0;font:16px var(--ui);padding:10px 12px;border:1px solid var(--linea);border-radius:4px;background:transparent;color:var(--tinta)}
-.boton{flex:none;white-space:nowrap;font:600 15px var(--ui);min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer}
-.boton[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
-.indice{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;font:600 14px var(--ui)}
-.indice::-webkit-scrollbar{display:none}
-.indice a{flex:0 0 auto;min-width:36px;min-height:36px;display:grid;place-items:center;color:var(--gris);text-decoration:none;border-bottom:2px solid transparent}
-.indice a.visto{color:var(--tinta);border-bottom-color:var(--tinta)}
-@media (hover:hover){.indice a:hover{color:var(--tinta)}}
+.col{width:min(46rem,100% - 32px);margin-inline:auto}
 :focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 
+/* barra de arriba: la portada, los 15 capítulos, buscar y practicar */
+.barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);padding-top:env(safe-area-inset-top)}
+.barra .col{display:grid;gap:8px;padding:10px 0}
+.indice{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;font:600 15px var(--ui);margin:0 -6px}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:0 0 auto;min-width:38px;min-height:40px;padding:0 6px;display:grid;place-items:center;color:var(--gris);text-decoration:none;border-bottom:2px solid transparent;position:relative}
+.indice a.visto::after{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.indice a[aria-current="page"]{color:var(--tinta);border-bottom-color:var(--tinta)}
+@media (hover:hover){.indice a:hover{color:var(--tinta)}}
+.controles{display:flex;gap:8px}
+.controles input{flex:1 1 0;min-width:0;width:0;font:16px var(--ui);padding:9px 12px;border:1px solid var(--linea);border-radius:4px;background:transparent;color:var(--tinta)}
+.boton{flex:none;white-space:nowrap;font:600 15px var(--ui);min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer}
+.boton[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+
+main{padding:40px 0 72px}
+
+/* portada */
+.curso{font:600 15px/1.4 var(--ui);color:var(--gris);margin:0 0 12px}
+h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
+.inicio p{margin:16px 0 0}
+.inicio .fuente{color:var(--gris);font-size:16px}
+.como{margin:28px 0 0;padding:18px 20px;background:var(--margen)}
+.como h2{font:600 16px var(--ui);margin:0 0 8px}
+.como ol{margin:0;padding-left:1.3em}
+.como li{margin:6px 0}
+.temario{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--tinta)}
+.temario a{display:grid;grid-template-columns:2.4rem 1fr auto;gap:0 12px;padding:14px 4px;border-bottom:1px solid var(--linea);text-decoration:none;color:inherit;align-items:baseline}
+@media (hover:hover){.temario a:hover{background:var(--margen)}}
+.temario .n{font:600 16px var(--ui);color:var(--gris)}
+.temario b{font-weight:650}
+.temario small{grid-column:2;color:var(--gris);font-style:italic;font-size:15px}
+.temario .ok{font:600 13px var(--ui);color:var(--gris);white-space:nowrap}
+
 /* capítulo */
-.cap{padding:56px 0 8px;border-bottom:1px solid var(--linea);scroll-margin-top:110px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 48px}
-.cap>*{grid-column:1}
-.apertura{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;grid-column:1/-1}
-.numero{font:600 14px var(--ui);color:var(--gris);margin:0 0 6px}
-.cap h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12}
+.numero{font:600 15px var(--ui);color:var(--gris);margin:0 0 6px}
+.cap h2.titulo{font-size:clamp(28px,4.4vw,40px);line-height:1.1}
 .resumen{font-style:italic;color:var(--gris);margin:8px 0 0}
-.visto{display:flex;gap:8px;align-items:center;font:15px var(--ui);color:var(--gris);white-space:nowrap;cursor:pointer;min-height:44px}
+.visto{display:inline-flex;gap:8px;align-items:center;font:15px var(--ui);color:var(--gris);cursor:pointer;min-height:44px;margin-top:8px}
 .visto input{width:18px;height:18px;accent-color:var(--tinta);margin:0}
-h3{font:600 15px var(--ui);margin:34px 0 12px;padding-top:10px;border-top:1px solid var(--tinta)}
-h3 span{color:var(--gris);font-weight:400}
+.parte{margin-top:44px}
+.parte>h3{font:600 18px/1.3 var(--ui);margin:0;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between;gap:12px}
+.parte>h3 span{color:var(--gris);font-weight:400}
+.para{color:var(--gris);font-size:15.5px;margin:4px 0 18px}
 
-/* glosario corrido, como en el libro */
 .glosario{margin:0}
-.glosario div{margin:0 0 .55em}
-.glosario dt{display:inline;font-weight:650}
-.glosario dt::after{content:". "}
-.glosario dd{display:inline;margin:0}
+.glosario div{padding:10px 0;border-bottom:1px solid var(--linea)}
+.glosario div:last-child{border-bottom:0}
+.glosario dt{font-weight:650}
+.glosario dd{margin:2px 0 0}
 
-/* al margen */
-.margen{grid-column:2;grid-row:2 / span 6;align-self:start;margin-top:34px;display:grid;gap:22px}
-.nota{background:var(--margen);padding:14px 16px;font-size:15.5px;line-height:1.5}
-.nota h4{font:600 14px var(--ui);margin:0 0 8px}
-.nota ul{margin:0;padding-left:18px}
+.listas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.nota{background:var(--margen);padding:14px 16px;font-size:16px;line-height:1.5}
+.nota h4{font:600 15px var(--ui);margin:0 0 8px}
+.nota ol{margin:0;padding-left:1.4em}
 .nota li{margin:4px 0}
-.ojo ul{list-style:none;padding:0}
-.ojo li{margin:0 0 8px}
-@media (max-width:860px){
-  .cap{grid-template-columns:1fr}
-  .margen{grid-column:1;grid-row:auto;margin-top:26px}
-}
+.ojo{list-style:none;margin:0;padding:0}
+.ojo li{padding:10px 0 10px 14px;border-left:3px solid var(--tinta);margin-bottom:10px}
 
-/* autoevaluación */
 .preguntas{margin:0;padding-left:2.2em}
-.preguntas li{padding:6px 0 12px}
+.preguntas li{padding:8px 0 14px}
 .preguntas li::marker{font:600 15px var(--ui);color:var(--gris)}
 .de{font-style:italic;color:var(--gris);font-size:15px}
 .resp{display:block;color:var(--rojo);font-weight:600;margin-top:2px}
@@ -98,34 +102,56 @@ h3 span{color:var(--gris);font-weight:400}
 .practica .preguntas li{cursor:pointer}
 .practica .preguntas li:not(.abierta) .resp{color:transparent;border-bottom:1px solid var(--linea);width:min(16em,80%);height:1.4em;user-select:none}
 .practica .preguntas li:not(.abierta) .resp::before{color:var(--rojo)}
+
+.pasar{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:16px;border-top:1px solid var(--linea)}
+.pasar a{display:block;max-width:48%;text-decoration:none;color:inherit;min-height:44px}
+.pasar a span{display:block;font:600 14px var(--ui);color:var(--gris)}
+.pasar a b{font-weight:650}
+.pasar a.sig{text-align:right;margin-left:auto}
+@media (hover:hover){.pasar a:hover b{text-decoration:underline}}
+
+/* resultados de búsqueda: los capítulos que la traen, uno tras otro */
+.buscando .cap{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--linea)}
+.buscando .pasar,.buscando .visto,.buscando .para{display:none}
+.buscando .parte{margin-top:20px}
+.resultados{font:600 15px var(--ui);color:var(--gris);margin:0 0 24px}
 mark.hl{background:var(--marca);color:inherit}
-.nada{font-style:italic;color:var(--gris);padding:40px 0}
-footer{margin-top:28px;color:var(--gris);font-size:15px}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+footer{color:var(--gris);font-size:15px;padding-bottom:40px}
 </style>
 </head>
 <body>
-<div class="hoja">
-  <header class="portada">
+<div class="barra">
+  <div class="col">
+    <nav class="indice" id="indice" aria-label="Capítulos"></nav>
+    <div class="controles">
+      <input id="buscar" type="search" placeholder="Busca: Johari, BATNA, haptics…" autocomplete="off" aria-label="Buscar en todos los capítulos">
+      <button class="boton" id="practica" aria-pressed="false" type="button">Practicar</button>
+    </div>
+  </div>
+</div>
+
+<main class="col" id="main">
+  <section class="inicio" id="inicio">
     <p class="curso">Advanced English 2, Interpersonal Skills in Organizations (7.ª edición)</p>
     <h1>Repaso del examen final, capítulos 1 a 15</h1>
     <p id="cuenta">El examen es el 2 de diciembre a las 7:30 AM.</p>
-    <p>Todo sale del curso en Connect. Las definiciones son del libro (SmartBook) y las preguntas son las de los Assignments, Quizzes y Videos, con la respuesta correcta en rojo. Con <b>Practicar</b> se tapan las respuestas y se destapan una por una.</p>
-    <p class="fuente">No se pudieron ver los Assessments (las respuestas están ocultas), los Assignments de los capítulos 3, 7, 12 y 14 ni el Quiz 4, que no dejan ver la revisión. Esos temas están cubiertos con los conceptos del libro y los videos de cada capítulo.</p>
-  </header>
-
-  <div class="barra">
-    <div class="controles">
-      <input id="buscar" type="search" placeholder="Busca: Johari, BATNA, haptics…" autocomplete="off" aria-label="Buscar un concepto">
-      <button class="boton" id="practica" aria-pressed="false" type="button">Practicar</button>
+    <div class="como">
+      <h2>Cómo usarla</h2>
+      <ol>
+        <li>Escoge un capítulo aquí abajo o con los números de arriba. Cada capítulo es una página.</li>
+        <li>Lee primero los conceptos, luego las listas y los True/False que engañan.</li>
+        <li>Al final vienen las preguntas del curso con la respuesta en rojo. Con <b>Practicar</b> se tapan y las destapas tocando cada una.</li>
+        <li>Marca "Ya lo estudié" y el número de arriba queda con un punto.</li>
+      </ol>
     </div>
-    <nav class="indice" id="indice" aria-label="Capítulos"></nav>
-  </div>
-
-  <main id="main"></main>
-  <p class="nada" id="nada" hidden>No hay nada con esa palabra. Prueba en inglés, como viene en el libro.</p>
-  <footer>Fuente: McGraw Hill Connect, curso Advanced English 2 (octubre de 2026). Revisado el 29 de noviembre de 2026.</footer>
-</div>
+    <ol class="temario" id="temario"></ol>
+    <p>Todo sale del curso en Connect: las definiciones son del libro (SmartBook) y las preguntas son las de los Assignments, Quizzes y Videos.</p>
+    <p class="fuente">No se pudieron ver los Assessments (las respuestas están ocultas), los Assignments de los capítulos 3, 7, 12 y 14 ni el Quiz 4, que no dejan ver la revisión. Esos temas están cubiertos con los conceptos del libro y los videos de cada capítulo.</p>
+  </section>
+  <p class="resultados" id="resultados" hidden></p>
+  <div id="caps"></div>
+</main>
+<footer class="col">Fuente: McGraw Hill Connect, curso Advanced English 2 (octubre de 2026). Revisado el 29 de noviembre de 2026.</footer>
 
 <script>
 const CH = [
@@ -568,31 +594,71 @@ qs:[
 ];
 
 const esc = s => s.replace(/&(?!amp;|lt;|gt;)/g, "&amp;");
-const main = document.getElementById("main"), indice = document.getElementById("indice");
+const $ = id => document.getElementById(id);
 let visto = {}; try { visto = JSON.parse(localStorage.getItem("final-done") || "{}"); } catch (e) {}
+const N = CH.length;
 
-main.innerHTML = CH.map(c => `
-<section class="cap" id="ch-${c.n}">
-  <div class="apertura">
-    <div><p class="numero">Capítulo ${c.n}</p><h2>${c.t}</h2><p class="resumen">${c.es}</p></div>
-    <label class="visto"><input type="checkbox" data-n="${c.n}" ${visto[c.n] ? "checked" : ""}> Ya lo estudié</label>
-  </div>
-  <h3>Glosario <span>(${c.terms.length})</span></h3>
-  <dl class="glosario">${c.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
-  <aside class="margen">
-    ${c.lists.map(([h, items]) => `<div class="nota lista"><h4>${h}</h4><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
-    ${c.traps.length ? `<div class="nota ojo"><h4>Ojo con estos True/False</h4><ul>${c.traps.map(t => `<li>${t}</li>`).join("")}</ul></div>` : ""}
-  </aside>
-  <h3>Preguntas del curso <span>(${c.qs.length})</span></h3>
-  <ol class="preguntas">${c.qs.map(([q, a, s]) => `<li tabindex="-1">${esc(q)} <span class="de">(${s.replace(/ · /g, ", ")})</span><span class="resp">${esc(a)}</span></li>`).join("")}</ol>
-</section>`).join("");
-indice.innerHTML = CH.map(c => `<a href="#ch-${c.n}" data-n="${c.n}" class="${visto[c.n] ? "visto" : ""}" aria-label="Capítulo ${c.n}">${c.n}</a>`).join("");
+$("caps").innerHTML = CH.map((c, i) => `
+<article class="cap" id="ch-${c.n}" hidden>
+  <p class="numero">Capítulo ${c.n} de ${N}</p>
+  <h2 class="titulo">${c.t}</h2>
+  <p class="resumen">${c.es}</p>
+  <label class="visto"><input type="checkbox" data-n="${c.n}" ${visto[c.n] ? "checked" : ""}> Ya lo estudié</label>
+
+  <section class="parte">
+    <h3>Conceptos <span>${c.terms.length}</span></h3>
+    <p class="para">Las definiciones del libro. Empieza por aquí.</p>
+    <dl class="glosario">${c.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
+  </section>
+  ${c.lists.length ? `<section class="parte">
+    <h3>Listas que preguntan <span>${c.lists.length}</span></h3>
+    <p class="para">Piden los elementos o las etapas; apréndelas en orden.</p>
+    <div class="listas">${c.lists.map(([h, items]) => `<div class="nota"><h4>${h}</h4><ol>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}</div>
+  </section>` : ""}
+  ${c.traps.length ? `<section class="parte">
+    <h3>True/False que engañan <span>${c.traps.length}</span></h3>
+    <p class="para">Así venían en el curso y así es la respuesta.</p>
+    <ul class="ojo">${c.traps.map(t => `<li>${t}</li>`).join("")}</ul>
+  </section>` : ""}
+  <section class="parte">
+    <h3>Preguntas del curso <span>${c.qs.length}</span></h3>
+    <p class="para">Las de los Assignments, Quizzes y Videos. La respuesta correcta va en rojo.</p>
+    <ol class="preguntas">${c.qs.map(([q, a, s]) => `<li>${esc(q)} <span class="de">(${s.replace(/ · /g, ", ")})</span><span class="resp">${esc(a)}</span></li>`).join("")}</ol>
+  </section>
+  <nav class="pasar" aria-label="Cambiar de capítulo">
+    ${i > 0 ? `<a href="#cap-${CH[i - 1].n}"><span>Anterior: capítulo ${CH[i - 1].n}</span><b>${CH[i - 1].t}</b></a>` : `<a href="#inicio"><span>Regresar</span><b>Portada</b></a>`}
+    ${i < N - 1 ? `<a class="sig" href="#cap-${CH[i + 1].n}"><span>Siguiente: capítulo ${CH[i + 1].n}</span><b>${CH[i + 1].t}</b></a>` : `<a class="sig" href="#inicio"><span>Terminaste</span><b>Regresar a la portada</b></a>`}
+  </nav>
+</article>`).join("");
 
 const totalQ = CH.reduce((s, c) => s + c.qs.length, 0), totalT = CH.reduce((s, c) => s + c.terms.length, 0);
-document.getElementById("cuenta").textContent = `Son 15 capítulos, ${totalT} conceptos y ${totalQ} preguntas con su respuesta. El examen es el 2 de diciembre a las 7:30 AM.`;
+$("cuenta").textContent = `Son ${N} capítulos, ${totalT} conceptos y ${totalQ} preguntas con su respuesta. El examen es el 2 de diciembre a las 7:30 AM.`;
+
+function pintarIndice() {
+  const actual = location.hash.replace("#cap-", "");
+  $("indice").innerHTML = `<a href="#inicio" ${!/^\d+$/.test(actual) ? 'aria-current="page"' : ""}>Portada</a>` +
+    CH.map(c => `<a href="#cap-${c.n}" class="${visto[c.n] ? "visto" : ""}" aria-label="Capítulo ${c.n}${visto[c.n] ? ", ya estudiado" : ""}" ${actual == c.n ? 'aria-current="page"' : ""}>${c.n}</a>`).join("");
+  $("temario").innerHTML = CH.map(c => `<li><a href="#cap-${c.n}"><span class="n">${c.n}</span><b>${c.t}</b>${visto[c.n] ? '<span class="ok">Ya lo estudié</span>' : "<span></span>"}<small>${c.es}</small></a></li>`).join("");
+}
+
+// una página a la vez: el número del hash decide qué se ve
+function mostrar() {
+  if ($("buscar").value.trim()) return;
+  const n = location.hash.replace("#cap-", "");
+  const cap = /^\d+$/.test(n) && $("ch-" + n);
+  $("inicio").hidden = !!cap;
+  document.querySelectorAll(".cap").forEach(a => a.hidden = a !== cap);
+  document.title = cap ? `${n}. ${CH[n - 1].t}, repaso del final` : "Repaso del final, Interpersonal Skills";
+  pintarIndice();
+  scrollTo(0, 0);
+  const activo = $("indice").querySelector('[aria-current="page"]');
+  if (activo) activo.scrollIntoView({ block: "nearest", inline: "center" });
+}
+addEventListener("hashchange", mostrar);
+mostrar();
 
 // práctica: las respuestas se tapan; tocar la pregunta la destapa
-const pBtn = document.getElementById("practica");
+const pBtn = $("practica");
 function destapar(li) { li.classList.toggle("abierta"); li.setAttribute("aria-expanded", li.classList.contains("abierta")); }
 pBtn.addEventListener("click", () => {
   const on = document.body.classList.toggle("practica");
@@ -601,26 +667,26 @@ pBtn.addEventListener("click", () => {
   document.querySelectorAll(".preguntas li").forEach(li => {
     li.classList.remove("abierta");
     if (on) { li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-expanded", "false"); }
-    else { li.tabIndex = -1; li.removeAttribute("role"); li.removeAttribute("aria-expanded"); }
+    else { li.removeAttribute("tabindex"); li.removeAttribute("role"); li.removeAttribute("aria-expanded"); }
   });
 });
-main.addEventListener("click", e => {
+$("main").addEventListener("click", e => {
   const li = e.target.closest(".preguntas li");
   if (li && document.body.classList.contains("practica")) destapar(li);
 });
-main.addEventListener("keydown", e => {
+$("main").addEventListener("keydown", e => {
   const li = e.target.closest(".preguntas li");
   if (li && (e.key === "Enter" || e.key === " ") && document.body.classList.contains("practica")) { e.preventDefault(); destapar(li); }
 });
-main.addEventListener("change", e => {
+$("main").addEventListener("change", e => {
   if (!e.target.matches("input[type=checkbox]")) return;
-  const n = e.target.dataset.n; visto[n] = e.target.checked;
+  visto[e.target.dataset.n] = e.target.checked;
   try { localStorage.setItem("final-done", JSON.stringify(visto)); } catch (err) {}
-  indice.querySelector(`[data-n="${n}"]`).classList.toggle("visto", e.target.checked);
+  pintarIndice();
 });
 
-// búsqueda: deja solo lo que trae la palabra y la marca
-const input = document.getElementById("buscar"), nada = document.getElementById("nada");
+// búsqueda en todos los capítulos: se ven solo los que traen la palabra, con la palabra marcada
+const input = $("buscar"), resultados = $("resultados");
 function marcar(el, term) {
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodos = [];
   while (w.nextNode()) nodos.push(w.currentNode);
@@ -634,20 +700,25 @@ function marcar(el, term) {
 input.addEventListener("input", () => {
   const term = input.value.trim().toLowerCase();
   document.querySelectorAll("mark.hl").forEach(m => { const p = m.parentNode; m.replaceWith(m.textContent); p.normalize(); });
-  let total = 0;
+  document.querySelectorAll(".cap [hidden], .cap .parte").forEach(el => { if (!el.classList.contains("cap")) el.hidden = false; });
+  if (!term) { document.body.classList.remove("buscando"); resultados.hidden = true; mostrar(); return; }
+  document.body.classList.add("buscando");
+  $("inicio").hidden = true;
+  let caps = 0, hits = 0;
   document.querySelectorAll(".cap").forEach(sec => {
-    let algo = !term;
-    sec.querySelectorAll(".glosario div, .preguntas li, .nota li").forEach(el => {
-      const si = !term || el.textContent.toLowerCase().includes(term);
+    let algo = false;
+    sec.querySelectorAll(".glosario div, .preguntas li, .nota li, .ojo li").forEach(el => {
+      const si = el.textContent.toLowerCase().includes(term);
       el.hidden = !si;
-      if (si && term) { algo = true; marcar(el, term); }
+      if (si) { algo = true; hits++; marcar(el, term); }
     });
-    sec.querySelectorAll(".nota").forEach(n => n.hidden = !!term && !n.querySelector("li:not([hidden])"));
-    sec.querySelectorAll(".glosario, .preguntas").forEach(b => { const h = b.previousElementSibling; const vacio = !!term && !b.querySelector(":scope > :not([hidden])"); b.hidden = vacio; if (h && h.tagName === "H3") h.hidden = vacio; });
+    sec.querySelectorAll(".nota").forEach(n => n.hidden = !n.querySelector("li:not([hidden])"));
+    sec.querySelectorAll(".parte").forEach(p => p.hidden = !p.querySelector(".glosario div:not([hidden]), .preguntas li:not([hidden]), .nota:not([hidden]), .ojo li:not([hidden])"));
     sec.hidden = !algo;
-    if (algo) total++;
+    if (algo) caps++;
   });
-  nada.hidden = !term || total > 0;
+  resultados.hidden = false;
+  resultados.textContent = hits ? `“${input.value.trim()}” sale ${hits} ${hits === 1 ? "vez" : "veces"} en ${caps} ${caps === 1 ? "capítulo" : "capítulos"}. Borra la búsqueda para regresar.` : `No hay nada con “${input.value.trim()}”. Prueba en inglés, como viene en el libro.`;
 });
 </script>
 </body>
