@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso del final, Interpersonal Skills</title>
+<meta name="description" content="Repaso para el examen final de Interpersonal Skills in Organizations, capítulos 1 a 15: glosario, listas y preguntas del curso con su respuesta.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/literata.woff2" crossorigin>
+<style>
+/* Formato: un libro de texto. Cada capítulo abre como en el libro, el glosario va corrido como en sus páginas,
+   las listas y las trampas van al margen y las preguntas cierran el capítulo como autoevaluación. */
+@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --papel:#f5f1e8;  /* papel de libro */
+  --tinta:#1d1b17;
+  --gris:#5d584e; --linea:#d9d2c3; --margen:#ece6d8;
+  --rojo:#a8261b;   /* pluma roja: solo las respuestas */
+  --marca:#f6e27a;  /* marcatextos: solo lo que encuentra la búsqueda */
+  --texto:Literata,Georgia,serif; --ui:"Instrument Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#211e17; --rojo:#f08a7e; --marca:#6b5c12; color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#211e17; --rojo:#f08a7e; --marca:#6b5c12; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--texto);font-optical-sizing:auto;
+  padding:0 max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.hoja{max-width:1000px;margin:0 auto}
+h1,h2{font-weight:650;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+
+/* portada */
+.portada{padding:48px 0 28px;max-width:44rem}
+.curso{font:600 15px/1.4 var(--ui);color:var(--gris);margin:0 0 14px}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.08;letter-spacing:-.01em}
+.portada p{margin:16px 0 0}
+.portada .fuente{color:var(--gris);font-size:16px}
+
+/* barra: búsqueda, práctica y el índice de capítulos */
+.barra{position:sticky;top:0;z-index:5;background:var(--papel);padding:calc(10px + env(safe-area-inset-top)) 0 10px;border-bottom:1px solid var(--linea);display:grid;gap:10px}
+.controles{display:flex;gap:8px}
+.controles input{flex:1 1 0;min-width:0;width:0;font:16px var(--ui);padding:10px 12px;border:1px solid var(--linea);border-radius:4px;background:transparent;color:var(--tinta)}
+.boton{flex:none;white-space:nowrap;font:600 15px var(--ui);min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer}
+.boton[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+.indice{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;font:600 14px var(--ui)}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:0 0 auto;min-width:36px;min-height:36px;display:grid;place-items:center;color:var(--gris);text-decoration:none;border-bottom:2px solid transparent}
+.indice a.visto{color:var(--tinta);border-bottom-color:var(--tinta)}
+@media (hover:hover){.indice a:hover{color:var(--tinta)}}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+
+/* capítulo */
+.cap{padding:56px 0 8px;border-bottom:1px solid var(--linea);scroll-margin-top:110px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 48px}
+.cap>*{grid-column:1}
+.apertura{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;grid-column:1/-1}
+.numero{font:600 14px var(--ui);color:var(--gris);margin:0 0 6px}
+.cap h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12}
+.resumen{font-style:italic;color:var(--gris);margin:8px 0 0}
+.visto{display:flex;gap:8px;align-items:center;font:15px var(--ui);color:var(--gris);white-space:nowrap;cursor:pointer;min-height:44px}
+.visto input{width:18px;height:18px;accent-color:var(--tinta);margin:0}
+h3{font:600 15px var(--ui);margin:34px 0 12px;padding-top:10px;border-top:1px solid var(--tinta)}
+h3 span{color:var(--gris);font-weight:400}
+
+/* glosario corrido, como en el libro */
+.glosario{margin:0}
+.glosario div{margin:0 0 .55em}
+.glosario dt{display:inline;font-weight:650}
+.glosario dt::after{content:". "}
+.glosario dd{display:inline;margin:0}
+
+/* al margen */
+.margen{grid-column:2;grid-row:2 / span 6;align-self:start;margin-top:34px;display:grid;gap:22px}
+.nota{background:var(--margen);padding:14px 16px;font-size:15.5px;line-height:1.5}
+.nota h4{font:600 14px var(--ui);margin:0 0 8px}
+.nota ul{margin:0;padding-left:18px}
+.nota li{margin:4px 0}
+.ojo ul{list-style:none;padding:0}
+.ojo li{margin:0 0 8px}
+@media (max-width:860px){
+  .cap{grid-template-columns:1fr}
+  .margen{grid-column:1;grid-row:auto;margin-top:26px}
+}
+
+/* autoevaluación */
+.preguntas{margin:0;padding-left:2.2em}
+.preguntas li{padding:6px 0 12px}
+.preguntas li::marker{font:600 15px var(--ui);color:var(--gris)}
+.de{font-style:italic;color:var(--gris);font-size:15px}
+.resp{display:block;color:var(--rojo);font-weight:600;margin-top:2px}
+.resp::before{content:"R: ";font:600 14px var(--ui)}
+.practica .preguntas li{cursor:pointer}
+.practica .preguntas li:not(.abierta) .resp{color:transparent;border-bottom:1px solid var(--linea);width:min(16em,80%);height:1.4em;user-select:none}
+.practica .preguntas li:not(.abierta) .resp::before{color:var(--rojo)}
+mark.hl{background:var(--marca);color:inherit}
+.nada{font-style:italic;color:var(--gris);padding:40px 0}
+footer{margin-top:28px;color:var(--gris);font-size:15px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header class="portada">
+    <p class="curso">Advanced English 2, Interpersonal Skills in Organizations (7.ª edición)</p>
+    <h1>Repaso del examen final, capítulos 1 a 15</h1>
+    <p id="cuenta">El examen es el 2 de diciembre a las 7:30 AM.</p>
+    <p>Todo sale del curso en Connect. Las definiciones son del libro (SmartBook) y las preguntas son las de los Assignments, Quizzes y Videos, con la respuesta correcta en rojo. Con <b>Practicar</b> se tapan las respuestas y se destapan una por una.</p>
+    <p class="fuente">No se pudieron ver los Assessments (las respuestas están ocultas), los Assignments de los capítulos 3, 7, 12 y 14 ni el Quiz 4, que no dejan ver la revisión. Esos temas están cubiertos con los conceptos del libro y los videos de cada capítulo.</p>
+  </header>
+
+  <div class="barra">
+    <div class="controles">
+      <input id="buscar" type="search" placeholder="Busca: Johari, BATNA, haptics…" autocomplete="off" aria-label="Buscar un concepto">
+      <button class="boton" id="practica" aria-pressed="false" type="button">Practicar</button>
+    </div>
+    <nav class="indice" id="indice" aria-label="Capítulos"></nav>
+  </div>
+
+  <main id="main"></main>
+  <p class="nada" id="nada" hidden>No hay nada con esa palabra. Prueba en inglés, como viene en el libro.</p>
+  <footer>Fuente: McGraw Hill Connect, curso Advanced English 2 (octubre de 2026). Revisado el 29 de noviembre de 2026.</footer>
+</div>
+
+<script>
+const CH = [
+{n:1,t:"Journey into Self-Awareness",es:"Conocerte a ti mismo: personalidad, percepción y sesgos.",
+terms:[
+["Self-awareness","Knowing your motivations, preferences and personality, and how they influence your judgment, decisions and interactions."],
+["Self-analysis","Stepping back to observe, as objectively as possible, what influences your behaviors, attitudes and thoughts."],
+["Behavior","The way we conduct ourselves; the way we act."],
+["Motivation","The drive to pursue one action over another."],
+["Modes of thinking / acting / interacting","How you process inputs / the course of action you apply / how you communicate ideas and feelings with others."],
+["Personality","Relatively stable set of characteristics formed by heredity plus social, cultural and environmental factors."],
+["Self-monitoring","Ability to regulate your thinking before speaking or acting. High self-monitors adapt (and often hide) their true selves; low self-monitors show their feelings in every situation and don't care what others think."],
+["Attitudes","Settled ways of thinking about someone or something, reflected in behavior. We can choose them."],
+["Perception","Process of selecting, evaluating and organizing information to make sense of it."],
+["Stereotyping","Assumptions about a person or group based on generalized judgments, not facts."],
+["Selective perception","Keeping information that is relevant and discarding what is threatening or not relevant."],
+["Projection","Attributing your own attitudes, characteristics or shortcomings to others."],
+["Expectations","Forming an opinion about how we would like an event, situation or person to unfold or act."],
+["Interest","Basing our activities and inputs on things that appeal to us (e.g., suddenly noticing job ads when you need a job)."],
+["Attribution theory","We decide that a behavior is caused by a particular characteristic or event."],
+["Self-serving bias","Credit internal factors for successes; blame external factors for failures."],
+["Fundamental attribution error","Overestimating internal factors and underestimating external factors when judging OTHERS' behavior."],
+["Social mirror (Covey)","We form self-perceptions from what others say about us or how they react to us."],
+["Self-disclosure","Sharing thoughts, feelings and ideas with others without self-deception or distortion."],
+["Unconscious bias","Biases that come from our upbringing and background."],
+["Individualistic vs. collectivist","Define yourself independent of the group vs. in relation to what the group accepts."]],
+lists:[["Big Five personality model",["Extroversion: social, outgoing, talkative vs. shy","Agreeableness: friendly, cooperative, trusting vs. difficult","Emotional stability: calm, consistent, objective vs. anxious","Conscientiousness: dependable, keeps promises","Openness to experience: broadens horizons, curious, imaginative"]],
+["Perception filters",["Stereotyping","Selective perception","Projection","Expectations","Interest"]]],
+traps:["<b>False:</b> high conscientiousness = seen as uncaring. (Conscientious = dependable.)","<b>False:</b> managers with low self-awareness are superior performers.","<b>False:</b> fundamental attribution error underestimates INTERNAL factors. It overestimates internal and underestimates external."],
+qs:[
+["Individuals who score high on conscientiousness are more likely to be viewed as uncaring and disrespectful.","False","Ch 1 Assignment"],
+["Which statement is true of low self-monitors?","They are not at all interested in what others think.","Ch 1 Assignment · Quiz 1"],
+["Mark won't promote Grace because he believes women are not achievement-oriented. Generalized assumptions like this are known as…","stereotyping","Ch 1 Assignment"],
+["Self-awareness involves a capacity to monitor and control biases that potentially affect your decision making.","True","Ch 1 Assignment"],
+["Self-awareness can be increased by acquiring multiple experiences in diverse situations and with diverse others.","True","Ch 1 Assignment"],
+["______ is forming an opinion about how we would like an event to unfold, a situation to develop, or a person to act, think, or feel.","Expectation","Ch 1 Assignment"],
+["Judy never noticed job ads; now that she's job hunting she sees them everywhere. This perception filter is…","interest","Ch 1 Assignment"],
+["______ is attributing one's own attitudes, characteristics, or shortcomings to others.","Projection","Ch 1 Assignment"],
+["Derek always arrives late and believes everyone else will also arrive late. His perception is primarily influenced by…","projection","Ch 1 Assignment"],
+["Managers who have low self-awareness are superior performers.","False","Ch 1 Assignment"],
+["Josephine ignores her manager's email about the next project because she's focused on a 24-hour deadline. This exemplifies…","selective perception","Quiz 1"],
+["Fundamental attribution error involves underestimating the influence of internal factors when evaluating the behavior of others.","False","Quiz 1"],
+["Richard blames his supermarkets' declining sales on increasing competition. Which theory explains his behavior?","attribution theory","Quiz 1"],
+["Based on the Big Five, Trevon is most likely ___ on ___.","low; emotional stability","Ch 1 Videos"],
+["Riley doesn't follow up with others partly because of her ego. She exhibits ___ levels of ___.","low; agreeableness","Ch 1 Videos"],
+["What should Claus do to help improve Trevon's performance (Trevon has low self-esteem)?","Express confidence in Trevon's ability to get the job done.","Ch 1 Videos"],
+["Based on Claus's comments, which statement describes his personality as a leader?","He is high in openness to experience.","Ch 1 Videos"]]},
+
+{n:2,t:"Self-Disclosure and Trust",es:"Abrirte con los demás y construir confianza (Johari window).",
+terms:[
+["Self-disclosure","Making yourself known to others: letting them know what you think, feel and want."],
+["Self-description","Disclosure of NONthreatening information (age, address, major, employer). Not the same as self-disclosure."],
+["Reciprocity","Try to match the level of self-disclosure others offer you."],
+["Transparency / Authenticity","Share needed details and think before you post; anyone can google you or see your social networking sites (SNS)."],
+["CMC vs. FTF","Computer-mediated communication (through electronic devices) vs. face-to-face communication."],
+["Johari window","Luft & Ingham's model of how well we know ourselves and how much we let others know."],
+["Trust","Faith or belief in the integrity or reliability of another person or thing. It is situation-dependent and evolves over time."]],
+lists:[["Johari window: 4 areas",["Open: known to you and to others (name, job title)","Hidden: known to you, hidden from others","Blind: others know it, you don't","Unknown: neither you nor others know"]],
+["5 elements of trust",["Integrity: honesty and sincerity; ability to honestly disclose your thoughts and feelings","Competence: knowledge and ability","Consistency: you do what you say; good judgment","Loyalty: faithfulness to friends and ideals","Openness: welcomes and shares ideas"]],
+["Self-disclosure works best with",["Feelings as well as facts","Greater breadth and depth over time","Focus on the present, not the past","Reciprocity","Some amount of risk","Work focus"]]],
+traps:["<b>False:</b> self-disclosure is synonymous with self-description.","<b>False:</b> less hierarchical, team-based organizations need LESS self-disclosure. They need more.","<b>False:</b> self-disclosure is not influenced by cultural rules and norms.","<b>True:</b> the more you know your strengths/weaknesses and accept feedback, the smaller your blind area."],
+qs:[
+["Sandra's husband knows she fidgets with her hair when stressed, but she is unaware of it. Which Johari area is this?","the blind area","Ch 2 Assignment"],
+["Which statement is true of trust?","Trust is situation-dependent, and it evolves over time.","Ch 2 Assignment"],
+["Which element of trust relates to your ability to honestly disclose and share your thoughts, beliefs and feelings?","integrity","Ch 2 Assignment"],
+["Which is an INEFFECTIVE practice for building trust in your department?","limiting the employee's access to information in the department","Ch 2 Assignment"],
+["The ______ area of the Johari window is information apparent to others but not to ourselves.","blind","Ch 2 Assignment"],
+["Self-disclosure is synonymous with self-description.","False","Ch 2 Assignment"],
+["Clara knows she is nervous during a presentation but doesn't let the audience know. This is the ______ of the Johari window.","hidden area","Ch 2 Assignment"],
+["As organizations become less hierarchical and more team-based, the need for self-disclosure reduces.","False","Ch 2 Assignment"],
+["To be effective with self-disclosure, Sam should…","speak openly and transparently without hidden agendas","Ch 2 Assignment"],
+["Unlike self-awareness, self-disclosure is not influenced by cultural rules and norms.","False","Ch 2 Assignment"],
+["Daniel shares personal stories with Lisa about balancing work and family. Daniel is involved in…","self-disclosure","Quiz 1"],
+["______ is the act of sharing your thoughts, feelings and ideas with others without self-deception and without distortion.","Self-disclosure","Quiz 1"],
+["Disclosing ourselves to an appropriate person can help us validate our perceptions of reality.","True","Quiz 1"],
+["The more we understand our strengths and weaknesses and are open to others' views, the smaller the blind area.","True","Quiz 1"],
+["Gerald's marketing team is new. Which practice best helps him build trust?","facilitating self-disclosure among his team members","Quiz 1"]]},
+
+{n:3,t:"Establishing Goals Consistent with Your Values and Ethics",es:"Metas SMART, valores y ética (Kohlberg).",
+terms:[
+["Goal","A level of proficiency or standard of behavior we wish to attain within a specified time."],
+["Goal setting","Identifying work/life priorities and developing strategies to reach personal and professional objectives."],
+["SMART goals","Specific, Measurable, Attainable, Realistic, Time frame. Also: make sure the goal is yours."],
+["Resilience","The ability to persevere in the face of adversity."],
+["Personal mission statement","Written statement that formalizes your dreams and increases your sense of purpose."],
+["Values","Concepts or beliefs about desirable outcomes that transcend specific situations and guide behavior."],
+["Instrumental vs. terminal values","Instrumental = the \"how\" (standards of behavior). Terminal = the \"what\" (end states you want in life)."],
+["Tangible vs. intangible values","Tangible: things you can see or hold (car, house, income). Intangible: concepts; each person can define them differently."],
+["Ethics","Moral principles that separate right from wrong (from Greek ethos)."],
+["Ethical dilemmas","Decisions based largely on judgment rather than indisputable facts; e.g., choosing between your own interests and others'."],
+["Stakeholders","Those with an interest in the outcome of a decision."],
+["Morality","A person's belief about his or her obligations."],
+["Ethical decision making","Recognize the ethical issue, make an ethical judgment, decide to do the ethical thing, and act ethically."],
+["Code of ethics","Written statement of values and guidelines for treating employees and customers."],
+["Ethics test","Series of questions that helps employees judge a situation before deciding."],
+["Ethical audit","Agreed-upon system to check whether performance meets the organization's professed values."]],
+lists:[["Kohlberg: 3 levels of moral development (6 stages)",["Preconventional: self-interest, obey to avoid punishment; autocratic managers","Conventional: conform to society's norms; social accord and system maintenance; managers encourage cooperation","Postconventional: reasoning based on personal values and principles"]]],
+traps:["Both <b>\"cooperation and productive working relationships\"</b> and <b>\"social accord and system maintenance\"</b> = conventional level."],
+qs:[
+["According to Kohlberg, managers encourage cooperation and productive working relationships at the ______ level.","conventional","Quiz 2"],
+["Which statement is true of ethical dilemmas?","They arise when managers must choose between their own interests and those of others.","Quiz 2"],
+["______ are concepts or beliefs about desirable outcomes that transcend specific situations and guide behavior.","Values","Quiz 2"],
+["Which statement is true of values?","Intangible values can be defined differently for each person.","Quiz 2"],
+["According to Kohlberg, social accord and system maintenance are part of the ______ level.","conventional","Quiz 2"],
+["How can Julia demonstrate her commitment to resolving ethical issues caused by the former CEO?","All of these strategies (stakeholders, reputation, changing the culture) show her commitment.","Ch 3 Videos"],
+["According to Mandy, the founder's approach created a work environment that can be described as…","toxic","Ch 3 Videos"],
+["Patrick recommends Julia start culture change by first…","issuing a formal statement to employees, stakeholders, and customers","Ch 3 Videos"],
+["Ben suggests Julia change the culture by…","insisting top employees start to model better behavior and act in the company's best interests","Ch 3 Videos"],
+["Situations where people set goals or decide based largely on judgments rather than indisputable facts are called…","ethical dilemmas","Ch 3 Videos"]]},
+
+{n:4,t:"Self-Management",es:"Inteligencia emocional, manejo del tiempo y del estrés.",
+terms:[
+["Self-management","Controlling your decisions and behavior by assessing problems and setting goals and strategies. It is learned, not innate."],
+["Emotional intelligence (EQ)","Awareness of your emotional and rational responses; using emotions wisely in social settings."],
+["Time management","Behaviors that aim at an effective use of time while performing goal-directed activities."],
+["Time famine","Feeling you have too much to do and not enough time."],
+["Procrastination","Intentionally deferring or delaying work that must be completed."],
+["80/20 rule","About 80% of results come from 20% of focused time."],
+["Stress (Selye)","The nonspecific response of the body to any demand made upon it."],
+["Eustress vs. distress","Eustress is beneficial (enthusiasm, productivity). Distress dampens spirits and hurts health."],
+["Stress management","Efforts to change perceptions and behavior when external and internal demands exceed personal resources."],
+["Physiological / psychological / organizational stress","Physical problems from mental anguish / mental effects / adverse reaction to excessive work pressure."],
+["Failure to delegate","Inability to assign task responsibility to others; a source of stress."],
+["Cognitive vs. behavioral strategies","Cognitive: change thinking and emotions. Behavioral: change behavior (time management, goal planning, lifestyle)."],
+["Self-regulation","Long-term commitment to control your impulses, emotions and behaviors."],
+["Anticipatory fear","Two parts: anxiety (preoccupation with an anticipated threat) + worry (struggle to devise a way to escape it)."],
+["Good fear vs. bad fear","Good fear keeps you alert; bad fear is a misreading of a situation."],
+["Fear of failure","Avoiding an undertaking because you anticipate shame on failing. Overcome it by looking for the \"why\" and finding a solution."],
+["Mindfulness-based stress reduction","Structured program of meditation and yoga to gain control, clarity and healthy living."]],
+lists:[["5 components of EQ",["Self-awareness","Self-regulation","Motivation","Empathy","Social skills"]],
+["Organizational responses to stress",["Employee assistance programs (EAPs): counseling","Stress management training (SMT): preventive courses","Plus wellness and organizational change programs"]]],
+traps:["<b>False:</b> eustress dampens spirits. That's distress.","<b>True:</b> too little stress can be as harmful as too much."],
+qs:[
+["Which is a component of emotional intelligence?","self-awareness","Ch 4 Assignment"],
+["______ refers to efforts to change perceptions and behavior when external and internal demands exceed personal resources.","Stress management","Ch 4 Assignment"],
+["Anxiety and worry are the two components of anticipatory fear.","True","Ch 4 Assignment"],
+["Which statement is true of eustress?","It is beneficial.","Ch 4 Assignment"],
+["______ is a structured approach combining meditation and yoga to achieve control, clarity and healthy living.","Mindfulness-based stress reduction","Ch 4 Assignment"],
+["Mindfulness-based stress reduction aims at reinforcing human capacities for relaxation, awareness, insight, and behavior change.","True","Ch 4 Assignment"],
+["Eustress dampens spirits and results in debilitating effects.","False","Ch 4 Assignment"],
+["Fear of failure can be overcome by looking for the \"why\" and finding a solution.","True","Ch 4 Assignment"],
+["According to the 80/20 rule in time management…","an estimated 80 percent of results are achieved from 20 percent of focused time","Ch 4 Assignment"],
+["In anticipatory fear, ______ is a preoccupation with an anticipated threat.","anxiety","Ch 4 Assignment"]]},
+
+{n:5,t:"Understanding and Working with Diverse Others",es:"Diversidad, barreras (prejuicio, etnocentrismo) y culturas (Hofstede).",
+terms:[
+["Diversity","Any attribute that creates a perception that someone is different from another."],
+["Surface-level vs. deep-level diversity","Visible traits (age, gender, race) vs. values, attitudes and personality."],
+["Valuing vs. managing diversity","Valuing is passive. Managing diversity is supervising and directing differences so employees reach their potential while meeting strategic goals."],
+["Equal employment opportunity","Employment decisions made without regard to protected attributes."],
+["Affirmative action","Proactive steps based on race or gender to remedy past discrimination and prevent future discrimination."],
+["Americans with Disabilities Act","Law that protects against neurodiverse (disability) discrimination."],
+["Global mindset","Intellectual + psychological + social capital (Javidan, Thunderbird)."]],
+lists:[["Barriers to accepting diversity",["Prejudice: unjustified negative attitude toward a group member","Ethnocentrism: regarding your own group as superior","Stereotypes: beliefs applied to ALL members of a group","Blaming the victim: incorrect causal attributions","Discrimination: barring someone because of their group","Harassment: shunning or abusing because of group","Backlash: resentment when underrepresented groups gain power"]],
+["Hofstede's cultural dimensions",["Power distance: acceptance of unequal power","Individualism vs. collectivism","Uncertainty avoidance: threat felt from ambiguity","Masculinity vs. femininity: assertiveness vs. relationships and quality of life","Long-term vs. short-term orientation"]]],
+traps:["<b>Microaggressions</b> are NOT on the list of common barriers.","<b>False:</b> ethnocentrism tends to be inconsistent with all individuals."],
+qs:[
+["\"He got what he deserved\" about a man accidentally hit by a car illustrates…","blaming the victim","Ch 5 Assignment"],
+["Which law protects individuals against neurodiverse discrimination?","The Americans with Disabilities Act","Ch 5 Assignment"],
+["Which is NOT one of the common barriers to accepting diversity?","microaggressions","Ch 5 Assignment"],
+["Affirmative action programs seek to remedy past discrimination with proactive steps based on race or gender.","True","Ch 5 Assignment"],
+["Ethnocentrism tends to be inconsistent with all individuals.","False","Ch 5 Assignment"],
+["Diversity is best understood and managed within an open organizational culture.","True","Ch 5 Assignment"],
+["______ involves supervising, coordinating and directing the differences individuals bring so they reach their full potential while meeting strategic goals.","Managing diversity","Ch 5 Assignment"],
+["Remo believes his Harvard degree makes him superior to others. This is an example of…","ethnocentrism","Ch 5 Assignment"],
+["______ seek to remedy past discrimination by implementing proactive steps based on race or gender.","Affirmative action programs","Ch 5 Assignment"],
+["Establishing superior customer service is a positive outcome of effectively managing diversity.","True","Ch 5 Assignment"]]},
+
+{n:6,t:"Listening and Nonverbal Communication",es:"Escucha activa y lenguaje no verbal (kinesics, haptics, proxemics…).",
+terms:[
+["Listening","Hearing someone, processing it, and showing you understand the speaker's intent. It is NOT passive."],
+["3 dimensions of listening","Sensing → processing/evaluating → responding."],
+["Passive / attentive / active listening","Absorb information / genuinely interested / active or empathetic listening, the most powerful level and the most work."],
+["70/30 principle","Active listeners spend about 70% of their time listening and less than 30% talking."],
+["Speaking/listening gap","People speak 120–150 wpm but we can process 275–300 wpm (think up to 500), so we tune in and out."],
+["Selective memory","Hearing and remembering only what we want (only praise, or only criticism)."],
+["Nonverbal communication","Conveying meaning through means other than words. Trust improves when verbal and nonverbal messages align."]],
+lists:[["Nonverbal components",["Kinesics: body movement, gestures, posture","Paralanguage: tone, volume, pitch, speech rate (an unsteady voice)","Environment: layout, lighting, color (chairs around the desk = egalitarian)","Chronemics: how we use and structure TIME","Proxemics: how we use SPACE","Haptics: use of TOUCH; depends on the relationship"]],
+["Barriers to effective listening",["Physiological limitations (80% of learning is visual)","Speaking/listening gap","Selective perception","Selective memory","Forming a response before the speaker finishes"]]],
+traps:["<b>False:</b> haptics = time. Haptics = touch; chronemics = time.","<b>False:</b> selective perception is a characteristic of active listening. It's a barrier.","<b>False:</b> unlike men, women use communication to request action."],
+qs:[
+["Listening is a passive activity.","False","Ch 6 Assignment"],
+["Jeremy treasures every applause from his manager and ignores every criticism, so he doesn't improve. Which listening barrier is this?","selective memory","Ch 6 Assignment"],
+["Rhonda's voice was unsteady while presenting, so teammates thought she was nervous. This nonverbal component is…","paralanguage","Ch 6 Assignment"],
+["Harry wants his office layout to send an egalitarian message. He should…","arrange the chairs around his desk","Ch 6 Assignment"],
+["One of the most common listener mistakes is forming responses before hearing the speaker's complete message.","True","Ch 6 Assignment"],
+["______ refers to the use of touch in nonverbal communication.","Haptics","Ch 6 Assignment"],
+["Which statement is true of nonverbal messages?","Trust improves when your nonverbal and verbal communication are in alignment.","Ch 6 Assignment · Quiz 3"],
+["Which is true of haptics?","Its use depends on the type of relationship between people.","Ch 6 Assignment"],
+["Selective perception is a characteristic of active listening.","False","Ch 6 Assignment"],
+["Haptics is the study of how humans use and structure time.","False","Ch 6 Assignment · Quiz 3"],
+["The \"70/30\" principle says true active listeners spend almost 70 percent of their time…","listening and less than 30 percent of their time talking","Quiz 3"],
+["A boss says he likes your ideas while rolling his eyes. You'd believe he…","lacks confidence in your suggestions","Quiz 3"],
+["Unlike men, women tend to use communication to request action.","False","Quiz 3"]]},
+
+{n:7,t:"Communicating Effectively",es:"Proceso de comunicación, medio correcto, barreras y comunicación asertiva.",
+terms:[
+["Communication","The act of exchanging thoughts, messages or information."],
+["Encode / decode","Sender encodes the message from their perceptions; the receiver decodes (interprets) it from theirs."],
+["Communication channel","The medium the message travels through: oral, written or electronic."],
+["Feedback","The receiver sends a message back; it makes communication two-way."],
+["Noise","Anything that interferes; it can happen at any point in the process."],
+["Information richness","The information-carrying capacity of a medium. Face-to-face is the richest."],
+["Netiquette","Internet etiquette (no ALL CAPS, remember the human)."],
+["Information overload","Volume of information exceeds a person's capacity to process it."],
+["Filtering","Intentionally manipulating information to make it more favorable to the receiver."],
+["Message incongruency","Your words and your actions/nonverbals don't match."],
+["Passive communication","Indirect, avoids conflict, easily persuaded, hides real opinions."],
+["Aggressive communication","Controls, humiliates, dominates, always right, uses absolutes, blames."],
+["Assertive communication","Direct, honest and respectful; uses \"I\" messages and takes responsibility."]],
+lists:[["Communication process (4 steps)",["1. Sender encodes the message","2. Chooses the medium and sends it","3. Receiver decodes the message","4. Receiver gives feedback (noise can appear anywhere)"]],
+["Barriers to effective communication",["Information overload","Emotions","Trust and credibility","Time","Filtering","Message incongruency"]],
+["\"I\" message (3 parts)",["What happened (behavior)","How you feel","Why it matters (the effect)"]]],
+traps:["Oral communication is managers' favorite because it gives an <b>automatic two-way exchange</b>.","Drawback of written communication: you <b>can't decode nuances and gestures</b>."],
+qs:[
+["Susan praises Rob via email for his training program. Susan is engaging in the ___ process using a(n) ___ medium.","encoding; written","Ch 7 Videos"],
+["Kavitha's supervisor replies to her email asking for clarification. The reply is which step?","feedback","Ch 7 Videos"],
+["What is the third step in the communication process?","Receiver decodes the message.","Ch 7 Videos"],
+["Why is oral communication the most preferred form for managers?","because it provides an automatic two-way exchange between sender and receiver","Ch 7 Videos"],
+["Which is a drawback of written communication?","It is almost impossible to decode nuances and gestures that clarify the sender's intent.","Ch 7 Videos"]]},
+
+{n:8,t:"Persuading Individuals and Audiences",es:"Persuasión: ACE, disonancia, inoculación y los 6 principios de Cialdini.",
+terms:[
+["Persuasion","A form of influence. It gets people to accept, believe and act on ideas."],
+["Cognitive dissonance (Festinger)","Tension when beliefs don't align with behavior; a persuader helps restore consonance."],
+["Inoculation theory","Warn people ahead of time about the counterarguments so they accept your decision (explaining a temporary pay cut before objections)."],
+["ACE theory (Reardon)","Appropriateness (the right thing by norms), Consistency (with past behavior or beliefs), Effectiveness (leads to a good outcome)."],
+["Credibility","Believability of the messenger: positive appearance, trustworthiness, expertise, composure."],
+["Framing for common ground","Describe a vivid context, set boundaries and rules up front (this DEcreases the look of manipulation), and show shared benefits."],
+["Manipulation","Getting people to believe or do something not in their best interest."]],
+lists:[["The persuasion process (6 steps)",["Understand others' motivations and needs","Establish credibility","Frame for common ground","Engage in joint problem solving","Support with logic and reasoning","Reinforce with emotions and basic instincts"]],
+["Cialdini's 6 principles",["Reciprocity/obligation","Scarcity (must be accurate)","Consensus/social proof: testimonials of similar others and experts","Liking: similarity and praise","Commitment/consistency: remind people of public commitments","Authority"]]],
+traps:["<b>False:</b> you must say everything you know. Errors in reasoning give the listener reason to doubt you.","<b>False:</b> persuasion is irrelevant in nonhierarchical environments.","<b>False:</b> clarifying rules up front increases manipulation."],
+qs:[
+["Errors in reasoning can make a listener doubt you, so you must say everything you know about the subject.","False","Ch 8 Assignment"],
+["Andrew reminds Jennifer of her interview promise and her early efficiency. Which ACE characteristic is he using?","consistency","Ch 8 Assignment"],
+["For managers to be effective in persuasion, they should…","adopt a democratic approach in getting the employees to buy into their ideas","Ch 8 Assignment"],
+["Through good framing, one can create a logical structure and establish the necessary constraints for decision making.","True","Ch 8 Assignment"],
+["A persuasive presentation requires getting the audience to accept, believe and act on the ideas, not just giving information.","True","Ch 8 Assignment"],
+["How can an effective persuader use consensus/social proof?","by sharing testimonials of similar others and experts","Ch 8 Assignment"],
+["Management explains before objections that a pay cut is temporary and avoids downsizing. Which theory is this?","inoculation theory","Ch 8 Assignment"],
+["Which is true of persuasion?","It is a form of influence.","Ch 8 Assignment"],
+["Persuasion is irrelevant in a nonhierarchical environment where all levels help formulate strategy.","False","Ch 8 Assignment"],
+["When framing for common ground, clarifying the rules up front increases the appearance of manipulation.","False","Ch 8 Assignment"]]},
+
+{n:9,t:"Negotiation",es:"Negociación integrativa vs distributiva, BATNA, etapas y terceros.",
+terms:[
+["Negotiation","Two or more parties share concerns to reach mutual benefit; it occurs when parties have both shared AND opposed interests."],
+["Integrative bargaining","Win–win; best when both parties want to preserve the relationship; needs open communication."],
+["Distributive bargaining","Dividing a fixed pie; win–lose; adversarial."],
+["BATNA","Best alternative to a negotiated agreement (Fisher & Ury)."],
+["Position vs. interest","What you say you want vs. why you want it. Learn the interests behind positions."],
+["Objective criteria","Established norms for comparing the value of options."],
+["Anchoring","An opening offer or listed price sets the bounds of bargaining."],
+["Manageable vs. unmanageable questions","Manageable: start thinking and get information. Unmanageable (incl. heated questions): cause difficulty and angry responses."],
+["Caucus","A time-out to regroup and adjust strategy."],
+["Team-based negotiation","Each side has 2+ people working as a team (residents negotiating with a construction company)."],
+["Multiparty / virtual / global negotiations","More than two parties / done electronically / across cultures."],
+["Promise (verbal tactic)","\"If you lower the price by $5, I will order in bulk.\""]],
+lists:[["5 stages of negotiating",["Preparation and planning","Defining ground rules","Clarifying and justifying your case","Bargaining and problem solving","Closure and implementation"]],
+["Third parties",["Arbitrator: legal power to BIND both parties to an agreement","Mediator: neutral, no stake in the outcome","Conciliator: keeps accurate information flowing","Consultant: teaches negotiation skills"]],
+["Strategies",["Scripting","Agenda setting","Anchoring","Cultivating positive emotions","Framing","Questioning","Summarizing","Managing"]]],
+traps:["<b>False:</b> an arbitrator controls the process but not the outcome. (Arbitrator decides the outcome.)","<b>False:</b> more teams = less need for negotiation skills.","<b>False:</b> Fisher and Ury say negotiators should avoid change."],
+qs:[
+["An arbitrator controls the process but has no control over the outcome.","False","Ch 9 Assignment"],
+["Increased use of teams in the workplace has reduced the need for negotiation skills.","False","Ch 9 Assignment"],
+["An integrative bargaining strategy is most appropriate when…","both parties are committed to preserving the relationship that exists between them","Ch 9 Assignment"],
+["In negotiations, it is important for both parties to learn the interests behind the stated position.","True","Ch 9 Assignment"],
+["Richard's customer quotes an unprofitable price. Which statement would be most INEFFECTIVE?","\"You are being unfair by quoting such a low price on the product.\"","Ch 9 Assignment"],
+["Which is true about integrative bargaining?","It needs a climate that supports and promotes open communication.","Ch 9 Assignment"],
+["Wilson sells a $700 plan to a loyal customer for $650 plus free services to keep the relationship. This is…","integrative bargaining","Ch 9 Assignment"],
+["Residents of Yellowcard Avenue negotiate together with a construction company. This is…","team-based negotiation","Ch 9 Assignment"],
+["Which statement best illustrates promise as a verbal negotiation tactic?","\"If you lower the price by $5, I will order in bulk.\"","Ch 9 Assignment"],
+["Which type of question is most likely to produce defensive or angry responses?","heated questions","Ch 9 Assignment"],
+["Negotiation occurs when all parties have both shared interests and opposed interests.","True","Quiz 5"],
+["According to Fisher and Ury, negotiators should avoid change.","False","Quiz 5"]]},
+
+{n:10,t:"Building Teams and Work Groups",es:"Equipos vs grupos, tipos, etapas (forming → adjourning) y miembros problema.",
+terms:[
+["Group","People who work together but aren't necessarily working toward the same goal."],
+["Team","A formal work group working together toward a COMMON goal. Teams don't occur naturally; they need preplanning."],
+["Cross-functional team","Members from different areas; new products or company-wide problems."],
+["Self-managed team","Responsible for a complete package of work; almost complete discretion."],
+["Task force","Ad hoc, temporary team to solve a specific problem."],
+["Process improvement team","Focuses on improving a specific method or procedure."],
+["Virtual team","Works across time, space and organizational boundaries."],
+["Team norms","Informal rules a group adopts to regulate behavior (reply within 24 hours)."],
+["Team interdependence","How much members depend on each other to do their own work."],
+["High-performance team","Motivated, goal-oriented; common purpose and commitment to quality."],
+["Groupthink","Agreeing reluctantly to keep harmony instead of thinking critically."],
+["Group-hate","Negative view of working in groups that affects participation."],
+["Social loafing / free riding","Some members contribute less and let others do their share."],
+["Risky shift","A group agrees to a riskier action than any individual would alone."]],
+lists:[["Team development stages",["Forming: define the assignment, scope, objectives and resources","Storming: conflict, resistance, emotions","Norming: harmony, constructive criticism, unity","Performing: differences worked out, stable membership, eyes on the prize","Adjourning: tie up loose ends; disband or take a break"]],
+["Problem team members",["Absentee member: distracted by work or family, doesn't follow through","Social loafer: hides that they don't contribute","Procrastinator: puts things off"]]],
+traps:["<b>False:</b> teams occur naturally.","<b>False:</b> the best teams are ad hoc and unstructured.","<b>False:</b> only 10–12% of U.S. companies use teams."],
+qs:[
+["Teams occur naturally rather than through careful preplanning and thought.","False","Ch 10 Assignment"],
+["In the ______ stage, the main task is to tie up loose ends and complete final follow-up.","adjourning","Ch 10 Assignment"],
+["Which is a defining characteristic of a group?","It is a collection of people who work together but aren't necessarily working collectively toward the same goal.","Ch 10 Assignment · Quiz 5"],
+["In the ______ stage, the team has worked through differences, membership is stable, the task is clear, eyes are on the prize.","performing","Ch 10 Assignment"],
+["Team leaders who act more like coaches than managers develop more participative, motivated teams.","True","Ch 10 Assignment"],
+["The best teams are ad hoc and unstructured.","False","Ch 10 Assignment"],
+["Mary often fails to follow through on team commitments because of family responsibilities. She is a(n)…","absentee member","Ch 10 Assignment"],
+["At the adjourning stage, team members are most likely to…","disband permanently or take a temporary break","Ch 10 Assignment"],
+["Which best defines group-hate?","The negative view some people have of working in groups that can influence their participation.","Ch 10 Assignment"],
+["Some members participate much less and let others do their share. This is…","social loafing","Ch 10 Assignment"],
+["In the ______ stage, members define the initial assignment, the scope and objectives, and the resources available.","forming","Quiz 5"],
+["About 10–12% of U.S. companies use teams, making teamwork one of the least required skills.","False","Quiz 5"],
+["Kira didn't lead well in the ___ stage, so the team got stuck in the ___ stage.","forming; storming","Ch 10 Videos"],
+["The hospital group trying to fix delayed patient releases is what type of group?","task force","Ch 10 Videos"],
+["Kira allowed the conflict between Blake and Sarah to turn…","dysfunctional","Ch 10 Videos"],
+["Which is NOT a benefit of James's virtual team?","duplication of effort","Ch 10 Videos"],
+["Which best practice is James struggling with?","modifying the communications process among team members","Ch 10 Videos"],
+["Wendy relies on Bernard's work to get her tasks done. This is an example of…","team interdependence","Ch 10 Videos"],
+["Asking members to reply within 24 hours would institute a(n)…","team norm","Ch 10 Videos"],
+["Based on the interaction in James's virtual meeting, the team is probably in the ______ stage.","storming","Ch 10 Videos"]]},
+
+{n:11,t:"Managing Interpersonal and Organizational Conflict",es:"Tipos de conflicto, fuentes y las 5 estrategias.",
+terms:[
+["Conflict","Incompatible goals, cognitions or emotions that lead to opposition."],
+["Views of conflict","Traditional: always bad. Human relations (1940–70): natural, accept it. Interactionist: inevitable and helpful if some tension keeps the group energized."],
+["Task vs. relationship conflict","Encourage task conflict (diverse viewpoints) and minimize relationship conflict."],
+["Functional vs. dysfunctional conflict","Supports objectives vs. hinders performance (stress, heightened emotionality)."],
+["Intragroup vs. intergroup conflict","Between members of ONE group vs. between competing subgroups."],
+["Psychological safety","Belief you can share openly without risk of retaliation."]],
+lists:[["5 conflict strategies (choose by your goals + importance of the relationship)",["Avoiding: retreat and hope it goes away; dangerous if the matter needs attention","Accommodating (smoothing): keep the relationship over the goal","Compromising: split the difference","Competing (forcing): win at all costs; good when unpopular decisions must be issued","Collaborating (integrating): win–win; disadvantage: loss of sense of autonomy"]],
+["Sources of conflict",["Competitive and changing environment","Limited resources","Differences in goals","Miscommunication","Differing attitudes, values, perceptions","Style differences","Inability to manage stress"]]],
+traps:["<b>False:</b> conflict is positive when it has heightened emotionality.","<b>False:</b> conflicting values are the easiest source to resolve.","<b>False:</b> differences between SUBGROUPS = intragroup. That's intergroup."],
+qs:[
+["The two main factors when selecting a conflict strategy are your goals and the…","importance of relationships to you","Ch 11 Assignment"],
+["Which strategy means not dealing with issues and retreating, hoping it goes away?","avoidance","Ch 11 Assignment"],
+["Anne wins at all costs, is assertive, and compels others to follow her rules. Her strategy is…","the competition strategy","Ch 11 Assignment"],
+["Competing proves effective when unpopular decisions need to be issued.","True","Ch 11 Assignment"],
+["Conflict is viewed as positive when it is characterized by heightened emotionality.","False","Ch 11 Assignment"],
+["Conflicting values are the most easy-to-resolve source of conflict.","False","Ch 11 Assignment"],
+["Which strategy is dangerous if the matter requires one's attention?","the avoidance strategy","Ch 11 Assignment"],
+["Differences between members of one group are an…","intragroup conflict","Ch 11 Assignment · Quiz 6"],
+["Andrew humiliates Mia and her coworkers. What strategy should Mia consider?","She should try to understand the reasons behind his behavior.","Ch 11 Assignment"],
+["Some conflicts aren't worth resolving. To manage such cases, it is ideal to…","decide whether to engage in the conflict in the first place","Ch 11 Assignment"],
+["Identify the disadvantage of collaboration as a conflict strategy.","loss of sense of autonomy","Quiz 6"],
+["Differences between different subgroups of an organization lead to intragroup conflict.","False","Quiz 6"]]},
+
+{n:12,t:"Achieving Business Results through Effective Meetings",es:"Tipos de juntas, agenda y etapas de una junta.",
+terms:[
+["Synergy","The belief that two heads are better than one."],
+["Agenda","Specific plan for the meeting, created and distributed ahead of time."],
+["Calendaring","Checking or adding to a colleague's calendar (e.g., Outlook)."],
+["Operating guidelines","Norms the group agrees to follow, set at the meeting kickoff."],
+["Process check / meeting evaluation","Members say how they felt about what was accomplished and how."],
+["Virtual meeting tools","Teleconferencing, electronic messaging/chat, video- and webconferencing."]],
+lists:[["Types of meetings",["Information sharing: members report progress","Information dissemination: critical information is shared (e.g., announcing a new incentive system)","Problem solving / decision making","Symbolic/social: celebrations; the one type that needs face-to-face","Innovation: create new products or services"]],
+["Meeting stages",["Preliminary/initial: state purpose and objectives","Kickoff (heart of the meeting): set operating guidelines","Summary of accomplishments (wrap-up): review decisions with the scribe's notes","Evaluation and planning: process check; often skipped"]]],
+traps:["Reviewing decisions and recapping with the scribe's notes = <b>summary of accomplishments</b>."],
+qs:[
+["Adam reviews decisions, discusses key points and recaps with the scribe. He is in the ______ stage.","summary of accomplishments","Quiz 6"],
+["Richard calls a meeting to notify employees about the bank's new incentive system. The meeting is to…","disseminate information","Quiz 6"]]},
+
+{n:13,t:"Facilitating Team Success",es:"Facilitación: proceso vs contenido, prevenciones, intervenciones y personas problema.",
+terms:[
+["Facilitation","Activities before, during and after meetings to help a group achieve its own outcomes."],
+["Facilitator (process consultant)","Usually a neutral third party who monitors and improves the team's PROCESS (how) more than its content (what)."],
+["Task-related behaviors","Focus on content: getting the task done (e.g., summarizing)."],
+["Maintenance-related behaviors","Focus on how the group works together (harmonizing, compromising, setting norms, testing limits)."],
+["Dysfunctional behaviors","Actions that hinder the team's progress."],
+["Facilitative preventions","Done before or early to stop problems: ground rules, getting agreement on process."],
+["Intervention","Interrupting the team's process to help when problems surface."],
+["Ice-breakers / energizers","Break the stiffness at the start / revive a low-energy meeting."],
+["Graphic facilitation","Uses words and pictures to record a meeting."],
+["Objectivity","Viewing a situation without personal bias (a benefit of an outside facilitator)."]],
+lists:[["Problem people",["Know-it-all: paraphrase, then invite others","Drifter: talks about irrelevant things","Advice seeker: asks you to solve their issue with a teammate","Silent member: withdrawn, doesn't participate","Dominator, naysayer, attacker"]],
+["Limits of facilitation",["Not a remedy for all organizational challenges","A very directive facilitator makes the team depend on them","Avoid process battles"]]],
+traps:["<b>False:</b> harmonizing and compromising are task-related. They're maintenance-related.","<b>False:</b> team facilitation is a remedy for all organizational challenges."],
+qs:[
+["Which approach helps a facilitator conduct a facilitative intervention?","avoiding process battles","Ch 13 Assignment"],
+["Team facilitation is a remedy for all organizational challenges.","False","Ch 13 Assignment"],
+["Facilitators must be knowledgeable about decision-making and problem-solving tools.","True","Ch 13 Assignment"],
+["The more directive a facilitator is, the more members expect it instead of developing their own skills.","True","Ch 13 Assignment"],
+["Jane tells Matt at length about a problem with a teammate and wants his help. She is…","the advice seeker","Ch 13 Assignment"],
+["Anne asks the speaker to choose questions during or after his talk. Which prevention strategy is this?","getting agreement on process","Ch 13 Assignment"],
+["Janice talks about irrelevant things in meetings. She is a(n)…","drifter","Ch 13 Assignment"],
+["Rachel sets norms and tests limits so the team manages itself. Her behavior is…","maintenance-related","Ch 13 Assignment"],
+["Harmonizing and compromising are task-related behaviors.","False","Ch 13 Assignment"],
+["According to Schein, which is a task-related behavior monitored by facilitators?","summarizing","Ch 13 Assignment"]]},
+
+{n:14,t:"Making Decisions and Solving Problems Creatively",es:"Proceso de decisión de 7 pasos, PDCA, brainstorming y creatividad.",
+terms:[
+["Decision making","Considering and prioritizing possibilities to choose one option over others."],
+["Analysis paralysis","Being so overwhelmed by options that you never choose."],
+["Collaborative decision making","Find options that meet your priorities and the other parties'."],
+["PDCA cycle","Plan, Do, Check, Act (Shewhart; taken to Japan by Deming)."],
+["Brainstorming","Generating many ideas; variations: round robin, nominal group technique (NGT), Post-it Note brainstorming."],
+["Nominal group technique","Reduces the effect of status differences in the group."],
+["Affinitizing","Grouping brainstormed ideas into categories."],
+["Multivoting","Voting to narrow a list and build consensus."],
+["Creativity (Goman)","Bringing into existence an idea that is new to you."],
+["Convergent vs. divergent thinking","Move from a problem toward one solution vs. open up many possibilities. Creative problem solving needs both."],
+["Idea killers / idea growers","Statements that shut down creativity / keep it going."],
+["P-P-C technique","Positives, Possibilities, Concerns."],
+["Design thinking","Seeing the world as it could be."]],
+lists:[["7-step decision-making process",["Identify the core issues","Determine a decision-making approach","Generate options","Research options","Evaluate options","Reach a decision","Implement and monitor the decision"]]],
+traps:["Jumping straight to a solution skips <b>generating, researching and evaluating options</b>."],
+qs:[
+["At the start, Ava doesn't follow the decision-making process (Figure 14-1). What did she do wrong?","She quickly jumped to the solution of ordering an evacuation.","Ch 14 Videos"],
+["Which is NOT an advantage of including the Mayor and Police Chief?","authority to make the decision","Ch 14 Videos"],
+["Most likely reason Ava isn't using brainstorming?","limited time","Ch 14 Videos"]]},
+
+{n:15,t:"Effective and Ethical Use of Power and Influence",es:"Bases de poder, política organizacional y manejo de impresiones.",
+terms:[
+["Position (formal) power","Comes from your position: legitimate, reward and coercive power."],
+["Legitimate power","Based on a formal position or title (\"this policy comes from corporate\")."],
+["Reward power","Ability to give rewards."],
+["Coercive power","Subordinates comply to avoid punishment."],
+["Information power","Access to vital information and control over who gets it."],
+["Person (informal) power","Comes from your qualities: expert and referent power."],
+["Expert power","Your skills and competencies (training, volunteering for challenging projects)."],
+["Referent power","People like you and want to identify with you; built through relationships and communication."],
+["Organizational politics (politicking)","Using power and information to move resources toward preferred objectives. You can't (and shouldn't) eliminate it."],
+["Locus of control","Belief in how much control you have. Internal = you control outcomes; external = outside forces do."],
+["Machiavellianism","Using any means for personal gain; high Machs believe the end justifies the means."],
+["Impression management","Influencing the images people have of you (e.g., humor as a lead-in to substance)."],
+["Information management","Getting useful information and keeping it accessible."],
+["Managing up","Show how your ideas benefit the organization and your boss's goals."]],
+lists:[["Strategic actions for politicking",["Asserting: present ideas in a straightforward, professional way","Bridging: gain support by listening and building relationships","Negotiating: compromise or make concessions"]]],
+traps:["<b>False:</b> high Machiavellians think the end is justified only by ethical means.","<b>False:</b> a strong EXTERNAL locus of control means you control external matters.","<b>True:</b> two-way communication reduces unfair politicking."],
+qs:[
+["Liam meets a client for the first time and wants a positive impression. An effective practice is…","Liam should use humor as a lead-in to substance.","Ch 15 Assignment"],
+["High Machiavellians believe the end is justified only when met through ethical means.","False","Ch 15 Assignment"],
+["With coercive power, subordinates comply primarily because they…","want to avoid punishment","Ch 15 Assignment"],
+["Which is true of bridging?","It refers to gaining support by listening and by building relationships.","Ch 15 Assignment"],
+["As a manager, ensure there is no scope for politicking in the organization.","False","Ch 15 Assignment"],
+["Using training opportunities and volunteering for challenging projects adds to your…","expert power","Ch 15 Assignment"],
+["A strong external locus of control means you see yourself as having extensive control over external matters.","False","Ch 15 Assignment"],
+["An environment that supports two-way communication helps reduce unfair politicking.","True","Ch 15 Assignment"],
+["Which strategic action for politicking involves compromising or making concessions?","negotiating","Ch 15 Assignment"],
+["Which is a characteristic of referent power?","It involves building relationships with others through effective communication and interpersonal skills.","Ch 15 Assignment"],
+["Mark: \"This is a policy straight from corporate. We have to follow it.\" What type of power?","legitimate","Ch 15 Videos"],
+["In Mark's absence, what power does Sherry (assistant manager) have to enforce the holiday policy?","legitimate","Ch 15 Videos"],
+["Amir works harder because he thinks Mark is a great person. What power explains this?","referent","Ch 15 Videos"]]}
+];
+
+const esc = s => s.replace(/&(?!amp;|lt;|gt;)/g, "&amp;");
+const main = document.getElementById("main"), indice = document.getElementById("indice");
+let visto = {}; try { visto = JSON.parse(localStorage.getItem("final-done") || "{}"); } catch (e) {}
+
+main.innerHTML = CH.map(c => `
+<section class="cap" id="ch-${c.n}">
+  <div class="apertura">
+    <div><p class="numero">Capítulo ${c.n}</p><h2>${c.t}</h2><p class="resumen">${c.es}</p></div>
+    <label class="visto"><input type="checkbox" data-n="${c.n}" ${visto[c.n] ? "checked" : ""}> Ya lo estudié</label>
+  </div>
+  <h3>Glosario <span>(${c.terms.length})</span></h3>
+  <dl class="glosario">${c.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
+  <aside class="margen">
+    ${c.lists.map(([h, items]) => `<div class="nota lista"><h4>${h}</h4><ul>${items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
+    ${c.traps.length ? `<div class="nota ojo"><h4>Ojo con estos True/False</h4><ul>${c.traps.map(t => `<li>${t}</li>`).join("")}</ul></div>` : ""}
+  </aside>
+  <h3>Preguntas del curso <span>(${c.qs.length})</span></h3>
+  <ol class="preguntas">${c.qs.map(([q, a, s]) => `<li tabindex="-1">${esc(q)} <span class="de">(${s.replace(/ · /g, ", ")})</span><span class="resp">${esc(a)}</span></li>`).join("")}</ol>
+</section>`).join("");
+indice.innerHTML = CH.map(c => `<a href="#ch-${c.n}" data-n="${c.n}" class="${visto[c.n] ? "visto" : ""}" aria-label="Capítulo ${c.n}">${c.n}</a>`).join("");
+
+const totalQ = CH.reduce((s, c) => s + c.qs.length, 0), totalT = CH.reduce((s, c) => s + c.terms.length, 0);
+document.getElementById("cuenta").textContent = `Son 15 capítulos, ${totalT} conceptos y ${totalQ} preguntas con su respuesta. El examen es el 2 de diciembre a las 7:30 AM.`;
+
+// práctica: las respuestas se tapan; tocar la pregunta la destapa
+const pBtn = document.getElementById("practica");
+function destapar(li) { li.classList.toggle("abierta"); li.setAttribute("aria-expanded", li.classList.contains("abierta")); }
+pBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("practica");
+  pBtn.setAttribute("aria-pressed", on);
+  pBtn.textContent = on ? "Ver respuestas" : "Practicar";
+  document.querySelectorAll(".preguntas li").forEach(li => {
+    li.classList.remove("abierta");
+    if (on) { li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-expanded", "false"); }
+    else { li.tabIndex = -1; li.removeAttribute("role"); li.removeAttribute("aria-expanded"); }
+  });
+});
+main.addEventListener("click", e => {
+  const li = e.target.closest(".preguntas li");
+  if (li && document.body.classList.contains("practica")) destapar(li);
+});
+main.addEventListener("keydown", e => {
+  const li = e.target.closest(".preguntas li");
+  if (li && (e.key === "Enter" || e.key === " ") && document.body.classList.contains("practica")) { e.preventDefault(); destapar(li); }
+});
+main.addEventListener("change", e => {
+  if (!e.target.matches("input[type=checkbox]")) return;
+  const n = e.target.dataset.n; visto[n] = e.target.checked;
+  try { localStorage.setItem("final-done", JSON.stringify(visto)); } catch (err) {}
+  indice.querySelector(`[data-n="${n}"]`).classList.toggle("visto", e.target.checked);
+});
+
+// búsqueda: deja solo lo que trae la palabra y la marca
+const input = document.getElementById("buscar"), nada = document.getElementById("nada");
+function marcar(el, term) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodos = [];
+  while (w.nextNode()) nodos.push(w.currentNode);
+  for (const t of nodos) {
+    const i = t.data.toLowerCase().indexOf(term);
+    if (i < 0) continue;
+    const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + term.length);
+    const m = document.createElement("mark"); m.className = "hl"; r.surroundContents(m);
+  }
+}
+input.addEventListener("input", () => {
+  const term = input.value.trim().toLowerCase();
+  document.querySelectorAll("mark.hl").forEach(m => { const p = m.parentNode; m.replaceWith(m.textContent); p.normalize(); });
+  let total = 0;
+  document.querySelectorAll(".cap").forEach(sec => {
+    let algo = !term;
+    sec.querySelectorAll(".glosario div, .preguntas li, .nota li").forEach(el => {
+      const si = !term || el.textContent.toLowerCase().includes(term);
+      el.hidden = !si;
+      if (si && term) { algo = true; marcar(el, term); }
+    });
+    sec.querySelectorAll(".nota").forEach(n => n.hidden = !!term && !n.querySelector("li:not([hidden])"));
+    sec.querySelectorAll(".glosario, .preguntas").forEach(b => { const h = b.previousElementSibling; const vacio = !!term && !b.querySelector(":scope > :not([hidden])"); b.hidden = vacio; if (h && h.tagName === "H3") h.hidden = vacio; });
+    sec.hidden = !algo;
+    if (algo) total++;
+  });
+  nada.hidden = !term || total > 0;
+});
+</script>
+</body>
+</html>
