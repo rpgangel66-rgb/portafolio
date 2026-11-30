@@ -90,8 +90,14 @@ h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
 .nota h4{font:600 15px var(--ui);margin:0 0 8px}
 .nota ol{margin:0;padding-left:1.4em}
 .nota li{margin:4px 0}
+.nota li b{font-weight:650}
 .ojo{list-style:none;margin:0;padding:0}
-.ojo li{padding:10px 0 10px 14px;border-left:3px solid var(--tinta);margin-bottom:10px}
+.ojo li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.ojo li:last-child{border-bottom:0}
+.ojo .ver{display:inline-block;font:600 13px/1 var(--ui);letter-spacing:.02em;color:var(--rojo);border:1px solid currentColor;border-radius:3px;padding:4px 6px;margin-bottom:8px}
+.ojo q{display:block;font-style:italic;quotes:"“" "”"}
+.ojo .bien{display:block;margin-top:6px}
+.ojo .bien::before{content:"Lo correcto: ";font:600 14px var(--ui);color:var(--gris)}
 
 .preguntas{margin:0;padding-left:2.2em}
 .preguntas li{padding:8px 0 14px}
@@ -99,7 +105,8 @@ h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
 .de{font-style:italic;color:var(--gris);font-size:15px}
 .resp{display:block;color:var(--rojo);font-weight:600;margin-top:2px}
 .resp::before{content:"R: ";font:600 14px var(--ui)}
-.practica .preguntas li{cursor:pointer}
+.practica .preguntas li,.practica .ojo li{cursor:pointer}
+.practica .ojo li:not(.abierta) .ver,.practica .ojo li:not(.abierta) .bien{visibility:hidden}
 .practica .preguntas li:not(.abierta) .resp{color:transparent;border-bottom:1px solid var(--linea);width:min(16em,80%);height:1.4em;user-select:none}
 .practica .preguntas li:not(.abierta) .resp::before{color:var(--rojo)}
 
@@ -139,8 +146,8 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
       <h2>Cómo usarla</h2>
       <ol>
         <li>Escoge un capítulo aquí abajo o con los números de arriba. Cada capítulo es una página.</li>
-        <li>Lee primero los conceptos, luego las listas y los True/False que engañan.</li>
-        <li>Al final vienen las preguntas del curso con la respuesta en rojo. Con <b>Practicar</b> se tapan y las destapas tocando cada una.</li>
+        <li>Lee primero los conceptos, luego las listas para memorizar y las preguntas que engañan.</li>
+        <li>Al final vienen las preguntas del curso con la respuesta en rojo. Con <b>Practicar</b> se tapan las respuestas (también las de las preguntas que engañan) y las destapas tocando cada una.</li>
         <li>Marca "Ya lo estudié" y el número de arriba queda con un punto.</li>
       </ol>
     </div>
@@ -593,7 +600,49 @@ qs:[
 ["Amir works harder because he thinks Mark is a great person. What power explains this?","referent","Ch 15 Videos"]]}
 ];
 
+// Trampas: [veredicto, cómo venía en el curso, lo correcto]. "F" falso, "V" verdadero, "D" dato que preguntan.
+const TRAMPAS = {
+1:[["F","Individuals who score high on conscientiousness are more likely to be viewed as uncaring and disrespectful.","Conscientious quiere decir confiable, que cumple lo que promete."],
+   ["F","Managers who have low self-awareness are superior performers.","Tener poca autoconciencia no hace mejores gerentes."],
+   ["F","Fundamental attribution error involves underestimating the influence of internal factors when evaluating the behavior of others.","Es al revés: sobreestima lo interno (la persona) y subestima lo externo (la situación)."]],
+2:[["F","Self-disclosure is synonymous with self-description.","Self-description es dar datos que no comprometen (edad, carrera). Self-disclosure es decir lo que piensas y sientes."],
+   ["F","As organizations become less hierarchical and more team-based, the need for self-disclosure reduces.","Con más equipos se necesita más self-disclosure, no menos."],
+   ["F","Unlike self-awareness, self-disclosure is not influenced by cultural rules and norms.","Las reglas y normas culturales sí influyen."],
+   ["V","The more we understand our strengths and weaknesses and are open to others' views, the smaller the blind area.","Mientras más retroalimentación aceptas, más chica es el área ciega."]],
+3:[["D","Managers encourage cooperation and productive working relationships. / Social accord and system maintenance.","Las dos son del nivel conventional de Kohlberg."]],
+4:[["F","Eustress dampens spirits and results in debilitating effects.","Eso es distress. Eustress es el estrés que ayuda."],
+   ["V","Too little stress can be as harmful as too much.",""]],
+5:[["D","Microaggressions","No está en la lista de barreras comunes para aceptar la diversidad."],
+   ["F","Ethnocentrism tends to be inconsistent with all individuals.",""]],
+6:[["F","Haptics refers to time.","Haptics es el tacto. El tiempo es chronemics."],
+   ["F","Selective perception is a characteristic of active listening.","Es una barrera para escuchar, no parte de la escucha activa."],
+   ["F","Unlike men, women use communication to request action.",""]],
+7:[["D","Why is oral communication managers' favorite?","Porque da un intercambio de ida y vuelta automático (automatic two-way exchange)."],
+   ["D","A drawback of written communication.","No puedes leer matices ni gestos (can't decode nuances and gestures)."]],
+8:[["F","You must say everything you know.","Los errores de razonamiento le dan a quien escucha motivos para dudar de ti."],
+   ["F","Persuasion is irrelevant in nonhierarchical environments.",""],
+   ["F","Clarifying rules up front increases manipulation.",""]],
+9:[["F","An arbitrator controls the process but not the outcome.","El arbitrator sí decide el resultado."],
+   ["F","The more teams an organization uses, the less it needs negotiation skills.",""],
+   ["F","According to Fisher and Ury, negotiators should avoid change.",""]],
+10:[["F","Teams occur naturally.",""],
+    ["F","The best teams are ad hoc and unstructured.",""],
+    ["F","Only 10–12% of U.S. companies use teams.",""]],
+11:[["F","Conflict is positive when it has heightened emotionality.",""],
+    ["F","Conflicting values are the easiest source of conflict to resolve.",""],
+    ["F","Differences between subgroups are intragroup conflict.","Entre subgrupos es intergroup."]],
+12:[["D","Reviewing decisions and recapping with the scribe's notes.","Es la etapa summary of accomplishments."]],
+13:[["F","Harmonizing and compromising are task-related.","Son de mantenimiento (maintenance-related)."],
+    ["F","Team facilitation is a remedy for all organizational challenges.",""]],
+14:[["D","Jumping straight to a solution.","Te brincas generar, investigar y evaluar opciones (generating, researching and evaluating options)."]],
+15:[["F","High Machiavellians think the end is justified only by ethical means.",""],
+    ["F","A strong external locus of control means you control external matters.",""],
+    ["V","Two-way communication reduces unfair politicking.",""]]
+};
+
 const esc = s => s.replace(/&(?!amp;|lt;|gt;)/g, "&amp;");
+// en las listas, lo que va antes de los dos puntos es el nombre del elemento
+const lista = x => { const i = x.indexOf(": "); return i > 0 && i < 48 ? `<b>${esc(x.slice(0, i))}</b>: ${esc(x.slice(i + 2))}` : esc(x); };
 const $ = id => document.getElementById(id);
 let visto = {}; try { visto = JSON.parse(localStorage.getItem("final-done") || "{}"); } catch (e) {}
 const N = CH.length;
@@ -611,14 +660,14 @@ $("caps").innerHTML = CH.map((c, i) => `
     <dl class="glosario">${c.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
   </section>
   ${c.lists.length ? `<section class="parte">
-    <h3>Listas que preguntan <span>${c.lists.length}</span></h3>
-    <p class="para">Piden los elementos o las etapas; apréndelas en orden.</p>
-    <div class="listas">${c.lists.map(([h, items]) => `<div class="nota"><h4>${h}</h4><ol>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>`).join("")}</div>
+    <h3>Listas para memorizar <span>${c.lists.length}</span></h3>
+    <p class="para">En el examen preguntan qué elementos forman cada una. Las que llevan número van en ese orden.</p>
+    <div class="listas">${c.lists.map(([h, items]) => { const t = /stage|step|process|level/i.test(h) ? "ol" : "ul"; return `<div class="nota"><h4>${h}</h4><${t}>${items.map(x => `<li>${lista(x)}</li>`).join("")}</${t}></div>`; }).join("")}</div>
   </section>` : ""}
-  ${c.traps.length ? `<section class="parte">
-    <h3>True/False que engañan <span>${c.traps.length}</span></h3>
-    <p class="para">Así venían en el curso y así es la respuesta.</p>
-    <ul class="ojo">${c.traps.map(t => `<li>${t}</li>`).join("")}</ul>
+  ${TRAMPAS[c.n].length ? `<section class="parte">
+    <h3>Preguntas que engañan <span>${TRAMPAS[c.n].length}</span></h3>
+    <p class="para">Salieron en el curso y es fácil equivocarse.</p>
+    <ul class="ojo">${TRAMPAS[c.n].map(([v, f, b]) => `<li><span class="ver">${{ F: "Es falso", V: "Es verdadero", D: "Lo que preguntan" }[v]}</span><q lang="en">${esc(f)}</q>${b ? `<span class="bien">${esc(b)}</span>` : ""}</li>`).join("")}</ul>
   </section>` : ""}
   <section class="parte">
     <h3>Preguntas del curso <span>${c.qs.length}</span></h3>
@@ -664,18 +713,18 @@ pBtn.addEventListener("click", () => {
   const on = document.body.classList.toggle("practica");
   pBtn.setAttribute("aria-pressed", on);
   pBtn.textContent = on ? "Ver respuestas" : "Practicar";
-  document.querySelectorAll(".preguntas li").forEach(li => {
+  document.querySelectorAll(".preguntas li, .ojo li").forEach(li => {
     li.classList.remove("abierta");
     if (on) { li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-expanded", "false"); }
     else { li.removeAttribute("tabindex"); li.removeAttribute("role"); li.removeAttribute("aria-expanded"); }
   });
 });
 $("main").addEventListener("click", e => {
-  const li = e.target.closest(".preguntas li");
+  const li = e.target.closest(".preguntas li, .ojo li");
   if (li && document.body.classList.contains("practica")) destapar(li);
 });
 $("main").addEventListener("keydown", e => {
-  const li = e.target.closest(".preguntas li");
+  const li = e.target.closest(".preguntas li, .ojo li");
   if (li && (e.key === "Enter" || e.key === " ") && document.body.classList.contains("practica")) { e.preventDefault(); destapar(li); }
 });
 $("main").addEventListener("change", e => {
