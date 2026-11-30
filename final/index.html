@@ -1009,7 +1009,7 @@ function revisarNum() {
 $("exNum").addEventListener("focus", () => { const r = ex.querySelector('input[name="excuantas"][value="otra"]'); if (!r.checked) { r.checked = true; cuantas = "otra"; } revisarNum(); });
 $("exNum").addEventListener("input", revisarNum);
 $("exNum").addEventListener("keydown", e => { if (e.key === "Enter" && !$("exEmpezar").disabled) $("exEmpezar").click(); });
-$("exCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="excap" value="${c.n}" checked><span>${c.n}</span></label>`).join("");
+$("exCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="excap" value="${c.n}"><span>${c.n}</span></label>`).join("");
 let cuantas = "10";
 ex.addEventListener("change", e => {
   if (e.target.name === "excuantas") { cuantas = e.target.value; if (cuantas === "otra") $("exNum").focus(); revisarNum(); }
@@ -1119,7 +1119,7 @@ pintarStats();
 const TARJ = CH.flatMap(c => c.terms.map(([t, d]) => ({ cap: c.n, t, d })));
 const tj = $("pagTarjetas");
 let mazo = [], noSabia = new Set(), sabidas = 0, totalMazo = 0;
-$("tjCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="tjcap" value="${c.n}" checked><span>${c.n}</span></label>`).join("");
+$("tjCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="tjcap" value="${c.n}"><span>${c.n}</span></label>`).join("");
 const tjCaps = () => [...tj.querySelectorAll('input[name="tjcap"]:checked')].map(x => +x.value);
 function tjContar() {
   const n = TARJ.filter(x => tjCaps().includes(x.cap)).length;
