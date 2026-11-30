@@ -901,7 +901,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     document.getElementById("vPlano").hidden = !esP;
     document.getElementById("vInv").hidden = esP;
     document.getElementById("mbar").style.display = esP ? "" : "none";
-    if (esP) { dibujaPlano(); pintaCedula(); } else { pintaInventario(); }
+    if (esP) { dibujaPlano(); pintaCedula(); } else { pintaInventario(); actualizaKpis(); }
     window.scrollTo(0, 0);
   }
   document.getElementById("tabP").onclick = function(){ cambiaTab("P"); };
