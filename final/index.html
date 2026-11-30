@@ -19,14 +19,15 @@
   --papel:#f5f1e8;  /* papel de libro */
   --tinta:#1d1b17;
   --gris:#5d584e; --linea:#d9d2c3; --margen:#ece6d8;
-  --verde:#1f6b3a;  /* verde de correcto: solo las respuestas */
+  --verde:#1f6b3a;  /* verde: respuestas y lo que es verdadero */
+  --rojo:#b3261e;   /* rojo: solo lo que es falso */
   --marca:#f6e27a;  /* marcatextos: solo lo que encuentra la búsqueda */
   --texto:Literata,Georgia,serif; --ui:"Instrument Sans",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --verde:#86d19d; --marca:#6b5c12; color-scheme:dark}}
-:root[data-theme="dark"]{--papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --verde:#86d19d; --marca:#6b5c12; color-scheme:dark}
+  --papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --verde:#86d19d; --rojo:#f2897d; --marca:#6b5c12; color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --verde:#86d19d; --rojo:#f2897d; --marca:#6b5c12; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--texto);font-optical-sizing:auto}
@@ -82,7 +83,7 @@ h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
 .glosario{margin:0}
 .glosario div{padding:10px 0;border-bottom:1px solid var(--linea)}
 .glosario div:last-child{border-bottom:0}
-.glosario dt{font-weight:650}
+.glosario dt{font-weight:800;font-size:18.5px}
 .glosario dd{margin:2px 0 0}
 
 .listas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -95,7 +96,8 @@ h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
 .ojo li{padding:14px 0;border-bottom:1px solid var(--linea)}
 .ojo li:last-child{border-bottom:0}
 .ojo q{display:block;font-style:italic;quotes:"“" "”"}
-.ojo .ver{display:block;margin-top:8px;color:var(--verde);font-weight:650}
+.ojo .ver{display:block;margin-top:8px;color:var(--verde);font-weight:800}
+.ojo .ver.falso{color:var(--rojo)}
 .ojo .ver::before,.ojo .bien::before{font:600 14px var(--ui);color:var(--gris)}
 .ojo .ver::before{content:"Respuesta: "}
 .ojo .bien{display:block;margin-top:4px}
@@ -107,6 +109,8 @@ h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
 .de{font-style:italic;color:var(--gris);font-size:15px}
 .resp{display:block;color:var(--verde);font-weight:600;margin-top:2px}
 .resp::before{content:"R: ";font:600 14px var(--ui)}
+.resp.falso{color:var(--rojo)}
+.resp.falso::before{color:var(--verde)}
 .practica .preguntas li,.practica .ojo li{cursor:pointer}
 .practica .ojo li:not(.abierta) .ver,.practica .ojo li:not(.abierta) .bien{visibility:hidden}
 .practica .preguntas li:not(.abierta) .resp{color:transparent;border-bottom:1px solid var(--linea);width:min(16em,80%);height:1.4em;user-select:none}
@@ -674,12 +678,12 @@ $("caps").innerHTML = CH.map((c, i) => `
     <p class="para">Temas que salieron en el curso. Arriba va lo que preguntan y abajo lo que hay que contestar.</p>`}
     <ul class="ojo">${TRAMPAS[c.n].map(([v, f, b]) => v === "D"
       ? `<li><q lang="en">${esc(f)}</q><span class="ver">${esc(b)}</span></li>`
-      : `<li><q lang="en">${esc(f)}</q><span class="ver">${v === "F" ? "Falso" : "Verdadero"}</span>${b ? `<span class="bien">${esc(b)}</span>` : ""}</li>`).join("")}</ul>
+      : `<li><q lang="en">${esc(f)}</q><span class="ver${v === "F" ? " falso" : ""}">${v === "F" ? "Falso" : "Verdadero"}</span>${b ? `<span class="bien">${esc(b)}</span>` : ""}</li>`).join("")}</ul>
   </section>` : ""}
   <section class="parte">
     <h3>Preguntas del curso <span>${c.qs.length}</span></h3>
     <p class="para">Las de los Assignments, Quizzes y Videos. La respuesta correcta va en verde.</p>
-    <ol class="preguntas">${c.qs.map(([q, a, s]) => `<li>${esc(q)} <span class="de">(${s.replace(/ · /g, ", ")})</span><span class="resp">${esc(a)}</span></li>`).join("")}</ol>
+    <ol class="preguntas">${c.qs.map(([q, a, s]) => `<li>${esc(q)} <span class="de">(${s.replace(/ · /g, ", ")})</span><span class="resp${a.trim() === "False" ? " falso" : ""}">${esc(a)}</span></li>`).join("")}</ol>
   </section>
   <nav class="pasar" aria-label="Cambiar de capítulo">
     ${i > 0 ? `<a href="#cap-${CH[i - 1].n}"><span>Anterior: capítulo ${CH[i - 1].n}</span><b>${CH[i - 1].t}</b></a>` : `<a href="#inicio"><span>Regresar</span><b>Portada</b></a>`}
