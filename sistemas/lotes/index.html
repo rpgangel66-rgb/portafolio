@@ -131,9 +131,12 @@ svg{flex:none}
 .badge.vend{color:var(--vend);background:var(--vend-bg)}
 
 .ced-body{padding:18px 22px 22px}
-.ficha-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line2);background:#FBF9F4;margin-bottom:18px}
-.ficha-grid>div{padding:10px 12px;border-right:1px solid var(--line)}
-.ficha-grid>div:last-child{border-right:0}
+.ficha-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line2);background:#FBF9F4;margin-bottom:18px}
+.croquis{margin:0;padding:4px 2px;border-right:1px solid var(--line);display:grid;place-items:center;background-image:linear-gradient(to right,rgba(25,33,28,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(25,33,28,.05) 1px,transparent 1px);background-size:14px 14px}
+.croquis svg{display:block;width:100%;max-width:240px;height:auto}
+.ficha-datos{display:grid}
+.ficha-datos>div{padding:8px 12px;border-bottom:1px solid var(--line)}
+.ficha-datos>div:last-child{border-bottom:0}
 .ficha-grid small{display:block;font:400 10.5px/1 var(--mono);color:var(--mut);text-transform:uppercase}
 .ficha-grid b{display:block;font:600 15px/1.25 var(--mono);margin-top:4px;color:var(--ink)}
 
@@ -222,7 +225,7 @@ table.inv{width:100%;border-collapse:collapse;font-size:13.5px}
   .ced-head{padding:15px 16px}
   .ced-head h2{font-size:27px}
   .ced-body{padding:15px 16px 18px}
-  .ficha-grid>div{padding:8px 9px}
+  .ficha-datos>div{padding:8px 9px}
   .ficha-grid b{font-size:13.5px}
   .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mensual-box strong{font-size:25px}
@@ -309,9 +312,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
 
       <div class="ced-body">
         <div class="ficha-grid">
-          <div><small>Superficie</small><b id="cM2">336 m²</b></div>
-          <div><small>Medidas</small><b id="cDim">12 × 28 m</b></div>
-          <div><small>Precio m²</small><b id="cPm2">$3,850</b></div>
+          <figure class="croquis"><svg id="cCroquis" viewBox="0 0 170 120" role="img" aria-label="Croquis del lote con la medida de cada lado"></svg></figure>
+          <div class="ficha-datos">
+            <div><small>Superficie</small><b id="cM2">300.0 m²</b></div>
+            <div><small>Frente × fondo</small><b id="cDim">14.0 × 20.0 m</b></div>
+            <div><small>Precio m²</small><b id="cPm2">$3,750</b></div>
+          </div>
         </div>
 
         <div class="ctrl-sec">
@@ -436,73 +442,124 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
 
 <script>
 (function(){
-  var KEY = "crusol_lotes_demo_v1";
+  var KEY = "crusol_lotes_demo_v2";
   var ASESORES = ["Sofía G.", "Carlos R.", "Mariana V.", "Broker externo"];
+
+  // Geometría del fraccionamiento. El eje del circuito vial es una curva cerrada; cada lote se corta
+  // perpendicular a la calle, así que en las curvas salen trapecios, como en un plano de verdad.
+  // Escala de dibujo: 4.6 unidades del SVG = 1 metro. Superficie, frente y fondo salen del polígono.
+  var K = 4.6, RW = 14, DEP_OUT = 92, DEP_IN = 78;
+  var CX = 436, CY = 290, ROT = -0.07, TAU = Math.PI * 2, GR = Math.PI / 180;
+  function eje(t) {
+    var rx = 292 + 16 * Math.sin(2 * t + 0.6), ry = 138 + 10 * Math.cos(3 * t);
+    var x = rx * Math.cos(t), y = ry * Math.sin(t), c = Math.cos(ROT), s = Math.sin(ROT);
+    return [CX + x * c - y * s, CY + x * s + y * c];
+  }
+  // Punto a d unidades del eje, hacia afuera del circuito (d negativo = hacia el parque)
+  function pt(t, d) {
+    var a = eje(t - 1e-4), b = eje(t + 1e-4), p = eje(t);
+    var tx = b[0] - a[0], ty = b[1] - a[1], L = Math.sqrt(tx * tx + ty * ty);
+    return [p[0] + d * ty / L, p[1] - d * tx / L];
+  }
+  function dist(a, b) { var x = b[0] - a[0], y = b[1] - a[1]; return Math.sqrt(x * x + y * y); }
+  function largo(ps) { var s = 0; for (var i = 1; i < ps.length; i++) s += dist(ps[i - 1], ps[i]); return s; }
+  function area(ps) {
+    var s = 0;
+    for (var i = 0; i < ps.length; i++) { var a = ps[i], b = ps[(i + 1) % ps.length]; s += a[0] * b[1] - b[0] * a[1]; }
+    return Math.abs(s) / 2;
+  }
+  // Lindero del predio (tramos rectos, como en la escritura). Los lotes de afuera llegan hasta él,
+  // así que cada uno sale con un fondo distinto.
+  var LINDERO = [[52,170],[292,44],[606,46],[852,196],[850,340],[724,492],[430,552],[156,506],[26,360],[26,236]];
+  function hastaLindero(t) {
+    var o = pt(t, RW), q = pt(t, RW + 1), d = [q[0] - o[0], q[1] - o[1]], best = 400;
+    for (var i = 0; i < LINDERO.length; i++) {
+      var a = LINDERO[i], b = LINDERO[(i + 1) % LINDERO.length], ex = b[0] - a[0], ey = b[1] - a[1];
+      var den = d[0] * ey - d[1] * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      var sd = ((a[0] - o[0]) * ey - (a[1] - o[1]) * ex) / den, u = ((a[0] - o[0]) * d[1] - (a[1] - o[1]) * d[0]) / den;
+      if (sd > 0 && u >= 0 && u <= 1 && sd < best) best = sd;
+    }
+    return RW + best;
+  }
+  function centro(ps) { var x = 0, y = 0; ps.forEach(function(p){ x += p[0]; y += p[1]; }); return [x / ps.length, y / ps.length]; }
+
+  // Corta una hilera: reparte el frente según los pesos, medido sobre la orilla de la calle
+  function hilera(t0, t1, d1, d2, pesos) {
+    var N = 600, acum = [0], prev = pt(t0, d1);
+    for (var i = 1; i <= N; i++) { var p = pt(t0 + (t1 - t0) * i / N, d1); acum.push(acum[i - 1] + dist(prev, p)); prev = p; }
+    var tot = pesos.reduce(function(a, b){ return a + b; }, 0), cortes = [t0], run = 0, j = 0;
+    for (var k = 0; k < pesos.length - 1; k++) {
+      run += pesos[k] / tot * acum[N];
+      while (acum[j] < run) j++;
+      cortes.push(t0 + (t1 - t0) * j / N);
+    }
+    cortes.push(t1);
+    var out = [];
+    for (var m = 0; m < pesos.length; m++) {
+      var ta = cortes[m], tb = cortes[m + 1], fr = [], fo = [];
+      for (var q = 0; q <= 6; q++) { var t = ta + (tb - ta) * q / 6; fr.push(pt(t, d1)); fo.push(pt(t, typeof d2 === "function" ? d2(t) : d2)); }
+      var poly = fr.concat(fo.slice().reverse());
+      var lados = [largo(fr), dist(fr[6], fo[6]), largo(fo), dist(fo[0], fr[0])].map(function(v){ return Math.round(v / K * 10) / 10; });
+      out.push({ poly: poly, nf: 7, lados: lados, m2: Math.round(area(poly) / (K * K) * 10) / 10 });
+    }
+    return out;
+  }
+
+  // A y D: hileras de afuera. B y C: de cara al parque. Los ángulos dejan libre el cruce con
+  // la Av. Monte (poniente, acceso) y con la calle Henequén (oriente, hacia la etapa II).
+  var HILERAS = [
+    { m: "A", t0: 194, t1: 346, d1: RW, d2: hastaLindero, pm2: [3750, 4050], est: { 2: "vend", 7: "vend", 5: "apar" }, who: function(i){ return i % 3; },
+      pesos: [1.22, 1, 1.04, .97, 1, 1.03, .98, 1, 1.02, 1.2],
+      ubic: function(i, n){ return i === 1 ? "Esquina Circuito Ceiba y Av. Monte" : i === n ? "Esquina Circuito Ceiba y Calle Henequén" : "Circuito Ceiba"; } },
+    { m: "B", t0: 225, t1: 315, d1: -RW, d2: -RW - DEP_IN, pm2: [4350, 4350], est: { 1: "vend", 4: "vend", 3: "apar" }, who: function(i){ return (i + 1) % 3; },
+      pesos: [1.12, 1, .96, 1.04, 1, 1.1],
+      ubic: function(i, n){ return (i === 1 || i === n) ? "Circuito Ceiba, punta del parque" : "Circuito Ceiba, frente al parque"; } },
+    { m: "C", t0: 135, t1: 45, d1: -RW, d2: -RW - DEP_IN, pm2: [4300, 4300], est: { 2: "vend", 6: "vend", 5: "apar" }, who: function(i){ return i % 3; },
+      pesos: [1.1, 1.02, 1, .97, 1, 1.12],
+      ubic: function(i, n){ return (i === 1 || i === n) ? "Paseo Caliza, punta del parque" : "Paseo Caliza, frente al parque"; } },
+    { m: "D", t0: 166, t1: 14, d1: RW, d2: hastaLindero, pm2: [3680, 3980], est: { 3: "vend", 8: "vend", 9: "vend", 4: "apar" }, who: function(i){ return (i + 2) % 3; },
+      pesos: [1.2, .98, 1, 1.03, 1, 1, .97, 1.04, 1, 1.16],
+      ubic: function(i, n){ return i === 1 ? "Esquina Paseo Caliza y Av. Monte" : i === n ? "Esquina Paseo Caliza y Calle Henequén" : "Paseo Caliza"; } }
+  ];
 
   function seedLotes() {
     var L = [];
-    // Manzana Norte (Mza A, lotes 01 al 10: fila superior mirando al sur hacia Av. Ceiba y Parque)
-    for (var i = 1; i <= 10; i++) {
-      var esq = (i === 1 || i === 10);
-      var w = esq ? 68 : 58;
-      var x = 86 + (i === 1 ? 0 : 68 + (i - 2) * 58);
-      var m2 = esq ? 392 : 336;
-      var st = (i === 2 || i === 7) ? "vend" : (i === 5 ? "apar" : "disp");
-      L.push({
-        id: "A-" + (i < 10 ? "0" + i : i), mza: "Manzana A", tipo: esq ? "esquina" : "regular",
-        ubic: esq ? "Esquina Norte, Calle Henequén" : "Calle Henequén Norte",
-        m2: m2, dim: esq ? "14 × 28 m" : "12 × 28 m", pm2: esq ? 4050 : 3750,
-        x: x, y: 54, w: w, h: 92, st: st, who: st === "disp" ? "" : ASESORES[i % 3]
+    HILERAS.forEach(function(h){
+      var geo = hilera(h.t0 * GR, h.t1 * GR, h.d1, h.d2, h.pesos), n = geo.length;
+      geo.forEach(function(g, k){
+        var i = k + 1, punta = (i === 1 || i === n), afuera = (h.m === "A" || h.m === "D");
+        var st = h.est[i] || "disp";
+        var fondo = Math.round((g.lados[1] + g.lados[3]) / 2 * 10) / 10;
+        L.push({
+          id: h.m + "-" + (i < 10 ? "0" + i : i), mza: "Manzana " + h.m,
+          tipo: afuera ? (punta ? "esquina" : "regular") : "parque", esqExtra: !afuera && punta,
+          ubic: h.ubic(i, n), m2: g.m2, dim: g.lados[0].toFixed(1) + " × " + fondo.toFixed(1) + " m",
+          pm2: h.pm2[afuera && punta ? 1 : 0], poly: g.poly, nf: g.nf, lados: g.lados,
+          st: st, who: st === "disp" ? "" : ASESORES[h.who(i)]
+        });
       });
-    }
-    // Manzana Parque Norte (Mza B, lotes 01 al 06: frente directo al Parque Central)
-    for (var j = 1; j <= 6; j++) {
-      var esqB = (j === 1 || j === 6);
-      var xB = 154 + (j - 1) * 92;
-      var stB = (j === 1 || j === 4) ? "vend" : (j === 3 ? "apar" : "disp");
-      L.push({
-        id: "B-0" + j, mza: "Manzana B", tipo: "parque",
-        ubic: esqB ? "Esquina frente a Parque Central" : "Frente a Parque Central y Casa Club",
-        m2: esqB ? 375 : 350, dim: esqB ? "15 × 25 m" : "14 × 25 m", pm2: 4350,
-        x: xB, y: 184, w: 92, h: 72, st: stB, who: stB === "disp" ? "" : ASESORES[(j + 1) % 3], esqExtra: esqB
-      });
-    }
-    // Manzana Parque Sur (Mza C, lotes 01 al 06: frente sur del Parque Central)
-    for (var k = 1; k <= 6; k++) {
-      var esqC = (k === 1 || k === 6);
-      var xC = 154 + (k - 1) * 92;
-      var stC = (k === 2 || k === 6) ? "vend" : (k === 5 ? "apar" : "disp");
-      L.push({
-        id: "C-0" + k, mza: "Manzana C", tipo: "parque",
-        ubic: esqC ? "Esquina Sur frente a Parque" : "Frente Sur a Parque Central",
-        m2: esqC ? 375 : 350, dim: esqC ? "15 × 25 m" : "14 × 25 m", pm2: 4300,
-        x: xC, y: 344, w: 92, h: 72, st: stC, who: stC === "disp" ? "" : ASESORES[k % 3], esqExtra: esqC
-      });
-    }
-    // Manzana Sur (Mza D, lotes 01 al 10: cierre perimetral sur)
-    for (var m = 1; m <= 10; m++) {
-      var esqD = (m === 1 || m === 10);
-      var wD = esqD ? 68 : 58;
-      var xD = 86 + (m === 1 ? 0 : 68 + (m - 2) * 58);
-      var stD = (m === 3 || m === 8 || m === 9) ? "vend" : (m === 4 ? "apar" : "disp");
-      L.push({
-        id: "D-" + (m < 10 ? "0" + m : m), mza: "Manzana D", tipo: esqD ? "esquina" : "regular",
-        ubic: esqD ? "Esquina Avenida Monte" : "Avenida Monte Sur",
-        m2: esqD ? 406 : 348, dim: esqD ? "14 × 29 m" : "12 × 29 m", pm2: esqD ? 3980 : 3680,
-        x: xD, y: 448, w: wD, h: 82, st: stD, who: stD === "disp" ? "" : ASESORES[(m + 2) % 3]
-      });
-    }
-    return { v: 1, lotes: L };
+    });
+    return { v: 2, lotes: L };
   }
 
+  // Solo se guarda el estatus; la geometría siempre sale del plano
   function load() {
+    var s = seedLotes();
     try {
-      var raw = localStorage.getItem(KEY);
-      if (raw) { var p = JSON.parse(raw); if (p && p.v === 1 && p.lotes && p.lotes.length === 32) return p; }
+      var p = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (p && p.v === 2 && p.st) s.lotes.forEach(function(l){ var e = p.st[l.id]; if (e) { l.st = e[0]; l.who = e[1] || ""; } });
     } catch (e) {}
-    return seedLotes();
+    return s;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save() {
+    try {
+      var st = {};
+      S.lotes.forEach(function(l){ st[l.id] = [l.st, l.who]; });
+      localStorage.setItem(KEY, JSON.stringify({ v: 2, st: st }));
+    } catch (e) {}
+  }
+  function fm2(n) { return n.toLocaleString("es-MX", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " m²"; }
 
   var S = load();
   var selId = "B-02";
@@ -531,88 +588,138 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     return el;
   }
 
-  function dibujaPlano() {
-    var svg = document.getElementById("svgPlano");
-    svg.textContent = "";
+  function ruta(t0, t1, d, n, cerrar) {
+    var s = "";
+    for (var i = 0; i <= n; i++) { var p = pt(t0 + (t1 - t0) * i / n, d); s += (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }
+    return s + (cerrar ? "Z" : "");
+  }
+  function texto(svg, x, y, txt, estilo, extra) {
+    var a = { x: x, y: y, style: estilo };
+    if (extra) for (var k in extra) a[k] = extra[k];
+    var t = svgEl("text", a);
+    t.textContent = txt;
+    svg.appendChild(t);
+    return t;
+  }
+  function arbol(svg, p, r) {
+    svg.appendChild(svgEl("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: r, fill: "#A9CDB3", stroke: "#246B4B", "stroke-width": ".9" }));
+    svg.appendChild(svgEl("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 1.6, fill: "#246B4B" }));
+  }
 
-    // Curvas de nivel topográficas suaves de fondo
-    var curvas = [
-      "M 10,90 Q 260,30 520,75 T 850,55",
-      "M 10,495 Q 310,545 590,505 T 850,520",
-      "M 18,280 Q 110,210 140,300 T 845,290"
+  // Lo que no cambia (terreno, vialidades, parque) se dibuja una vez y se reusa
+  var fondoPlano = null;
+  function dibujaFondo() {
+    var g = svgEl("g", { "aria-hidden": "true" });
+
+    // Curvas de nivel cada 2 m; el terreno baja hacia el sur
+    for (var i = 0; i < 7; i++) {
+      var y0 = 30 + i * 96, d = "";
+      for (var x = -10; x <= 870; x += 15) {
+        var y = y0 + 16 * Math.sin(x / 150 + i * .9) + 7 * Math.sin(x / 61 + i * 1.7);
+        d += (x === -10 ? "M" : "L") + x + "," + y.toFixed(1);
+      }
+      g.appendChild(svgEl("path", { d: d, fill: "none", stroke: "#D3C9B2", "stroke-width": i % 2 ? ".8" : "1.3" }));
+      if (i === 0 || i === 6) { var yl = y0 + 16 * Math.sin(850 / 150 + i * .9) + 7 * Math.sin(850 / 61 + i * 1.7); texto(g, 852, (yl - 4).toFixed(1), (528 - i * 2) + ".00", "font:400 8px var(--mono);fill:#A39A84", { "text-anchor": "end" }); }
+    }
+
+    // Terreno con su línea de propiedad (raya y punto)
+    g.appendChild(svgEl("polygon", { points: LINDERO.join(" "), fill: "#E6E0CC", stroke: "#8F866F", "stroke-width": "1.3", "stroke-dasharray": "12 4 2 4" }));
+
+    // Parque central: ocupa todo el interior del circuito
+    g.appendChild(svgEl("path", { d: ruta(0, TAU, -RW - 1, 240, true), fill: "#D3E5D7" }));
+    // Andador perimetral del parque
+    var andador = "";
+    for (var a = 0; a <= 120; a++) {
+      var t = a / 120 * TAU, px = 158 * Math.cos(t), py = 27 * Math.sin(t), c = Math.cos(ROT), s = Math.sin(ROT);
+      andador += (a ? "L" : "M") + (CX + px * c - py * s).toFixed(1) + "," + (CY + px * s + py * c).toFixed(1);
+    }
+    g.appendChild(svgEl("path", { d: andador + "Z", fill: "none", stroke: "#7FAE8F", "stroke-width": "5", "stroke-linejoin": "round" }));
+    g.appendChild(svgEl("path", { d: andador + "Z", fill: "none", stroke: "#E9F1EA", "stroke-width": "3" }));
+
+    // Vialidades: circuito, Av. Monte (acceso, poniente) y calle Henequén (a la etapa II, oriente)
+    var w = eje(Math.PI), e = eje(0);
+    var calles = [
+      ruta(0, TAU, 0, 240, true),
+      "M" + w[0].toFixed(1) + "," + w[1].toFixed(1) + "L-6," + (w[1] + 3).toFixed(1),
+      "M" + e[0].toFixed(1) + "," + e[1].toFixed(1) + "L866," + (e[1] - 3).toFixed(1)
     ];
-    curvas.forEach(function(d){
-      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: "#D5CCB8", "stroke-width": "1", "stroke-dasharray": "5 5" }));
+    calles.forEach(function(d){ g.appendChild(svgEl("path", { d: d, fill: "none", stroke: "#8F866F", "stroke-width": 2 * RW + 2 })); });
+    calles.forEach(function(d){ g.appendChild(svgEl("path", { d: d, fill: "none", stroke: "#D9D2BE", "stroke-width": 2 * RW })); });
+    calles.forEach(function(d){ g.appendChild(svgEl("path", { d: d, fill: "none", stroke: "#B3AA94", "stroke-width": "1", "stroke-dasharray": "6 6" })); });
+
+    // Árboles del parque y de las áreas verdes que dejan los cruces
+    var c2 = Math.cos(ROT), s2 = Math.sin(ROT);
+    for (var k = 0; k < 16; k++) {
+      var tt = k / 16 * TAU + .2, fuera = k % 2;
+      var px2 = 158 * (fuera ? 1.1 : .84) * Math.cos(tt), py2 = 27 * (fuera ? 1.3 : .45) * Math.sin(tt);
+      if (!fuera && Math.abs(px2) < 64) continue; // no encima de la casa club
+      arbol(g, [CX + px2 * c2 - py2 * s2, CY + px2 * s2 + py2 * c2], 7);
+    }
+    [[Math.PI + .13, 58], [Math.PI - .13, 58], [-.13, 58], [Math.PI + .1, 92]].forEach(function(p){ arbol(g, pt(p[0], p[1]), 6); });
+
+    // Casa club y alberca, al centro del parque
+    var cc = svgEl("g", { transform: "translate(" + CX + "," + CY + ") rotate(" + (ROT / GR).toFixed(2) + ")" });
+    cc.appendChild(svgEl("rect", { x: -50, y: -15, width: 64, height: 30, fill: "#FAF8F2", stroke: "#19211C", "stroke-width": "1.2" }));
+    cc.appendChild(svgEl("rect", { x: 20, y: -10, width: 32, height: 20, rx: 2, fill: "#CFE2E4", stroke: "#19211C", "stroke-width": "1" }));
+    texto(cc, -18, -2, "CASA", "font:600 8.5px var(--mono);fill:#19211C;letter-spacing:.06em", { "text-anchor": "middle" });
+    texto(cc, -18, 9, "CLUB", "font:600 8.5px var(--mono);fill:#19211C;letter-spacing:.06em", { "text-anchor": "middle" });
+    g.appendChild(cc);
+
+    // Nombres de calles sobre su eje
+    var defs = svgEl("defs");
+    defs.appendChild(svgEl("path", { id: "vNorte", d: ruta(214 * GR, 326 * GR, 0, 60) }));
+    defs.appendChild(svgEl("path", { id: "vSur", d: ruta(146 * GR, 34 * GR, 0, 60) }));
+    g.appendChild(defs);
+    [["vNorte", "CIRCUITO CEIBA"], ["vSur", "PASEO CALIZA"]].forEach(function(v){
+      var t = svgEl("text", { dy: "3.2", style: "font:500 9px var(--mono);letter-spacing:.16em;fill:#5E645C" });
+      var tp = svgEl("textPath", { href: "#" + v[0], startOffset: "50%", "text-anchor": "middle" });
+      tp.textContent = v[1];
+      t.appendChild(tp);
+      g.appendChild(t);
     });
+    texto(g, (w[0] + 26) / 2 + 2, w[1] + 4.4, "AV. MONTE", "font:500 8.5px var(--mono);letter-spacing:.12em;fill:#5E645C", { "text-anchor": "middle" });
+    texto(g, (e[0] + 851) / 2 + 4, e[1] + 1.6, "C. HENEQUÉN", "font:500 8.5px var(--mono);letter-spacing:.1em;fill:#5E645C", { "text-anchor": "middle" });
 
-    // Marco perimetral catastral y vialidades
-    svg.appendChild(svgEl("rect", { x: 46, y: 26, width: 768, height: 518, rx: 6, fill: "#E4DEC9", stroke: "#9F9580", "stroke-width": "1.2" }));
-    // Calles interiores (asfalto claro arquitectónico)
-    svg.appendChild(svgEl("rect", { x: 64, y: 148, width: 732, height: 34, fill: "#D7D1BE" }));
-    svg.appendChild(svgEl("rect", { x: 64, y: 416, width: 732, height: 30, fill: "#D7D1BE" }));
-    svg.appendChild(svgEl("rect", { x: 118, y: 148, width: 34, height: 298, fill: "#D7D1BE" }));
-    svg.appendChild(svgEl("rect", { x: 708, y: 148, width: 34, height: 298, fill: "#D7D1BE" }));
-
-    // Líneas punteadas de eje vial
-    [[78,165,780,165],[78,431,780,431],[135,165,135,431],[725,165,725,431]].forEach(function(c){
-      svg.appendChild(svgEl("line", { x1: c[0], y1: c[1], x2: c[2], y2: c[3], stroke: "#B5AD99", "stroke-width": "1", "stroke-dasharray": "6 6" }));
-    });
-
-    // Etiquetas de vialidades
-    var lblV1 = svgEl("text", { x: 430, y: 169, "text-anchor": "middle", fill: "#5E645C", style: "font:500 9.5px var(--mono);letter-spacing:.14em" });
-    lblV1.textContent = "AVENIDA CEIBA NORTE";
-    svg.appendChild(lblV1);
-    var lblV2 = svgEl("text", { x: 430, y: 435, "text-anchor": "middle", fill: "#5E645C", style: "font:500 9.5px var(--mono);letter-spacing:.14em" });
-    lblV2.textContent = "PASEO CALIZA SUR";
-    svg.appendChild(lblV2);
-
-    // Parque Central + Casa Club + Espejo de agua
-    var pq = svgEl("rect", { x: 154, y: 262, width: 552, height: 76, rx: 10, fill: "#CFE3D4", stroke: "#246B4B", "stroke-width": "1.2", "stroke-dasharray": "4 2" });
-    svg.appendChild(pq);
-    // Casa club al centro
-    svg.appendChild(svgEl("rect", { x: 378, y: 274, width: 104, height: 52, rx: 3, fill: "#FAF8F2", stroke: "#19211C", "stroke-width": "1.2" }));
-    var cc1 = svgEl("text", { x: 430, y: 297, "text-anchor": "middle", fill: "#19211C", style: "font:600 10px var(--mono)" });
-    cc1.textContent = "CASA CLUB";
-    svg.appendChild(cc1);
-    var cc2 = svgEl("text", { x: 430, y: 312, "text-anchor": "middle", fill: "#4E5750", style: "font:400 8.8px var(--mono)" });
-    cc2.textContent = "Y ALBERCA";
-    svg.appendChild(cc2);
-
-    // Árboles arquitectónicos en el parque lineal
-    [185, 222, 265, 312, 348, 512, 550, 595, 640, 676].forEach(function(tx, idx){
-      var ty = idx % 2 === 0 ? 290 : 310;
-      svg.appendChild(svgEl("circle", { cx: tx, cy: ty, r: 12, fill: "#9EC5AA", stroke: "#246B4B", "stroke-width": "1" }));
-      svg.appendChild(svgEl("circle", { cx: tx, cy: ty, r: 2.2, fill: "#246B4B" }));
-    });
-
-    // Caseta de acceso poniente
-    svg.appendChild(svgEl("rect", { x: 46, y: 282, width: 56, height: 36, fill: "#19211C" }));
-    var acc = svgEl("text", { x: 74, y: 304, "text-anchor": "middle", fill: "#FAF8F2", style: "font:500 8.5px var(--mono);letter-spacing:.08em" });
-    acc.textContent = "ACCESO";
-    svg.appendChild(acc);
+    // Caseta de acceso
+    g.appendChild(svgEl("rect", { x: 4, y: (w[1] - 27).toFixed(1), width: 52, height: 15, fill: "#19211C" }));
+    texto(g, 30, (w[1] - 16.6).toFixed(1), "ACCESO", "font:500 8.5px var(--mono);letter-spacing:.1em;fill:#FAF8F2", { "text-anchor": "middle" });
+    texto(g, 849, (e[1] + 26).toFixed(1), "A ETAPA II →", "font:400 8px var(--mono);fill:#6F7569", { "text-anchor": "end" });
 
     // Cajetín del plano: aquí va el nombre del desarrollo, como en cualquier plano de lotificación
     var caj = svgEl("g", { transform: "translate(578, 552)" });
     caj.appendChild(svgEl("rect", { x: 0, y: 0, width: 236, height: 74, fill: "#FAF8F2", stroke: "#19211C", "stroke-width": "1.2" }));
     caj.appendChild(svgEl("line", { x1: 0, y1: 40, x2: 236, y2: 40, stroke: "#19211C", "stroke-width": ".8" }));
     caj.appendChild(svgEl("line", { x1: 134, y1: 40, x2: 134, y2: 74, stroke: "#19211C", "stroke-width": ".8" }));
-    var cj1 = svgEl("text", { x: 12, y: 27, fill: "#123526", style: "font:800 22px var(--dsp);letter-spacing:.01em" }); cj1.textContent = "Monte Caliza"; caj.appendChild(cj1);
-    var cj2 = svgEl("text", { x: 12, y: 55, fill: "#19211C", style: "font:500 9px var(--mono)" }); cj2.textContent = "Lotificación, etapa I"; caj.appendChild(cj2);
-    var cj3 = svgEl("text", { x: 12, y: 67, fill: "#4E5750", style: "font:400 8.5px var(--mono)" }); cj3.textContent = "32 lotes, cerrada"; caj.appendChild(cj3);
-    var cj4 = svgEl("text", { x: 144, y: 55, fill: "#19211C", style: "font:500 9px var(--mono)" }); cj4.textContent = "Esc. 1:750"; caj.appendChild(cj4);
-    var cj5 = svgEl("text", { x: 144, y: 67, fill: "#4E5750", style: "font:400 8.5px var(--mono)" }); cj5.textContent = "Cotas en metros"; caj.appendChild(cj5);
-    svg.appendChild(caj);
+    texto(caj, 12, 27, "Monte Caliza", "font:800 22px var(--dsp);letter-spacing:.01em;fill:#123526");
+    texto(caj, 12, 55, "Lotificación, etapa I", "font:500 9px var(--mono);fill:#19211C");
+    texto(caj, 12, 67, "32 lotes, cerrada", "font:400 8.5px var(--mono);fill:#4E5750");
+    texto(caj, 144, 55, "Curvas cada 2 m", "font:500 9px var(--mono);fill:#19211C");
+    texto(caj, 144, 67, "Cotas en metros", "font:400 8.5px var(--mono);fill:#4E5750");
+    g.appendChild(caj);
 
-    // Rosa de los vientos arriba a la derecha
-    var gN = svgEl("g", { transform: "translate(830, 52)" });
+    // Escala gráfica de 20 m, bajo el cajetín de la izquierda
+    var esc = svgEl("g", { transform: "translate(40, 600)" });
+    for (var q = 0; q < 4; q++) esc.appendChild(svgEl("rect", { x: q * 5 * K, y: 0, width: 5 * K, height: 5, fill: q % 2 ? "#FAF8F2" : "#19211C", stroke: "#19211C", "stroke-width": ".8" }));
+    texto(esc, 0, 16, "0", "font:400 8px var(--mono);fill:#4E5750", { "text-anchor": "middle" });
+    texto(esc, 20 * K, 16, "20 m", "font:400 8px var(--mono);fill:#4E5750", { "text-anchor": "middle" });
+    g.appendChild(esc);
+
+    // Norte
+    var gN = svgEl("g", { transform: "translate(40, 46) rotate(" + (ROT / GR).toFixed(2) + ")" });
     gN.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 16, fill: "#FAF8F2", stroke: "#19211C", "stroke-width": "1.1" }));
     gN.appendChild(svgEl("polygon", { points: "0,-12 4,4 0,1 -4,4", fill: "#19211C" }));
-    var tN = svgEl("text", { x: 0, y: 13, "text-anchor": "middle", fill: "#19211C", style: "font:700 8px var(--mono)" });
-    tN.textContent = "N";
-    gN.appendChild(tN);
-    svg.appendChild(gN);
+    texto(gN, 0, 13, "N", "font:700 8px var(--mono);fill:#19211C", { "text-anchor": "middle" });
+    g.appendChild(gN);
+    return g;
+  }
 
-    // Dibujar los 32 lotes
+  function dibujaPlano() {
+    var svg = document.getElementById("svgPlano");
+    svg.textContent = "";
+    if (!fondoPlano) fondoPlano = dibujaFondo();
+    svg.appendChild(fondoPlano);
+
+    var sel = null;
     S.lotes.forEach(function(l){
       var pasa = filtro === "all" ||
         (filtro === "disp" && l.st === "disp") ||
@@ -625,23 +732,57 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
         "data-st": l.st,
         tabindex: "0",
         role: "button",
-        "aria-label": "Lote " + l.id + ", " + l.m2 + " metros cuadrados, " + (l.st === "disp" ? "disponible" : l.st === "apar" ? "apartado" : "vendido")
+        "aria-label": "Lote " + l.id + ", " + fm2(l.m2) + ", " + (l.st === "disp" ? "disponible" : l.st === "apar" ? "apartado" : "vendido")
       });
-
-      g.appendChild(svgEl("rect", { "class": "lote-poly", x: l.x, y: l.y, width: l.w, height: l.h }));
-      var tId = svgEl("text", { "class": "lote-id", x: l.x + l.w / 2, y: l.y + l.h / 2 - 3 });
+      g.appendChild(svgEl("polygon", { "class": "lote-poly", points: l.poly.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") }));
+      var c = centro(l.poly);
+      var tId = svgEl("text", { "class": "lote-id", x: c[0].toFixed(1), y: (c[1] - 2).toFixed(1) });
       tId.textContent = l.id;
-      var tM2 = svgEl("text", { "class": "lote-m2", x: l.x + l.w / 2, y: l.y + l.h / 2 + 11 });
-      tM2.textContent = l.m2 + " m²";
+      var tM2 = svgEl("text", { "class": "lote-m2", x: c[0].toFixed(1), y: (c[1] + 10).toFixed(1) });
+      tM2.textContent = l.m2.toFixed(1) + " m²";
       g.appendChild(tId);
       g.appendChild(tM2);
 
       g.addEventListener("click", function(){ eligeLote(l.id, true); });
       g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); eligeLote(l.id, true); } });
       svg.appendChild(g);
+      if (l.id === selId) sel = g;
     });
+    // El elegido va encima para que su borde grueso no quede tapado por los vecinos
+    if (sel) svg.appendChild(sel);
 
     actualizaKpis();
+  }
+
+  // Croquis del lote elegido: la calle abajo y la medida de cada lado
+  function pintaCroquis(l) {
+    var svg = document.getElementById("cCroquis");
+    svg.textContent = "";
+    var P = l.poly, nf = l.nf, c = centro(P);
+    var a = P[0], b = P[nf - 1], ang = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    function gira(g){ var co = Math.cos(g), si = Math.sin(g); return P.map(function(p){ var x = p[0] - c[0], y = p[1] - c[1]; return [x * co - y * si, x * si + y * co]; }); }
+    var Q = gira(ang);
+    if ((Q[0][1] + Q[nf - 1][1]) / 2 < 0) Q = gira(ang + Math.PI);
+    var W = 170, H = 120, padX = 40, padY = 22;
+    var xs = Q.map(function(p){ return p[0]; }), ys = Q.map(function(p){ return p[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var e = Math.min((W - 2 * padX) / (x1 - x0), (H - 2 * padY - 10) / (y1 - y0));
+    var ox = W / 2 - (x0 + x1) / 2 * e, oy = (H - 10) / 2 - (y0 + y1) / 2 * e;
+    var R = Q.map(function(p){ return [p[0] * e + ox, p[1] * e + oy]; });
+    var col = l.st === "disp" ? "#DCECE3" : l.st === "apar" ? "#F6E7CE" : "#E8DDD8";
+    svg.appendChild(svgEl("polygon", { points: R.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), fill: col, stroke: "#19211C", "stroke-width": "1.4", "stroke-linejoin": "round" }));
+    var rc = centro(R);
+    // Lados: frente, lateral, fondo, lateral
+    var tramos = [R.slice(0, nf), [R[nf - 1], R[nf]], R.slice(nf), [R[2 * nf - 1], R[0]]];
+    tramos.forEach(function(tr, i){
+      var m = tr.length % 2 ? tr[(tr.length - 1) / 2] : [(tr[tr.length / 2 - 1][0] + tr[tr.length / 2][0]) / 2, (tr[tr.length / 2 - 1][1] + tr[tr.length / 2][1]) / 2];
+      var dx = m[0] - rc[0], dy = m[1] - rc[1], L = Math.sqrt(dx * dx + dy * dy) || 1;
+      var sep = i % 2 ? 6 : 11;
+      var x = m[0] + dx / L * sep, y = m[1] + dy / L * sep + 3;
+      var anchor = i % 2 ? (dx < 0 ? "end" : "start") : "middle";
+      texto(svg, x.toFixed(1), y.toFixed(1), l.lados[i].toFixed(1) + " m", "font:500 9px var(--mono);fill:#19211C", { "text-anchor": anchor });
+    });
+    texto(svg, W / 2, H - 2, "CALLE · " + l.ubic.split(",")[0].replace(/^Esquina /, "").split(" y ")[0].toUpperCase(), "font:400 7.5px var(--mono);letter-spacing:.08em;fill:#737A72", { "text-anchor": "middle" });
   }
 
   function actualizaKpis() {
@@ -653,7 +794,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
   }
 
   function calculaCorrida(l) {
-    var lista = l.m2 * l.pm2;
+    var lista = Math.round(l.m2 * l.pm2);
     var desc = meses === 1 ? Math.round(lista * 0.08) : 0;
     var final = lista - desc;
     var eng = meses === 1 ? final : Math.round(final * (engPct / 100));
@@ -674,8 +815,9 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     b.className = "badge " + l.st;
     b.textContent = l.st === "disp" ? "Disponible" : l.st === "apar" ? "Apartado 72 h" : "Vendido";
 
-    document.getElementById("cM2").textContent = l.m2 + " m²";
+    document.getElementById("cM2").textContent = fm2(l.m2);
     document.getElementById("cDim").textContent = l.dim;
+    pintaCroquis(l);
     document.getElementById("cPm2").textContent = money(l.pm2);
 
     document.getElementById("lblPlazo").textContent = meses === 1 ? "Contado (−8%)" : (meses + " meses" + (meses <= 24 ? " sin intereses" : ", tasa fija"));
@@ -717,7 +859,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
       boxAp.hidden = true;
     }
 
-    document.getElementById("mbSub").textContent = "Lote " + l.id + ", " + l.m2 + " m² (" + (l.st === "disp" ? "Disponible" : l.st === "apar" ? "Apartado" : "Vendido") + ")";
+    document.getElementById("mbSub").textContent = "Lote " + l.id + ", " + fm2(l.m2) + " (" + (l.st === "disp" ? "Disponible" : l.st === "apar" ? "Apartado" : "Vendido") + ")";
     document.getElementById("mbMain").textContent = meses === 1 ? (money(c.final) + " contado") : (money(c.mens) + " / mes");
   }
 
@@ -771,7 +913,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     var lineas = [
       "Hola, me interesa el *Lote " + l.id + "* de Monte Caliza (" + l.ubic + ").",
       nombre ? ("Nombre: " + nombre) : null,
-      "Superficie: " + l.m2 + " m² (" + l.dim + ")",
+      "Superficie: " + fm2(l.m2) + " (frente × fondo: " + l.dim + ")",
       meses === 1 ? ("Esquema: Contado (−8%) por " + money(c.final) + " MXN") : ("Esquema: Enganche " + engPct + "% (" + money(c.eng) + " MXN) + " + meses + " mensualidades de " + money(c.mens) + " MXN"),
       "¿Me confirman disponibilidad para apartarlo?"
     ].filter(Boolean);
@@ -783,7 +925,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
   document.getElementById("btnApartar").onclick = function(){
     var l = byId(selId);
     if (!l || l.st === "vend") return;
-    document.getElementById("dlgTit").textContent = "Apartar Lote " + l.id + " (" + l.m2 + " m²)";
+    document.getElementById("dlgTit").textContent = "Apartar Lote " + l.id + " (" + fm2(l.m2) + ")";
     dlg.hidden = false;
     document.getElementById("inNombre").focus();
   };
@@ -848,11 +990,11 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
       if (f !== "all" && l.st !== f) return;
       if (q && (l.id + " " + l.ubic + " " + l.mza + " " + l.tipo).toLowerCase().indexOf(q) === -1) return;
       var tr = document.createElement("tr");
-      var lista = l.m2 * l.pm2;
+      var lista = Math.round(l.m2 * l.pm2);
       tr.innerHTML =
         "<td class='num'><b>" + l.id + "</b></td>" +
         "<td>" + l.ubic + "</td>" +
-        "<td class='num'>" + l.m2 + " m² (" + l.dim + ")</td>" +
+        "<td class='num'>" + fm2(l.m2) + " (" + l.dim + ")</td>" +
         "<td class='num'>" + money(l.pm2) + "</td>" +
         "<td class='num'><b>" + money(lista) + "</b></td>" +
         "<td></td>" +
@@ -921,6 +1063,13 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
   };
 
   cambiaTab(qs.vista === "inventario" ? "I" : "P");
+  // En celular el plano se recorre de lado: si la liga trae un lote, se centra en él
+  if (qs.lote) requestAnimationFrame(function(){
+    var sc = document.querySelector(".lienzo-sc"), g = document.querySelector('.lote-g[data-id="' + selId + '"]');
+    if (!sc || !g || sc.scrollWidth <= sc.clientWidth) return;
+    var r = g.getBoundingClientRect(), rs = sc.getBoundingClientRect();
+    sc.scrollLeft += (r.left + r.width / 2) - (rs.left + rs.width / 2);
+  });
 })();
 </script>
 <script>if(window.self!==window.top)window.goatcounter={no_onload:true};</script>
