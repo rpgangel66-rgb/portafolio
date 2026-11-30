@@ -149,7 +149,7 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
 .boton.lleno{background:var(--tinta);color:var(--papel)}
 .boton:disabled{opacity:.4;cursor:not-allowed}
 #exEmpezar{margin-top:8px}
-.ex-arriba{display:flex;justify-content:space-between;gap:12px;font:600 15px var(--ui);color:var(--gris)}
+.ex-arriba{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 15px var(--ui);color:var(--gris)}
 .ex-progreso{height:3px;background:var(--linea);margin:10px 0 28px}
 .ex-progreso i{display:block;height:100%;background:var(--tinta);transform-origin:left;transform:scaleX(0);transition:transform .3s ease}
 .ex-texto{font-size:clamp(20px,2.6vw,24px);line-height:1.4;font-weight:600;margin:0}
@@ -176,6 +176,53 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
 .ex-falladas .buena{display:block;color:var(--verde);font-weight:600}
 .ex-falladas a{font:600 14px var(--ui);color:var(--gris)}
 @media (prefers-reduced-motion:reduce){.ex-progreso i{transition:none}}
+/* tarjetas */
+.carta{display:grid;gap:10px;align-content:center;justify-items:center;text-align:center;width:100%;min-height:min(56vh,420px);padding:28px 22px;background:var(--margen);border:1px solid var(--linea);border-radius:10px;color:var(--tinta);cursor:pointer;font:inherit}
+.carta-cap{font:600 14px var(--ui);color:var(--gris)}
+.carta-termino{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.15}
+.carta-def{display:none;font-size:19px;line-height:1.5;max-width:32em}
+.carta-pista{font:600 14px var(--ui);color:var(--gris)}
+.carta.volteada .carta-termino{font-size:clamp(20px,3vw,24px)}
+.carta.volteada .carta-def{display:block}
+.carta.volteada .carta-pista{display:none}
+@media (prefers-reduced-motion:no-preference){.carta.volteada .carta-def{animation:aparece .25s ease}}
+@keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tj-botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tj-no{border-color:var(--rojo);color:var(--rojo)}
+.tj-si{border-color:var(--verde);color:var(--verde)}
+/* resultados guardados */
+.ex-stats{margin-top:44px}
+.ex-stats h3,.vista .parte>h3{font:600 clamp(21px,2.4vw,24px)/1.25 var(--ui);margin:0;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between;gap:12px}
+.ex-stats h3 span{color:var(--gris);font-weight:400}
+.ex-caps{list-style:none;margin:0;padding:0}
+.ex-caps li{display:grid;grid-template-columns:7.5em 1fr 3em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea);font:600 15px var(--ui)}
+.ex-caps a{color:var(--tinta)}
+.ex-caps b{text-align:right}
+.ex-medidor{height:8px;background:var(--linea);border-radius:4px;overflow:hidden}
+.ex-medidor i{display:block;height:100%;background:var(--verde)}
+.ex-medidor i.medio{background:var(--gris)}
+.ex-medidor i.bajo{background:var(--rojo)}
+.ex-otro-modo{margin-top:18px;display:grid;justify-items:start;gap:4px}
+.ex-otro-modo .para{margin:0}
+.vista .parte>h3 a{color:inherit;text-decoration:none}
+@media (hover:hover){.vista .parte>h3 a:hover{text-decoration:underline}}
+#pagRapido .listas{margin-top:16px}
+#pagRapido .ojo{margin-top:12px}
+.imprimir{margin-top:20px}
+
+/* papel: toda la guía, sin barra ni botones */
+@media print{
+  :root{--papel:#fff!important;--tinta:#000!important;--gris:#444!important;--margen:#f1f1f1!important;--linea:#ccc!important;--verde:#1f6b3a!important;--rojo:#b3261e!important}
+  body{font-size:11pt}
+  .barra,.vista,.examen,.como,.temario,.pasar,.visto,.imprimir,.para,.resultados,footer{display:none!important}
+  #inicio[hidden]{display:block!important}
+  .cap[hidden]{display:block!important}
+  .cap{break-before:page}
+  .nota,.ojo li,.glosario div,.preguntas li{break-inside:avoid}
+  main{padding:0}
+  a{color:inherit;text-decoration:none}
+}
+
 
 </style>
 </head>
@@ -202,14 +249,54 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
         <li>En cada uno vienen los conceptos, las listas, los verdadero o falso y las preguntas del curso con su respuesta.</li>
         <li>Con <b>Practicar</b> se esconden las respuestas. Toca una pregunta para ver la suya.</li>
         <li>Cuando acabes un capítulo, marca "Ya lo estudié".</li>
-        <li>Para medirte, haz el <a href="#examen">examen de prueba</a>.</li>
+        <li>Para los conceptos, usa las <a href="#tarjetas">tarjetas</a>.</li>
+        <li>Para medirte, haz el <a href="#examen">examen de prueba</a>. Tus resultados se guardan y puedes hacer uno solo con las que más fallas.</li>
+        <li>La noche antes, lee el <a href="#repaso">último repaso</a>.</li>
       </ol>
     </div>
     <ol class="temario" id="temario"></ol>
     <p>Las definiciones vienen del SmartBook y las preguntas son las de los Assignments, Quizzes y Videos de Connect.</p>
+    <button type="button" class="boton imprimir" id="imprimir">Imprimir la guía</button>
     <p class="fuente">No vienen los Assessments (no dejan ver las respuestas), ni los Assignments de los capítulos 3, 7, 12 y 14, ni el Quiz 4. Esos temas igual están en los conceptos de cada capítulo.</p>
   </section>
-  <section class="examen" id="pagExamen" hidden>
+  <section class="vista" id="pagTarjetas" hidden>
+    <div id="tjInicio">
+      <h2 class="titulo">Tarjetas</h2>
+      <p class="resumen">Sale el concepto, piensas qué significa y le das la vuelta. Las que no te sepas vuelven a salir.</p>
+      <fieldset class="ex-campo"><legend>¿De qué capítulos?</legend>
+        <div class="ex-chips" id="tjCaps"></div>
+        <p class="ex-mini"><button type="button" class="liga" id="tjTodos">Todos</button> <button type="button" class="liga" id="tjNinguno">Ninguno</button></p>
+      </fieldset>
+      <p class="para" id="tjDisp"></p>
+      <button type="button" class="boton lleno" id="tjEmpezar">Empezar</button>
+    </div>
+    <div id="tjJuego" hidden>
+      <div class="ex-arriba"><span id="tjAvance"></span><button type="button" class="liga" id="tjSalir">Salir</button></div>
+      <div class="ex-progreso"><i id="tjBarra"></i></div>
+      <button type="button" class="carta" id="tjCarta">
+        <span class="carta-cap" id="tjCap"></span>
+        <span class="carta-termino" id="tjTermino"></span>
+        <span class="carta-def" id="tjDef"></span>
+        <span class="carta-pista">Toca para voltear</span>
+      </button>
+      <div class="tj-botones" id="tjBotones" hidden>
+        <button type="button" class="boton tj-no" id="tjNo">No me la sabía</button>
+        <button type="button" class="boton tj-si" id="tjSi">Me la sabía</button>
+      </div>
+    </div>
+    <div id="tjFin" hidden>
+      <h2 class="titulo">Listo</h2>
+      <p class="resumen" id="tjResumen"></p>
+      <div class="ex-acciones"><button type="button" class="boton lleno" id="tjRepasar">Repasar las que no me sabía</button><button type="button" class="boton" id="tjOtra">Otra vez</button></div>
+      <div id="tjNoLista" class="ex-falladas"></div>
+    </div>
+  </section>
+  <section class="vista" id="pagRapido" hidden>
+    <h2 class="titulo">Último repaso</h2>
+    <p class="resumen">Las listas y los verdadero o falso de los 15 capítulos en una sola página. Para la noche antes o esa mañana.</p>
+    <div id="rapido"></div>
+  </section>
+  <section class="examen vista" id="pagExamen" hidden>
     <div id="exInicio">
       <h2 class="titulo">Examen de prueba</h2>
       <p class="resumen">Elige cuántas preguntas y de qué capítulos. Salen al azar.</p>
@@ -230,6 +317,8 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
       </fieldset>
       <p class="para" id="exDisp"></p>
       <button type="button" class="boton lleno" id="exEmpezar">Empezar</button>
+      <div class="ex-otro-modo"><button type="button" class="boton" id="exFallo" hidden>Examen con las que más fallo</button> <span class="para" id="exFalloTxt" hidden></span></div>
+      <div class="ex-stats" id="exStats" hidden></div>
     </div>
     <div id="exPregunta" hidden>
       <div class="ex-arriba"><span id="exAvance"></span><span id="exBien"></span></div>
@@ -781,10 +870,12 @@ $("caps").innerHTML = CH.map((c, i) => `
 const totalQ = CH.reduce((s, c) => s + c.qs.length, 0), totalT = CH.reduce((s, c) => s + c.terms.length, 0);
 $("cuenta").textContent = `${N} capítulos, ${totalT} conceptos y ${totalQ} preguntas con respuesta. Examen: 2 de diciembre, 7:30 AM.`;
 
+const VISTAS = { "#examen": ["pagExamen", "Examen de prueba"], "#tarjetas": ["pagTarjetas", "Tarjetas"], "#repaso": ["pagRapido", "Último repaso"] };
 function pintarIndice() {
   const actual = location.hash.replace("#cap-", "");
-  const enExamen = location.hash === "#examen";
-  $("indice").innerHTML = `<a href="#inicio" ${!/^\d+$/.test(actual) && !enExamen ? 'aria-current="page"' : ""}>Portada</a><a href="#examen" ${enExamen ? 'aria-current="page"' : ""}>Examen</a>` +
+  const enPortada = !/^\d+$/.test(actual) && !VISTAS[location.hash];
+  $("indice").innerHTML = `<a href="#inicio" ${enPortada ? 'aria-current="page"' : ""}>Portada</a>` +
+    [["#tarjetas", "Tarjetas"], ["#examen", "Examen"], ["#repaso", "Último repaso"]].map(([h, t]) => `<a href="${h}" ${location.hash === h ? 'aria-current="page"' : ""}>${t}</a>`).join("") +
     CH.map(c => `<a href="#cap-${c.n}" class="${visto[c.n] ? "visto" : ""}" aria-label="Capítulo ${c.n}${visto[c.n] ? ", ya estudiado" : ""}" ${actual == c.n ? 'aria-current="page"' : ""}>${c.n}</a>`).join("");
   $("temario").innerHTML = CH.map(c => `<li><a href="#cap-${c.n}"><span class="n">${c.n}</span><b>${c.t}</b>${visto[c.n] ? '<span class="ok">Ya lo estudié</span>' : "<span></span>"}<small>${c.es}</small></a></li>`).join("");
 }
@@ -794,11 +885,11 @@ function mostrar() {
   if ($("buscar").value.trim()) return;
   const n = location.hash.replace("#cap-", "");
   const cap = /^\d+$/.test(n) && $("ch-" + n);
-  const enExamen = location.hash === "#examen";
-  $("inicio").hidden = !!cap || enExamen;
-  $("pagExamen").hidden = !enExamen;
+  const v = VISTAS[location.hash];
+  $("inicio").hidden = !!cap || !!v;
+  document.querySelectorAll(".vista").forEach(x => x.hidden = !v || x.id !== v[0]);
   document.querySelectorAll(".cap").forEach(a => a.hidden = a !== cap);
-  document.title = cap ? `${n}. ${CH[n - 1].t}, repaso del final` : enExamen ? "Examen de prueba, repaso del final" : "Repaso del final, Interpersonal Skills";
+  document.title = cap ? `${n}. ${CH[n - 1].t}, repaso del final` : v ? `${v[1]}, repaso del final` : "Repaso del final, Interpersonal Skills";
   pintarIndice();
   scrollTo(0, 0);
   const activo = $("indice").querySelector('[aria-current="page"]');
@@ -853,7 +944,7 @@ input.addEventListener("input", () => {
   document.querySelectorAll(".cap [hidden], .cap .parte").forEach(el => { if (!el.classList.contains("cap")) el.hidden = false; });
   if (!term) { document.body.classList.remove("buscando"); resultados.hidden = true; mostrar(); return; }
   document.body.classList.add("buscando");
-  $("inicio").hidden = true; $("pagExamen").hidden = true;
+  $("inicio").hidden = true; document.querySelectorAll(".vista").forEach(x => x.hidden = true);
   let caps = 0, hits = 0;
   document.querySelectorAll(".cap").forEach(sec => {
     let algo = false;
@@ -955,6 +1046,7 @@ $("exOpciones").addEventListener("click", e => {
   const p = ronda[i], elegida = decodeURIComponent(b.dataset.o), bien = elegida === p.a;
   $("exOpciones").querySelectorAll(".opcion").forEach(x => { x.disabled = true; if (decodeURIComponent(x.dataset.o) === p.a) x.classList.add("correcta"); });
   if (bien) aciertos++; else { b.classList.add("mal"); falladas.push({ ...p, elegida }); }
+  registrar(p, bien);
   $("exResultado").className = "ex-resultado " + (bien ? "si" : "no");
   $("exResultado").innerHTML = (bien ? "<b>¡Bien!</b>" : `<b>No.</b> Era: ${esc(txt(p.a))}`) + (p.por ? `<span>Por qué: ${esc(p.por)}</span>` : "");
   $("exResultado").hidden = false;
@@ -965,6 +1057,7 @@ $("exOpciones").addEventListener("click", e => {
 $("exSiguiente").addEventListener("click", () => { i++; if (i < ronda.length) pregunta(); else fin(); });
 function fin() {
   $("exPregunta").hidden = true; $("exFin").hidden = false;
+  guardarExamen(aciertos, ronda.length);
   const pct = Math.round(aciertos / ronda.length * 100);
   $("exCalif").textContent = `Sacaste ${aciertos} de ${ronda.length}`;
   $("exPct").textContent = `${pct}%. ` + (pct >= 90 ? "¡Muy bien!" : pct >= 70 ? "Nada mal. Checa las que fallaste." : "Hay que repasar. Checa las que fallaste.");
@@ -975,8 +1068,120 @@ function fin() {
   scrollTo(0, 0);
 }
 $("exRepetir").addEventListener("click", () => empezar(revolver(falladas.map(({ elegida, ...p }) => p))));
-$("exOtro").addEventListener("click", () => { $("exFin").hidden = true; $("exInicio").hidden = false; contar(); scrollTo(0, 0); });
-$("exSalir").addEventListener("click", () => { if (confirm("¿Seguro que quieres salir? Se pierde lo que llevas.")) { $("exPregunta").hidden = true; $("exInicio").hidden = false; scrollTo(0, 0); } });
+$("exOtro").addEventListener("click", () => { $("exFin").hidden = true; $("exInicio").hidden = false; contar(); pintarStats(); scrollTo(0, 0); });
+$("exSalir").addEventListener("click", () => { if (confirm("¿Seguro que quieres salir? Se pierde lo que llevas.")) { $("exPregunta").hidden = true; $("exInicio").hidden = false; pintarStats(); scrollTo(0, 0); } });
+
+// ===== Resultados guardados en este celular o compu =====
+const CLAVE = "final-stats";
+let stats = { q: {}, examenes: [] };
+try { stats = Object.assign(stats, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(stats)); } catch (e) {} };
+const llave = p => norm(p.q).slice(0, 90);
+function registrar(p, bien) {
+  const k = llave(p), r = stats.q[k] || [0, 0];
+  r[0]++; if (!bien) r[1]++;
+  stats.q[k] = r; guardar();
+}
+function guardarExamen(bien, total) {
+  stats.examenes.push([Date.now(), bien, total]);
+  stats.examenes = stats.examenes.slice(-30); guardar();
+}
+const fallasDe = p => (stats.q[llave(p)] || [0, 0])[1];
+function pintarStats() {
+  const ex = stats.examenes, caja = $("exStats");
+  const porCap = {};
+  POOL.forEach(p => { const r = stats.q[llave(p)]; if (!r) return; const c = porCap[p.cap] || (porCap[p.cap] = [0, 0]); c[0] += r[0]; c[1] += r[1]; });
+  const caps = Object.entries(porCap).map(([c, [v, f]]) => ({ c, v, pct: Math.round((v - f) / v * 100) })).sort((a, b) => a.pct - b.pct);
+  const fallo = POOL.filter(p => fallasDe(p) > 0).length;
+  $("exFallo").hidden = !fallo;
+  $("exFalloTxt").hidden = !fallo;
+  $("exFalloTxt").textContent = fallo ? `Tienes ${fallo} ${fallo === 1 ? "pregunta fallada" : "preguntas falladas"} guardadas.` : "";
+  if (!ex.length) { caja.hidden = true; return; }
+  const [t, b, n] = ex[ex.length - 1];
+  caja.hidden = false;
+  caja.innerHTML = `<h3>Tus resultados <span>${ex.length} ${ex.length === 1 ? "examen" : "exámenes"}</span></h3>
+    <p class="para">El último: ${b} de ${n} (${Math.round(b / n * 100)}%). Se guardan solo en este dispositivo. Arriba van los capítulos donde más fallas.</p>
+    <ul class="ex-caps">${caps.map(x => `<li><a href="#cap-${x.c}">Capítulo ${x.c}</a><span class="ex-medidor"><i style="width:${x.pct}%" class="${x.pct < 60 ? "bajo" : x.pct < 80 ? "medio" : ""}"></i></span><b>${x.pct}%</b></li>`).join("")}</ul>
+    <button type="button" class="liga" id="exBorrar">Borrar mis resultados</button>`;
+  $("exBorrar").onclick = () => { if (confirm("¿Borrar tus resultados guardados?")) { stats = { q: {}, examenes: [] }; guardar(); pintarStats(); } };
+}
+// examen con las que más fallas
+$("exFallo").addEventListener("click", () => {
+  const sel = ex.querySelector('input[name="excuantas"]:checked').value;
+  const tasa = p => { const r = stats.q[llave(p)] || [1, 0]; return r[1] / r[0]; };
+  const pool = POOL.filter(p => fallasDe(p) > 0).sort((a, b) => tasa(b) - tasa(a) || fallasDe(b) - fallasDe(a));
+  const k = sel === "todas" ? pool.length : sel === "otra" ? parseInt($("exNum").value, 10) || 10 : +sel;
+  empezar(revolver(pool.slice(0, k)));
+});
+pintarStats();
+
+// ===== Tarjetas: el concepto de un lado, la definición del otro =====
+const TARJ = CH.flatMap(c => c.terms.map(([t, d]) => ({ cap: c.n, t, d })));
+const tj = $("pagTarjetas");
+let mazo = [], noSabia = new Set(), sabidas = 0, totalMazo = 0;
+$("tjCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="tjcap" value="${c.n}" checked><span>${c.n}</span></label>`).join("");
+const tjCaps = () => [...tj.querySelectorAll('input[name="tjcap"]:checked')].map(x => +x.value);
+function tjContar() {
+  const n = TARJ.filter(x => tjCaps().includes(x.cap)).length;
+  $("tjDisp").textContent = n ? `${n} tarjetas.` : "Elige al menos un capítulo.";
+  $("tjEmpezar").disabled = !n;
+}
+tj.addEventListener("change", e => { if (e.target.name === "tjcap") tjContar(); });
+$("tjTodos").addEventListener("click", () => { tj.querySelectorAll('input[name="tjcap"]').forEach(x => x.checked = true); tjContar(); });
+$("tjNinguno").addEventListener("click", () => { tj.querySelectorAll('input[name="tjcap"]').forEach(x => x.checked = false); tjContar(); });
+tjContar();
+function tjEmpezar(lista) {
+  mazo = revolver(lista); totalMazo = mazo.length; noSabia = new Set(); sabidas = 0;
+  $("tjInicio").hidden = true; $("tjFin").hidden = true; $("tjJuego").hidden = false;
+  tjMostrar();
+}
+$("tjEmpezar").addEventListener("click", () => tjEmpezar(TARJ.filter(x => tjCaps().includes(x.cap))));
+function tjMostrar() {
+  const c = mazo[0];
+  $("tjAvance").textContent = `Te sabes ${sabidas} de ${totalMazo}`;
+  $("tjBarra").style.transform = `scaleX(${sabidas / totalMazo})`;
+  $("tjCap").textContent = `Capítulo ${c.cap}`;
+  $("tjTermino").textContent = c.t;
+  $("tjDef").textContent = c.d;
+  $("tjCarta").classList.remove("volteada");
+  $("tjCarta").setAttribute("aria-label", `${c.t}. Toca para ver la definición`);
+  $("tjBotones").hidden = true;
+  $("tjCarta").focus({ preventScroll: true });
+}
+$("tjCarta").addEventListener("click", () => {
+  const v = $("tjCarta").classList.toggle("volteada");
+  $("tjBotones").hidden = !v;
+  $("tjCarta").setAttribute("aria-label", v ? `${mazo[0].t}: ${mazo[0].d}` : `${mazo[0].t}. Toca para ver la definición`);
+});
+$("tjSi").addEventListener("click", () => { mazo.shift(); sabidas++; mazo.length ? tjMostrar() : tjFin(); });
+$("tjNo").addEventListener("click", () => { const c = mazo.shift(); noSabia.add(c); mazo.push(c); tjMostrar(); });
+function tjFin() {
+  $("tjJuego").hidden = true; $("tjFin").hidden = false;
+  const primera = totalMazo - noSabia.size;
+  $("tjResumen").textContent = `Te supiste ${primera} de ${totalMazo} a la primera.`;
+  $("tjNoLista").innerHTML = noSabia.size ? `<h3>Las que no te sabías <span>${noSabia.size}</span></h3><dl class="glosario">${[...noSabia].map(c => `<div><dt>${esc(c.t)}</dt><dd>${esc(c.d)}</dd></div>`).join("")}</dl>` : "";
+  $("tjRepasar").hidden = !noSabia.size;
+  scrollTo(0, 0);
+}
+$("tjRepasar").addEventListener("click", () => tjEmpezar([...noSabia]));
+$("tjOtra").addEventListener("click", () => { $("tjFin").hidden = true; $("tjInicio").hidden = false; scrollTo(0, 0); });
+$("tjSalir").addEventListener("click", () => { $("tjJuego").hidden = true; $("tjInicio").hidden = false; scrollTo(0, 0); });
+
+// ===== Último repaso: listas y verdadero o falso de todos los capítulos =====
+$("rapido").innerHTML = CH.map(c => (c.lists.length || TRAMPAS[c.n].length) ? `
+  <section class="parte">
+    <h3><a href="#cap-${c.n}">Capítulo ${c.n}. ${c.t}</a></h3>
+    ${c.lists.length ? `<div class="listas">${c.lists.map(([h, items]) => { const t = /stage|step|process|level/i.test(h) ? "ol" : "ul"; return `<div class="nota"><h4>${h}</h4><${t}>${items.map(x => `<li>${lista(x)}</li>`).join("")}</${t}></div>`; }).join("")}</div>` : ""}
+    ${TRAMPAS[c.n].length ? `<ul class="ojo">${TRAMPAS[c.n].map(([v, f, b]) => v === "D"
+      ? `<li><q lang="en">${esc(f)}</q><span class="ver">${esc(b)}</span></li>`
+      : `<li><q lang="en">${esc(f)}</q><span class="ver${v === "F" ? " falso" : ""}">${v === "F" ? "Falso" : "Verdadero"}</span>${b ? `<span class="bien">${esc(b)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+  </section>` : "").join("");
+
+// ===== Imprimir =====
+$("imprimir").addEventListener("click", () => print());
+let practicaAntes = false;
+addEventListener("beforeprint", () => { practicaAntes = document.body.classList.contains("practica"); document.body.classList.remove("practica"); });
+addEventListener("afterprint", () => { if (practicaAntes) document.body.classList.add("practica"); });
 </script>
 </body>
 </html>
