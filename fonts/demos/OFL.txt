@@ -1,5 +1,6 @@
 Tipografías de los demos de crusol. Todas se distribuyen con la licencia SIL Open Font License 1.1 (texto completo abajo).
 
+Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
 Copyright 2013 The Antonio Project Authors (https://github.com/googlefonts/antonioFont)
 Big Shoulders Display: Google Inc. (según su paquete de @fontsource)
 Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name "Comfortaa".
