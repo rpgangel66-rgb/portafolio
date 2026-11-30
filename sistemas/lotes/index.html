@@ -11,233 +11,293 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:url" content="https://crusol.com.mx/sistemas/lotes/">
 <meta property="og:title" content="Plano maestro interactivo y corrida de lotes, Demo de crusol">
-<meta property="og:description" content="Tus clientes y brokers tocan cada lote en su celular, ven metraje y disponibilidad al instante, calculan su corrida financiera y apartan por WhatsApp.">
+<meta property="og:description" content="El cliente dice cuánto puede pagar al mes y el plano le marca qué lotes le alcanzan. Ve la corrida de cada uno y lo aparta por WhatsApp.">
 <meta property="og:image" content="https://crusol.com.mx/og/og-lotes.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Plano maestro interactivo de Monte Caliza con cédula de corrida financiera">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Demo de sistema inmobiliario: plano maestro interactivo, corrida financiera y control de inventario de lotes, con una empresa ficticia. Hecho por crusol.">
+<meta name="description" content="Demo de sistema inmobiliario: plano maestro que se pinta según el presupuesto del cliente, corrida financiera e inventario de lotes, con una empresa ficticia. Hecho por crusol.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1B2B22">
+<meta name="theme-color" content="#0b2a20">
 <style>
 @font-face{font-family:"Rokkitt";src:url("../../fonts/demos/rokkitt-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Rokkitt";src:url("../../fonts/demos/rokkitt-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Rokkitt";src:url("../../fonts/demos/rokkitt-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 @font-face{font-family:"Work Sans";src:url("../../fonts/demos/work-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Work Sans";src:url("../../fonts/demos/work-sans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Work Sans";src:url("../../fonts/demos/work-sans-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 @font-face{font-family:"DM Mono";src:url("../../fonts/demos/dm-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"DM Mono";src:url("../../fonts/demos/dm-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url("../../fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 :root{
+  /* Papel de plano y tinta: la mesa de la caseta de ventas */
   --paper:#F3EFE6;
   --sheet:#FAF8F2;
-  --sand:#E8E1D1;
-  --line:#D2C9B6;
-  --line2:#B8AD96;
   --ink:#19211C;
   --sub:#4E5750;
-  --mut:#737A72;
+  --mut:#656C64;
+  --line:rgba(25,33,28,.14);
+  --line2:rgba(25,33,28,.28);
+  /* Verde del cajetín de Monte Caliza: también marca los lotes que te alcanzan */
   --forest:#1B4D38;
   --forest-dk:#123526;
-  --disp:#246B4B;
-  --disp-bg:#DCECE3;
-  --apar:#B86F14;
-  --apar-bg:#F6E7CE;
-  --vend:#963A2F;
-  --vend-bg:#EED9D5;
+  /* Amarillo de estaca de topógrafo: solo el botón de apartar */
+  --estaca:#E8B954;
+  --estaca-dk:#D9A63A;
+  --apar:#8A5310;
+  --vend:#6B4A44;
   --ui:"Work Sans",system-ui,sans-serif;
   --dsp:"Rokkitt",Georgia,serif;
   --mono:"DM Mono",ui-monospace,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
+  --top:56px;
 }
 *{box-sizing:border-box}
-html{-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--paper);color:var(--ink);font:14.5px/1.45 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 button,input,select{font:inherit;color:inherit}
+button{-webkit-user-select:none;user-select:none}
 :focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 [hidden]{display:none!important}
 svg{flex:none}
-::selection{background:var(--forest);color:#FAF8F2}
+::selection{background:var(--forest);color:var(--sheet)}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
 
-.cbar{position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0b2a20;color:#b9cbc1;font:12px "Geist Mono",ui-monospace,monospace;padding:7px 16px}
+/* Aviso de demo de crusol */
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0b2a20;color:#b9cbc1;font:12px/1.3 "Geist Mono",ui-monospace,monospace;padding:4px 24px}
 .cbar b{color:#f6f5f0;font-weight:500}
-.cbar a,.cbar button{color:#f6f5f0;background:none;border:0;padding:6px 0;min-height:24px;display:inline-block;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.cbar span:last-child{white-space:nowrap}
+.cbar a,.cbar button{color:#f6f5f0;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cbar .acc{white-space:nowrap;display:flex;gap:16px}
+.cbar .corto-cb{display:none}
 
-/* Encabezado arquitectónico tipo cajetín de plano */
-.topb{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:0 22px;height:62px;background:rgba(243,239,230,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink)}
-.tabs{display:flex;height:100%;margin-left:-16px}
-.tab{border:0;background:transparent;color:var(--sub);padding:0 16px;font:600 13px/1 var(--ui);cursor:pointer;border-bottom:3px solid transparent;border-top:3px solid transparent;display:flex;align-items:center;gap:8px;transition:color .2s}
+/* Encabezado: nombre del desarrollo, vistas y conteo */
+.topb{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:32px;padding:0 24px;height:var(--top);background:var(--paper);border-bottom:1px solid var(--line2)}
+.marca{font:600 22px/1 var(--dsp);color:var(--forest-dk);white-space:nowrap}
+.marca small{font:400 12px/1 var(--mono);color:var(--mut);margin-left:8px}
+.tabs{display:flex;height:100%}
+.tab{border:0;background:transparent;color:var(--sub);padding:0 16px;font:600 14px/1 var(--ui);cursor:pointer;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 .tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--forest)}
-.tab i{font-style:normal;font:500 10px/1 var(--mono);color:var(--sub);border:1px solid var(--line2);padding:3px 6px;background:var(--sheet)}
-.kpis{margin-left:auto;display:flex;border-left:1px solid var(--line2);height:100%}
-.kpis>div{display:flex;flex-direction:column;justify-content:center;padding:0 15px;border-right:1px solid var(--line)}
-.kpis>div:last-child{border-right:0}
-.kpis small{font:400 10px/1 var(--mono);text-transform:uppercase;color:var(--mut);letter-spacing:.06em}
-.kpis b{font:800 19px/1.15 var(--dsp);margin-top:2px}
-.kpis b.g{color:var(--disp)}.kpis b.a{color:var(--apar)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab .corto{display:none}
+.kpis{margin-left:auto;display:flex;gap:20px;font:400 13px/1 var(--mono);color:var(--sub);white-space:nowrap}
+.kpis b{font-weight:500;color:var(--ink)}
 
-/* Contenedor principal: mesa de plano + cédula catastral */
-.mesa{max-width:1480px;margin:0 auto;padding:20px 22px 44px;display:grid;grid-template-columns:minmax(0,7.2fr) minmax(360px,4.8fr);gap:22px;align-items:start}
+/* Mesa: presupuesto y plano a la izquierda, hoja de cotización a la derecha */
+.mesa{max-width:1480px;margin:0 auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(0,1fr) 384px;grid-template-areas:"presu hoja" "plano hoja";gap:16px 24px;align-items:start}
 
-/* Marco del plano heliográfico */
-.marco-plano{background:var(--sheet);border:1.5px solid var(--ink);box-shadow:0 24px 50px -34px rgba(25,33,28,.45);position:relative}
-.barra-plano{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#F6F3EA}
-.filtros{display:flex;gap:6px;flex-wrap:wrap}
-.fbtn{border:1px solid var(--line2);background:var(--sheet);color:var(--sub);padding:7px 11px;font:600 12px/1 var(--ui);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s}
-.fbtn:hover{border-color:var(--ink);color:var(--ink)}
-.fbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
-.fbtn .dot{width:9px;height:9px;border-radius:2px;border:1px solid rgba(0,0,0,.25)}
-.ztools{display:flex;gap:4px}
-.zbtn{width:32px;height:32px;border:1px solid var(--line2);background:var(--sheet);cursor:pointer;display:grid;place-items:center;font:500 14px/1 var(--mono)}
-.zbtn:hover{border-color:var(--ink)}
+/* Presupuesto */
+.presu{grid-area:presu;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:end}
+.p-preg label{display:block;white-space:nowrap;font:600 15px/1.3 var(--ui);color:var(--sub)}
+.p-monto{margin-top:4px}
+.p-monto output{font:600 40px/1 var(--dsp);color:var(--ink);min-width:6ch}
+#pRes{margin:8px 0 0;font-size:14px;color:var(--sub)}
+#pRes b{color:var(--forest);font-weight:600}
+.p-ctrls{display:flex;gap:24px}
+.p-ctrls .lbl{display:block;font:400 12px/1 var(--mono);color:var(--mut);margin-bottom:8px}
+.rango{grid-column:1/-1;width:100%;margin:0;height:32px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--p:50%}
+.rango::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--forest) var(--p),rgba(25,33,28,.16) var(--p))}
+.rango::-moz-range-track{height:6px;border-radius:3px;background:rgba(25,33,28,.16)}
+.rango::-moz-range-progress{height:6px;border-radius:3px;background:var(--forest)}
+.rango::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--sheet);border:2px solid var(--forest-dk);box-shadow:0 1px 3px rgba(25,33,28,.25)}
+.rango::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--sheet);border:2px solid var(--forest-dk)}
+.rango:focus-visible{outline:none}
+.rango:focus-visible::-webkit-slider-thumb{outline:2px solid var(--forest);outline-offset:2px}
 
-.lienzo-wrap{position:relative;overflow:hidden;background:#EFEAD9;background-image:linear-gradient(to right,rgba(25,33,28,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(25,33,28,.045) 1px,transparent 1px);background-size:28px 28px;touch-action:manipulation}
-.lienzo-sc{width:100%;overflow:auto;scrollbar-width:thin}
-#svgPlano{display:block;width:100%;height:auto;min-width:560px;transition:width .2s var(--ease);user-select:none}
-
-/* Estilos dentro del SVG catastral */
-.lote-g{cursor:pointer;transition:opacity .2s}
-.lote-g.dim{opacity:.2}
-.lote-poly{stroke:#19211C;stroke-width:1.35;transition:fill .18s,stroke-width .15s}
-.lote-g[data-st="disp"] .lote-poly{fill:#DCECE3}
-.lote-g[data-st="disp"]:hover .lote-poly{fill:#C3E1D0}
-.lote-g[data-st="apar"] .lote-poly{fill:#F6E7CE}
-.lote-g[data-st="apar"]:hover .lote-poly{fill:#EED5AA}
-.lote-g[data-st="vend"] .lote-poly{fill:#E8DDD8}
-.lote-g.sel .lote-poly{stroke:#123526;stroke-width:3.2;filter:drop-shadow(0 3px 6px rgba(18,53,38,.28))}
-.lote-id{font:500 11px var(--mono);fill:#19211C;pointer-events:none;text-anchor:middle}
-.lote-m2{font:400 9.2px var(--mono);fill:#4E5750;pointer-events:none;text-anchor:middle}
-.lote-g.sel .lote-id{font-weight:700}
-
-.pie-plano{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 16px;border-top:1px solid var(--line);background:#F6F3EA;font:400 11.5px/1.3 var(--mono);color:var(--sub)}
-.leyenda{display:flex;gap:14px;flex-wrap:wrap}
-.leyenda span{display:inline-flex;align-items:center;gap:6px}
-.leyenda i{width:11px;height:11px;border:1px solid var(--ink);display:inline-block}
-
-/* Cédula de lote y corrida financiera (hoja membretada derecha) */
-.cedula{background:var(--sheet);border:1.5px solid var(--ink);box-shadow:0 26px 54px -36px rgba(25,33,28,.5);position:sticky;top:78px}
-.ced-head{padding:18px 22px 16px;border-bottom:2px double var(--ink);background:#F7F4EC;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative}
-.ced-head h2{margin:0;font:800 32px/.95 var(--dsp);letter-spacing:-.01em}
-.ced-head .ubic{margin:5px 0 0;font:400 12.5px/1.35 var(--mono);color:var(--sub)}
-.badge{padding:5px 10px;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid currentColor;white-space:nowrap}
-.badge.disp{color:var(--disp);background:var(--disp-bg)}
-.badge.apar{color:var(--apar);background:var(--apar-bg)}
-.badge.vend{color:var(--vend);background:var(--vend-bg)}
-
-.ced-body{padding:18px 22px 22px}
-.ficha-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line2);background:#FBF9F4;margin-bottom:18px}
-.croquis{margin:0;padding:4px 2px;border-right:1px solid var(--line);display:grid;place-items:center;background-image:linear-gradient(to right,rgba(25,33,28,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(25,33,28,.05) 1px,transparent 1px);background-size:14px 14px}
-.croquis svg{display:block;width:100%;max-width:240px;height:auto}
-.ficha-datos{display:grid}
-.ficha-datos>div{padding:8px 12px;border-bottom:1px solid var(--line)}
-.ficha-datos>div:last-child{border-bottom:0}
-.ficha-grid small{display:block;font:400 10.5px/1 var(--mono);color:var(--mut);text-transform:uppercase}
-.ficha-grid b{display:block;font:600 15px/1.25 var(--mono);margin-top:4px;color:var(--ink)}
-
-.ctrl-sec{margin-bottom:16px}
-.ctrl-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;font:600 12.5px/1.2 var(--ui);color:var(--sub)}
-.ctrl-lbl span{font:500 12px/1 var(--mono);color:var(--ink)}
-.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.seg.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.seg button{border:1px solid var(--line2);background:#F6F3EA;padding:9px 4px;font:500 12px/1.15 var(--mono);cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
+.seg{display:flex;gap:4px}
+.seg button{min-width:44px;height:44px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:var(--sheet);font:500 13px/1.1 var(--mono);cursor:pointer;text-align:center;transition:background-color .15s,border-color .15s,color .15s}
+.seg button small{display:block;font-size:10px;color:var(--mut);margin-top:2px}
 .seg button:hover{border-color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest-dk);color:#FAF8F2;font-weight:500}
-.seg button small{display:block;font-size:9.5px;opacity:.82;margin-top:2px}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.seg button[aria-pressed="true"] small{color:#C9CFC8}
 
-.desglose{border-top:1px dashed var(--line2);border-bottom:1px dashed var(--line2);padding:12px 0;margin:16px 0;display:grid;gap:7px;font-size:13.5px}
-.desglose .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.desglose .r span:first-child{color:var(--sub)}
-.desglose .r b{font:500 13.5px/1.2 var(--mono)}
-.desglose .r.desc b{color:var(--disp)}
-.mensual-box{background:#EFEAD9;border:1px solid var(--line2);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.mensual-box small{display:block;font:400 11px/1.2 var(--mono);color:var(--sub);text-transform:uppercase}
-.mensual-box span.subm{display:block;font-size:12px;color:var(--sub);margin-top:2px}
-.mensual-box strong{font:800 30px/1 var(--dsp);color:var(--forest-dk);white-space:nowrap}
+/* Plano */
+.marco-plano{grid-area:plano;background:var(--sheet);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.leyenda{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font:400 12px/1.2 var(--mono);color:var(--sub)}
+.leyenda span{display:inline-flex;align-items:center;gap:8px}
+.leyenda i{width:14px;height:14px;border:1px solid var(--ink);display:inline-block;border-radius:2px}
+.lienzo-wrap{position:relative;background:#EFEAD9;background-image:linear-gradient(to right,rgba(25,33,28,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(25,33,28,.045) 1px,transparent 1px);background-size:28px 28px;touch-action:manipulation}
+.lienzo-sc{width:100%;overflow:auto;scrollbar-width:thin}
+#svgPlano{display:block;width:100%;height:auto;user-select:none}
+.alcanzan{display:none}
 
-.cta-pri{width:100%;height:48px;border:1.5px solid var(--forest-dk);background:var(--forest);color:#FAF8F2;font:600 14px/1 var(--ui);letter-spacing:.02em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .18s,transform .15s}
-.cta-pri:hover:not(:disabled){background:var(--forest-dk);transform:translateY(-1px)}
-.cta-pri:disabled{background:var(--sand);border-color:var(--line2);color:var(--mut);cursor:not-allowed}
-.cta-pri svg{width:17px;height:17px}
-.sec-links{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:12.5px}
-.link-btn{border:0;background:none;padding:4px 0;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Dentro del SVG */
+.lote-g{cursor:pointer}
+.lote-g:focus{outline:none}
+.lote-poly{stroke:#19211C;stroke-width:1.2;transition:fill .3s var(--ease)}
+.lote-g[data-st="disp"] .lote-poly{fill:#EEE9DC}
+.lote-g[data-st="disp"].cabe .lote-poly{fill:#2B6248}
+.lote-g[data-st="apar"] .lote-poly{fill:url(#pAp)}
+.lote-g[data-st="vend"] .lote-poly{fill:url(#pVe)}
+.lote-id{font:500 11px var(--mono);fill:#19211C;pointer-events:none;text-anchor:middle;transition:fill .3s}
+.lote-m2{font:400 9.5px var(--mono);fill:#5B6259;pointer-events:none;text-anchor:middle;transition:fill .3s}
+.lote-g.cabe .lote-id{fill:#FAF8F2}
+.lote-g.cabe .lote-m2{fill:#D6E6DC}
+.lote-g[data-st="vend"] .lote-id,.lote-g[data-st="vend"] .lote-m2{fill:#4E4440}
+@media (hover:hover){
+  .lote-g[data-st="disp"]:not(.cabe):hover .lote-poly{fill:#E2DCCB}
+  .lote-g.cabe:hover .lote-poly{fill:#1F5640}
+}
+.lote-g:focus-visible .lote-poly{stroke:var(--forest);stroke-width:3}
+.lote-g.sel .lote-poly{stroke:#0E1511;stroke-width:3.4}
+.lote-g.sel .lote-id{font-weight:700}
+.moj{fill:#FAF8F2;stroke:#0E1511;stroke-width:1.3}
+
+/* Hoja de cotización */
+.hoja{grid-area:hoja;align-self:start;position:sticky;top:calc(var(--top) + 16px);max-height:calc(100vh - var(--top) - 32px);display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line2);border-radius:12px;box-shadow:0 12px 32px -20px rgba(25,33,28,.35);overflow:hidden}
+.h-asa{display:none}
+.h-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 0}
+.h-cab h2{margin:0;font:600 30px/1 var(--dsp)}
+.h-cab p{margin:4px 0 0;font-size:13px;color:var(--sub)}
+.estado{flex:none;margin-top:4px;padding:4px 10px;border-radius:999px;font:500 12px/1.2 var(--mono);border:1px solid currentColor}
+.estado.disp{color:var(--forest)}
+.estado.apar{color:var(--apar);background:#F7EBD3}
+.estado.vend{color:var(--vend);background:#ECE4DF}
+.h-pago{padding:16px 20px 20px;border-bottom:1px solid var(--line)}
+.h-mens{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.h-mens strong{font:600 40px/1 var(--dsp);color:var(--forest-dk)}
+.h-mens span{font-size:13px;color:var(--sub)}
+#mCabe{margin:6px 0 16px;font-size:13px;color:var(--sub)}
+#mCabe.si{color:var(--forest)}
+.cta{width:100%;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--estaca);color:var(--ink);font:600 15px/1.2 var(--ui);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background-color .15s,transform .1s}
+.cta:hover:not(:disabled){background:var(--estaca-dk)}
+.cta:active:not(:disabled){transform:scale(.98)}
+.cta:disabled{background:#E6E0D2;color:var(--mut);cursor:not-allowed}
+.cta svg{width:18px;height:18px}
+.h-det{overflow-y:auto;padding:16px 20px 20px;overscroll-behavior:contain}
+
+.ficha{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
+.croquis{margin:0;border-radius:8px;background:#F1EDE3;background-image:linear-gradient(to right,rgba(25,33,28,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(25,33,28,.05) 1px,transparent 1px);background-size:12px 12px}
+.croquis svg{display:block;width:100%;height:auto}
+.datos{margin:0;display:grid;gap:10px}
+.datos div{display:grid;gap:2px}
+.datos dt{font:400 12px/1.2 var(--mono);color:var(--mut)}
+.datos dd{margin:0;font:500 15px/1.2 var(--mono)}
+
+.desglose{margin:16px 0 0;padding:12px 0;border-top:1px dashed var(--line2);display:grid;gap:8px;font-size:14px}
+.desglose .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.desglose .r span{color:var(--sub)}
+.desglose .r b{font:500 14px/1.2 var(--mono);white-space:nowrap}
+.desglose .r.desc b{color:var(--forest)}
+.sello-ap{margin-top:12px;padding:10px 12px;border:1px dashed var(--apar);border-radius:8px;background:#F7EBD3;color:#6E4006;font:500 13px/1.35 var(--mono);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sec-links{display:flex;gap:20px;margin-top:12px;font-size:13px}
+.link-btn{border:0;background:none;padding:8px 0;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .link-btn:hover{color:var(--ink)}
+.velo{display:none}
 
-.sello-ap{margin-top:12px;padding:10px 12px;border:1.5px solid var(--apar);background:var(--apar-bg);color:#6E4006;font:500 12px/1.35 var(--mono);display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* Inventario para asesores */
+.inv-wrap{max-width:1320px;margin:0 auto;padding:24px 24px 48px}
+.inv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:16px}
+.inv-head h2{margin:0;font:600 32px/1.05 var(--dsp)}
+.inv-head p{margin:8px 0 0;color:var(--sub);max-width:60ch}
+.inv-bar{display:flex;gap:8px;flex-wrap:wrap}
+.inv-bar input,.inv-bar select{height:44px;background:var(--sheet);border:1px solid var(--line2);border-radius:8px;padding:0 12px;font-size:15px;min-width:220px}
+.tabla-box{background:var(--sheet);border:1px solid var(--line2);border-radius:12px;overflow-x:auto}
+table.inv{width:100%;border-collapse:collapse;font-size:14px}
+.inv th{border-bottom:1px solid var(--line2);padding:12px 16px;text-align:left;font:400 12px/1 var(--mono);color:var(--mut);white-space:nowrap}
+.inv td{padding:8px 16px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.inv tr:last-child td{border-bottom:0}
+@media (hover:hover){.inv tbody tr:hover td{background:#F4F0E6}}
+.inv .m{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.inv .c-id{font:500 14px var(--mono)}
+.inv .c-val{font-weight:600}
+.inv .c-who:empty::before{content:"—";color:var(--mut)}
+.inv select.st-sel{height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--sheet);padding:0 8px;font:500 13px/1 var(--mono);cursor:pointer}
+.inv select.st-sel.apar{color:var(--apar)}
+.inv select.st-sel.vend{color:var(--vend)}
+.inv-vacio{padding:24px 16px;color:var(--sub)}
 
-/* Vista 2: Inventario comercial para brokers */
-.inv-wrap{max-width:1320px;margin:0 auto;padding:24px 22px 48px}
-.inv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.inv-head h2{margin:0;font:800 clamp(28px,3.6vw,40px)/1 var(--dsp)}
-.inv-head p{margin:6px 0 0;color:var(--sub);max-width:58ch}
-.inv-bar{display:flex;gap:10px;flex-wrap:wrap}
-.inv-bar input,.inv-bar select{background:var(--sheet);border:1px solid var(--line2);padding:9px 12px;font-size:13.5px;min-width:190px}
-.tabla-box{background:var(--sheet);border:1.5px solid var(--ink);overflow-x:auto}
-table.inv{width:100%;border-collapse:collapse;font-size:13.5px}
-.inv th{background:#F0ECE1;border-bottom:1.5px solid var(--ink);padding:10px 14px;text-align:left;font:500 11px/1 var(--mono);text-transform:uppercase;color:var(--sub);white-space:nowrap}
-.inv td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
-.inv tr:hover td{background:#F7F4EC}
-.inv .num{font-family:var(--mono)}
-.inv select.st-sel{border:1px solid var(--line2);background:var(--sheet);padding:5px 8px;font:500 12px/1 var(--mono);cursor:pointer}
-
-/* Barra inferior móvil rápida */
-.mbar{display:none}
-
-/* Modal de apartado */
-.dlg{position:fixed;inset:0;z-index:60;background:rgba(18,26,21,.62);display:grid;place-items:center;padding:16px}
-.dlg-card{width:min(480px,100%);background:var(--sheet);border:1.5px solid var(--ink);box-shadow:0 28px 60px rgba(0,0,0,.4);padding:22px}
-.dlg-card h3{margin:0;font:800 28px/1.05 var(--dsp)}
-.dlg-card p{margin:8px 0 16px;color:var(--sub);font-size:13.5px}
-.campo{display:grid;gap:5px;margin-bottom:12px;font:500 11.5px/1 var(--mono);color:var(--sub);text-transform:uppercase}
-.campo input{padding:10px 12px;border:1px solid var(--line2);background:#fff;font:14.5px/1.2 var(--ui);color:var(--ink);text-transform:none}
+/* Apartado */
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(18,26,21,.55);display:grid;place-items:center;padding:16px}
+.dlg-card{width:min(440px,100%);background:var(--sheet);border-radius:16px;box-shadow:0 28px 60px rgba(0,0,0,.35);padding:24px}
+.dlg-card h3{margin:0;font:600 28px/1.05 var(--dsp)}
+.dlg-card p{margin:8px 0 16px;color:var(--sub);font-size:14px}
+.campo{display:grid;gap:8px;margin-bottom:12px;font:600 13px/1 var(--ui);color:var(--sub)}
+.campo input{height:48px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:16px/1.2 var(--ui);color:var(--ink)}
 .dlg-acts{display:grid;gap:8px;margin-top:16px}
-.btn-sec{width:100%;height:42px;border:1px solid var(--line2);background:#F6F3EA;font:600 13px/1 var(--ui);cursor:pointer}
+.btn-sec{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:transparent;font:600 14px/1.2 var(--ui);cursor:pointer;transition:border-color .15s}
 .btn-sec:hover{border-color:var(--ink)}
 
-.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-12px);background:var(--ink);color:var(--sheet);padding:11px 16px;font:500 13px/1.3 var(--ui);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;top:72px;transform:translate(-50%,-8px);background:var(--ink);color:var(--sheet);padding:12px 16px;border-radius:10px;font:500 14px/1.3 var(--ui);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:80;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1060px){
-  .mesa{grid-template-columns:minmax(0,1fr);padding:14px 14px 86px}
-  .cedula{position:static}
-  .kpis{display:none}
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:#19211C;color:#FAF8F2;border-top:1px solid rgba(255,255,255,.15)}
-  .mbar small{display:block;font:400 10.5px/1.1 var(--mono);color:#B9C4BC}
-  .mbar b{font:700 16px/1.2 var(--dsp)}
-  .mbar button{border:0;background:#E8B954;color:#19211C;font:700 13px/1 var(--ui);padding:11px 15px;cursor:pointer;white-space:nowrap}
-  #crcta{bottom:74px!important}
+@media (max-width:1180px){
+  .presu{grid-template-columns:1fr}
+  .p-ctrls{flex-wrap:wrap}
 }
+/* Tableta y celular: la hoja se vuelve un panel que sube desde abajo */
+@media (max-width:1060px){
+  .mesa{grid-template-columns:minmax(0,1fr);grid-template-areas:"presu" "plano";padding:16px 16px calc(var(--peek,120px) + 24px)}
+  .kpis{display:none}
+  .hoja{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;max-height:88dvh;border-radius:16px 16px 0 0;border-bottom:0;box-shadow:0 -12px 32px -16px rgba(25,33,28,.4);transform:translateY(calc(100% - var(--peek,120px)));transition:transform .35s var(--ease);padding-bottom:env(safe-area-inset-bottom)}
+  .hoja.abierta{transform:none}
+  .h-asa{display:block;flex:none;width:100%;height:20px;border:0;background:none;cursor:pointer;position:relative}
+  .h-asa::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(25,33,28,.25)}
+  .h-cab{padding:0 16px;cursor:pointer;align-items:center}
+  .h-cab h2{font-size:22px}
+  .h-cab p{display:none}
+  .estado{margin-top:0}
+  .h-pago{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:8px 16px 12px}
+  .h-mens strong{font-size:28px}
+  .h-mens span{display:none}
+  #mCabe{grid-column:1;margin:0;font-size:12px}
+  .h-mens{grid-column:1;grid-row:1}
+  .h-pago .cta{grid-column:2;grid-row:1/3;width:auto;padding:0 20px}
+  .h-pago .cta .largo{display:none}
+  .h-mens .mes-c{display:inline;font:400 14px/1 var(--mono);color:var(--sub)}
+  .h-ubic-m{display:block!important}
+  .velo{display:block;position:fixed;inset:0;z-index:39;background:rgba(18,26,21,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+  .velo.on{opacity:1;pointer-events:auto}
+  #crcta{bottom:calc(var(--peek,120px) + 8px)!important}
+}
+@media (min-width:1061px){.cta .corto{display:none}}
+.mes-c{display:none}
+.h-ubic-m{display:none;margin:0 0 12px;font-size:13px;color:var(--sub)}
+
 @media (max-width:640px){
-  .cbar{flex-wrap:wrap;gap:4px 12px;padding:7px 12px;font-size:11.5px}
-  .topb{padding:0 12px;height:56px;gap:8px}
-      .tabs{margin-left:-10px}
-  .tab{padding:0 10px;font-size:12.5px}
-  .tab i{display:none}
-  .barra-plano{padding:10px 12px}
-  .fbtn{padding:6px 9px;font-size:11.5px}
-  #svgPlano{min-width:700px}
-  .lienzo-sc{overscroll-behavior-x:contain}
-  .ced-head{padding:15px 16px}
-  .ced-head h2{font-size:27px}
-  .ced-body{padding:15px 16px 18px}
-  .ficha-datos>div{padding:8px 9px}
-  .ficha-grid b{font-size:13.5px}
-  .seg{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .mensual-box strong{font-size:25px}
-  .inv-wrap{padding:16px 12px 40px}
+  .cbar{padding:4px 16px;font-size:11px}
+  .cbar .largo{display:none}
+  .cbar .corto-cb{display:inline}
+  .topb{padding:0 16px;gap:16px;--top:52px;height:52px}
+  .marca{font-size:19px}
+  .marca small{display:none}
+  .tabs{margin-left:auto}
+  .tab{padding:0 8px;font-size:14px}
+  .tab .largo{display:none}.tab .corto{display:inline}
+  .p-monto output{font-size:34px}
+  .p-ctrls{gap:12px}
+  .seg button{min-width:0;flex:1;padding:0 4px}
+  .p-ctrls>div{flex:1 1 100%}
+  .leyenda{gap:8px 16px;padding:12px}
+  #svgPlano{min-width:640px}
+  .lienzo-sc{overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}
+  .alcanzan{display:flex;gap:8px;overflow-x:auto;padding:12px;border-top:1px solid var(--line);scrollbar-width:none}
+  .alcanzan::-webkit-scrollbar{display:none}
+  .alcanzan button{flex:none;height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--sheet);font:500 13px/1 var(--mono);cursor:pointer}
+  .alcanzan button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+  .alcanzan button b{font-weight:500;color:var(--forest);margin-left:6px}
+  .alcanzan button[aria-pressed="true"] b{color:#BFDCCB}
+  .ficha{grid-template-columns:1fr 1fr;gap:12px}
+  .inv-wrap{padding:16px 16px 40px}
+  .inv-head h2{font-size:28px}
+  .inv-bar{width:100%}
   .inv-bar input,.inv-bar select{width:100%;min-width:0}
+  .tabla-box{border-radius:12px}
+  .inv thead{display:none}
+  .inv tbody,.inv tr{display:block}
+  .inv tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"id who val" "ub ub ub" "m2 m2 m2" "st st ver";gap:8px 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .inv tr:last-child{border-bottom:0}
+  .inv td{padding:0;border:0;white-space:normal}
+  .inv .c-id{grid-area:id}.inv .c-ub{grid-area:ub}.inv .c-m2{grid-area:m2;color:var(--sub)}.inv .c-pm{display:none}
+  .inv .c-val{grid-area:val;text-align:right}.inv .c-st{grid-area:st}.inv .c-who:empty::before{content:none}.inv .c-who{grid-area:who;align-self:center;color:var(--sub);font-size:13px}.inv .c-st select{width:100%;max-width:200px}.inv .c-ver{grid-area:ver;text-align:right}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  .cbar,.topb,.marco-plano,.mbar,#crcta,.sec-links,.cta-pri{display:none!important}
+  .cbar,.topb,.presu,.marco-plano,#crcta,.sec-links,.cta,.h-asa,.velo{display:none!important}
   body{background:#fff}
   .mesa{display:block;padding:0}
-  .cedula{border:1.5px solid #000;box-shadow:none}
+  .hoja{position:static;transform:none;max-height:none;border:1px solid #000;box-shadow:none}
+  .h-det{overflow:visible}
 }
 </style>
 </head>
@@ -250,144 +310,133 @@ function go(){if(go.d)return;go.d=1;setTimeout(function(){c.style.transform="tra
 if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);setTimeout(go,1800);
 addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})();</script>
 
-<h1 class="sr">Monte Caliza, Plano maestro y corrida de lotes (demo)</h1>
+<h1 class="sr">Monte Caliza, plano maestro y corrida de lotes (demo)</h1>
 <div class="cbar">
-  <span><b>Sitio de demostración</b> con un desarrollo ficticio. Los lotes, precios y estatus son de ejemplo.</span>
-  <span><button type="button" id="reset">Reiniciar demo</button> Hecho por <a href="../../" target="_top">crusol</a></span>
+  <span><b>Demo</b> <span class="largo">con un desarrollo ficticio. Lotes, precios y estatus son de ejemplo</span><span class="corto-cb">ficticia</span></span>
+  <span class="acc"><button type="button" id="reset">Reiniciar</button><a href="../../" target="_top">crusol</a></span>
 </div>
 
 <header class="topb">
+  <div class="marca">Monte Caliza<small>etapa I, 32 lotes</small></div>
   <nav class="tabs" role="tablist" aria-label="Vistas del sistema">
-    <button type="button" class="tab" role="tab" id="tabP" aria-selected="true">Plano maestro<i>cliente</i></button>
-    <button type="button" class="tab" role="tab" id="tabI" aria-selected="false">Inventario<i>asesores</i></button>
+    <button type="button" class="tab" role="tab" id="tabP" aria-selected="true"><span class="largo">Plano y precios</span><span class="corto">Plano</span></button>
+    <button type="button" class="tab" role="tab" id="tabI" aria-selected="false"><span class="largo">Inventario de asesores</span><span class="corto">Inventario</span></button>
   </nav>
-  <div class="kpis" aria-label="Resumen de disponibilidad">
-    <div><small>Disponibles</small><b class="g" id="kDisp">0</b></div>
-    <div><small>Apartados</small><b class="a" id="kApar">0</b></div>
-    <div><small>Vendidos</small><b id="kVend">0</b></div>
+  <div class="kpis num" aria-label="Resumen de disponibilidad">
+    <span><b id="kDisp">0</b> disponibles</span>
+    <span><b id="kApar">0</b> apartados</span>
+    <span><b id="kVend">0</b> vendidos</span>
   </div>
 </header>
 
 <main>
-  <!-- VISTA 1: PLANO + CÉDULA DE CORRIDA -->
+  <!-- VISTA 1: PRESUPUESTO, PLANO Y HOJA DE COTIZACIÓN -->
   <section id="vPlano" class="mesa" aria-label="Plano maestro interactivo">
-    <div class="marco-plano">
-      <div class="barra-plano">
-        <div class="filtros" role="group" aria-label="Filtrar lotes">
-          <button type="button" class="fbtn" data-f="all" aria-pressed="true">Todos</button>
-          <button type="button" class="fbtn" data-f="disp" aria-pressed="false"><span class="dot" style="background:#DCECE3"></span>Disponibles</button>
-          <button type="button" class="fbtn" data-f="parque" aria-pressed="false">Frente a parque</button>
-          <button type="button" class="fbtn" data-f="esquina" aria-pressed="false">Esquina</button>
-        </div>
-        <div class="ztools" aria-label="Zoom del plano">
-          <button type="button" class="zbtn" id="zOut" aria-label="Alejar plano">&minus;</button>
-          <button type="button" class="zbtn" id="zFit" aria-label="Ajustar plano" style="font-size:11px;width:auto;padding:0 9px">100%</button>
-          <button type="button" class="zbtn" id="zIn" aria-label="Acercar plano">+</button>
-        </div>
+    <div class="presu">
+      <div class="p-preg">
+        <label for="rMonto" id="lblPreg">¿Cuánto puedes pagar al mes?</label>
+        <div class="p-monto"><output id="oMonto" for="rMonto" class="num">$30,000</output><p id="pRes" aria-live="polite"></p></div>
       </div>
-
-      <div class="lienzo-wrap">
-        <div class="lienzo-sc" id="scPlano">
-          <svg id="svgPlano" viewBox="0 0 860 630" role="img" aria-label="Plano catastral interactivo de 32 lotes alrededor del Parque Central"></svg>
-        </div>
-      </div>
-
-      <div class="pie-plano">
-        <div class="leyenda">
-          <span><i style="background:#DCECE3"></i>Disponible</span>
-          <span><i style="background:#F6E7CE"></i>Apartado 72 h</span>
-          <span><i style="background:#E8DDD8"></i>Vendido</span>
-        </div>
-      </div>
-    </div>
-
-    <aside class="cedula" id="cedula" aria-live="polite">
-      <div class="ced-head">
+      <div class="p-ctrls">
         <div>
-          <h2 id="cTitulo">Lote A-03</h2>
-          <p class="ubic" id="cUbic">Manzana A, Frente a Parque Central</p>
-        </div>
-        <span class="badge disp" id="cBadge">Disponible</span>
-      </div>
-
-      <div class="ced-body">
-        <div class="ficha-grid">
-          <figure class="croquis"><svg id="cCroquis" viewBox="0 0 170 120" role="img" aria-label="Croquis del lote con la medida de cada lado"></svg></figure>
-          <div class="ficha-datos">
-            <div><small>Superficie</small><b id="cM2">300.0 m²</b></div>
-            <div><small>Frente × fondo</small><b id="cDim">14.0 × 20.0 m</b></div>
-            <div><small>Precio m²</small><b id="cPm2">$3,750</b></div>
-          </div>
-        </div>
-
-        <div class="ctrl-sec">
-          <div class="ctrl-lbl">Plazo de financiamiento <span id="lblPlazo">36 meses</span></div>
-          <div class="seg" id="segPlazo" role="group" aria-label="Plazo en meses">
+          <span class="lbl" id="lbPlazo">Plazo</span>
+          <div class="seg" id="segPlazo" role="group" aria-labelledby="lbPlazo">
             <button type="button" data-m="1" aria-pressed="false">Contado<small>&minus;8%</small></button>
-            <button type="button" data-m="12" aria-pressed="false">12 m<small>0% int.</small></button>
-            <button type="button" data-m="24" aria-pressed="false">24 m<small>0% int.</small></button>
+            <button type="button" data-m="12" aria-pressed="false">12 m<small>0%</small></button>
+            <button type="button" data-m="24" aria-pressed="false">24 m<small>0%</small></button>
             <button type="button" data-m="36" aria-pressed="true">36 m<small>6% anual</small></button>
             <button type="button" data-m="48" aria-pressed="false">48 m<small>8% anual</small></button>
           </div>
         </div>
-
-        <div class="ctrl-sec" id="secEng">
-          <div class="ctrl-lbl">Enganche inicial <span id="lblEng">20%</span></div>
-          <div class="seg s4" id="segEng" role="group" aria-label="Porcentaje de enganche">
+        <div id="secEng">
+          <span class="lbl" id="lbEng">Enganche</span>
+          <div class="seg" id="segEng" role="group" aria-labelledby="lbEng">
             <button type="button" data-e="15" aria-pressed="false">15%</button>
             <button type="button" data-e="20" aria-pressed="true">20%</button>
             <button type="button" data-e="30" aria-pressed="false">30%</button>
             <button type="button" data-e="40" aria-pressed="false">40%</button>
           </div>
         </div>
+      </div>
+      <input type="range" class="rango" id="rMonto" min="10000" max="60000" step="500" value="30000">
+    </div>
 
-        <div class="desglose">
-          <div class="r"><span>Precio de lista</span><b id="dLista">$1,293,600 MXN</b></div>
-          <div class="r desc" id="rowDesc" hidden><span>Descuento pago de contado (8%)</span><b id="dDesc">&minus;$103,488 MXN</b></div>
-          <div class="r" id="rowFinal" hidden><span>Precio de contado</span><b id="dFinal">$1,293,600 MXN</b></div>
-          <div class="r"><span id="txtEng">Enganche hoy (20%)</span><b id="dEng">$258,720 MXN</b></div>
-          <div class="r" id="rowSaldo"><span>Saldo a financiar</span><b id="dSaldo">$1,034,880 MXN</b></div>
-          <div class="r" id="rowInt" hidden><span id="txtInt">Intereses</span><b id="dInt">$0 MXN</b></div>
+    <div class="marco-plano">
+      <div class="leyenda" aria-label="Leyenda del plano">
+        <span><i style="background:#2B6248"></i>Te alcanza</span>
+        <span><i style="background:#EEE9DC"></i>Se pasa</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#F5E6C8 0 3px,#C98A2E 3px 5px)"></i>Apartado 72 h</span>
+        <span><i style="background:repeating-linear-gradient(-45deg,#DED8CA 0 3px,#A39A86 3px 4px)"></i>Vendido</span>
+      </div>
+      <div class="lienzo-wrap">
+        <div class="lienzo-sc" id="scPlano">
+          <svg id="svgPlano" viewBox="0 0 860 630" role="group" aria-label="Plano de lotificación de Monte Caliza, 32 lotes alrededor del parque"></svg>
         </div>
+      </div>
+      <div class="alcanzan" id="lAlc" role="group" aria-label="Lotes que te alcanzan, del más barato al más caro"></div>
+    </div>
 
-        <div class="mensual-box">
-          <div>
-            <small id="mLabel">Mensualidad fija (36 pagos)</small>
-            <span class="subm" id="mSub">Apartado reembolsable de $10,000 MXN</span>
-          </div>
-          <strong id="mValor">$28,747</strong>
+    <aside class="hoja" id="cedula" aria-label="Hoja de cotización del lote">
+      <button type="button" class="h-asa" id="hAsa" aria-expanded="false" aria-controls="hDet" aria-label="Ver la corrida completa"></button>
+      <div class="h-cab" id="hCab">
+        <div>
+          <h2 id="cTitulo">Lote B-02</h2>
+          <p id="cUbic">Manzana B, Circuito Ceiba, frente al parque</p>
         </div>
-
-        <button type="button" class="cta-pri" id="btnApartar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
-          <span id="txtCta">Apartar o mandar corrida por WhatsApp</span>
+        <span class="estado disp" id="cBadge">Disponible</span>
+      </div>
+      <div class="h-pago">
+        <div class="h-mens"><strong id="mValor" class="num">$24,958</strong><small class="mes-c" id="mMes">/mes</small><span id="mLabel">al mes, 36 pagos fijos</span></div>
+        <p id="mCabe"></p>
+        <button type="button" class="cta" id="btnApartar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+          <span id="txtCta"><span class="largo">Apartar por WhatsApp</span><span class="corto">Apartar</span></span>
         </button>
-
+      </div>
+      <div class="h-det" id="hDet">
+        <p class="h-ubic-m" id="cUbicM"></p>
+        <div class="ficha">
+          <figure class="croquis"><svg id="cCroquis" viewBox="0 0 170 120" role="img" aria-label="Croquis del lote con la medida de cada lado"></svg></figure>
+          <dl class="datos">
+            <div><dt>Superficie</dt><dd id="cM2" class="num">218.8 m²</dd></div>
+            <div><dt>Frente × fondo</dt><dd id="cDim" class="num">14.5 × 17.0 m</dd></div>
+            <div><dt>Precio por m²</dt><dd id="cPm2" class="num">$4,350</dd></div>
+          </dl>
+        </div>
+        <div class="desglose num">
+          <div class="r"><span>Precio de lista</span><b id="dLista"></b></div>
+          <div class="r desc" id="rowDesc" hidden><span>Descuento de contado (8%)</span><b id="dDesc"></b></div>
+          <div class="r" id="rowFinal" hidden><span>Precio de contado</span><b id="dFinal"></b></div>
+          <div class="r"><span id="txtEng">Enganche (20%)</span><b id="dEng"></b></div>
+          <div class="r" id="rowSaldo"><span>Saldo a financiar</span><b id="dSaldo"></b></div>
+          <div class="r" id="rowInt" hidden><span id="txtInt">Intereses</span><b id="dInt"></b></div>
+          <div class="r"><span>Apartado (se abona al enganche)</span><b>$10,000</b></div>
+        </div>
         <div id="boxApartado" class="sello-ap" hidden>
-          <span id="txtApartado">Apartado activo por 72 h</span>
+          <span id="txtApartado">Apartado por 72 h</span>
           <button type="button" class="link-btn" id="btnLiberar">Liberar</button>
         </div>
-
         <div class="sec-links">
-          <button type="button" class="link-btn" id="btnPrint">Imprimir hoja de corrida</button>
+          <button type="button" class="link-btn" id="btnPrint">Imprimir corrida</button>
           <button type="button" class="link-btn" id="btnCopy">Copiar resumen</button>
         </div>
       </div>
     </aside>
+    <div class="velo" id="velo"></div>
   </section>
 
-  <!-- VISTA 2: INVENTARIO EN TIEMPO REAL PARA ASESORES -->
-  <section id="vInv" class="inv-wrap" hidden aria-label="Inventario comercial para asesores">
+  <!-- VISTA 2: INVENTARIO PARA ASESORES -->
+  <section id="vInv" class="inv-wrap" hidden aria-label="Inventario para asesores">
     <div class="inv-head">
       <div>
-        <h2>Inventario vivo para asesores y brokers</h2>
-        <p>Cuando ventas cambia un lote a apartado o vendido aquí, el plano público se actualiza al instante para que dos asesores nunca ofrezcan el mismo terreno.</p>
+        <h2>Inventario para asesores</h2>
+        <p>Si ventas marca un lote como apartado o vendido, el plano del cliente cambia en ese momento. Así dos asesores no ofrecen el mismo terreno.</p>
       </div>
       <div class="inv-bar">
-        <input type="search" id="qInv" placeholder="Buscar lote (ej. A-03, esquina...)">
+        <input type="search" id="qInv" placeholder="Buscar lote o calle" aria-label="Buscar lote o calle">
         <select id="fInv" aria-label="Filtrar por estatus">
           <option value="all">Todos los estatus</option>
-          <option value="disp">Solo disponibles</option>
+          <option value="disp">Disponibles</option>
           <option value="apar">Apartados</option>
           <option value="vend">Vendidos</option>
         </select>
@@ -401,38 +450,30 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
             <th>Ubicación</th>
             <th>Superficie</th>
             <th>Precio m²</th>
-            <th>Valor lista</th>
-            <th>Estatus en vivo</th>
-            <th>Responsable</th>
-            <th>Acción</th>
+            <th>Precio de lista</th>
+            <th>Estatus</th>
+            <th>Asesor</th>
+            <th><span class="sr">Acción</span></th>
           </tr>
         </thead>
         <tbody id="tbInv"></tbody>
       </table>
+      <p class="inv-vacio" id="invVacio" hidden>Ningún lote coincide con esa búsqueda.</p>
     </div>
   </section>
 </main>
 
-<!-- Barra fija móvil para saltar directo a la corrida del lote tocado -->
-<div class="mbar" id="mbar">
-  <div>
-    <small id="mbSub">Lote A-03, 336 m²</small>
-    <b id="mbMain">$28,747 / mes</b>
-  </div>
-  <button type="button" id="mbBtn">Ver corrida</button>
-</div>
-
-<!-- Modal de apartado y envío a WhatsApp -->
+<!-- Apartado y envío a WhatsApp -->
 <div class="dlg" id="dlgAp" hidden role="dialog" aria-modal="true" aria-labelledby="dlgTit">
   <div class="dlg-card">
-    <h3 id="dlgTit">Apartar Lote A-03</h3>
-    <p>Se genera la corrida lista para enviar por WhatsApp y puedes bloquear el lote por 72 horas en el plano de esta demostración.</p>
-    <label class="campo">Nombre del interesado o broker
-      <input type="text" id="inNombre" placeholder="Ej. Ing. Roberto Méndez" maxlength="60">
+    <h3 id="dlgTit">Apartar lote B-02</h3>
+    <p>Se abre WhatsApp con la corrida lista para mandar, y el lote queda apartado 72 horas en el plano.</p>
+    <label class="campo">Nombre de quien aparta
+      <input type="text" id="inNombre" placeholder="Roberto Méndez" maxlength="60" autocomplete="name">
     </label>
     <div class="dlg-acts">
-      <button type="button" class="cta-pri" id="btnConfirmWa">Abrir corrida en WhatsApp y apartar en el plano</button>
-      <button type="button" class="btn-sec" id="btnSoloSim">Solo simular bloqueo de 72 h aquí en el demo</button>
+      <button type="button" class="cta" id="btnConfirmWa">Abrir WhatsApp y apartar</button>
+      <button type="button" class="btn-sec" id="btnSoloSim">Solo apartarlo en esta demo</button>
       <button type="button" class="btn-sec" id="btnCerrarDlg">Cancelar</button>
     </div>
   </div>
@@ -563,10 +604,8 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
 
   var S = load();
   var selId = "B-02";
-  var filtro = "all";
   var meses = 36;
   var engPct = 20;
-  var zoom = 100;
 
   var qs = {};
   location.search.slice(1).split("&").forEach(function(p){ var kv = p.split("="); if(kv[0]) qs[kv[0]] = decodeURIComponent(kv[1]||""); });
@@ -610,6 +649,15 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
   var fondoPlano = null;
   function dibujaFondo() {
     var g = svgEl("g", { "aria-hidden": "true" });
+    // Tramas: apartado en rayas de cinta preventiva, vendido en achurado gris
+    var dp = svgEl("defs");
+    [["pAp", "#F5E6C8", "#C98A2E", 2.2, 45, 7], ["pVe", "#DED8CA", "#A39A86", 1.1, -45, 5]].forEach(function(t){
+      var pa = svgEl("pattern", { id: t[0], patternUnits: "userSpaceOnUse", width: t[5], height: t[5], patternTransform: "rotate(" + t[4] + ")" });
+      pa.appendChild(svgEl("rect", { width: t[5], height: t[5], fill: t[1] }));
+      pa.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: t[5], stroke: t[2], "stroke-width": t[3] * 2 }));
+      dp.appendChild(pa);
+    });
+    g.appendChild(dp);
 
     // Curvas de nivel cada 2 m; el terreno baja hacia el sur
     for (var i = 0; i < 7; i++) {
@@ -690,7 +738,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     caj.appendChild(svgEl("rect", { x: 0, y: 0, width: 236, height: 74, fill: "#FAF8F2", stroke: "#19211C", "stroke-width": "1.2" }));
     caj.appendChild(svgEl("line", { x1: 0, y1: 40, x2: 236, y2: 40, stroke: "#19211C", "stroke-width": ".8" }));
     caj.appendChild(svgEl("line", { x1: 134, y1: 40, x2: 134, y2: 74, stroke: "#19211C", "stroke-width": ".8" }));
-    texto(caj, 12, 27, "Monte Caliza", "font:800 22px var(--dsp);letter-spacing:.01em;fill:#123526");
+    texto(caj, 12, 27, "Monte Caliza", "font:600 22px var(--dsp);fill:#123526");
     texto(caj, 12, 55, "Lotificación, etapa I", "font:500 9px var(--mono);fill:#19211C");
     texto(caj, 12, 67, "32 lotes, cerrada", "font:400 8.5px var(--mono);fill:#4E5750");
     texto(caj, 144, 55, "Curvas cada 2 m", "font:500 9px var(--mono);fill:#19211C");
@@ -713,6 +761,12 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     return g;
   }
 
+  // Lo que pide el cliente: mensualidad máxima, o total si paga de contado
+  var monto = 30000, montoC = 1200000;
+  function tope() { return meses === 1 ? montoC : monto; }
+  function cabe(l) { return l.st === "disp" && calculaCorrida(l).mens <= tope(); }
+  function corto(n) { return meses !== 1 ? money(n) : n < 1e6 ? "$" + Math.round(n / 1000) + " mil" : "$" + (n / 1e6).toFixed(2) + " M"; }
+
   function dibujaPlano() {
     var svg = document.getElementById("svgPlano");
     svg.textContent = "";
@@ -721,39 +775,45 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
 
     var sel = null;
     S.lotes.forEach(function(l){
-      var pasa = filtro === "all" ||
-        (filtro === "disp" && l.st === "disp") ||
-        (filtro === "parque" && l.tipo === "parque") ||
-        (filtro === "esquina" && (l.tipo === "esquina" || l.esqExtra));
-
+      var c = calculaCorrida(l);
       var g = svgEl("g", {
-        "class": "lote-g" + (l.id === selId ? " sel" : "") + (!pasa ? " dim" : ""),
+        "class": "lote-g" + (l.id === selId ? " sel" : "") + (cabe(l) ? " cabe" : ""),
         "data-id": l.id,
         "data-st": l.st,
         tabindex: "0",
-        role: "button",
-        "aria-label": "Lote " + l.id + ", " + fm2(l.m2) + ", " + (l.st === "disp" ? "disponible" : l.st === "apar" ? "apartado" : "vendido")
+        role: "button"
       });
+      g.setAttribute("aria-label", etiquetaLote(l, c));
       g.appendChild(svgEl("polygon", { "class": "lote-poly", points: l.poly.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") }));
-      var c = centro(l.poly);
-      var tId = svgEl("text", { "class": "lote-id", x: c[0].toFixed(1), y: (c[1] - 2).toFixed(1) });
+      var ce = centro(l.poly);
+      var tId = svgEl("text", { "class": "lote-id", x: ce[0].toFixed(1), y: (ce[1] - 2).toFixed(1) });
       tId.textContent = l.id;
-      var tM2 = svgEl("text", { "class": "lote-m2", x: c[0].toFixed(1), y: (c[1] + 10).toFixed(1) });
-      tM2.textContent = l.m2.toFixed(1) + " m²";
+      var tM = svgEl("text", { "class": "lote-m2", x: ce[0].toFixed(1), y: (ce[1] + 10).toFixed(1) });
+      tM.textContent = l.st === "disp" ? corto(c.mens) : l.st === "apar" ? "apartado" : "vendido";
       g.appendChild(tId);
-      g.appendChild(tM2);
-
-      g.addEventListener("click", function(){ eligeLote(l.id, true); });
-      g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); eligeLote(l.id, true); } });
+      g.appendChild(tM);
+      if (l.id === selId) {
+        // Mojoneras: las cuatro esquinas del lote, como las estacas que deja el topógrafo
+        [0, l.nf - 1, l.nf, 2 * l.nf - 1].forEach(function(i){
+          var p = l.poly[i];
+          g.appendChild(svgEl("rect", { "class": "moj", x: (p[0] - 3).toFixed(1), y: (p[1] - 3).toFixed(1), width: 6, height: 6 }));
+        });
+      }
+      g.addEventListener("click", function(){ eligeLote(l.id); });
+      g.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); eligeLote(l.id); } });
       svg.appendChild(g);
       if (l.id === selId) sel = g;
     });
     // El elegido va encima para que su borde grueso no quede tapado por los vecinos
     if (sel) svg.appendChild(sel);
-
     actualizaKpis();
   }
-
+  function etiquetaLote(l, c) {
+    var s = "Lote " + l.id + ", " + fm2(l.m2) + ", ";
+    if (l.st === "vend") return s + "vendido";
+    if (l.st === "apar") return s + "apartado";
+    return s + (meses === 1 ? money(c.mens) + " de contado" : money(c.mens) + " al mes") + (cabe(l) ? ", te alcanza" : ", se pasa de tu presupuesto");
+  }
   // Croquis del lote elegido: la calle abajo y la medida de cada lado
   function pintaCroquis(l) {
     var svg = document.getElementById("cCroquis");
@@ -769,9 +829,10 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     var e = Math.min((W - 2 * padX) / (x1 - x0), (H - 2 * padY - 10) / (y1 - y0));
     var ox = W / 2 - (x0 + x1) / 2 * e, oy = (H - 10) / 2 - (y0 + y1) / 2 * e;
     var R = Q.map(function(p){ return [p[0] * e + ox, p[1] * e + oy]; });
-    var col = l.st === "disp" ? "#DCECE3" : l.st === "apar" ? "#F6E7CE" : "#E8DDD8";
+    var col = l.st === "disp" ? (cabe(l) ? "#CFE3D6" : "#EEE9DC") : l.st === "apar" ? "#F5E6C8" : "#DED8CA";
     svg.appendChild(svgEl("polygon", { points: R.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "), fill: col, stroke: "#19211C", "stroke-width": "1.4", "stroke-linejoin": "round" }));
     var rc = centro(R);
+    [0, nf - 1, nf, 2 * nf - 1].forEach(function(i){ svg.appendChild(svgEl("rect", { "class": "moj", x: (R[i][0] - 2.5).toFixed(1), y: (R[i][1] - 2.5).toFixed(1), width: 5, height: 5 })); });
     // Lados: frente, lateral, fondo, lateral
     var tramos = [R.slice(0, nf), [R[nf - 1], R[nf]], R.slice(nf), [R[2 * nf - 1], R[0]]];
     tramos.forEach(function(tr, i){
@@ -805,107 +866,167 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     return { lista: lista, desc: desc, final: final, eng: eng, saldo: saldo, interes: interes, mens: mens, tasaAnual: tasaAnual };
   }
 
+  // Presupuesto: el plano entero se pinta con lo que te alcanza
+  var rM = document.getElementById("rMonto");
+  function rangoPresu() {
+    if (meses === 1) { rM.min = 800000; rM.max = 2400000; rM.step = 10000; rM.value = montoC; }
+    else { rM.min = 10000; rM.max = 60000; rM.step = 500; rM.value = monto; }
+    document.getElementById("lblPreg").textContent = meses === 1 ? "¿Cuánto puedes pagar de contado?" : "¿Cuánto puedes pagar al mes?";
+  }
+  function pintaPresu() {
+    var t = tope();
+    document.getElementById("oMonto").textContent = money(t);
+    rM.style.setProperty("--p", ((t - rM.min) / (rM.max - rM.min) * 100).toFixed(1) + "%");
+    rM.setAttribute("aria-valuetext", money(t) + (meses === 1 ? " de contado" : " al mes"));
+
+    var disp = S.lotes.filter(function(l){ return l.st === "disp"; });
+    var si = disp.filter(cabe).sort(function(a, b){ return calculaCorrida(a).mens - calculaCorrida(b).mens; });
+    document.querySelectorAll("#svgPlano .lote-g").forEach(function(g){
+      var l = byId(g.getAttribute("data-id"));
+      g.classList.toggle("cabe", cabe(l));
+      g.setAttribute("aria-label", etiquetaLote(l, calculaCorrida(l)));
+    });
+
+    var res = document.getElementById("pRes");
+    if (!disp.length) res.textContent = "Ya no quedan lotes disponibles";
+    else if (!si.length) {
+      var min = Math.min.apply(null, disp.map(function(l){ return calculaCorrida(l).mens; }));
+      res.innerHTML = "Ninguno todavía. El más accesible pide <b>" + money(min) + "</b>" + (meses === 1 ? "" : " al mes");
+    } else if (si.length === disp.length) res.innerHTML = "Te alcanzan <b>los " + disp.length + "</b> lotes disponibles";
+    else res.innerHTML = "Te alcanzan <b>" + si.length + "</b> de los " + disp.length + " lotes disponibles";
+
+    var box = document.getElementById("lAlc");
+    box.textContent = "";
+    si.forEach(function(l){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(l.id === selId));
+      b.innerHTML = l.id + "<b>" + corto(calculaCorrida(l).mens) + "</b>";
+      b.onclick = function(){ eligeLote(l.id); centraLote(l.id); };
+      box.appendChild(b);
+    });
+    box.hidden = !si.length;
+    pintaCabe();
+  }
+
+  function pintaCabe() {
+    var l = byId(selId), c = calculaCorrida(l), p = document.getElementById("mCabe"), t = tope();
+    p.className = "";
+    if (l.st !== "disp") p.textContent = l.st === "apar" ? "Apartado; puedes anotarte en la lista de espera" : "Ya se vendió";
+    else if (c.mens <= t) { p.className = "si"; p.textContent = "Cabe en tus " + money(t) + (meses === 1 ? "" : " al mes"); }
+    else p.textContent = "Se pasa por " + money(c.mens - t) + " de tus " + money(t);
+  }
+
   function pintaCedula() {
     var l = byId(selId) || S.lotes[0];
     var c = calculaCorrida(l);
     document.getElementById("cTitulo").textContent = "Lote " + l.id;
     document.getElementById("cUbic").textContent = l.mza + ", " + l.ubic;
+    document.getElementById("cUbicM").textContent = l.mza + ", " + l.ubic;
 
     var b = document.getElementById("cBadge");
-    b.className = "badge " + l.st;
-    b.textContent = l.st === "disp" ? "Disponible" : l.st === "apar" ? "Apartado 72 h" : "Vendido";
+    b.className = "estado " + l.st;
+    b.textContent = l.st === "disp" ? "Disponible" : l.st === "apar" ? "Apartado" : "Vendido";
 
     document.getElementById("cM2").textContent = fm2(l.m2);
     document.getElementById("cDim").textContent = l.dim;
-    pintaCroquis(l);
     document.getElementById("cPm2").textContent = money(l.pm2);
+    pintaCroquis(l);
 
-    document.getElementById("lblPlazo").textContent = meses === 1 ? "Contado (−8%)" : (meses + " meses" + (meses <= 24 ? " sin intereses" : ", tasa fija"));
-    document.getElementById("secEng").hidden = (meses === 1);
-    document.getElementById("lblEng").textContent = engPct + "%";
-
-    document.getElementById("dLista").textContent = money(c.lista) + " MXN";
-    var rDesc = document.getElementById("rowDesc");
-    rDesc.hidden = (c.desc === 0);
-    document.getElementById("dDesc").textContent = "−" + money(c.desc) + " MXN";
-    document.getElementById("dFinal").textContent = money(c.final) + " MXN";
+    document.getElementById("dLista").textContent = money(c.lista);
+    document.getElementById("rowDesc").hidden = (c.desc === 0);
+    document.getElementById("dDesc").textContent = "−" + money(c.desc);
+    document.getElementById("dFinal").textContent = money(c.final);
     document.getElementById("rowFinal").hidden = (meses !== 1);
     document.getElementById("rowInt").hidden = (c.interes === 0);
-    document.getElementById("txtInt").textContent = "Intereses (" + Math.round(c.tasaAnual * 100) + "% anual sobre saldo, " + meses + " meses)";
-    document.getElementById("dInt").textContent = money(c.interes) + " MXN";
-    document.getElementById("txtEng").textContent = meses === 1 ? "Pago único de contado" : ("Enganche hoy (" + engPct + "%)");
-    document.getElementById("dEng").textContent = money(c.eng) + " MXN";
+    document.getElementById("txtInt").textContent = "Intereses (" + Math.round(c.tasaAnual * 100) + "% anual, " + meses + " meses)";
+    document.getElementById("dInt").textContent = money(c.interes);
+    document.getElementById("txtEng").textContent = meses === 1 ? "Pago único" : ("Enganche (" + engPct + "%)");
+    document.getElementById("dEng").textContent = money(c.eng);
     document.getElementById("rowSaldo").hidden = (meses === 1);
-    document.getElementById("dSaldo").textContent = money(c.saldo) + " MXN";
+    document.getElementById("dSaldo").textContent = money(c.saldo);
 
-    document.getElementById("mLabel").textContent = meses === 1 ? "Total con descuento de contado" : (meses + " mensualidades fijas");
-    document.getElementById("mSub").textContent = meses === 1 ? "Escrituración inmediata" : "Apartado reembolsable de $10,000 MXN";
+    document.getElementById("mLabel").textContent = meses === 1 ? "de contado, ya con el 8% menos" : "al mes, " + meses + " pagos fijos";
     document.getElementById("mValor").textContent = money(c.mens);
+    document.getElementById("mMes").textContent = meses === 1 ? "contado" : "/mes";
 
-    var btn = document.getElementById("btnApartar");
+    var btn = document.getElementById("btnApartar"), txt = document.getElementById("txtCta");
     var boxAp = document.getElementById("boxApartado");
     if (l.st === "vend") {
       btn.disabled = true;
-      document.getElementById("txtCta").textContent = "Lote escriturado, elige otro en el plano";
+      txt.innerHTML = '<span class="largo">Vendido, elige otro lote</span><span class="corto">Vendido</span>';
       boxAp.hidden = true;
     } else if (l.st === "apar") {
       btn.disabled = false;
-      document.getElementById("txtCta").textContent = "Mandar corrida o anotarse en lista de espera";
+      txt.innerHTML = '<span class="largo">Anotarme en la lista de espera</span><span class="corto">Lista de espera</span>';
       boxAp.hidden = false;
-      document.getElementById("txtApartado").textContent = "Apartado 72 h (" + (l.who || "Cliente web") + ")";
+      document.getElementById("txtApartado").textContent = "Apartado por 72 h (" + (l.who || "cliente web") + ")";
     } else {
       btn.disabled = false;
-      document.getElementById("txtCta").textContent = "Apartar o mandar corrida por WhatsApp";
+      txt.innerHTML = '<span class="largo">Apartar por WhatsApp</span><span class="corto">Apartar</span>';
       boxAp.hidden = true;
     }
-
-    document.getElementById("mbSub").textContent = "Lote " + l.id + ", " + fm2(l.m2) + " (" + (l.st === "disp" ? "Disponible" : l.st === "apar" ? "Apartado" : "Vendido") + ")";
-    document.getElementById("mbMain").textContent = meses === 1 ? (money(c.final) + " contado") : (money(c.mens) + " / mes");
+    pintaCabe();
+    midePeek();
   }
 
-  function eligeLote(id, desdeMapa) {
+  function eligeLote(id) {
     selId = id;
     dibujaPlano();
     pintaCedula();
-    if (desdeMapa && window.innerWidth <= 1060) {
-      toast("Lote " + id + " seleccionado");
-    }
+    document.querySelectorAll("#lAlc button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.firstChild.nodeValue === id)); });
   }
 
-  // Controles de plazo y enganche
+  // En celular el plano se recorre de lado: centra el lote elegido
+  function centraLote(id) {
+    var sc = document.getElementById("scPlano"), g = document.querySelector('.lote-g[data-id="' + id + '"]');
+    if (!sc || !g || sc.scrollWidth <= sc.clientWidth) return;
+    var r = g.getBoundingClientRect(), rs = sc.getBoundingClientRect();
+    sc.scrollTo({ left: sc.scrollLeft + (r.left + r.width / 2) - (rs.left + rs.width / 2), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  // Controles
+  rM.addEventListener("input", function(){
+    if (meses === 1) montoC = +rM.value; else monto = +rM.value;
+    pintaPresu();
+  });
+  function marca(sel, b) { document.querySelectorAll(sel).forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); }); }
   document.querySelectorAll("#segPlazo button").forEach(function(b){
     b.addEventListener("click", function(){
       meses = +b.getAttribute("data-m");
-      document.querySelectorAll("#segPlazo button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-      pintaCedula();
+      marca("#segPlazo button", b);
+      document.getElementById("secEng").hidden = (meses === 1);
+      rangoPresu();
+      dibujaPlano(); pintaCedula(); pintaPresu();
     });
   });
   document.querySelectorAll("#segEng button").forEach(function(b){
     b.addEventListener("click", function(){
       engPct = +b.getAttribute("data-e");
-      document.querySelectorAll("#segEng button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-      pintaCedula();
+      marca("#segEng button", b);
+      dibujaPlano(); pintaCedula(); pintaPresu();
     });
   });
 
-  // Filtros del plano
-  document.querySelectorAll(".fbtn").forEach(function(b){
-    b.addEventListener("click", function(){
-      filtro = b.getAttribute("data-f");
-      document.querySelectorAll(".fbtn").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-      dibujaPlano();
-    });
-  });
-
-  // Zoom del plano
-  function aplicaZoom() {
-    var svg = document.getElementById("svgPlano");
-    svg.style.width = zoom + "%";
-    document.getElementById("zFit").textContent = zoom + "%";
+  // Hoja de cotización como panel en celular y tableta
+  var hoja = document.getElementById("cedula"), velo = document.getElementById("velo"), asa = document.getElementById("hAsa");
+  var esPanel = matchMedia("(max-width:1060px)");
+  function midePeek() {
+    if (!esPanel.matches) return;
+    var h = asa.offsetHeight + document.getElementById("hCab").offsetHeight + hoja.querySelector(".h-pago").offsetHeight;
+    document.documentElement.style.setProperty("--peek", h + "px");
   }
-  document.getElementById("zIn").onclick = function(){ zoom = Math.min(180, zoom + 25); aplicaZoom(); };
-  document.getElementById("zOut").onclick = function(){ zoom = Math.max(100, zoom - 25); aplicaZoom(); };
-  document.getElementById("zFit").onclick = function(){ zoom = 100; aplicaZoom(); };
+  function abreHoja(si) {
+    if (!esPanel.matches) return;
+    hoja.classList.toggle("abierta", si);
+    velo.classList.toggle("on", si);
+    asa.setAttribute("aria-expanded", String(si));
+    asa.setAttribute("aria-label", si ? "Cerrar la corrida" : "Ver la corrida completa");
+  }
+  asa.onclick = function(){ abreHoja(!hoja.classList.contains("abierta")); };
+  document.getElementById("hCab").onclick = function(){ abreHoja(!hoja.classList.contains("abierta")); };
+  velo.onclick = function(){ abreHoja(false); };
+  addEventListener("resize", function(){ if (!esPanel.matches) abreHoja(false); midePeek(); });
 
   // Texto de corrida para WhatsApp y portapapeles
   function textoCorrida(l, nombre) {
@@ -914,95 +1035,93 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
       "Hola, me interesa el *Lote " + l.id + "* de Monte Caliza (" + l.ubic + ").",
       nombre ? ("Nombre: " + nombre) : null,
       "Superficie: " + fm2(l.m2) + " (frente × fondo: " + l.dim + ")",
-      meses === 1 ? ("Esquema: Contado (−8%) por " + money(c.final) + " MXN") : ("Esquema: Enganche " + engPct + "% (" + money(c.eng) + " MXN) + " + meses + " mensualidades de " + money(c.mens) + " MXN"),
-      "¿Me confirman disponibilidad para apartarlo?"
+      meses === 1 ? ("Esquema: contado (−8%) por " + money(c.final) + " MXN") : ("Esquema: enganche del " + engPct + "% (" + money(c.eng) + " MXN) y " + meses + " mensualidades de " + money(c.mens) + " MXN"),
+      l.st === "apar" ? "Sé que está apartado; ¿me anotan en la lista de espera?" : "¿Me confirman disponibilidad para apartarlo?"
     ].filter(Boolean);
     return lineas.join("\n");
   }
 
-  // Modal de apartado
-  var dlg = document.getElementById("dlgAp");
-  document.getElementById("btnApartar").onclick = function(){
+  // Apartado
+  var dlg = document.getElementById("dlgAp"), ultimoFoco = null;
+  function cierraDlg() { dlg.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
+  document.getElementById("btnApartar").onclick = function(e){
+    e.stopPropagation();
     var l = byId(selId);
     if (!l || l.st === "vend") return;
-    document.getElementById("dlgTit").textContent = "Apartar Lote " + l.id + " (" + fm2(l.m2) + ")";
+    if (l.st === "apar") { window.open("https://wa.me/?text=" + encodeURIComponent(textoCorrida(l, "")), "_blank", "noopener"); return; }
+    ultimoFoco = document.activeElement;
+    document.getElementById("dlgTit").textContent = "Apartar lote " + l.id;
     dlg.hidden = false;
     document.getElementById("inNombre").focus();
   };
-  document.getElementById("btnCerrarDlg").onclick = function(){ dlg.hidden = true; };
-  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.hidden = true; });
+  document.getElementById("btnCerrarDlg").onclick = cierraDlg;
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) cierraDlg(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    if (!dlg.hidden) cierraDlg(); else abreHoja(false);
+  });
 
-  function bloqueaEnDemo(l, nombre) {
-    l.st = "apar";
-    l.who = (nombre || "Prospecto web").slice(0, 22);
+  function refresca() {
     save();
     dibujaPlano();
     pintaCedula();
+    pintaPresu();
     if (!document.getElementById("vInv").hidden) pintaInventario();
   }
-
+  function bloqueaEnDemo(l, nombre) {
+    l.st = "apar";
+    l.who = (nombre || "Cliente web").slice(0, 22);
+    refresca();
+  }
   document.getElementById("btnSoloSim").onclick = function(){
     var l = byId(selId);
-    var nom = document.getElementById("inNombre").value.trim();
-    bloqueaEnDemo(l, nom);
-    dlg.hidden = true;
-    toast("Lote " + l.id + " marcado como apartado en el plano");
+    bloqueaEnDemo(l, document.getElementById("inNombre").value.trim());
+    cierraDlg();
+    toast("Lote " + l.id + " apartado por 72 h");
   };
-
   document.getElementById("btnConfirmWa").onclick = function(){
-    var l = byId(selId);
-    var nom = document.getElementById("inNombre").value.trim();
+    var l = byId(selId), nom = document.getElementById("inNombre").value.trim();
     var msg = textoCorrida(l, nom);
     bloqueaEnDemo(l, nom);
-    dlg.hidden = true;
+    cierraDlg();
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
   };
-
   document.getElementById("btnLiberar").onclick = function(){
     var l = byId(selId);
     if (!l) return;
-    l.st = "disp";
-    l.who = "";
-    save();
-    dibujaPlano();
-    pintaCedula();
-    toast("Lote " + l.id + " liberado como disponible");
+    l.st = "disp"; l.who = "";
+    refresca();
+    toast("Lote " + l.id + " liberado");
   };
-
   document.getElementById("btnPrint").onclick = function(){ window.print(); };
   document.getElementById("btnCopy").onclick = function(){
-    var l = byId(selId);
-    var msg = textoCorrida(l, "");
-    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){ toast("Corrida copiada al portapapeles"); });
-  };
-
-  document.getElementById("mbBtn").onclick = function(){
-    document.getElementById("cedula").scrollIntoView({ behavior: "smooth" });
+    var msg = textoCorrida(byId(selId), "");
+    if (navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){ toast("Resumen copiado"); }, function(){ toast("No se pudo copiar"); });
   };
 
   // Inventario de asesores
   function pintaInventario() {
     var q = (document.getElementById("qInv").value || "").toLowerCase().trim();
     var f = document.getElementById("fInv").value;
-    var tb = document.getElementById("tbInv");
+    var tb = document.getElementById("tbInv"), n = 0;
     tb.textContent = "";
     S.lotes.forEach(function(l){
       if (f !== "all" && l.st !== f) return;
       if (q && (l.id + " " + l.ubic + " " + l.mza + " " + l.tipo).toLowerCase().indexOf(q) === -1) return;
+      n++;
       var tr = document.createElement("tr");
-      var lista = Math.round(l.m2 * l.pm2);
       tr.innerHTML =
-        "<td class='num'><b>" + l.id + "</b></td>" +
-        "<td>" + l.ubic + "</td>" +
-        "<td class='num'>" + fm2(l.m2) + " (" + l.dim + ")</td>" +
-        "<td class='num'>" + money(l.pm2) + "</td>" +
-        "<td class='num'><b>" + money(lista) + "</b></td>" +
-        "<td></td>" +
-        "<td>" + (l.who || "—") + "</td>" +
-        "<td></td>";
+        "<td class='c-id'>" + l.id + "</td>" +
+        "<td class='c-ub'>" + l.ubic + "</td>" +
+        "<td class='c-m2 m'>" + fm2(l.m2) + " (" + l.dim + ")</td>" +
+        "<td class='c-pm m'>" + money(l.pm2) + "</td>" +
+        "<td class='c-val m'>" + money(Math.round(l.m2 * l.pm2)) + "</td>" +
+        "<td class='c-st'></td>" +
+        "<td class='c-who'>" + (l.who || "") + "</td>" +
+        "<td class='c-ver'></td>";
 
       var sel = document.createElement("select");
-      sel.className = "st-sel";
+      sel.className = "st-sel " + l.st;
       sel.setAttribute("aria-label", "Estatus de " + l.id);
       [["disp", "Disponible"], ["apar", "Apartado 72 h"], ["vend", "Vendido"]].forEach(function(op){
         var o = document.createElement("option");
@@ -1012,38 +1131,34 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
       });
       sel.onchange = function(){
         l.st = sel.value;
-        l.who = l.st === "disp" ? "" : (l.who || "Asesor en guardia");
-        save();
-        dibujaPlano();
-        pintaCedula();
-        pintaInventario();
-        toast("Lote " + l.id + " actualizado en el plano en vivo");
+        l.who = l.st === "disp" ? "" : (l.who || "Asesor de guardia");
+        refresca();
+        toast("Lote " + l.id + " cambió en el plano");
       };
-      tr.children[5].appendChild(sel);
+      tr.querySelector(".c-st").appendChild(sel);
 
       var bVer = document.createElement("button");
       bVer.type = "button";
       bVer.className = "link-btn";
       bVer.textContent = "Ver en plano";
-      bVer.onclick = function(){ selId = l.id; cambiaTab("P"); };
-      tr.children[7].appendChild(bVer);
-
+      bVer.onclick = function(){ selId = l.id; cambiaTab("P"); requestAnimationFrame(function(){ centraLote(l.id); }); };
+      tr.querySelector(".c-ver").appendChild(bVer);
       tb.appendChild(tr);
     });
+    document.getElementById("invVacio").hidden = n > 0;
   }
-
   document.getElementById("qInv").oninput = pintaInventario;
   document.getElementById("fInv").onchange = pintaInventario;
 
-  // Navegación de pestañas
+  // Pestañas
   function cambiaTab(cual) {
     var esP = (cual === "P");
     document.getElementById("tabP").setAttribute("aria-selected", String(esP));
     document.getElementById("tabI").setAttribute("aria-selected", String(!esP));
     document.getElementById("vPlano").hidden = !esP;
     document.getElementById("vInv").hidden = esP;
-    document.getElementById("mbar").style.display = esP ? "" : "none";
-    if (esP) { dibujaPlano(); pintaCedula(); } else { pintaInventario(); actualizaKpis(); }
+    abreHoja(false);
+    if (esP) { dibujaPlano(); pintaCedula(); pintaPresu(); } else { pintaInventario(); actualizaKpis(); }
     window.scrollTo(0, 0);
   }
   document.getElementById("tabP").onclick = function(){ cambiaTab("P"); };
@@ -1052,24 +1167,19 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
   document.getElementById("reset").onclick = function(){
     S = seedLotes();
     save();
-    selId = "B-02";
-    filtro = "all";
-    meses = 36;
-    engPct = 20;
-    dibujaPlano();
-    pintaCedula();
-    if (!document.getElementById("vInv").hidden) pintaInventario();
+    selId = "B-02"; meses = 36; engPct = 20; monto = 30000; montoC = 1200000;
+    marca("#segPlazo button", document.querySelector('#segPlazo [data-m="36"]'));
+    marca("#segEng button", document.querySelector('#segEng [data-e="20"]'));
+    document.getElementById("secEng").hidden = false;
+    rangoPresu();
+    refresca();
     toast("Demo reiniciada");
   };
 
+  rangoPresu();
   cambiaTab(qs.vista === "inventario" ? "I" : "P");
-  // En celular el plano se recorre de lado: si la liga trae un lote, se centra en él
-  if (qs.lote) requestAnimationFrame(function(){
-    var sc = document.querySelector(".lienzo-sc"), g = document.querySelector('.lote-g[data-id="' + selId + '"]');
-    if (!sc || !g || sc.scrollWidth <= sc.clientWidth) return;
-    var r = g.getBoundingClientRect(), rs = sc.getBoundingClientRect();
-    sc.scrollLeft += (r.left + r.width / 2) - (rs.left + rs.width / 2);
-  });
+  requestAnimationFrame(function(){ midePeek(); centraLote(selId); });
+  if (document.fonts) document.fonts.ready.then(midePeek);
 })();
 </script>
 <script>if(window.self!==window.top)window.goatcounter={no_onload:true};</script>
