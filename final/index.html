@@ -130,6 +130,49 @@ h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
 .resultados{font:600 15px var(--ui);color:var(--gris);margin:0 0 24px}
 mark.hl{background:var(--marca);color:inherit}
 footer{color:var(--gris);font-size:15px;padding-bottom:40px}
+/* examen de prueba */
+.ex-campo{border:0;margin:28px 0 0;padding:0}
+.ex-campo legend{font:600 18px var(--ui);margin-bottom:10px;padding:0}
+.ex-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ex-chips label{position:relative}
+.ex-chips input{position:absolute;opacity:0;pointer-events:none}
+.ex-chips span{display:grid;place-items:center;min-width:48px;min-height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:4px;font:600 16px var(--ui);cursor:pointer}
+.ex-chips input:checked+span{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.ex-chips input:disabled+span{opacity:.35;cursor:not-allowed}
+.ex-chips input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:2px}
+.ex-mini{margin:10px 0 0}
+.liga{font:600 15px var(--ui);background:none;border:0;color:var(--gris);text-decoration:underline;cursor:pointer;padding:8px 4px;min-height:44px}
+.boton.lleno{background:var(--tinta);color:var(--papel)}
+.boton:disabled{opacity:.4;cursor:not-allowed}
+#exEmpezar{margin-top:8px}
+.ex-arriba{display:flex;justify-content:space-between;gap:12px;font:600 15px var(--ui);color:var(--gris)}
+.ex-progreso{height:3px;background:var(--linea);margin:10px 0 28px}
+.ex-progreso i{display:block;height:100%;background:var(--tinta);transform-origin:left;transform:scaleX(0);transition:transform .3s ease}
+.ex-texto{font-size:clamp(20px,2.6vw,24px);line-height:1.4;font-weight:600;margin:0}
+.ex-opciones{display:grid;gap:10px;margin-top:22px}
+.opcion{display:flex;gap:12px;align-items:flex-start;text-align:left;font:17px/1.45 var(--texto);color:var(--tinta);background:transparent;border:1px solid var(--linea);border-radius:6px;padding:14px 16px;cursor:pointer;min-height:52px}
+.opcion span{flex:none;font:600 14px/1.6 var(--ui);color:var(--gris);width:1.4em}
+@media (hover:hover){.opcion:not(:disabled):hover{border-color:var(--tinta)}}
+.opcion:disabled{cursor:default}
+.opcion.correcta{border:2px solid var(--verde);color:var(--verde);font-weight:650}
+.opcion.correcta span{color:var(--verde)}
+.opcion.mal{border:2px solid var(--rojo);color:var(--rojo)}
+.opcion.mal span{color:var(--rojo)}
+.ex-resultado{margin:18px 0 0;font-size:17px}
+.ex-resultado.si b{color:var(--verde)}
+.ex-resultado.no b{color:var(--rojo)}
+.ex-resultado span{display:block;color:var(--gris);margin-top:4px}
+.ex-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.ex-calif{font-size:clamp(48px,9vw,80px);font-weight:700;line-height:1;margin:6px 0 10px}
+.ex-falladas h3{font:600 clamp(21px,2.4vw,24px)/1.25 var(--ui);margin:40px 0 12px;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between}
+.ex-falladas h3 span{color:var(--gris);font-weight:400}
+.ex-falladas ol{padding-left:2.2em;margin:0}
+.ex-falladas li{padding:10px 0 14px}
+.ex-falladas .tuya{display:block;color:var(--rojo);font-weight:600}
+.ex-falladas .buena{display:block;color:var(--verde);font-weight:600}
+.ex-falladas a{font:600 14px var(--ui);color:var(--gris)}
+@media (prefers-reduced-motion:reduce){.ex-progreso i{transition:none}}
+
 </style>
 </head>
 <body>
@@ -155,11 +198,50 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
         <li>Lee primero los conceptos, luego las listas para memorizar y las frases de verdadero o falso.</li>
         <li>Al final vienen las preguntas del curso con la respuesta en verde. Con <b>Practicar</b> se tapan todas las respuestas y las destapas tocando cada pregunta.</li>
         <li>Marca "Ya lo estudié" y el número de arriba queda con un punto.</li>
+        <li>Cuando ya repasaste, haz un <a href="#examen">examen de prueba</a>: escoges cuántas preguntas y de qué capítulos, y salen al azar.</li>
       </ol>
     </div>
     <ol class="temario" id="temario"></ol>
     <p>Todo sale del curso en Connect: las definiciones son del libro (SmartBook) y las preguntas son las de los Assignments, Quizzes y Videos.</p>
     <p class="fuente">No se pudieron ver los Assessments (las respuestas están ocultas), los Assignments de los capítulos 3, 7, 12 y 14 ni el Quiz 4, que no dejan ver la revisión. Esos temas están cubiertos con los conceptos del libro y los videos de cada capítulo.</p>
+  </section>
+  <section class="examen" id="pagExamen" hidden>
+    <div id="exInicio">
+      <p class="numero">Examen de prueba</p>
+      <h2 class="titulo">Preguntas al azar, como en el examen</h2>
+      <p class="resumen">Escoge cuántas preguntas y de qué capítulos. Salen revueltas, una por una, y al final te dice cuántas sacaste y cuáles fallaste.</p>
+      <fieldset class="ex-campo"><legend>¿Cuántas preguntas?</legend>
+        <div class="ex-chips">
+          <label><input type="radio" name="excuantas" value="10" checked><span>10</span></label>
+          <label><input type="radio" name="excuantas" value="20"><span>20</span></label>
+          <label><input type="radio" name="excuantas" value="30"><span>30</span></label>
+          <label><input type="radio" name="excuantas" value="50"><span>50</span></label>
+          <label><input type="radio" name="excuantas" value="todas"><span>Todas</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ex-campo"><legend>¿De qué capítulos?</legend>
+        <div class="ex-chips" id="exCaps"></div>
+        <p class="ex-mini"><button type="button" class="liga" id="exTodos">Todos</button> <button type="button" class="liga" id="exNinguno">Ninguno</button></p>
+      </fieldset>
+      <p class="para" id="exDisp"></p>
+      <button type="button" class="boton lleno" id="exEmpezar">Empezar examen</button>
+    </div>
+    <div id="exPregunta" hidden>
+      <div class="ex-arriba"><span id="exAvance"></span><span id="exBien"></span></div>
+      <div class="ex-progreso"><i id="exBarra"></i></div>
+      <p class="ex-texto" id="exTexto"></p>
+      <p class="de" id="exDe"></p>
+      <div class="ex-opciones" id="exOpciones"></div>
+      <p id="exResultado" hidden></p>
+      <div class="ex-acciones"><button type="button" class="boton lleno" id="exSiguiente" hidden>Siguiente pregunta</button><button type="button" class="liga" id="exSalir">Salir del examen</button></div>
+    </div>
+    <div id="exFin" hidden>
+      <p class="numero">Tu calificación</p>
+      <p class="ex-calif" id="exCalif"></p>
+      <p id="exPct"></p>
+      <div class="ex-acciones"><button type="button" class="boton lleno" id="exRepetir">Repetir solo las que fallé</button><button type="button" class="boton" id="exOtro">Hacer otro examen</button></div>
+      <div class="ex-falladas" id="exFalladas"></div>
+    </div>
   </section>
   <p class="resultados" id="resultados" hidden></p>
   <div id="caps"></div>
@@ -696,7 +778,8 @@ $("cuenta").textContent = `Son ${N} capítulos, ${totalT} conceptos y ${totalQ} 
 
 function pintarIndice() {
   const actual = location.hash.replace("#cap-", "");
-  $("indice").innerHTML = `<a href="#inicio" ${!/^\d+$/.test(actual) ? 'aria-current="page"' : ""}>Portada</a>` +
+  const enExamen = location.hash === "#examen";
+  $("indice").innerHTML = `<a href="#inicio" ${!/^\d+$/.test(actual) && !enExamen ? 'aria-current="page"' : ""}>Portada</a><a href="#examen" ${enExamen ? 'aria-current="page"' : ""}>Examen</a>` +
     CH.map(c => `<a href="#cap-${c.n}" class="${visto[c.n] ? "visto" : ""}" aria-label="Capítulo ${c.n}${visto[c.n] ? ", ya estudiado" : ""}" ${actual == c.n ? 'aria-current="page"' : ""}>${c.n}</a>`).join("");
   $("temario").innerHTML = CH.map(c => `<li><a href="#cap-${c.n}"><span class="n">${c.n}</span><b>${c.t}</b>${visto[c.n] ? '<span class="ok">Ya lo estudié</span>' : "<span></span>"}<small>${c.es}</small></a></li>`).join("");
 }
@@ -706,9 +789,11 @@ function mostrar() {
   if ($("buscar").value.trim()) return;
   const n = location.hash.replace("#cap-", "");
   const cap = /^\d+$/.test(n) && $("ch-" + n);
-  $("inicio").hidden = !!cap;
+  const enExamen = location.hash === "#examen";
+  $("inicio").hidden = !!cap || enExamen;
+  $("pagExamen").hidden = !enExamen;
   document.querySelectorAll(".cap").forEach(a => a.hidden = a !== cap);
-  document.title = cap ? `${n}. ${CH[n - 1].t}, repaso del final` : "Repaso del final, Interpersonal Skills";
+  document.title = cap ? `${n}. ${CH[n - 1].t}, repaso del final` : enExamen ? "Examen de prueba, repaso del final" : "Repaso del final, Interpersonal Skills";
   pintarIndice();
   scrollTo(0, 0);
   const activo = $("indice").querySelector('[aria-current="page"]');
@@ -763,7 +848,7 @@ input.addEventListener("input", () => {
   document.querySelectorAll(".cap [hidden], .cap .parte").forEach(el => { if (!el.classList.contains("cap")) el.hidden = false; });
   if (!term) { document.body.classList.remove("buscando"); resultados.hidden = true; mostrar(); return; }
   document.body.classList.add("buscando");
-  $("inicio").hidden = true;
+  $("inicio").hidden = true; $("pagExamen").hidden = true;
   let caps = 0, hits = 0;
   document.querySelectorAll(".cap").forEach(sec => {
     let algo = false;
@@ -780,6 +865,96 @@ input.addEventListener("input", () => {
   resultados.hidden = false;
   resultados.textContent = hits ? `“${input.value.trim()}” sale ${hits} ${hits === 1 ? "vez" : "veces"} en ${caps} ${caps === 1 ? "capítulo" : "capítulos"}. Borra la búsqueda para regresar.` : `No hay nada con “${input.value.trim()}”. Prueba en inglés, como viene en el libro.`;
 });
+
+// ===== Examen de prueba: preguntas al azar de los capítulos que escojas =====
+const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const POOL = [], vistos = new Map();
+CH.forEach(c => {
+  TRAMPAS[c.n].forEach(([v, f, b]) => { if (v === "D") return; const k = norm(f); if (vistos.has(k)) return; const p = { cap: c.n, q: f, a: v === "F" ? "False" : "True", por: b, de: "Verdadero o falso" }; vistos.set(k, p); POOL.push(p); });
+  c.qs.forEach(([q, a, s]) => { const k = norm(q); if (vistos.has(k)) return; const p = { cap: c.n, q, a: a.trim(), de: s.replace(/ · /g, ", ") }; vistos.set(k, p); POOL.push(p); });
+});
+const esVF = a => a === "True" || a === "False";
+const revolver = arr => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const opciones = p => {
+  if (esVF(p.a)) return ["True", "False"];
+  const otras = x => x.filter(o => !esVF(o.a) && o.a !== p.a).map(o => o.a);
+  let pool = [...new Set(otras(POOL.filter(o => o.cap === p.cap)))];
+  if (pool.length < 3) pool = [...new Set([...pool, ...revolver(otras(POOL))])];
+  return revolver([p.a, ...revolver(pool).slice(0, 3)]);
+};
+const txt = a => esVF(a) ? (a === "True" ? "Verdadero" : "Falso") : a;
+
+const ex = $("pagExamen");
+let ronda = [], i = 0, aciertos = 0, falladas = [];
+const caps = () => [...ex.querySelectorAll('input[name="excap"]:checked')].map(x => +x.value);
+const disponibles = () => POOL.filter(p => caps().includes(p.cap)).length;
+function contar() {
+  const n = disponibles();
+  $("exDisp").textContent = n ? `Hay ${n} preguntas en los capítulos que escogiste.` : "Escoge al menos un capítulo.";
+  ex.querySelectorAll('input[name="excuantas"]').forEach(r => {
+    r.disabled = !n || (r.value !== "todas" && +r.value > n);
+    r.nextElementSibling.textContent = r.value === "todas" ? `Todas (${n})` : r.value;
+  });
+  // respeta la cantidad que escogiste; si no alcanza, se usan todas las que hay
+  const quiere = ex.querySelector(`input[name="excuantas"][value="${cuantas}"]`);
+  (quiere && !quiere.disabled ? quiere : ex.querySelector('input[name="excuantas"][value="todas"]')).checked = true;
+  $("exEmpezar").disabled = !n;
+}
+$("exCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="excap" value="${c.n}" checked><span>${c.n}</span></label>`).join("");
+let cuantas = "10";
+ex.addEventListener("change", e => { if (e.target.name === "excuantas") cuantas = e.target.value; if (e.target.name === "excap") contar(); });
+$("exTodos").addEventListener("click", () => { ex.querySelectorAll('input[name="excap"]').forEach(x => x.checked = true); contar(); });
+$("exNinguno").addEventListener("click", () => { ex.querySelectorAll('input[name="excap"]').forEach(x => x.checked = false); contar(); });
+contar();
+
+function empezar(lista) {
+  ronda = lista; i = 0; aciertos = 0; falladas = [];
+  $("exInicio").hidden = true; $("exFin").hidden = true; $("exPregunta").hidden = false;
+  pregunta();
+}
+$("exEmpezar").addEventListener("click", () => {
+  const sel = ex.querySelector('input[name="excuantas"]:checked').value;
+  const pool = revolver(POOL.filter(p => caps().includes(p.cap)));
+  empezar(pool.slice(0, sel === "todas" ? pool.length : +sel));
+});
+function pregunta() {
+  const p = ronda[i];
+  $("exAvance").textContent = `Pregunta ${i + 1} de ${ronda.length}, del capítulo ${p.cap}`;
+  $("exBien").textContent = `${aciertos} ${aciertos === 1 ? "correcta" : "correctas"}`;
+  $("exBarra").style.transform = `scaleX(${i / ronda.length})`;
+  $("exTexto").textContent = p.q;
+  $("exDe").textContent = `(${p.de})`;
+  $("exOpciones").innerHTML = opciones(p).map((o, k) => `<button type="button" class="opcion" data-o="${encodeURIComponent(o)}"><span>${esVF(p.a) ? (o === "True" ? "V" : "F") : "ABCD"[k]}</span>${esVF(p.a) ? (o === "True" ? "Verdadero (True)" : "Falso (False)") : esc(o)}</button>`).join("");
+  $("exResultado").hidden = true; $("exSiguiente").hidden = true;
+  scrollTo(0, 0);
+}
+$("exOpciones").addEventListener("click", e => {
+  const b = e.target.closest(".opcion"); if (!b || b.disabled) return;
+  const p = ronda[i], elegida = decodeURIComponent(b.dataset.o), bien = elegida === p.a;
+  $("exOpciones").querySelectorAll(".opcion").forEach(x => { x.disabled = true; if (decodeURIComponent(x.dataset.o) === p.a) x.classList.add("correcta"); });
+  if (bien) aciertos++; else { b.classList.add("mal"); falladas.push({ ...p, elegida }); }
+  $("exResultado").className = "ex-resultado " + (bien ? "si" : "no");
+  $("exResultado").innerHTML = (bien ? "<b>¡Correcto!</b>" : `<b>Incorrecto.</b> La correcta es: ${esc(txt(p.a))}`) + (p.por ? `<span>Por qué: ${esc(p.por)}</span>` : "");
+  $("exResultado").hidden = false;
+  $("exBien").textContent = `${aciertos} ${aciertos === 1 ? "correcta" : "correctas"}`;
+  $("exSiguiente").textContent = i + 1 < ronda.length ? "Siguiente pregunta" : "Ver mi calificación";
+  $("exSiguiente").hidden = false; $("exSiguiente").focus({ preventScroll: true });
+});
+$("exSiguiente").addEventListener("click", () => { i++; if (i < ronda.length) pregunta(); else fin(); });
+function fin() {
+  $("exPregunta").hidden = true; $("exFin").hidden = false;
+  const pct = Math.round(aciertos / ronda.length * 100);
+  $("exCalif").textContent = `${aciertos} de ${ronda.length}`;
+  $("exPct").textContent = `${pct}% correctas. ` + (pct >= 90 ? "Vas muy bien." : pct >= 70 ? "Vas bien; repasa las que fallaste." : "Repasa los capítulos de las que fallaste y vuelve a intentarlo.");
+  $("exFalladas").innerHTML = falladas.length
+    ? `<h3>Las que fallaste <span>${falladas.length}</span></h3><ol>${falladas.map(f => `<li>${esc(f.q)}<span class="tuya">Tu respuesta: ${esc(txt(f.elegida))}</span><span class="buena">La correcta: ${esc(txt(f.a))}</span><a href="#cap-${f.cap}">Repasar el capítulo ${f.cap}</a></li>`).join("")}</ol>`
+    : "<p>No fallaste ninguna.</p>";
+  $("exRepetir").hidden = !falladas.length;
+  scrollTo(0, 0);
+}
+$("exRepetir").addEventListener("click", () => empezar(revolver(falladas.map(({ elegida, ...p }) => p))));
+$("exOtro").addEventListener("click", () => { $("exFin").hidden = true; $("exInicio").hidden = false; contar(); scrollTo(0, 0); });
+$("exSalir").addEventListener("click", () => { if (confirm("¿Salir del examen? Se pierde lo que llevas.")) { $("exPregunta").hidden = true; $("exInicio").hidden = false; scrollTo(0, 0); } });
 </script>
 </body>
 </html>
