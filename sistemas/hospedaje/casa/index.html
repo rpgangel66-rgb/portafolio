@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Casa Sierra Alta · Rentas Ofelia · Demo</title>
+<meta name="description" content="Demo: recorrido por cuartos de una casa de campo inventada, con reservas directas por WhatsApp.">
+<link rel="preload" as="image" href="v/poster.webp">
+<style>
+@font-face{font-family:"Libre Franklin";src:url("../../../fonts/demos/libre-franklin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url("../../../fonts/demos/libre-franklin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url("../../../fonts/demos/libre-franklin-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Pluma";src:url("../../../fonts/demos/covered-by-your-grace-400.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--tinta:#1F2B4A;--hoja:#F6F3EB;--papel:#EEEADF;--liston:#C63F25;--sub:#4F5872}
+*{box-sizing:border-box;margin:0}
+html{background:#0d1018}
+body{font:16px/1.5 "Libre Franklin",system-ui,sans-serif;color:var(--hoja);background:#0d1018;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+.barra{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font:12px/1.3 ui-monospace,monospace;color:rgba(246,243,235,.85);background:linear-gradient(rgba(10,14,26,.6),transparent)}
+.barra a{color:inherit}
+.escena{height:420vh;position:relative}
+.pantalla{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1018}
+.pantalla video,.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pantalla video.cuarto{opacity:0}
+.pantalla video.cuarto.ver{opacity:1}
+.velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,.15) 0%,transparent 30%,transparent 50%,rgba(10,14,26,.7));pointer-events:none}
+.texto{position:absolute;z-index:2;left:max(20px,5vw);right:max(20px,5vw);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);max-width:36rem;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.texto.on{opacity:1;transform:none;pointer-events:auto}
+.texto h1{font-weight:800;font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.02em}
+.texto h2{font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-.02em}
+.texto p{font-size:clamp(17px,1.6vw,20px);margin-top:10px;text-wrap:pretty;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.nota{font-family:"Pluma",cursive;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin-top:12px;color:#fff3d6}
+.cuartos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cuartos button,.volver{min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid rgba(246,243,235,.6);background:rgba(15,20,35,.45);color:var(--hoja);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .15s ease,transform .15s ease}
+.cuartos button:hover,.volver:hover{background:rgba(15,20,35,.7)}
+.cuartos button:active,.volver:active{transform:scale(.97)}
+.pie{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,5vw) calc(env(safe-area-inset-bottom,0px) + 14px)}
+.precio b{font-size:20px}.precio span{display:block;font-size:13px;opacity:.85}
+.boton{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;border:0;background:var(--liston);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .15s ease}
+.boton:active{transform:scale(.97)}
+.carga{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 44px);left:max(16px,5vw);font-size:13px;opacity:.85}
+.pista{position:absolute;z-index:2;left:50%;top:calc(env(safe-area-inset-top,0px) + 46px);transform:translateX(-50%);font-size:13px;opacity:.8;transition:opacity .4s}
+.avance{position:absolute;z-index:3;left:0;top:0;height:3px;background:var(--hoja);width:0;opacity:.8}
+/* Reservar */
+.reservar{background:var(--hoja);color:var(--tinta);padding:72px max(20px,5vw) calc(env(safe-area-inset-bottom,0px) + 72px)}
+.caja{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.reservar h2{font-weight:800;font-size:clamp(32px,4.4vw,52px);line-height:1;letter-spacing:-.02em}
+.reservar .lead{margin-top:14px;font-size:18px;color:var(--sub);max-width:34rem}
+.datos{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.datos div{border-top:2px solid var(--tinta);padding-top:8px}
+.datos b{display:block;font-size:22px}.datos span{font-size:14px;color:var(--sub)}
+form{background:#fff;border:1px solid #ddd6c6;border-radius:12px;padding:20px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input[type=date]{font:16px "Libre Franklin",sans-serif;padding:10px;border:1px solid #c9c2b2;border-radius:8px;background:#fff;color:var(--tinta);min-height:46px;width:100%}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.huespedes{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.huespedes div{display:flex;align-items:center;gap:10px}
+.huespedes button{width:44px;height:44px;border-radius:8px;border:1px solid #c9c2b2;background:#fff;color:var(--tinta);font-size:20px}
+.cuenta{border-top:1px dashed #c9c2b2;padding-top:12px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.cuenta p{display:flex;justify-content:space-between;gap:12px}
+.cuenta .total{font-weight:800;font-size:20px}
+.aviso{font-size:14px;color:var(--liston);min-height:1.5em}
+.mensaje{white-space:pre-wrap;background:var(--papel);border-radius:10px;padding:14px;font-size:14px;line-height:1.5}
+.letra{font-size:13px;color:var(--sub);margin-top:28px;max-width:1080px;margin-left:auto;margin-right:auto}
+@media (max-width:760px){.caja{grid-template-columns:1fr}.texto{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}}
+@media (prefers-reduced-motion:reduce){.texto{transition:none}}
+</style>
+</head>
+<body>
+<div class="barra"><span>Demo: negocio inventado · fotos y video hechos con IA</span><a href="https://crusol.com.mx/">crusol</a></div>
+
+<section class="escena" id="escena">
+  <div class="pantalla" id="pantalla">
+    <img src="v/poster.webp" alt="Casa de campo de piedra y madera con puertas grandes de madera, al atardecer" id="poster">
+    <video id="llegada" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video id="cuarto" class="cuarto" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="velo"></div>
+    <div class="avance" id="avance"></div>
+    <div class="carga" id="carga">Cargando el recorrido…</div>
+    <div class="pista" id="pista">Desliza hacia abajo</div>
+
+    <div class="texto" data-de="0" data-a="0.3">
+      <h1>Casa Sierra Alta</h1>
+      <p>Casa de campo en Santiago, Nuevo León. Cuatro recámaras, hasta 10 personas. Baja y entra.</p>
+    </div>
+    <div class="texto" data-de="0.36" data-a="0.8">
+      <p>La puerta principal se abre con código: te lo mando el día que llegas.</p>
+      <p class="nota">La chimenea ya tiene leña. Ofelia</p>
+    </div>
+    <div class="texto" id="sala" data-de="0.86" data-a="1.01">
+      <h2>La sala</h2>
+      <p>Doble altura, chimenea de piedra y ventanales a la sierra. ¿A dónde vamos?</p>
+      <div class="cuartos" id="botones"></div>
+    </div>
+    <div class="texto" id="ficha">
+      <h2 id="fichaTitulo"></h2>
+      <p id="fichaTexto"></p>
+      <div class="cuartos"><button class="volver" id="volver" type="button">Volver a la sala</button></div>
+    </div>
+
+    <div class="pie">
+      <div class="precio"><b>desde $6,500</b><span>la noche · hasta 10 personas</span></div>
+      <a class="boton" href="#reservar">Ver fechas y precio</a>
+    </div>
+  </div>
+</section>
+
+<section class="reservar" id="reservar">
+  <div class="caja">
+    <div>
+      <h2>Aparta la casa</h2>
+      <p class="lead">Elige tus fechas y te sale la cuenta completa. Le mandas la reserva a Ofelia por WhatsApp y apartas con el 30 %.</p>
+      <div class="datos">
+        <div><b>$6,500</b><span>noche de domingo a jueves</span></div>
+        <div><b>$7,900</b><span>viernes y sábado</span></div>
+        <div><b>$9,500</b><span>del 20 al 31 de diciembre</span></div>
+        <div><b>$1,500</b><span>limpieza, una vez</span></div>
+      </div>
+      <p class="lead" style="font-size:15px">Mínimo 2 noches. Entrada a las 3 pm, salida a la 1 pm. Mascotas sí, avisando.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="fila">
+        <label for="llega">Llegas<input type="date" id="llega" required></label>
+        <label for="sale">Te vas<input type="date" id="sale" required></label>
+      </div>
+      <div class="huespedes"><span><b>Huéspedes</b> · máx. 10</span><div><button type="button" id="menos" aria-label="Menos huéspedes">−</button><b id="cuantos">6</b><button type="button" id="mas" aria-label="Más huéspedes">+</button></div></div>
+      <div class="cuenta" id="cuenta"></div>
+      <p class="aviso" id="aviso" role="status"></p>
+      <button class="boton" type="submit" id="wa">Reservar por WhatsApp</button>
+      <div class="mensaje" id="mensaje" hidden></div>
+    </form>
+  </div>
+  <p class="letra">Esta casa es una demo de crusol.com.mx: el negocio, la casa y los precios son inventados, y las imágenes y el video están hechos con IA. Con una casa real se hace con sus fotos o con un video que el dueño grabe caminando. El número de WhatsApp es de ejemplo.</p>
+</section>
+
+<script>
+{
+  const CUARTOS = [
+    { id: 'cocina', nombre: 'Cocina y comedor', titulo: 'Cocina y comedor', texto: 'Isla de piedra con bancos, estufa de seis quemadores y comedor para diez con vista a la sierra.' },
+    { id: 'recamara', nombre: 'Recámara principal', titulo: 'Recámara principal', texto: 'En la planta baja, junto a la escalera. Cama king, muro de piedra y ventanales con salida a la terraza.' },
+    { id: 'terraza', nombre: 'Terraza y alberca', titulo: 'Terraza y alberca', texto: 'Alberca infinita climatizada, fogatero y salas de exterior. Al atardecer el sol se mete justo enfrente.' },
+  ];
+  const chico = Math.min(screen.width, screen.height) < 700 || matchMedia('(max-width: 760px)').matches;
+  const w = chico ? 800 : 1600;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+  const escena = $('escena'), llegada = $('llegada'), cuarto = $('cuarto'), poster = $('poster');
+  const textos = [...document.querySelectorAll('.texto[data-de]')];
+  let listo = false, actual = 0, enCuarto = null, ocupado = false;
+  const blobs = {};
+
+  async function baja(src, conAvance) {
+    if (blobs[src]) return blobs[src];
+    const r = await fetch(src);
+    if (!r.ok) throw new Error(r.status);
+    const largo = +r.headers.get('content-length') || 0;
+    const lector = r.body.getReader(); const partes = []; let leido = 0;
+    for (;;) {
+      const { done, value } = await lector.read();
+      if (done) break;
+      partes.push(value); leido += value.length;
+      if (conAvance && largo) $('carga').textContent = 'Cargando el recorrido… ' + Math.round(leido / largo * 100) + ' %';
+    }
+    return (blobs[src] = URL.createObjectURL(new Blob(partes, { type: 'video/mp4' })));
+  }
+  const progreso = () => { const r = escena.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (escena.offsetHeight - innerHeight))); };
+
+  function pinta(p) {
+    const ficha = enCuarto && !ocupado;
+    for (const t of textos) t.classList.toggle('on', !enCuarto && !ocupado && p >= +t.dataset.de && p < +t.dataset.a);
+    $('ficha').classList.toggle('on', !!ficha);
+    $('pista').style.opacity = p > 0.03 ? 0 : 0.8;
+    $('avance').style.width = (p * 100).toFixed(2) + '%';
+  }
+  function cuadro() {
+    const p = progreso();
+    pinta(p);
+    if (listo && !enCuarto && !ocupado) {
+      const meta = p * (llegada.duration - 0.05);
+      actual += (meta - actual) * 0.18;
+      if (Math.abs(llegada.currentTime - actual) > 0.015) llegada.currentTime = actual;
+    }
+    requestAnimationFrame(cuadro);
+  }
+
+  async function reproduce(src) {
+    cuarto.src = await baja(src);
+    await new Promise((ok) => { cuarto.onloadeddata = ok; });
+    await cuarto.play().catch(() => {});
+    cuarto.classList.add('ver');
+    await new Promise((ok) => { cuarto.onended = ok; });
+  }
+  async function ir(c) {
+    if (ocupado) return;
+    ocupado = true; enCuarto = c; pinta(progreso());
+    try {
+      await reproduce(`v/${c.id}-ida-${w}.mp4`);
+      $('fichaTitulo').textContent = c.titulo; $('fichaTexto').textContent = c.texto;
+      baja(`v/${c.id}-vuelta-${w}.mp4`).catch(() => {});
+    } catch (e) { cuarto.classList.remove('ver'); enCuarto = null; }
+    ocupado = false; pinta(progreso());
+  }
+  async function volver() {
+    if (ocupado || !enCuarto) return;
+    ocupado = true; pinta(progreso());
+    try { await reproduce(`v/${enCuarto.id}-vuelta-${w}.mp4`); } catch (e) {}
+    cuarto.classList.remove('ver'); enCuarto = null; ocupado = false; pinta(progreso());
+  }
+  $('botones').innerHTML = CUARTOS.map((c, i) => `<button type="button" data-i="${i}">${c.nombre}</button>`).join('');
+  $('botones').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) ir(CUARTOS[+b.dataset.i]); });
+  $('volver').addEventListener('click', volver);
+
+  (async () => {
+    if (quieto) { $('carga').remove(); addEventListener('scroll', () => pinta(progreso()), { passive: true }); pinta(0); return; }
+    try {
+      llegada.src = await baja(`v/llegada-${w}.mp4`, true);
+      await new Promise((ok, mal) => { llegada.onloadeddata = ok; llegada.onerror = mal; });
+      try { await llegada.play(); llegada.pause(); } catch (e) {}
+      listo = true; poster.style.display = 'none'; $('carga').remove();
+      for (const c of CUARTOS) baja(`v/${c.id}-ida-${w}.mp4`).catch(() => {});
+    } catch (e) { $('carga').textContent = 'No se pudo cargar el recorrido; la foto se queda.'; }
+    requestAnimationFrame(cuadro);
+  })();
+
+  // ---------- Reservar ----------
+  const PRECIO = { semana: 6500, finde: 7900, alta: 9500, limpieza: 1500, minimo: 2, max: 10 };
+  const fmt = (n) => '$' + n.toLocaleString('es-MX');
+  const fecha = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const larga = (d) => d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  let huespedes = 6;
+  const hoy = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
+  $('llega').min = iso(hoy); $('sale').min = iso(new Date(hoy.getTime() + 864e5));
+  function noche(d) {
+    const m = d.getMonth(), dia = d.getDate(), s = d.getDay();
+    if (m === 11 && dia >= 20) return ['Temporada', PRECIO.alta];
+    if (s === 5 || s === 6) return ['Viernes y sábado', PRECIO.finde];
+    return ['Entre semana', PRECIO.semana];
+  }
+  function calcula() {
+    const a = $('llega').value, b = $('sale').value;
+    $('mensaje').hidden = true;
+    if (!a || !b) { $('cuenta').innerHTML = '<p><span>Elige llegada y salida</span><span></span></p>'; $('aviso').textContent = ''; return null; }
+    const ini = fecha(a), fin = fecha(b);
+    const n = Math.round((fin - ini) / 864e5);
+    if (n < 1) { $('aviso').textContent = 'La salida tiene que ser después de la llegada.'; $('cuenta').innerHTML = ''; return null; }
+    if (n < PRECIO.minimo) { $('aviso').textContent = 'Son mínimo 2 noches.'; } else $('aviso').textContent = '';
+    const grupos = {};
+    for (let i = 0; i < n; i++) { const [k, p] = noche(new Date(ini.getTime() + i * 864e5)); grupos[k] = grupos[k] || { p, n: 0 }; grupos[k].n++; }
+    let total = PRECIO.limpieza;
+    const filas = Object.entries(grupos).map(([k, g]) => { total += g.n * g.p; return `<p><span>${g.n} ${g.n === 1 ? 'noche' : 'noches'} · ${k} × ${fmt(g.p)}</span><span>${fmt(g.n * g.p)}</span></p>`; });
+    const anticipo = Math.round(total * 0.3);
+    $('cuenta').innerHTML = filas.join('') + `<p><span>Limpieza</span><span>${fmt(PRECIO.limpieza)}</span></p><p class="total"><span>Total</span><span>${fmt(total)}</span></p><p><span>Anticipo para apartar (30 %)</span><span>${fmt(anticipo)}</span></p>`;
+    return n >= PRECIO.minimo ? { ini, fin, n, total, anticipo } : null;
+  }
+  $('menos').onclick = () => { huespedes = Math.max(1, huespedes - 1); $('cuantos').textContent = huespedes; calcula(); };
+  $('mas').onclick = () => { huespedes = Math.min(PRECIO.max, huespedes + 1); $('cuantos').textContent = huespedes; calcula(); };
+  $('llega').onchange = () => { if ($('llega').value) { const m = new Date(fecha($('llega').value).getTime() + 2 * 864e5); $('sale').min = $('llega').value; if (!$('sale').value || fecha($('sale').value) <= fecha($('llega').value)) $('sale').value = iso(m); } calcula(); };
+  $('sale').onchange = calcula;
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    const r = calcula();
+    if (!r) { if (!$('aviso').textContent) $('aviso').textContent = 'Elige tus fechas primero.'; return; }
+    const txt = `Hola, Ofelia. Quiero reservar Casa Sierra Alta.\nLlegada: ${larga(r.ini)}, desde las 3 pm\nSalida: ${larga(r.fin)}, antes de la 1 pm\n${r.n} noches, ${huespedes} huéspedes\nTotal: ${fmt(r.total)} (con limpieza)\nAnticipo para apartar (30 %): ${fmt(r.anticipo)}\n¿Me pasas los datos para el depósito?`;
+    $('mensaje').textContent = 'Así le llega a Ofelia (en la demo el número es de ejemplo):\n\n' + txt;
+    $('mensaje').hidden = false;
+    window.open('https://wa.me/528100000000?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  };
+  calcula();
+}
+</script>
+</body>
+</html>
