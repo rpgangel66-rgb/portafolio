@@ -15,7 +15,7 @@ Sitio de **crusol**, estudio de Angel Cruz: software a la medida, automatizació
   - #caso: "Anexo: cómo pensé la página de Segundo Turno", en una hoja de cartulina manila aparte (`.hoja`, hasta 80rem, con sombra) sobre el papel de la carta, iluminada por la lámpara de Segundo Turno (degradado radial de su color "lámpara" #F3E9CF; Angel sentía el bloque "muy solo" a todo lo ancho). Tabla de 5 renglones con recortes más grandes (`caso/turno/*.jpg` y `.webp`) y el mensaje de WhatsApp tal como llega.
   - #trato: "Así trabajaríamos" (5 pasos) y "Y esto te lo cumplo siempre" (máximo tres mensajes, muestra privada, nada de stock haciéndose pasar por del cliente, claves de la empresa), y la firma.
   - #mas: "P.D. Si lo que urge no es la página": Google Maps (254 fichas), pedidos, sistemas y sitios de ejemplo, con su vista previa (view-transition-name vt-maps, vt-pedidos, vt-sistemas; imágenes con WebP).
-  - #muestra: "Contéstame con tu empresa": formulario y la respuesta tal como se va (mailto a crusolmx@gmail.com). Sin nombre no manda y avisa; si el nombre ya termina en punto (S.A. de C.V.) no le pone otro. Topes: 120, 300 y 400 letras.
+  - #muestra: "Contéstame con tu empresa": formulario y la respuesta tal como se va (WhatsApp al 834 534 8507; mailto a angelcruz@crusol.com.mx de respaldo). Sin nombre no manda y avisa; si el nombre ya termina en punto (S.A. de C.V.) no le pone otro. Topes: 120, 300 y 400 letras.
   - #dudas: "Lo que más me preguntan", 6 preguntas en `<details>`. Pie con `pie.html`.
   - En celular (hasta 699 px) la página se acorta (de unos 9,960 a 7,890 px; Angel la sentía larga y sin formato): el anexo es una fila de tarjetas que se deslizan de lado (scroll-snap, se asoma la siguiente), los servicios van en renglones compactos con la vista previa chica a un lado (la ficha de Maps se oculta) y el pie pone los demos en dos columnas. "Hola:" va en negritas y más grande en todas las medidas.
   - En celular, una barra abajo con "Pedir mi muestra" aparece cuando el botón de la carta ya quedó arriba y se quita al llegar al formulario o al pie.
@@ -84,7 +84,7 @@ Sitio de **crusol**, estudio de Angel Cruz: software a la medida, automatizació
 ## Reglas de contenido
 
 - Tono profesional para empresarios: decir "empresas", no "negocios".
-- Contacto solo por correo (crusolmx@gmail.com). Sin WhatsApp en el sitio.
+- Contacto: WhatsApp Business 834 534 8507 primero; correo angelcruz@crusol.com.mx de respaldo (Zoho, desde el 2 dic 2026).
 - No poner precios en el sitio.
 - No mencionar la ubicación exacta (municipio) en las páginas.
 - No usar flechas (→) en los textos.
