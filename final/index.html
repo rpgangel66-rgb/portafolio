@@ -165,7 +165,9 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
 .ex-resultado{margin:18px 0 0;font-size:17px}
 .ex-resultado.si b{color:var(--verde)}
 .ex-resultado.no b{color:var(--rojo)}
-.ex-resultado span{display:block;color:var(--gris);margin-top:4px}
+.ex-resultado span{display:block;color:var(--tinta);margin-top:8px;line-height:1.5}
+.ex-resultado b.pq{color:var(--tinta)}
+.ex-resultado .donde{color:var(--gris);font-size:15px}
 .ex-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
 .ex-calif{font-size:clamp(38px,6.5vw,60px);font-weight:700;line-height:1;margin:6px 0 10px}
 .ex-falladas h3{font:600 clamp(21px,2.4vw,24px)/1.25 var(--ui);margin:40px 0 12px;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between}
@@ -174,6 +176,7 @@ footer{color:var(--gris);font-size:15px;padding-bottom:40px}
 .ex-falladas li{padding:10px 0 14px}
 .ex-falladas .tuya{display:block;color:var(--rojo);font-weight:600}
 .ex-falladas .buena{display:block;color:var(--verde);font-weight:600}
+.ex-falladas .pq-f{display:block;color:var(--gris);margin-top:2px}
 .ex-falladas a{font:600 14px var(--ui);color:var(--gris)}
 @media (prefers-reduced-motion:reduce){.ex-progreso i{transition:none}}
 /* tarjetas */
@@ -793,33 +796,33 @@ const TRAMPAS = {
    ["V","The more we understand our strengths and weaknesses and are open to others' views, the smaller the blind area.","Entre más feedback aceptas, más chica es el área ciega."]],
 3:[["D","Managers encourage cooperation and productive working relationships. / Social accord and system maintenance.","Las dos son del nivel conventional de Kohlberg."]],
 4:[["F","Eustress dampens spirits and results in debilitating effects.","Eso es distress. Eustress es el estrés bueno."],
-   ["V","Too little stress can be as harmful as too much.",""]],
+   ["V","Too little stress can be as harmful as too much.","Muy poco estrés aburre y desmotiva, y mucho te desgasta. Lo sano es un punto medio."]],
 5:[["D","Microaggressions","No está en la lista de barreras comunes para aceptar la diversidad."],
-   ["F","Ethnocentrism tends to be inconsistent with all individuals.",""]],
+   ["F","Ethnocentrism tends to be inconsistent with all individuals.","Todos tendemos un poco al etnocentrismo; es algo común en todas las personas, no algo raro."]],
 6:[["F","Haptics refers to time.","Haptics es el tacto. El tiempo es chronemics."],
    ["F","Selective perception is a characteristic of active listening.","Es una barrera para escuchar, no parte de la escucha activa."],
-   ["F","Unlike men, women use communication to request action.",""]],
+   ["F","Unlike men, women use communication to request action.","Según el libro es al revés: los hombres tienden a usar la comunicación para pedir acción, y las mujeres para crear relación."]],
 7:[["D","Why is oral communication managers' favorite?","Automatic two-way exchange: hay respuesta al momento."],
    ["D","A drawback of written communication.","Can't decode nuances and gestures: no ves gestos ni tono."]],
 8:[["F","You must say everything you know.","Si te equivocas en algo, el otro empieza a dudar de ti."],
-   ["F","Persuasion is irrelevant in nonhierarchical environments.",""],
-   ["F","Clarifying rules up front increases manipulation.",""]],
+   ["F","Persuasion is irrelevant in nonhierarchical environments.","Sin jerarquía no puedes mandar, tienes que convencer. Por eso la persuasión importa más."],
+   ["F","Clarifying rules up front increases manipulation.","Aclarar las reglas desde el principio da transparencia, y eso reduce la sensación de manipulación."]],
 9:[["F","An arbitrator controls the process but not the outcome.","El arbitrator sí decide el resultado."],
-   ["F","The more teams an organization uses, the less it needs negotiation skills.",""],
-   ["F","According to Fisher and Ury, negotiators should avoid change.",""]],
-10:[["F","Teams occur naturally.",""],
-    ["F","The best teams are ad hoc and unstructured.",""],
-    ["F","Only 10–12% of U.S. companies use teams.",""]],
-11:[["F","Conflict is positive when it has heightened emotionality.",""],
-    ["F","Conflicting values are the easiest source of conflict to resolve.",""],
+   ["F","The more teams an organization uses, the less it needs negotiation skills.","Con más equipos se negocia más, no menos."],
+   ["F","According to Fisher and Ury, negotiators should avoid change.","Fisher y Ury dicen lo contrario: sé flexible y abierto a opciones nuevas que beneficien a los dos."]],
+10:[["F","Teams occur naturally.","Los equipos se planean; no salen solos."],
+    ["F","The best teams are ad hoc and unstructured.","Los mejores equipos tienen estructura, metas y roles claros."],
+    ["F","Only 10–12% of U.S. companies use teams.","La mayoría de las empresas usa equipos, así que es de las habilidades que más piden."]],
+11:[["F","Conflict is positive when it has heightened emotionality.","El conflicto positivo (functional) se enfoca en las ideas. Cuando las emociones se calientan, se vuelve negativo."],
+    ["F","Conflicting values are the easiest source of conflict to resolve.","Los valores son lo más difícil de resolver porque son creencias profundas."],
     ["F","Differences between subgroups are intragroup conflict.","Entre subgrupos es intergroup."]],
 12:[["D","Reviewing decisions and recapping with the scribe's notes.","Es la etapa summary of accomplishments."]],
 13:[["F","Harmonizing and compromising are task-related.","Son de mantenimiento (maintenance-related)."],
-    ["F","Team facilitation is a remedy for all organizational challenges.",""]],
+    ["F","Team facilitation is a remedy for all organizational challenges.","La facilitación ayuda, pero no arregla todos los problemas de una organización."]],
 14:[["D","Jumping straight to a solution.","Te saltas generating, researching and evaluating options."]],
-15:[["F","High Machiavellians think the end is justified only by ethical means.",""],
-    ["F","A strong external locus of control means you control external matters.",""],
-    ["V","Two-way communication reduces unfair politicking.",""]]
+15:[["F","High Machiavellians think the end is justified only by ethical means.","Los high Machiavellians creen que el fin justifica los medios, sean éticos o no."],
+    ["F","A strong external locus of control means you control external matters.","Con un locus of control externo crees que lo que te pasa depende de otros o de la suerte, o sea, sientes poco control."],
+    ["V","Two-way communication reduces unfair politicking.","Con comunicación abierta hay menos rumores y menos juegos de poder."]]
 };
 
 const esc = s => s.replace(/&(?!amp;|lt;|gt;)/g, "&amp;");
@@ -961,13 +964,219 @@ input.addEventListener("input", () => {
   resultados.hidden = false;
   resultados.textContent = hits ? `“${input.value.trim()}”: ${hits} ${hits === 1 ? "resultado" : "resultados"} en ${caps} ${caps === 1 ? "capítulo" : "capítulos"}.` : `No salió nada con “${input.value.trim()}”. Búscalo en inglés.`;
 });
+// El porqué de cada pregunta del curso, en el mismo orden que c.qs de datos.js.
+const PORQUE = {
+1:[
+"Conscientiousness es ser organizado, confiable y cumplido. Lo de \"uncaring and disrespectful\" describe a alguien bajo en agreeableness.",
+"Los low self-monitors muestran lo que sienten en cualquier situación y no les importa lo que piensen los demás. Los high self-monitors son los que se adaptan.",
+"Stereotyping es suponer algo de alguien por el grupo al que pertenece (aquí, por ser mujer) y no por hechos sobre esa persona.",
+"Parte de la autoconciencia es darte cuenta de tus sesgos para que no decidan por ti.",
+"Entre más situaciones y personas distintas conoces, más ves cómo reaccionas tú y más te conoces.",
+"Expectation es lo que esperas que pase o que alguien haga, y eso filtra lo que percibes.",
+"Interest: percibes más lo que te interesa en ese momento. Como ahora busca trabajo, ve los anuncios en todos lados.",
+"Projection es pasarle a otros tus propias actitudes, rasgos o defectos.",
+"Es projection: él llega tarde y supone que todos van a llegar tarde, o sea, les pasa su defecto a los demás.",
+"Es al revés: los gerentes con mucha autoconciencia son los que rinden mejor.",
+"Selective perception: se queda con lo que le sirve ahora (la entrega de 24 horas) y descarta lo demás.",
+"Es al revés: el error fundamental de atribución sobreestima lo interno (la persona) y subestima lo externo (la situación).",
+"Attribution theory explica cómo le buscamos causa a lo que pasa. Richard lo atribuye a algo externo: la competencia.",
+"Emotional stability baja es la persona insegura y nerviosa, que se estresa fácil. Trevon tiene la autoestima baja, así que encaja.",
+"Agreeableness baja es ser poco cooperativo y poner el ego antes que a los demás. Por eso no da seguimiento.",
+"Con alguien de autoestima baja, lo que más ayuda es que el jefe le diga que confía en que sí puede hacerlo.",
+"Openness to experience alta es ser curioso y abierto a ideas nuevas y a probar cosas distintas."
+],
+2:[
+"Blind area es lo que los demás ven de ti y tú no. El esposo lo sabe y ella no.",
+"La confianza depende de la situación y de la persona, y se construye (o se pierde) con el tiempo.",
+"Integrity es ser honesto y congruente: decir lo que de verdad piensas y sientes.",
+"Limitar la información hace lo contrario: la gente siente que le escondes cosas. Compartir información es lo que genera confianza.",
+"Blind area es lo que otros ven de ti y tú no.",
+"Self-description son datos básicos (edad, carrera). Self-disclosure es contar lo que piensas y sientes.",
+"Hidden area es lo que tú sabes de ti pero no le enseñas a los demás. Clara sabe que está nerviosa y lo esconde.",
+"Con más trabajo en equipo se necesita más self-disclosure, no menos.",
+"Abrirte sirve si es honesto: hablar claro y sin agendas escondidas.",
+"La cultura sí influye en cuánto y qué cuenta uno de sí mismo.",
+"Contar cosas personales, como cómo equilibra trabajo y familia, es self-disclosure.",
+"Es la definición de self-disclosure: compartir lo que piensas y sientes sin engañarte ni distorsionar.",
+"Al contarle algo a alguien de confianza, te dice si lo estás viendo bien. Así compruebas tu percepción.",
+"Entre más feedback aceptas, más chica es el área ciega.",
+"En un equipo nuevo la confianza crece cuando la gente se conoce, por eso ayuda que compartan cosas de sí mismos."
+],
+3:[
+"Kohlberg tiene tres niveles. En el preconventional mandan los premios, los castigos y el interés propio. En el conventional se cumplen las reglas y se busca llevarse bien. El postconventional se guía por principios propios. Fomentar la cooperación y las buenas relaciones es del conventional.",
+"Un dilema ético aparece cuando lo que te conviene a ti choca con lo que es justo para otros.",
+"Values son creencias sobre lo que es deseable, y guían lo que haces en cualquier situación.",
+"Los valores intangibles (honestidad, éxito, respeto) significan cosas distintas para cada persona.",
+"El nivel conventional es social accord (llevarse bien con los demás) y system maintenance (respetar las reglas y el sistema).",
+"Hablar con los stakeholders, cuidar la reputación y cambiar la cultura muestran compromiso. Por eso la respuesta es \"todas\".",
+"Tóxico es el ambiente de trabajo dañino, y es como Mandy describe lo que dejó el fundador.",
+"Patrick propone empezar por un comunicado formal a empleados, stakeholders y clientes: reconocer el problema antes que nada.",
+"Ben se va por el ejemplo: que los empleados de arriba modelen la conducta correcta.",
+"En un ethical dilemma decides con tu juicio, porque no hay hechos indiscutibles que te den la respuesta."
+],
+4:[
+"La inteligencia emocional (Goleman) tiene cinco partes: self-awareness, self-regulation, motivation, empathy y social skills. Self-awareness es una de ellas.",
+"Stress management es lo que haces para cambiar cómo ves las cosas y cómo actúas cuando lo que te piden supera lo que tienes.",
+"El anticipatory fear tiene dos partes: anxiety (preocuparte por una amenaza que esperas) y worry (pensamientos negativos que dan vueltas).",
+"Eustress es el estrés bueno, el que te motiva. El malo es distress.",
+"MBSR combina meditación y yoga para lograr control, claridad y una vida sana.",
+"Ese es justo el objetivo del MBSR: relajarte, darte cuenta de las cosas, entenderte y cambiar conductas.",
+"Eso describe al distress. El eustress es el estrés bueno.",
+"Preguntarte por qué tienes miedo te deja ver qué hay detrás y buscarle solución.",
+"Con la regla 80/20, el 80 % de los resultados sale del 20 % del tiempo bien enfocado.",
+"Anxiety es la preocupación por una amenaza que esperas. Worry son los pensamientos negativos que se repiten."
+],
+5:[
+"Blaming the victim es decir que a la persona le pasó algo malo por su culpa.",
+"La Americans with Disabilities Act protege contra la discriminación por discapacidad, y eso incluye la neurodiversidad.",
+"La lista de barreras del libro incluye prejuicio, etnocentrismo, estereotipos, discriminación, blaming the victim y acoso. Microaggressions no está en esa lista.",
+"Esa es la definición de affirmative action: pasos proactivos para corregir la discriminación del pasado.",
+"Todos tendemos un poco al etnocentrismo; es algo común en todas las personas, no algo raro.",
+"En una cultura abierta la gente puede hablar de sus diferencias, y así la diversidad se maneja mejor.",
+"Es la definición de managing diversity: dirigir las diferencias de cada quien para que rinda al máximo y se cumplan las metas.",
+"Etnocentrismo es creer que tu grupo (aquí, los de Harvard) es mejor que los demás.",
+"Los affirmative action programs buscan corregir la discriminación del pasado con pasos proactivos.",
+"Un equipo diverso entiende mejor a clientes diversos, y eso mejora el servicio."
+],
+6:[
+"Escuchar es activo: pones atención, interpretas y respondes.",
+"Selective memory: se queda solo con lo que le gusta (los aplausos) y olvida lo demás (las críticas).",
+"Paralanguage es cómo suena la voz (tono, volumen, que tiemble), no las palabras.",
+"Las sillas alrededor, sin el escritorio de por medio, dan un mensaje de iguales. Sentarte detrás del escritorio marca jerarquía.",
+"Si estás pensando tu respuesta, dejas de escuchar lo que te dicen.",
+"Haptics es el tacto. El uso del tiempo es chronemics.",
+"Cuando lo que dices y tus gestos coinciden, te creen más.",
+"Qué tanto tocas a alguien depende de la relación: no es lo mismo con tu familia que con tu jefe.",
+"La selective perception es una barrera para escuchar, no parte de la escucha activa.",
+"Haptics es el tacto. El uso del tiempo es chronemics.",
+"Con la regla 70/30, quien escucha de verdad pasa cerca del 70 % del tiempo escuchando y menos del 30 % hablando.",
+"Cuando las palabras y los gestos no coinciden, la gente le cree al gesto.",
+"Según el libro es al revés: los hombres tienden a usar la comunicación para pedir acción, y las mujeres para crear relación."
+],
+7:[
+"Encoding es cuando el emisor convierte su idea en mensaje, y el email es un medio escrito.",
+"Feedback es la respuesta del receptor al emisor.",
+"El proceso va así: el emisor codifica el mensaje, lo manda por un medio, el receptor lo decodifica y luego viene el feedback.",
+"Lo oral tiene respuesta al momento: es una ida y vuelta automática.",
+"Por escrito no ves gestos ni oyes el tono, así que es difícil saber qué quiso decir la persona."
+],
+8:[
+"Los errores te restan credibilidad, por eso no conviene decir todo: di solo lo que puedes sostener.",
+"Le recuerda lo que prometió y lo que ya hizo: apela a que sea consistente con eso.",
+"Hoy funciona más involucrar a la gente (un estilo democrático) que dar órdenes.",
+"El framing define cómo se ve el problema y pone los límites para decidir.",
+"Persuadir es lograr que acepten, crean y actúen. Solo informar no basta.",
+"La gente hace lo que hacen otros parecidos a ella o los expertos, por eso funcionan los testimonios.",
+"Inoculation theory es adelantarte a las objeciones antes de que la gente las diga.",
+"La persuasión es una forma de influencia.",
+"Sin jerarquía no puedes mandar, tienes que convencer. Por eso la persuasión importa más.",
+"Aclarar las reglas desde el principio da transparencia, y eso reduce la sensación de manipulación."
+],
+9:[
+"El arbitrator sí decide el resultado. El que no decide es el mediator.",
+"Con más equipos se negocia más, no menos.",
+"El integrative bargaining (ganar-ganar) conviene cuando importa la relación. El distributive es para tratos de una sola vez.",
+"Fisher y Ury: enfócate en los intereses, no en las posiciones.",
+"Decirle \"eres injusto\" ataca a la persona y la pone a la defensiva. Hay que separar a la persona del problema.",
+"El integrative bargaining necesita comunicación abierta para encontrar lo que le importa a cada quien.",
+"Cede en el precio para cuidar a un cliente leal y los dos ganan: es integrative bargaining.",
+"Si varios del mismo lado negocian juntos, es team-based negotiation.",
+"Promise es \"si tú haces X, yo hago Y\", ofreciendo algo bueno. Si fuera algo malo, sería una amenaza (threat).",
+"Las heated questions tienen carga emocional y provocan enojo o que el otro se ponga a la defensiva.",
+"Se negocia porque hay intereses compartidos (quieren llegar a un trato) y opuestos (cada quien quiere lo suyo).",
+"Fisher y Ury dicen lo contrario: sé flexible y abierto a opciones nuevas que beneficien a los dos."
+],
+10:[
+"Los equipos se planean; no salen solos.",
+"Adjourning es la última etapa: se cierran pendientes y se da el seguimiento final.",
+"Un grupo trabaja junto pero no necesariamente hacia la misma meta. Un equipo sí comparte la meta.",
+"Performing: ya resolvieron sus diferencias y están enfocados en la meta.",
+"El líder que actúa como coach involucra a la gente, y eso la motiva a participar.",
+"Los mejores equipos tienen estructura, metas y roles claros.",
+"El absentee member no cumple o no se presenta, sea por la razón que sea.",
+"En adjourning el equipo termina: se separan del todo o se toman un descanso.",
+"Group-hate es la mala opinión que algunos tienen de trabajar en grupo y que hace que participen menos.",
+"Social loafing es dejar que otros hagan tu parte.",
+"Forming es la primera etapa: definen la tarea, el alcance, los objetivos y los recursos.",
+"La mayoría de las empresas usa equipos, así que es de las habilidades que más piden.",
+"Las etapas son forming, storming, norming, performing y adjourning. Si en forming no se aclaran metas y roles, el equipo se atora en storming, peleando.",
+"Una task force es un grupo temporal que se arma para resolver un problema específico.",
+"El dysfunctional conflict se vuelve personal y estorba al trabajo. El functional, en cambio, ayuda a mejorar las ideas.",
+"La duplicación de esfuerzos (dos haciendo lo mismo) es un problema, no un beneficio.",
+"En un equipo virtual hay que ajustar cómo se comunican (herramientas, horarios, reglas), y eso es lo que se le complica a James.",
+"Interdependence: el trabajo de una persona depende del de otra.",
+"Una team norm es una regla de conducta que acuerda el equipo, como contestar en 24 horas.",
+"Storming es la etapa de los choques y los desacuerdos sobre cómo trabajar."
+],
+11:[
+"La estrategia se elige según qué tan importantes son tus metas y qué tan importante es la relación.",
+"Avoidance es no enfrentar el problema y esperar a que se vaya solo.",
+"Competition: ganar a toda costa, ser asertivo y cooperar poco.",
+"Competir sirve cuando hay que tomar una decisión impopular, y rápido.",
+"El conflicto positivo (functional) se enfoca en las ideas. Cuando las emociones se calientan, se vuelve negativo.",
+"Los valores son lo más difícil de resolver porque son creencias profundas.",
+"Avoidance es peligrosa si el problema sí necesita atención, porque crece.",
+"Intragroup es dentro de un mismo grupo. Intergroup es entre grupos.",
+"Antes de reaccionar, conviene entender por qué la otra persona se comporta así.",
+"No todo conflicto vale la pena, así que primero decides si entras o no.",
+"Colaborar lleva tiempo y decides con otros, por eso puedes sentir que pierdes autonomía.",
+"Entre subgrupos es intergroup. Intragroup es dentro de un mismo grupo."
+],
+12:[
+"Summary of accomplishments es el cierre de la junta: se repasan las decisiones y los pendientes con las notas del scribe.",
+"El propósito de esa junta es informar (disseminate information), no decidir."
+],
+13:[
+"El facilitador interviene sin enfrascarse en peleas sobre cómo hacer las cosas.",
+"La facilitación ayuda, pero no arregla todos los problemas de una organización.",
+"El facilitador necesita herramientas para guiar decisiones y resolver problemas.",
+"Si el facilitador dirige mucho, el equipo se acostumbra y no aprende a manejarse solo.",
+"El advice seeker busca al facilitador para que le resuelva sus problemas.",
+"Ponerse de acuerdo en el proceso antes evita problemas después.",
+"El drifter se va del tema.",
+"Las conductas de mantenimiento cuidan cómo funciona el equipo (normas, límites), no la tarea.",
+"Harmonizing y compromising cuidan la relación, así que son de mantenimiento (maintenance-related).",
+"Según Schein, summarizing es task-related porque ayuda a avanzar la tarea."
+],
+14:[
+"El proceso empieza por definir el problema. Ava brincó directo a la solución y se saltó generar, investigar y evaluar opciones.",
+"Sumarlos aporta información y apoyo, pero la decisión no es de ellos. Por eso \"autoridad para decidir\" no es una ventaja.",
+"Una lluvia de ideas lleva tiempo, y en una emergencia no hay."
+],
+15:[
+"Un poco de humor rompe el hielo, y luego pasas al tema.",
+"Los high Machiavellians creen que el fin justifica los medios, sean éticos o no.",
+"Con coercive power la gente obedece por miedo al castigo.",
+"Bridging es ganar apoyo escuchando y creando relaciones.",
+"La política siempre existe en una organización; hay que manejarla, no eliminarla.",
+"El expert power viene de lo que sabes y sabes hacer.",
+"Con un locus of control externo crees que lo que te pasa depende de otros o de la suerte, o sea, sientes poco control.",
+"Con comunicación abierta hay menos rumores y menos juegos de poder.",
+"Negotiating es ceder algo para ganar otra cosa.",
+"Con referent power la gente te sigue porque te admira, y eso se construye con relaciones.",
+"Legitimate power viene del puesto o de la organización (\"viene de corporativo\").",
+"Como subgerente, su puesto le da autoridad: es legitimate power.",
+"Le hace caso porque lo admira: es referent power."
+]
+};
+// Las de verdadero o falso que son la misma pregunta del curso con otras palabras: [capítulo, texto de la trampa, índice en c.qs]
+const TRAMPA_ES = [[6,"Haptics refers to time.",9],[6,"Unlike men, women use communication to request action.",12],[8,"You must say everything you know.",0],[8,"Clarifying rules up front increases manipulation.",9],[9,"The more teams an organization uses, the less it needs negotiation skills.",1],[10,"Teams occur naturally.",0],[10,"Only 10–12% of U.S. companies use teams.",11],[11,"Conflict is positive when it has heightened emotionality.",4],[11,"Differences between subgroups are intragroup conflict.",11],[15,"High Machiavellians think the end is justified only by ethical means.",1],[15,"Two-way communication reduces unfair politicking.",7]];
 
 // ===== Examen de prueba: preguntas al azar de los capítulos que escojas =====
 const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const POOL = [], vistos = new Map();
+const POOL = [], vistos = new Set();
+// "Ch 10 Videos · Quiz 5" -> "los videos del capítulo 10 y el Quiz 5"
+const fuente = s => s.split(" · ").map(x => { const m = x.match(/^Ch (\d+) (Assignment|Videos)$/); return m ? (m[2] === "Videos" ? `los videos del capítulo ${m[1]}` : `la tarea del capítulo ${m[1]}`) : `el ${x}`; }).join(" y ");
 CH.forEach(c => {
-  TRAMPAS[c.n].forEach(([v, f, b]) => { if (v === "D") return; const k = norm(f); if (vistos.has(k)) return; const p = { cap: c.n, q: f, a: v === "F" ? "False" : "True", por: b, de: "Verdadero o falso" }; vistos.set(k, p); POOL.push(p); });
-  c.qs.forEach(([q, a, s]) => { const k = norm(q); if (vistos.has(k)) return; const p = { cap: c.n, q, a: a.trim(), de: s.replace(/ · /g, ", ") }; vistos.set(k, p); POOL.push(p); });
+  c.qs.forEach(([q, a, s], k) => { const n = norm(q); if (vistos.has(n)) return; vistos.add(n); POOL.push({ cap: c.n, q, a: a.trim(), por: PORQUE[c.n][k], de: `Sale de ${fuente(s)} (McGraw Hill Connect).` }); });
+  // las de verdadero o falso que no son ya una pregunta del curso
+  TRAMPAS[c.n].forEach(([v, f, b]) => {
+    if (v === "D") return;
+    const k = norm(f).slice(0, 25);
+    if (c.qs.some(q => norm(q[0]).slice(0, 25) === k) || TRAMPA_ES.some(t => t[0] === c.n && t[1] === f) || vistos.has(norm(f))) return;
+    vistos.add(norm(f));
+    POOL.push({ cap: c.n, q: f, a: v === "F" ? "False" : "True", por: b, de: `Sale del repaso de verdadero o falso del capítulo ${c.n}.` });
+  });
 });
 const esVF = a => a === "True" || a === "False";
 const revolver = arr => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
@@ -1036,7 +1245,7 @@ function pregunta() {
   $("exBien").textContent = `${aciertos} ${aciertos === 1 ? "correcta" : "correctas"}`;
   $("exBarra").style.transform = `scaleX(${i / ronda.length})`;
   $("exTexto").textContent = p.q;
-  $("exDe").textContent = `(${p.de})`;
+  $("exDe").textContent = p.de;
   $("exOpciones").innerHTML = opciones(p).map((o, k) => `<button type="button" class="opcion" data-o="${encodeURIComponent(o)}"><span>${esVF(p.a) ? (o === "True" ? "V" : "F") : "ABCD"[k]}</span>${esVF(p.a) ? (o === "True" ? "Verdadero (True)" : "Falso (False)") : esc(o)}</button>`).join("");
   $("exResultado").hidden = true; $("exSiguiente").hidden = true;
   scrollTo(0, 0);
@@ -1048,7 +1257,7 @@ $("exOpciones").addEventListener("click", e => {
   if (bien) aciertos++; else { b.classList.add("mal"); falladas.push({ ...p, elegida }); }
   registrar(p, bien);
   $("exResultado").className = "ex-resultado " + (bien ? "si" : "no");
-  $("exResultado").innerHTML = (bien ? "<b>¡Bien!</b>" : `<b>No.</b> Era: ${esc(txt(p.a))}`) + (p.por ? `<span>Por qué: ${esc(p.por)}</span>` : "");
+  $("exResultado").innerHTML = (bien ? "<b>¡Bien!</b>" : `<b>No.</b> Era: ${esc(txt(p.a))}`) + (p.por ? `<span><b class="pq">Por qué:</b> ${esc(p.por)}</span>` : "") + `<span class="donde">Está en el capítulo ${p.cap}: ${esc(CH.find(c => c.n === p.cap).t)}.</span>`;
   $("exResultado").hidden = false;
   $("exBien").textContent = `${aciertos} ${aciertos === 1 ? "correcta" : "correctas"}`;
   $("exSiguiente").textContent = i + 1 < ronda.length ? "Siguiente" : "Ver resultado";
@@ -1062,7 +1271,7 @@ function fin() {
   $("exCalif").textContent = `Sacaste ${aciertos} de ${ronda.length}`;
   $("exPct").textContent = `${pct}%. ` + (pct >= 90 ? "¡Muy bien!" : pct >= 70 ? "Nada mal. Checa las que fallaste." : "Hay que repasar. Checa las que fallaste.");
   $("exFalladas").innerHTML = falladas.length
-    ? `<h3>Las que fallaste <span>${falladas.length}</span></h3><ol>${falladas.map(f => `<li>${esc(f.q)}<span class="tuya">Pusiste: ${esc(txt(f.elegida))}</span><span class="buena">Era: ${esc(txt(f.a))}</span><a href="#cap-${f.cap}">Ver capítulo ${f.cap}</a></li>`).join("")}</ol>`
+    ? `<h3>Las que fallaste <span>${falladas.length}</span></h3><ol>${falladas.map(f => `<li>${esc(f.q)}<span class="tuya">Pusiste: ${esc(txt(f.elegida))}</span><span class="buena">Era: ${esc(txt(f.a))}</span>${f.por ? `<span class="pq-f">${esc(f.por)}</span>` : ""}<a href="#cap-${f.cap}">Ver capítulo ${f.cap}</a></li>`).join("")}</ol>`
     : "<p>No fallaste ninguna.</p>";
   $("exRepetir").hidden = !falladas.length;
   scrollTo(0, 0);
