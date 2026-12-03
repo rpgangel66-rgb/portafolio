@@ -113,16 +113,24 @@ svg{flex:none}
 
 /* Plano */
 .marco-plano{grid-area:plano;background:var(--sheet);border:1px solid var(--line2);border-radius:12px;overflow:hidden}
-.leyenda{display:flex;gap:8px 20px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font:400 12px/1.2 var(--mono);color:var(--sub)}
+.leyenda{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);font:400 12px/1.2 var(--mono);color:var(--sub)}
 .leyenda span{display:inline-flex;align-items:center;gap:8px}
 .leyenda i{width:14px;height:14px;border:1px solid var(--ink);display:inline-block;border-radius:2px}
+/* Solo disponibles: apartados y vendidos se apagan en el plano */
+.f-disp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--sheet);font:500 12px/1 var(--mono);color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.f-disp b{font-weight:500;color:var(--forest)}
+.f-disp:hover{border-color:var(--ink)}
+.f-disp[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.f-disp[aria-pressed="true"] b{color:#BFDCCB}
+@media (pointer:coarse){.f-disp{height:44px}}
 .lienzo-wrap{position:relative;background:#EFEAD9;background-image:linear-gradient(to right,rgba(25,33,28,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(25,33,28,.045) 1px,transparent 1px);background-size:28px 28px;touch-action:manipulation}
 .lienzo-sc{width:100%;overflow:auto;scrollbar-width:thin}
 #svgPlano{display:block;width:100%;height:auto;user-select:none}
 .alcanzan{display:none}
 
 /* Dentro del SVG */
-.lote-g{cursor:pointer}
+.lote-g{cursor:pointer;transition:opacity .3s var(--ease)}
+.solo-disp .lote-g:not([data-st="disp"]){opacity:.2}
 .lote-g:focus{outline:none}
 .lote-poly{stroke:#19211C;stroke-width:1.2;transition:fill .3s var(--ease)}
 .lote-g[data-st="disp"] .lote-poly{fill:#EEE9DC}
@@ -367,6 +375,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
         <span><i style="background:#EEE9DC"></i>Se pasa</span>
         <span><i style="background:repeating-linear-gradient(45deg,#F5E6C8 0 3px,#C98A2E 3px 5px)"></i>Apartado 72 h</span>
         <span><i style="background:repeating-linear-gradient(-45deg,#DED8CA 0 3px,#A39A86 3px 4px)"></i>Vendido</span>
+        <button type="button" class="f-disp" id="fDisp" aria-pressed="false" aria-controls="svgPlano">Disponibles <b id="fDispN" class="num">0</b></button>
       </div>
       <div class="lienzo-wrap">
         <div class="lienzo-sc" id="scPlano">
@@ -852,6 +861,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     document.getElementById("kDisp").textContent = d;
     document.getElementById("kApar").textContent = a;
     document.getElementById("kVend").textContent = v;
+    document.getElementById("fDispN").textContent = d;
   }
 
   function calculaCorrida(l) {
@@ -1007,6 +1017,14 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
       dibujaPlano(); pintaCedula(); pintaPresu();
     });
   });
+
+  // Solo disponibles: apaga apartados y vendidos sin quitarlos del plano
+  var fDisp = document.getElementById("fDisp");
+  function soloDisp(si) {
+    fDisp.setAttribute("aria-pressed", String(si));
+    document.querySelector(".marco-plano").classList.toggle("solo-disp", si);
+  }
+  fDisp.onclick = function(){ soloDisp(fDisp.getAttribute("aria-pressed") !== "true"); };
 
   // Hoja de cotización como panel en celular y tableta
   var hoja = document.getElementById("cedula"), velo = document.getElementById("velo"), asa = document.getElementById("hAsa");
@@ -1171,6 +1189,7 @@ addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})()
     marca("#segPlazo button", document.querySelector('#segPlazo [data-m="36"]'));
     marca("#segEng button", document.querySelector('#segEng [data-e="20"]'));
     document.getElementById("secEng").hidden = false;
+    soloDisp(false);
     rangoPresu();
     refresca();
     toast("Demo reiniciada");
