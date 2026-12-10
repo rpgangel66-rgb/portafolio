@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Rentas Ofelia, reservas directas de cabaña y departamento, Demo</title>
+<link rel="canonical" href="https://crusol.com.mx/sistemas/hospedaje/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="crusol">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://crusol.com.mx/sistemas/hospedaje/">
+<meta property="og:title" content="Reservas directas para cabañas y departamentos, Demo de crusol">
+<meta property="og:description" content="El huésped ve qué fechas están libres y cuánto le sale su estancia, y reserva por WhatsApp con todo ya escrito.">
+<meta property="og:image" content="https://crusol.com.mx/og/og-hospedaje.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cabaña La Tejonera, demo de reservas directas de Rentas Ofelia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Demo de sistema de reservas directas para hospedaje: calendario por propiedad, cuenta de la estancia con anticipo, reserva por WhatsApp y vista del dueño con sincronización de Airbnb y Booking. Negocio ficticio, hecho por crusol.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F2B4A">
+<link rel="preload" as="image" imagesrcset="fotos/cabana-1.webp 960w, fotos/cabana-1-g.webp 1500w" imagesizes="100vw" fetchpriority="high">
+<style>
+@font-face{font-family:"Libre Franklin";src:url("../../fonts/demos/libre-franklin-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url("../../fonts/demos/libre-franklin-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url("../../fonts/demos/libre-franklin-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Pluma";src:url("../../fonts/demos/covered-by-your-grace-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../../fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  /* La libreta de reservaciones de la recepción: tapa de tela azul marino (y la tinta de la pluma), hojas de papel */
+  --tapa:#1F2B4A;
+  --tapa2:#2A3960;
+  --papel:#EEEADF;
+  --hoja:#F6F3EB;
+  --tinta:#1F2B4A;
+  --sub:#4F5872;
+  --mut:#6B7389;
+  --raya:rgba(31,43,74,.13);
+  --raya2:rgba(31,43,74,.26);
+  /* Acento: el listón rojo que marca la página de la libreta. Solo en "Reservar por WhatsApp" */
+  --liston:#C63F25;
+  --liston2:#A9331C;
+  --r:6px;
+  --f:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pluma:"Pluma","Segoe Print","Bradley Hand",cursive;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--tapa);color:var(--tinta);font:16px/1.5 var(--f);-webkit-tap-highlight-color:transparent}
+::selection{background:var(--tinta);color:var(--hoja)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #F3C9BD;outline-offset:2px}
+.libreta :focus-visible,.tarjeta :focus-visible,.panel :focus-visible{outline-color:var(--tinta)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* Barra de demo */
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#121a2e;color:#b8c0d6;font:12px/1.3 "Geist Mono",ui-monospace,monospace;padding:5px 24px}
+.cbar b{color:#f3f1ea;font-weight:500}
+.cbar a,.cbar button{color:#f3f1ea;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cbar .acc{white-space:nowrap;display:flex;gap:16px}
+.cbar .corto-cb{display:none}
+
+/* Encabezado: solo lo que se usa (las dos vistas) */
+.cab{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1360px;margin:0 auto;padding:14px 32px 6px;color:var(--hoja)}
+.marca{font:400 26px/1 var(--pluma);color:var(--hoja);margin:0;letter-spacing:.2px}
+.marca small{font:400 13px/1.2 var(--f);color:#AEB7CF;margin-left:10px;letter-spacing:0}
+.vistas{display:flex;gap:4px;background:rgba(255,255,255,.07);border-radius:8px;padding:3px}
+.vistas button{border:0;background:none;color:#C7CEE0;padding:8px 14px;border-radius:6px;font-size:14px;font-weight:600;min-height:38px}
+.vistas button[aria-selected="true"]{background:var(--hoja);color:var(--tinta)}
+
+/* Llaveros: cada propiedad es su llave con su etiqueta */
+.llaves{display:flex;gap:12px;margin:0 0 14px}
+.llave{position:relative;flex:1 1 0;min-width:0;text-align:left;border:0;background:#D9D3C2;color:var(--tinta);padding:10px 14px 10px 40px;border-radius:12px 34px 34px 12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transform:rotate(-1.2deg);opacity:.72;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s,background-color .2s}
+.llave+.llave{transform:rotate(1deg)}
+.llave::before{content:"";position:absolute;left:13px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--tapa);box-shadow:inset 0 2px 0 rgba(0,0,0,.35)}
+.llave[aria-selected="true"]{opacity:1;background:var(--hoja);transform:rotate(0) translateY(-2px)}
+.llave .sello{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--mut)}
+.llave .nom{display:block;font-weight:800;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.llave .de{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){.llave:hover{opacity:1}}
+
+/* Selector de llaves bajo el encabezado */
+.selector{max-width:1360px;margin:0 auto;padding:6px 32px 16px}
+.selector .llaves{max-width:580px;margin:0}
+
+/* Portada: el lugar a todo lo ancho */
+.portada{position:relative;height:min(74vh,760px);min-height:440px;overflow:hidden;background:#2E3B5E}
+.portada-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:opacity .3s ease}
+.portada-img.fuera{opacity:0}
+/* El texto va a la derecha para no tapar el letrero de la foto */
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(18,26,46,.78) 0,rgba(18,26,46,.5) 34%,rgba(18,26,46,0) 58%),linear-gradient(180deg,rgba(18,26,46,0) 55%,rgba(18,26,46,.55) 100%);pointer-events:none}
+.pt-in{width:min(540px,100%);margin-left:auto}
+.portada-txt{position:absolute;z-index:1;left:0;right:0;bottom:0;max-width:1360px;margin:0 auto;padding:0 32px 108px;color:var(--hoja)}
+.portada h1{margin:0 0 10px;font-weight:800;font-size:clamp(40px,6.2vw,88px);line-height:.94;letter-spacing:-.02em;max-width:12ch;text-wrap:balance}
+.portada .lugar{margin:0;font-size:18px;max-width:46ch;color:#E9ECF3;text-wrap:pretty}
+.portada .cupo{margin:4px 0 0;font-size:15px;color:#C9D0E2}
+.portada .desde{margin:16px 0 0;font-size:17px;color:#E9ECF3}
+.portada .desde b{font-size:26px;font-weight:800;color:var(--hoja);font-variant-numeric:tabular-nums}
+
+/* Recorrido: las fotos con lo que diría Ofelia */
+.recorrido{max-width:1360px;margin:0 auto;padding:44px 32px 20px}
+.recorrido h2{margin:0 0 20px;color:var(--hoja);font-size:24px;font-weight:800}
+.galeria{columns:3;column-gap:20px}
+.galeria figure{break-inside:avoid;margin:0 0 22px}
+.galeria img{display:block;width:100%;height:auto;border-radius:4px;background:#2E3B5E}
+.galeria figcaption{font:400 20px/1.25 var(--pluma);color:#DDE2EE;margin:8px 2px 0;text-wrap:pretty}
+
+/* La libreta */
+.libreta{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--hoja);border-radius:4px 4px 6px 6px;box-shadow:0 1px 0 #d8d2c2,0 3px 0 #e4dfd2,0 5px 0 #d2ccba,0 30px 60px -30px rgba(0,0,0,.6)}
+.libreta::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;background:linear-gradient(90deg,transparent,rgba(31,43,74,.08) 45%,rgba(31,43,74,.14) 50%,rgba(31,43,74,.08) 55%,transparent);pointer-events:none}
+.pag{padding:20px 24px 22px;min-width:0}
+.membrete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--raya2);padding-bottom:6px;margin-bottom:12px}
+.membrete b{font-weight:600;color:var(--sub)}
+
+/* Calendario */
+.mes{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.mes h2{margin:0;font-size:20px;font-weight:800;text-transform:lowercase}
+.mes h2::first-letter{text-transform:uppercase}
+.flecha{width:40px;height:40px;border:1px solid var(--raya2);background:transparent;border-radius:6px;display:grid;place-items:center}
+.flecha svg{width:16px;height:16px}
+.flecha:disabled{opacity:.3;cursor:default}
+.sem,.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.sem span{font-size:12px;font-weight:600;color:var(--mut);text-align:center;padding:2px 0 6px}
+.sem span:nth-child(6),.sem span:nth-child(7){color:var(--tinta)}
+.dia{position:relative;height:58px;border:0;border-top:1px solid var(--raya);background:transparent;padding:6px 2px 0;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--tinta);min-width:0}
+.dia .n{font-size:16px;font-weight:600;line-height:1.1}
+.dia .pr{font-size:12px;color:var(--sub);line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dia.alta{background:rgba(31,43,74,.09)}
+.dia.alta .pr{color:var(--tinta);font-weight:600}
+.dia .mk{font:400 15px/1 var(--pluma);color:var(--tinta);opacity:.85;transform:rotate(-6deg);margin-top:1px;white-space:nowrap}
+.dia.vacio{border-top-color:transparent;pointer-events:none}
+.dia.pas{color:#A6ABB8;cursor:default}
+.dia.pas .pr{visibility:hidden}
+/* Noche ocupada: tachada a pluma, como en la libreta */
+.dia.ocu::after{content:"";position:absolute;left:24%;right:24%;top:15px;height:2px;background:var(--tinta);opacity:.75;transform:rotate(-28deg);border-radius:2px}
+.dia.ocu .n{opacity:.55}
+.dia.ocu{cursor:not-allowed}
+.dia.ocu.sale-ok{cursor:pointer}
+.dia.corto,.dia.lejos{color:#9AA0B0}
+.dia.corto .pr,.dia.lejos .pr{color:#A9AEBB}
+/* Lo que eligió el huésped */
+.dia.sel{background:var(--tinta);color:var(--hoja)}
+.dia.sel .pr{color:#C9D0E2}
+.dia.ini{border-radius:8px 0 0 8px}
+.dia.fin{background:rgba(31,43,74,.13);border-radius:0 8px 8px 0;color:var(--tinta)}
+.dia.fin .pr{visibility:hidden}
+.dia.fin .sale{position:absolute;bottom:6px;right:10%;font-size:11px;font-weight:600;color:var(--tinta)}
+.dia.ini.fin{border-radius:0}
+@media (hover:hover){.dia:not(.pas):not(.ocu):not(.sel):not(.vacio):hover{background:rgba(31,43,74,.07)}}
+.dia.hoy .n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.aviso{min-height:44px;margin:10px 0 0;font-size:15px;color:var(--tinta);display:flex;align-items:center;gap:8px}
+.aviso.ojo{color:#8E2A16}
+.clave{display:flex;gap:18px;margin:0 0 8px;font-size:13px;color:var(--sub)}
+.clave i{display:inline-block;width:22px;height:16px;vertical-align:-3px;margin-right:6px;border-radius:3px;position:relative}
+.clave .c-ocu::after{content:"";position:absolute;left:3px;right:3px;top:7px;height:2px;background:var(--tinta);opacity:.75;transform:rotate(-28deg)}
+.clave .c-alta{background:rgba(31,43,74,.09)}
+.leyenda{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.45}
+
+/* La cuenta: renglones de la libreta */
+.cuenta h2{margin:0 0 6px;font-size:20px;font-weight:800}
+.fechas{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;margin:0 0 10px;font-size:15px}
+.fechas dt{color:var(--sub)}
+.fechas dd{margin:0;font-weight:600}
+.fechas dd.vac{font-weight:400;color:var(--mut)}
+.hues{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px}
+.hues .etq{color:var(--sub);margin-right:auto}
+.hues button{width:40px;height:40px;border:1px solid var(--raya2);border-radius:6px;background:var(--hoja);font-size:20px;line-height:1}
+.hues button:disabled{opacity:.35;cursor:default}
+.hues output{min-width:22px;text-align:center;font-weight:800;font-size:18px}
+.hues .max{color:var(--mut);font-size:13px}
+.renglones{list-style:none;margin:0;padding:0;font-size:15px}
+.renglones li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;line-height:1.3;border-bottom:1px solid var(--raya)}
+.renglones li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.renglones .tot{border-top:2px solid var(--tinta);margin-top:-1px;padding-top:10px;font-weight:800;font-size:19px}
+.renglones .ant{font-weight:600}
+.renglones .resto{color:var(--sub)}
+.renglones .tarifa span:first-child{color:var(--sub)}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin:16px 0 8px;border:0;border-radius:8px;background:var(--liston);color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .12s ease,background-color .15s}
+.cta svg{width:20px;height:20px;flex:none}
+.cta:active{transform:scale(.98)}
+@media (hover:hover){.cta:hover{background:var(--liston2)}}
+.cta:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.nota{margin:0;font-size:13.5px;color:var(--sub);line-height:1.45;text-wrap:pretty}
+
+/* Tarjeta de bienvenida: lo que dejaría Ofelia en la cama */
+.casa{max-width:1360px;margin:0 auto;padding:12px 32px 64px}
+.casa .tarjeta{max-width:940px;margin-left:auto}
+.tarjeta{background:var(--papel);border-radius:4px;padding:30px 34px 32px;box-shadow:0 26px 50px -30px rgba(0,0,0,.55);position:relative}
+.saludo{font:400 28px/1.2 var(--pluma);margin:0 0 18px;max-width:30ch;color:var(--tinta)}
+.saludo span{display:block;font-size:22px;margin-top:6px;color:var(--sub)}
+.secs{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px;position:relative}
+.secs h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.secs ul{list-style:none;margin:0;padding:0;font-size:15px}
+.secs li{padding:3px 0;display:flex;gap:10px;line-height:1.4}
+.secs li b{font-weight:600;min-width:2.2em}
+.secs li.no{color:var(--mut)}
+.secs p{margin:0;font-size:15px;max-width:40ch;text-wrap:pretty}
+
+/* Pie */
+.pie{max-width:1360px;margin:0 auto;padding:22px 32px 40px;color:#AEB7CF;font-size:13.5px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.pie p{margin:0;max-width:72ch}
+.pie a{color:#E6E9F1}
+
+/* Barra fija: el precio y el siguiente paso, siempre a la mano */
+.barra{position:fixed;z-index:40;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 32px));display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;background:var(--hoja);color:var(--tinta);border-radius:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55),0 0 0 1px rgba(31,43,74,.12)}
+.barra .res{flex:1 1 0;min-width:0;font-size:13px;line-height:1.25;color:var(--sub)}
+.barra .res b{display:block;font-size:17px;color:var(--tinta);font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra a{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:50px;padding:0 18px;border-radius:8px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .12s ease,background-color .15s}
+.barra a:active{transform:scale(.98)}
+.barra a svg{width:20px;height:20px}
+.barra a.ver{background:var(--tinta);color:var(--hoja)}
+.barra a.ver svg,.barra a.ver .t-wa,.barra a.cta .t-ver{display:none}
+.barra a.cta{width:auto;margin:0;background:var(--liston);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+body{padding-bottom:96px}
+
+/* La hoja: la libreta se abre encima de la página */
+dialog.hoja{max-width:min(1040px,calc(100vw - 48px));width:100%;max-height:calc(100vh - 48px);overflow:auto;background:var(--hoja);border-radius:10px;opacity:0;transform:translateY(18px);transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+dialog.hoja.abierta{opacity:1;transform:none}
+.hoja-cab{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 24px;background:var(--hoja);border-bottom:1px solid var(--raya2)}
+.hoja-cab h2{margin:0;font-size:17px;font-weight:800}
+.hoja-cab span{color:var(--sub);font-size:14px;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cerrar{width:44px;height:44px;border:0;border-radius:8px;background:transparent;font-size:28px;line-height:1;color:var(--tinta)}
+@media (hover:hover){.cerrar:hover{background:rgba(31,43,74,.08)}}
+.hoja .libreta{box-shadow:none;border-radius:0 0 10px 10px}
+html.con-hoja{overflow:hidden}
+
+/* ---------- Vista del dueño ---------- */
+#vDueno[hidden],#vHuesped[hidden]{display:none}
+.dueno{max-width:1360px;margin:0 auto;padding:6px 32px 48px;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px;align-items:start}
+.dueno .intro{grid-column:1/-1;color:#D5DAE8;margin:0;max-width:70ch;font-size:15.5px}
+.dueno .intro b{color:var(--hoja)}
+.dueno .libreta{grid-template-columns:1fr}
+.dueno .libreta::before{display:none}
+.dueno .dia{height:62px}
+.dueno .dia .org{font:400 14px/1 var(--pluma);margin-top:2px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}
+.dueno .dia.ocu::after{display:none}
+.dueno .o-c{display:none}
+.dueno .dia.ocu{background:rgba(31,43,74,.08);cursor:pointer}
+.dueno .dia.ocu .n{opacity:1}
+.dueno .dia.bloq{background:repeating-linear-gradient(135deg,rgba(31,43,74,.16) 0 3px,transparent 3px 8px);cursor:pointer}
+.dueno .dia.pend{box-shadow:inset 0 0 0 2px rgba(31,43,74,.45);border-radius:4px}
+.dueno .dia.marcada{background:var(--tinta);color:var(--hoja)}
+.dueno .dia.marcada .org,.dueno .dia.marcada .pr{color:var(--hoja)}
+.ley2{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:13px;color:var(--sub)}
+.ley2 i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.ley2 .i-ocu{background:rgba(31,43,74,.14)}
+.ley2 .i-bloq{background:repeating-linear-gradient(135deg,rgba(31,43,74,.4) 0 2px,transparent 2px 5px)}
+.ley2 .i-pend{box-shadow:inset 0 0 0 2px rgba(31,43,74,.45)}
+.panel{background:var(--hoja);border-radius:6px;padding:20px 22px;margin-bottom:16px}
+.panel h2{margin:0 0 4px;font-size:18px;font-weight:800}
+.panel .sub{margin:0 0 12px;color:var(--sub);font-size:14px;text-wrap:pretty}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--raya);font-size:14.5px}
+.lista li.marcada{background:rgba(31,43,74,.06);margin:0 -10px;padding:10px}
+.lista .quien{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.lista .cuando{color:var(--sub)}
+.lista .din{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lista .din small{display:block;color:var(--sub);font-size:12.5px}
+.lista .acc{grid-column:1/-1;display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.btn2{border:1px solid var(--tinta);background:var(--tinta);color:var(--hoja);border-radius:6px;padding:8px 12px;font-size:14px;font-weight:600;min-height:40px}
+.btn2.claro{background:transparent;color:var(--tinta);border-color:var(--raya2)}
+.btn2:disabled{opacity:.5;cursor:default}
+.origen{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid var(--raya2);color:var(--sub);margin-left:6px;vertical-align:1px}
+.vacia{color:var(--mut);font-size:14px;margin:6px 0 0}
+.ical{display:grid;gap:10px;margin:0 0 12px}
+.ical label{display:grid;gap:3px;font-size:13px;color:var(--sub)}
+.ical label b{color:var(--tinta);font-size:14px}
+.ical input{width:100%;min-width:0;border:0;border-bottom:1px solid var(--raya2);background:transparent;padding:6px 0;font:13px/1.3 "Geist Mono",ui-monospace,monospace;color:var(--tinta)}
+.ical .est{font-size:12.5px;color:var(--mut)}
+.bitacora{list-style:none;margin:10px 0 0;padding:0;font:12.5px/1.45 "Geist Mono",ui-monospace,monospace;color:var(--sub)}
+.bitacora li{padding:2px 0}
+.bitacora li.nuevo{color:var(--tinta);font-weight:500}
+.fila-acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gira{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:gira .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Diálogo: así le llega el mensaje a Ofelia */
+dialog{border:0;border-radius:10px;padding:0;max-width:min(440px,calc(100vw - 24px));width:100%;background:var(--papel);color:var(--tinta);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(12,18,34,.62)}
+.dlg{padding:20px 20px 18px}
+.dlg h2{margin:0 0 4px;font-size:19px;font-weight:800}
+.dlg .sub{margin:0 0 14px;color:var(--sub);font-size:14px}
+.chat{background:#DCD6C6;border-radius:8px;padding:14px 12px}
+.burbuja{margin-left:auto;max-width:92%;background:var(--hoja);border-radius:10px 10px 2px 10px;padding:10px 12px 6px;font-size:14px;line-height:1.42;white-space:pre-wrap;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.burbuja time{display:block;text-align:right;font-size:11px;color:var(--mut);margin-top:4px}
+.dlg .fila-acc{margin-top:14px;justify-content:flex-end}
+
+@media (max-width:1100px){
+    .pag{padding:18px 18px 20px}
+}
+/* Celular y tableta: una columna, la libreta se despega y la barra de abajo lleva el botón */
+@media (max-width:900px){
+  .cbar{padding:5px 16px;font-size:11px}
+  .cbar .largo{display:none}
+  .cbar .corto-cb{display:inline}
+  .cab{padding:10px 16px 4px}
+  .marca{font-size:23px}
+  .marca small{display:none}
+  .vistas button{padding:7px 11px;font-size:13.5px}
+  .selector{padding:4px 16px 12px}
+  .llaves{margin:0;gap:10px}
+  .llave{padding:8px 10px 8px 34px}
+  .llave::before{left:11px;width:12px;height:12px;margin-top:-6px}
+  .llave .nom{font-size:15.5px}
+  .llave .de{font-size:12.5px}
+  .llave .dl{display:none}
+  .portada{height:auto;min-height:0;background:var(--tapa)}
+  .portada-img{position:static;display:block;aspect-ratio:4/3;height:auto}
+  .portada::after{display:none}
+  .portada-txt{position:static;padding:16px 16px 4px}
+  .pt-in{width:auto;margin:0}
+  .portada h1{font-size:36px;max-width:none}
+  .portada .lugar{font-size:15.5px}
+  .portada .cupo{font-size:14px}
+  .portada .desde{margin-top:10px;font-size:15px}
+  .portada .desde b{font-size:22px}
+  .recorrido{padding:30px 0 10px}
+  .recorrido h2{padding:0 16px;font-size:21px;margin-bottom:14px}
+  .galeria{columns:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .galeria::-webkit-scrollbar{display:none}
+  .galeria figure{flex:0 0 auto;width:78vw;max-width:340px;margin:0;scroll-snap-align:start;scroll-margin-left:16px}
+  .galeria figure.alta-f{width:56vw;max-width:250px}
+  .galeria img{height:290px;object-fit:cover}
+  .galeria figcaption{font-size:18px}
+  dialog.hoja{max-width:100vw;width:100vw;margin:auto 0 0;max-height:94svh;border-radius:14px 14px 0 0;transform:translateY(100%);opacity:1;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  dialog.hoja.abierta{transform:none}
+  .hoja-cab{padding:8px 8px 8px 16px}
+  .hoja .libreta{border-radius:0}
+  .libreta{grid-template-columns:minmax(0,1fr);border-radius:0;box-shadow:none}
+  .libreta::before{display:none}
+  .pag{padding:14px 16px 18px}
+  .pag.cuenta{border-top:1px dashed var(--raya2);padding-bottom:28px}
+  .membrete{margin-bottom:8px}
+  .dia{height:50px;padding-top:5px}
+  .dia .n{font-size:15px}
+  .dia .pr{font-size:11.5px}
+  .dia .mk{font-size:13.5px}
+  .aviso{min-height:38px;margin-top:6px;font-size:14.5px}
+  .cuenta .cta{position:sticky;bottom:10px;z-index:2;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 10px 24px -8px rgba(0,0,0,.45)}
+  .barra{left:0;right:0;bottom:0;transform:none;width:auto;border-radius:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 16px;box-shadow:0 -10px 30px -12px rgba(0,0,0,.35);border-top:1px solid var(--raya2)}
+  .barra a{padding:0 14px;font-size:15.5px}
+  body{padding-bottom:80px}
+  .casa{padding:22px 0 30px}
+  .tarjeta{border-radius:0;padding:24px 16px 26px}
+  .saludo{font-size:25px}
+  .saludo span{font-size:20px}
+  .secs{grid-template-columns:1fr;gap:18px}
+  .pie{padding:18px 16px 28px}
+  .dueno{grid-template-columns:minmax(0,1fr);padding:4px 0 30px;gap:14px}
+  .dueno .intro{padding:0 16px;font-size:14.5px}
+  .dueno .llaves{padding:0 16px}
+  .dueno .dia{height:56px}
+  .dueno .dia .org{font-size:13px}
+  .dueno .o-l{display:none}.dueno .o-c{display:inline}
+  .panel{border-radius:0;margin-bottom:10px;padding:18px 16px}
+  #crcta{bottom:84px!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media (max-width:360px){.barra .res b{font-size:15px}.barra a{padding:0 10px;font-size:14.5px}}
+@media print{.cbar,.barra,#crcta{display:none!important}}
+</style>
+</head>
+<body data-demo="Rentas Ofelia (reservas directas)">
+<div class="cbar">
+  <span><span class="largo">Demo de crusol. <b>Rentas Ofelia no existe</b>: sus dos propiedades, precios y fechas ocupadas son de ejemplo. Fotos hechas con IA.</span><span class="corto-cb"><b>Demo: negocio inventado</b></span></span>
+  <span class="acc"><button type="button" id="btnReset">Reiniciar</button><a href="/sistemas/">crusol</a></span>
+</div>
+
+<header class="cab">
+  <p class="marca">Rentas Ofelia<small>Monterrey y Santiago, N.L.</small></p>
+  <div class="vistas" role="tablist" aria-label="Vista">
+    <button type="button" role="tab" id="tabH" aria-selected="true" aria-controls="vHuesped">Reservar</button>
+    <button type="button" role="tab" id="tabD" aria-selected="false" aria-controls="vDueno"><span class="largo-t">Vista del dueño</span></button>
+  </div>
+</header>
+
+<main id="vHuesped" role="tabpanel" aria-labelledby="tabH">
+  <div class="selector"><div class="llaves" role="tablist" aria-label="Propiedad" id="llavesH"></div></div>
+  <section class="portada" aria-labelledby="pNombre">
+    <img class="portada-img" id="fPortada" alt="" width="1280" height="960" fetchpriority="high" decoding="async">
+    <div class="portada-txt"><div class="pt-in">
+      <h1 id="pNombre">Cabaña La Tejonera</h1>
+      <p class="lugar" id="pLugar"></p>
+      <p class="cupo" id="pCupo"></p>
+      <p class="desde" id="pDesde"></p>
+    </div></div>
+  </section>
+
+  <section class="recorrido" aria-labelledby="recH">
+    <h2 id="recH">La cabaña por dentro</h2>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <section class="casa" aria-labelledby="casaH">
+    <div class="tarjeta">
+      <h2 class="vh" id="casaH">Lo que hay en la casa</h2>
+      <p class="saludo" id="saludo"></p>
+      <div class="secs">
+        <div><h3>Qué hay</h3><ul id="incluye"></ul></div>
+        <div><h3>Reglas de la casa</h3><ul id="reglas"></ul></div>
+        <div><h3>Entrada y salida</h3><p id="horario"></p></div>
+        <div><h3>Cómo llegar</h3><p id="llegar"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p>Rentas Ofelia es un negocio inventado por crusol para enseñar cómo funciona una página de reservas directas. Las propiedades, precios, fechas ocupadas y el número 81 0000 0000 son de ejemplo. Las fotos están hechas con IA.</p>
+    <p><a href="/sistemas/">Más sistemas de crusol</a></p>
+  </footer>
+
+  <div class="barra" id="barra">
+    <div class="res" id="barraRes"><b>desde $2,450</b><span>la noche</span></div>
+    <a class="ver" id="btnReservarM" href="#hoja" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icoWa"/></svg><span class="t-ver">Ver fechas y precio</span><span class="t-wa">Reservar por WhatsApp</span></a>
+  </div>
+</main>
+
+<dialog id="hoja" class="hoja" aria-labelledby="hojaH">
+  <div class="hoja-cab">
+    <h2 id="hojaH">Fechas y precio</h2>
+    <span id="hojaProp">La Tejonera</span>
+    <button type="button" class="cerrar" id="btnCerrarHoja" aria-label="Cerrar">&times;</button>
+  </div>
+    <div class="libreta" id="libreta">
+      <section class="pag" aria-labelledby="mesH">
+        <div class="membrete"><b>Reservaciones</b><span id="memProp">La Tejonera</span></div>
+        <div class="mes">
+          <button type="button" class="flecha" id="mesAnt" aria-label="Mes anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <h2 id="mesH">diciembre 2026</h2>
+          <button type="button" class="flecha" id="mesSig" aria-label="Mes siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <p class="clave" aria-hidden="true"><span><i class="c-ocu"></i>Ya está ocupada</span><span><i class="c-alta"></i>Temporada</span></p>
+        <div class="sem" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+        <div class="dias" id="diasH" role="group" aria-label="Noches del mes"></div>
+        <p class="aviso" id="aviso" aria-live="polite">¿Qué día llegas?</p>
+        <p class="leyenda" id="leyenda"></p>
+      </section>
+
+      <section class="pag cuenta" aria-labelledby="cuentaH" id="cuenta">
+        <div class="membrete"><b>La cuenta</b><span>anticipo 30 %</span></div>
+        <h2 id="cuentaH">Tu estancia</h2>
+        <dl class="fechas">
+          <dt>Llegada</dt><dd id="fLl" class="vac">sin marcar</dd>
+          <dt>Salida</dt><dd id="fSa" class="vac">sin marcar</dd>
+        </dl>
+        <div class="hues">
+          <span class="etq">Huéspedes</span>
+          <button type="button" id="hMenos" aria-label="Un huésped menos">−</button>
+          <output id="hNum" aria-live="polite">2</output>
+          <button type="button" id="hMas" aria-label="Un huésped más">+</button>
+          <span class="max" id="hMax">máx. 6</span>
+        </div>
+        <ul class="renglones" id="renglones"></ul>
+        <a class="cta" id="btnReservar" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span>Reservar por WhatsApp</span></a>
+        <p class="nota" id="notaCuenta">Te contesta Ofelia con los datos para el depósito. Las fechas quedan apartadas cuando llega el anticipo; el resto se paga al llegar.</p>
+      </section>
+    </div>
+</dialog>
+
+<main id="vDueno" role="tabpanel" aria-labelledby="tabD" hidden>
+  <div class="dueno">
+    <p class="intro"><b>Así lo ve Ofelia.</b> Las reservas de Airbnb y Booking entran solas; las de WhatsApp quedan pendientes hasta que llega el anticipo. Una noche libre se bloquea con un clic (por ejemplo, para pintar o para usarla tú), y con otro se libera.</p>
+    <div>
+      <div class="llaves" role="tablist" aria-label="Propiedad" id="llavesD"></div>
+      <div class="libreta">
+        <section class="pag" aria-labelledby="mesD">
+          <div class="membrete"><b>Reservaciones</b><span id="memPropD">La Tejonera</span></div>
+          <div class="mes">
+            <button type="button" class="flecha" id="mesAntD" aria-label="Mes anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <h2 id="mesD">diciembre 2026</h2>
+            <button type="button" class="flecha" id="mesSigD" aria-label="Mes siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="sem" aria-hidden="true"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+          <div class="dias" id="diasD" role="group" aria-label="Noches del mes, vista del dueño"></div>
+          <p class="ley2"><span><i class="i-ocu"></i>Reservada</span><span><i class="i-bloq"></i>Bloqueada por ti</span><span><i class="i-pend"></i>Pidieron por WhatsApp, sin anticipo</span></p>
+          <p class="aviso" id="avisoD" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+    <div>
+      <section class="panel" aria-labelledby="solH">
+        <h2 id="solH">Llegaron por WhatsApp</h2>
+        <p class="sub">Cuando llega el anticipo, la fecha se cierra aquí, en el calendario del huésped, en Airbnb y en Booking.</p>
+        <ul class="lista" id="listaSol"></ul>
+      </section>
+      <section class="panel" aria-labelledby="syncH">
+        <h2 id="syncH">Sincronizar con Airbnb y Booking</h2>
+        <p class="sub">Airbnb y Booking te dan una liga de tu calendario (iCal). Se pega aquí una vez y cada 15 minutos se traen sus reservas, para que nadie aparte por WhatsApp una noche que ya rentaste allá. Al revés igual: ellos leen la liga de esta página y cierran lo que se apartó aquí.</p>
+        <div class="ical">
+          <label><b>Airbnb</b><input id="icalA" readonly><span class="est" id="estA"></span></label>
+          <label><b>Booking</b><input id="icalB" readonly><span class="est" id="estB"></span></label>
+          <label><b>Tu calendario, para pegarlo en Airbnb y Booking</b><input id="icalP" readonly></label>
+        </div>
+        <div class="fila-acc">
+          <button type="button" class="btn2" id="btnSync">Sincronizar ahora</button>
+          <button type="button" class="btn2 claro" id="btnIcs">Descargar mi calendario (.ics)</button>
+        </div>
+        <ul class="bitacora" id="bitacora" aria-live="polite"></ul>
+      </section>
+      <section class="panel" aria-labelledby="proxH">
+        <h2 id="proxH">Próximas estancias</h2>
+        <ul class="lista" id="listaRes"></ul>
+      </section>
+    </div>
+  </div>
+  <footer class="pie">
+    <p>Rentas Ofelia es un negocio inventado por crusol. La sincronización está simulada: en un sistema real se leen las ligas iCal de Airbnb y Booking desde un servidor.</p>
+    <p><a href="/sistemas/">Más sistemas de crusol</a></p>
+  </footer>
+</main>
+
+<dialog id="dlgWa" aria-labelledby="dlgWaH">
+  <div class="dlg">
+    <h2 id="dlgWaH">Así le llega a Ofelia</h2>
+    <p class="sub">Se abrió WhatsApp con este mensaje. En la demo el número es de ejemplo, así que WhatsApp no lo va a encontrar.</p>
+    <div class="chat"><div class="burbuja" id="burbuja"></div></div>
+    <div class="fila-acc">
+      <button type="button" class="btn2 claro" id="btnVerDueno">Verlo como dueño</button>
+      <button type="button" class="btn2" id="btnCerrarDlg">Listo</button>
+    </div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icoWa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></symbol></svg>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Fechas ---------- */
+var DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+var DC=["dom","lun","mar","mié","jue","vie","sáb"];
+var MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var MC=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function p2(n){return (n<10?"0":"")+n}
+function d0(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function deIso(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
+function mas(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function difD(a,b){return Math.round((b-a)/864e5)}
+function corta(d){return DC[d.getDay()]+" "+d.getDate()+" "+MC[d.getMonth()]}
+function larga(d){return DIAS[d.getDay()]+" "+d.getDate()+" de "+MESES[d.getMonth()]}
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+var HOY=d0(new Date());
+
+function pascua(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+/* Temporada alta: del 20 al 31 de diciembre, y Semana Santa con la de Pascua */
+function esAlta(d){var m=d.getMonth(),dd=d.getDate();if(m===11&&dd>=20)return true;var x=difD(pascua(d.getFullYear()),d);return x>=-8&&x<=6}
+function tipo(d){if(esAlta(d))return "alta";var w=d.getDay();return (w===5||w===6)?"finde":"semana"}
+
+/* ---------- Las dos propiedades ---------- */
+var P={
+  cabana:{id:"cabana",nombre:"Cabaña La Tejonera",corto:"La Tejonera",llave:"Santiago",
+    lugar:"En Santiago, rumbo a Laguna de Sánchez. Dos recámaras y tapanco, chimenea y asador.",
+    cupo:"Hasta 6 personas. Mascotas sí.",max:6,limpieza:600,precio:{semana:2450,finde:3280,alta:3950},
+    min:function(t){return (t.finde||t.alta)?2:1},
+    minTxt:"La cabaña pide 2 noches si incluye viernes, sábado o temporada.",
+    entrada:"las 3 pm",salida:"la 1 pm",
+    saludo:"Bienvenidos a La Tejonera.<span>La leña está junto al asador; si se acaba, me escriben. Ofelia</span>",
+    incluye:[["sí","Chimenea de leña, con la primera carga incluida"],["sí","Asador de carbón y mesa afuera"],["sí","Cocina con estufa, refri y cafetera"],["sí","Internet por satélite (lento con lluvia)"],["sí","Estacionamiento para 2 carros"],["sí","Mascotas, hasta 2; avísanos"],["no","Alberca"],["no","Aire acondicionado; en la noche hace frío, hay cobijas"]],
+    reglas:["Silencio desde las 11 de la noche","Fuego solo en la chimenea y el asador","La basura se baja al pueblo: arriba no pasa el camión","Máximo 6 personas, también de visita"],
+    horario:"Llegas desde las 3 pm y te vas antes de la 1 pm. Te dejo la llave en la caja con candado de la puerta; la clave te llega por WhatsApp el día que llegas.",
+    llegar:"Por la carretera a Laguna de Sánchez, a 40 min de la plaza de Santiago y como a 1 h 30 min de Monterrey. Los últimos 2 km son de terracería; entra cualquier carro si no ha llovido fuerte.",
+    portada:{src:"fotos/cabana-1.webp",g:"fotos/cabana-1-g.webp",alt:"La cabaña La Tejonera desde el camino de terracería, con su letrero de madera en la puerta, pinos y la sierra al fondo"},
+    titulo:"La cabaña por dentro",
+    galeria:[
+      {src:"fotos/cabana-2.webp",w:960,h:720,alt:"La sala con la chimenea prendida y la llave con el llavero de Rentas Ofelia en la mesa",txt:"La chimenea jala bien. La primera carga de leña va por mi cuenta."},
+      {src:"fotos/cabana-4.webp",w:720,h:960,alt:"La recámara grande con cama matrimonial, colcha y cobijas dobladas",txt:"Recámara grande. Cobijas hay de sobra: en la noche hace frío."},
+      {src:"fotos/cabana-7.webp",w:960,h:640,alt:"El porche con dos mecedoras y un café, con neblina en el valle al amanecer",txt:"El café de la mañana se toma aquí, con la neblina abajo."},
+      {src:"fotos/cabana-5.webp",w:960,h:720,alt:"La cocina con estufa y refri, y la mesa de pino para seis",txt:"Cocina con todo y mesa para seis."},
+      {src:"fotos/cabana-6.webp",w:720,h:960,alt:"El tapanco con dos camas individuales bajo el techo de madera",txt:"El tapanco: dos camas individuales. Se sube por escalera."},
+      {src:"fotos/cabana-3.webp",w:960,h:640,alt:"El asador con brasas y la mesa de afuera al atardecer, con la sierra de fondo",txt:"El asador. El carbón lo compran de pasada en Santiago."}]},
+  depto:{id:"depto",nombre:"Depto Obrera",corto:"Depto Obrera",llave:"Monterrey",
+    lugar:"Departamento en la colonia Obrera, a 10 min caminando de Parque Fundidora. Para trabajo y viajes cortos.",
+    cupo:"Hasta 4 personas: cama matrimonial y sofá cama. Sin mascotas.",max:4,limpieza:350,precio:{semana:1340,finde:1580,alta:1860},
+    min:function(t){return t.alta?2:1},
+    minTxt:"En temporada el departamento pide 2 noches.",
+    entrada:"las 3 pm",salida:"las 12 pm",
+    saludo:"Bienvenidos al 4B.<span>El wifi y la clave del estacionamiento están en el refri. Ofelia</span>",
+    incluye:[["sí","Internet de 300 megas y escritorio con monitor"],["sí","Minisplit en la recámara y en la sala"],["sí","Un cajón techado en el estacionamiento"],["sí","Cocina equipada y lavadora"],["sí","Elevador; es el cuarto piso"],["no","Mascotas"],["no","Alberca"]],
+    reglas:["Nada de fiestas: el edificio es de familias","Silencio desde las 10 de la noche","No se fuma adentro ni en el balcón","Máximo 4 personas"],
+    horario:"Llegas desde las 3 pm y te vas antes de las 12 pm. La puerta abre con código; te lo mando por WhatsApp el día que llegas.",
+    llegar:"Colonia Obrera, Monterrey. 10 min caminando a Parque Fundidora y a la Arena Monterrey, 8 min en carro al Barrio Antiguo y 25 min al aeropuerto.",
+    portada:{src:"fotos/depto-6.webp",g:"fotos/depto-6-g.webp",alt:"El balcón del 4B de noche, con el horno de Fundidora iluminado y el Cerro de la Silla al fondo"},
+    titulo:"El 4B por dentro",
+    galeria:[
+      {src:"fotos/depto-1.webp",w:960,h:720,alt:"La sala del 4B: por la ventana se ven el horno de Fundidora y el Cerro de la Silla; en la mesita, la llave con el llavero de Rentas Ofelia",txt:"La sala. Desde la ventana se ve Fundidora."},
+      {src:"fotos/depto-7.webp",w:720,h:960,alt:"La puerta del 4B con su placa de latón y la cerradura de código",txt:"Entras con código, a la hora que llegues después de las 3."},
+      {src:"fotos/depto-2.webp",w:960,h:720,alt:"El escritorio con monitor junto a la ventana, en la mañana",txt:"Escritorio con monitor e internet de 300 megas."},
+      {src:"fotos/depto-3.webp",w:960,h:640,alt:"La recámara del 4B con la cama tendida, el minisplit y la tarjeta de bienvenida en la almohada",txt:"Recámara con minisplit y cama matrimonial."},
+      {src:"fotos/depto-5.webp",w:720,h:960,alt:"El baño con regadera de cancel y toallas dobladas",txt:"Baño con regadera. Las toallas van incluidas."},
+      {src:"fotos/depto-4.webp",w:960,h:720,alt:"La cocina abierta con barra, cafetera y lavadora",txt:"Cocina con lavadora, por si vienes varios días."}]}
+};
+var ORDEN=["cabana","depto"];
+var WA="528100000000";
+
+/* ---------- Estado (localStorage) ---------- */
+var KEY="crusol_hospedaje_demo_v2";
+function viernes(k){var d=mas(HOY,1);while(d.getDay()!==5)d=mas(d,1);return mas(d,7*k)}
+function semilla(){
+  var S={base:iso(HOY),res:[],bloq:{cabana:{},depto:{}},sol:[],sync:{cabana:0,depto:0},log:{cabana:[],depto:[]},n:1};
+  function r(prop,ll,noches,nombre,origen,hues){var sa=mas(ll,noches);if(ll<HOY||!libre(S,prop,ll,sa))return;S.res.push({id:"r"+(S.n++),prop:prop,ll:iso(ll),sa:iso(sa),nombre:nombre,origen:origen,hues:hues})}
+  function b(prop,d,n){for(var i=0;i<n;i++)S.bloq[prop][iso(mas(d,i))]=1}
+  var y=HOY.getMonth()===11||HOY.getMonth()<1?HOY.getFullYear():HOY.getFullYear();
+  var nav=new Date(HOY.getMonth()===0?y-1:y,11,24); if(nav<HOY)nav=new Date(nav.getFullYear()+1,11,24);
+  /* La cabaña: dos fines de semana y Navidad; el segundo fin de semana se deja libre */
+  r("cabana",viernes(0),2,"Rodrigo V.","airbnb",4);
+  r("cabana",viernes(2),2,"Daniela T.","booking",5);
+  r("cabana",nav,3,"Fam. Garza Leal","directa",6);
+  b("cabana",mas(viernes(1),4),1);
+  /* El depto: gente de trabajo entre semana, un fin de semana y Navidad */
+  r("depto",mas(HOY,2),3,"Luis F.","airbnb",1);
+  r("depto",viernes(1),2,"Ana P.","booking",2);
+  r("depto",mas(nav,-1),3,"Fam. Salinas","directa",4);
+  /* Una que pidió por WhatsApp y no ha mandado el anticipo */
+  var ls=viernes(7); if(libre(S,"cabana",ls,mas(ls,2)))S.sol.push({id:"s"+(S.n++),prop:"cabana",ll:iso(ls),sa:iso(mas(ls,2)),nombre:"Mariela R.",hues:4,cuando:"hace 2 h"});
+  return S;
+}
+var S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+if(!S||!S.base||difD(deIso(S.base),HOY)>5||!S.res){S=semilla()}
+function guarda(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function ocupada(St,prop,d){var k=iso(d);if(St.bloq[prop][k])return {t:"bloq"};for(var i=0;i<St.res.length;i++){var r=St.res[i];if(r.prop===prop&&r.ll<=k&&k<r.sa)return {t:"res",r:r}}return null}
+function libre(St,prop,ll,sa){for(var d=ll;d<sa;d=mas(d,1))if(ocupada(St,prop,d))return false;return true}
+function pendiente(prop,d){var k=iso(d);for(var i=0;i<S.sol.length;i++){var s=S.sol[i];if(s.prop===prop&&s.ll<=k&&k<s.sa)return s}return null}
+
+/* ---------- La cuenta ---------- */
+function cuenta(prop,ll,sa){
+  var p=P[prop],g={semana:0,finde:0,alta:0},sub=0,n=0;
+  for(var d=ll;d<sa;d=mas(d,1)){var t=tipo(d);g[t]++;sub+=p.precio[t];n++}
+  var tot=sub+p.limpieza,ant=Math.round(tot*.3);
+  return {n:n,g:g,sub:sub,tot:tot,ant:ant,resto:tot-ant}
+}
+function razon(prop,ll,sa){
+  if(sa<=ll)return "orden";
+  if(!libre(S,prop,ll,sa))return "ocupado";
+  var t={semana:0,finde:0,alta:0};for(var d=ll;d<sa;d=mas(d,1))t[tipo(d)]=1;
+  if(difD(ll,sa)<P[prop].min(t))return "min";
+  return "";
+}
+function llegadaOk(prop,d){return d>=HOY&&!ocupada(S,prop,d)&&(!razon(prop,d,mas(d,1))||!razon(prop,d,mas(d,2)))}
+
+/* ---------- Estado de la vista del huésped ---------- */
+var G={prop:"cabana",mes:null,ll:null,sa:null,hues:2,mesD:null,marca:null};
+function mesInicial(){var d=new Date(HOY.getFullYear(),HOY.getMonth()+1,0);return difD(HOY,d)<9?new Date(HOY.getFullYear(),HOY.getMonth()+1,1):new Date(HOY.getFullYear(),HOY.getMonth(),1)}
+var MES0=new Date(HOY.getFullYear(),HOY.getMonth(),1),MESMAX=new Date(HOY.getFullYear(),HOY.getMonth()+6,1);
+G.mes=mesInicial();G.mesD=mesInicial();
+
+var $=function(id){return document.getElementById(id)};
+
+function llaves(cont,vista){
+  cont.textContent="";
+  ORDEN.forEach(function(id){
+    var p=P[id],b=document.createElement("button");
+    b.type="button";b.className="llave";b.setAttribute("role","tab");b.dataset.p=id;
+    b.setAttribute("aria-selected",String(G.prop===id));
+    b.innerHTML='<span class="sello">RENTAS OFELIA</span><span class="nom"></span><span class="de"><span class="dl"></span>desde <span class="num"></span></span>';
+    b.querySelector(".nom").textContent=p.corto;
+    b.querySelector(".dl").textContent=p.llave+", ";b.querySelector(".de .num").textContent=money(p.precio.semana);
+    b.addEventListener("click",function(){eligeProp(id)});
+    cont.appendChild(b);
+  });
+}
+function pintaGaleria(p){
+  var g=$("galeria");g.textContent="";
+  p.galeria.forEach(function(f){
+    var fig=document.createElement("figure"),im=document.createElement("img"),fc=document.createElement("figcaption");
+    im.src=f.src;im.alt=f.alt;im.width=f.w;im.height=f.h;im.loading="lazy";im.decoding="async";
+    if(f.h>f.w)fig.className="alta-f";
+    fc.textContent=f.txt;fig.appendChild(im);fig.appendChild(fc);g.appendChild(fig);
+  });
+}
+function pintaProp(){
+  var p=P[G.prop];
+  $("pNombre").textContent=p.nombre;$("pLugar").textContent=p.lugar;$("pCupo").textContent=p.cupo;
+  $("memProp").textContent=p.corto;$("memPropD").textContent=p.corto;
+  var im=$("fPortada");im.srcset=p.portada.src+" 960w, "+p.portada.g+" 1500w";im.sizes="100vw";im.src=p.portada.src;im.alt=p.portada.alt;
+  $("pDesde").innerHTML="Desde <b></b> la noche";$("pDesde").querySelector("b").textContent=money(p.precio.semana);
+  $("recH").textContent=p.titulo;$("hojaProp").textContent=p.nombre;
+  pintaGaleria(p);
+  $("saludo").innerHTML=p.saludo;
+  var ul=$("incluye");ul.textContent="";p.incluye.forEach(function(x){var li=document.createElement("li");if(x[0]==="no")li.className="no";li.innerHTML="<b></b><span></span>";li.firstChild.textContent=x[0];li.lastChild.textContent=x[1];ul.appendChild(li)});
+  ul=$("reglas");ul.textContent="";p.reglas.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
+  $("horario").textContent=p.horario;$("llegar").textContent=p.llegar;
+  $("leyenda").textContent="Precio por noche. Viernes y sábado, "+money(p.precio.finde)+"; entre semana, "+money(p.precio.semana)+"; del 20 al 31 de diciembre y en Semana Santa, "+money(p.precio.alta)+". "+p.minTxt;
+  $("hMax").textContent="máx. "+p.max;
+  if(G.hues>p.max)G.hues=p.max;
+}
+function eligeProp(id){
+  if(G.prop===id)return;
+  G.prop=id;G.ll=G.sa=null;G.marca=null;
+  var f=$("fPortada");f.classList.add("fuera");
+  setTimeout(function(){pintaProp();f.classList.remove("fuera")},window.matchMedia("(prefers-reduced-motion:reduce)").matches?0:160);
+  llaves($("llavesH"));llaves($("llavesD"));
+  pintaCal();pintaCuenta();pintaDueno();
+  try{var u=new URL(location.href);u.searchParams.set("prop",id);history.replaceState(null,"",u)}catch(e){}
+}
+
+/* ---------- Calendario del huésped ---------- */
+function pintaCal(){
+  var p=G.prop,m=G.mes,cont=$("diasH");
+  $("mesH").textContent=MESES[m.getMonth()]+" "+m.getFullYear();
+  $("mesAnt").disabled=m<=MES0;$("mesSig").disabled=m>=MESMAX;
+  cont.textContent="";
+  var primero=new Date(m.getFullYear(),m.getMonth(),1),ult=new Date(m.getFullYear(),m.getMonth()+1,0);
+  for(var i=0;i<primero.getDay();i++){var v=document.createElement("span");v.className="dia vacio";cont.appendChild(v)}
+  // Si ya hay llegada: cuál es la primera noche ocupada después (ese día sí sirve como salida)
+  var tope=null;
+  if(G.ll&&!G.sa){for(var x=mas(G.ll,1);x<=mas(G.ll,60);x=mas(x,1)){if(ocupada(S,p,x)){tope=x;break}}}
+  for(var d=primero;d<=ult;d=mas(d,1)){
+    var b=document.createElement("button");b.type="button";b.className="dia";
+    var t=tipo(d),oc=ocupada(S,p,d),pas=d<HOY,lbl=larga(d);
+    if(t==="alta")b.classList.add("alta");
+    if(+d===+HOY)b.classList.add("hoy");
+    var n='<span class="n">'+d.getDate()+'</span>',extra="";
+    if(pas){b.classList.add("pas");b.disabled=true;lbl+=", ya pasó"}
+    else if(oc){b.classList.add("ocu");lbl+=", ocupado"}
+    else{extra='<span class="pr">'+P[p].precio[t].toLocaleString("en-US")+'</span>';lbl+=", "+money(P[p].precio[t])+" la noche"+(t==="alta"?", temporada":"")}
+    var sel=G.ll&&((G.sa&&d>=G.ll&&d<G.sa)||(!G.sa&&+d===+G.ll));
+    if(sel){b.classList.add("sel");if(+d===+G.ll){b.classList.add("ini");lbl+=", tu llegada"}}
+    if(G.sa&&+d===+G.sa){b.classList.add("fin");extra+='<span class="sale">sale</span>';lbl+=", tu salida"}
+    if(G.ll&&!G.sa&&d>G.ll&&!pas){
+      var rz=razon(p,G.ll,mas(d,0));
+      if(tope&&d>tope)b.classList.add("lejos");
+      else if(rz==="min")b.classList.add("corto");
+      if(oc&&tope&&+d===+tope&&!rz)b.classList.add("sale-ok");
+    }
+    b.innerHTML=n+extra;b.setAttribute("aria-label",lbl);
+    if(sel||(G.sa&&+d===+G.sa))b.setAttribute("aria-pressed","true");
+    b.dataset.d=iso(d);
+    b.addEventListener("click",clicDia);
+    cont.appendChild(b);
+  }
+}
+function aviso(txt,ojo){var a=$("aviso");a.textContent=txt;a.classList.toggle("ojo",!!ojo)}
+function clicDia(e){
+  var d=deIso(e.currentTarget.dataset.d),p=G.prop,oc=ocupada(S,p,d);
+  if(!G.ll||G.sa){
+    if(oc){aviso("Esa noche ya está ocupada.",true);return}
+    if(!llegadaOk(p,d)){aviso(P[p].minTxt+" Esa fecha no alcanza.",true);return}
+    G.ll=d;G.sa=null;
+  }else if(d<=G.ll){
+    if(oc||!llegadaOk(p,d)){aviso(oc?"Esa noche ya está ocupada.":P[p].minTxt,true);return}
+    G.ll=d;
+  }else{
+    var rz=razon(p,G.ll,d);
+    if(!rz)G.sa=d;
+    else if(rz==="min"){aviso(P[p].minTxt,true);return}
+    else if(!oc&&llegadaOk(p,d)){G.ll=d;aviso("Hay noches ocupadas en medio; empecé de nuevo desde el "+corta(d)+".",true);pintaCal();pintaCuenta(true);return}
+    else{aviso("Hay noches ocupadas en medio.",true);return}
+  }
+  pintaCal();pintaCuenta();
+  var f=document.querySelector('#diasH [data-d="'+e.currentTarget.dataset.d+'"]');if(f)f.focus({preventScroll:true});
+}
+
+/* ---------- La cuenta y el mensaje ---------- */
+var NOM={semana:["noche entre semana","noches entre semana"],finde:["noche de viernes o sábado","noches de viernes y sábado"],alta:["noche de temporada","noches de temporada"]};
+function textoWa(c){
+  var p=P[G.prop];
+  return "Hola, Ofelia. Quiero reservar "+p.nombre+".\n"+
+    "Llegada: "+larga(G.ll)+", desde "+p.entrada+"\n"+
+    "Salida: "+larga(G.sa)+", antes de "+p.salida+"\n"+
+    c.n+(c.n===1?" noche":" noches")+", "+G.hues+(G.hues===1?" huésped":" huéspedes")+"\n"+
+    "Total: "+money(c.tot)+" (con limpieza)\n"+
+    "Anticipo para apartar (30 %): "+money(c.ant)+"\n"+
+    "¿Me pasas los datos para el depósito?";
+}
+function pintaCuenta(noAviso){
+  var p=P[G.prop],ul=$("renglones");ul.textContent="";
+  function li(a,b,cls){var l=document.createElement("li");if(cls)l.className=cls;l.innerHTML="<span></span><span></span>";l.firstChild.textContent=a;l.lastChild.textContent=b;ul.appendChild(l)}
+  $("hNum").textContent=G.hues;$("hMenos").disabled=G.hues<=1;$("hMas").disabled=G.hues>=p.max;
+  var fl=$("fLl"),fs=$("fSa");
+  fl.textContent=G.ll?corta(G.ll)+", desde "+p.entrada:"sin marcar";fl.classList.toggle("vac",!G.ll);
+  fs.textContent=G.sa?corta(G.sa)+", antes de "+p.salida:"sin marcar";fs.classList.toggle("vac",!G.sa);
+  var bR=$("btnReservar"),bM=$("btnReservarM"),res=$("barraRes");
+  if(G.ll&&G.sa){
+    var c=cuenta(G.prop,G.ll,G.sa);
+    ["finde","semana","alta"].forEach(function(t){if(c.g[t])li(c.g[t]+" "+NOM[t][c.g[t]===1?0:1]+" × "+money(p.precio[t]),money(c.g[t]*p.precio[t]))});
+    li("Limpieza",money(p.limpieza));
+    li("Total",money(c.tot),"tot");
+    li("Anticipo para apartar (30 %)",money(c.ant),"ant");
+    li("El resto, al llegar",money(c.resto),"resto");
+    var url="https://wa.me/"+WA+"?text="+encodeURIComponent(textoWa(c));
+    bR.href=bM.href=url;bM.className="cta";bM.target="_blank";
+    res.innerHTML="<b></b><span></span>";res.firstChild.textContent=money(c.tot)+" en total";res.lastChild.textContent=c.n+(c.n===1?" noche":" noches")+", anticipo "+money(c.ant);
+    if(!noAviso)aviso(c.n+(c.n===1?" noche":" noches")+", del "+corta(G.ll)+" al "+corta(G.sa)+".");
+  }else{
+    li("Viernes y sábado",money(p.precio.finde)+" la noche","tarifa");
+    li("Entre semana",money(p.precio.semana)+" la noche","tarifa");
+    li("Del 20 al 31 de dic. y Semana Santa",money(p.precio.alta)+" la noche","tarifa");
+    li("Limpieza, una vez por estancia",money(p.limpieza),"tarifa");
+    bR.href="#libreta";bM.href="#hoja";bM.className="ver";bM.removeAttribute("target");
+    res.innerHTML="<b></b><span></span>";res.firstChild.textContent="desde "+money(p.precio.semana);res.lastChild.textContent=G.ll?"falta tu salida":"la noche";
+    if(!noAviso)aviso(G.ll?"Llegas el "+corta(G.ll)+". ¿Y qué día te vas?":"¿Qué día llegas?");
+  }
+}
+function abreHoja(){
+  var h=$("hoja");if(h.open)return;
+  h.showModal();document.documentElement.classList.add("con-hoja");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add("abierta")})});
+  var b=document.querySelector("#diasH .dia.sel")||document.querySelector("#diasH .dia:not(.pas):not(.ocu):not(.vacio)");if(b)b.focus({preventScroll:true});
+}
+function cierraHoja(){
+  var h=$("hoja");if(!h.open)return;
+  h.classList.remove("abierta");document.documentElement.classList.remove("con-hoja");
+  setTimeout(function(){if(!h.classList.contains("abierta"))h.close()},matchMedia("(prefers-reduced-motion:reduce)").matches?0:260);
+}
+$("btnCerrarHoja").addEventListener("click",cierraHoja);
+$("hoja").addEventListener("cancel",function(e){e.preventDefault();cierraHoja()});
+$("hoja").addEventListener("click",function(e){if(e.target===this)cierraHoja()});
+function reservar(e){
+  if(!(G.ll&&G.sa)){
+    e.preventDefault();
+    if(!$("hoja").open)abreHoja();
+    else aviso(G.ll?"Falta tu salida: ¿qué día te vas?":"Primero, ¿qué día llegas?",true);
+    return;
+  }
+  var c=cuenta(G.prop,G.ll,G.sa);
+  S.sol.unshift({id:"s"+(S.n++),prop:G.prop,ll:iso(G.ll),sa:iso(G.sa),nombre:"Huésped nuevo",hues:G.hues,cuando:"ahorita",tuya:1});
+  guarda();pintaDueno();
+  $("burbuja").textContent=textoWa(c);
+  var t=document.createElement("time");var ah=new Date();t.textContent=p2(ah.getHours())+":"+p2(ah.getMinutes());$("burbuja").appendChild(t);
+  var dlg=$("dlgWa");if(dlg.showModal&&!dlg.open)dlg.showModal();
+}
+$("btnReservar").addEventListener("click",reservar);
+$("btnReservarM").addEventListener("click",reservar);
+$("btnCerrarDlg").addEventListener("click",function(){$("dlgWa").close()});
+$("btnVerDueno").addEventListener("click",function(){$("dlgWa").close();var h=$("hoja");h.classList.remove("abierta");document.documentElement.classList.remove("con-hoja");if(h.open)h.close();cambiaVista("d");window.scrollTo(0,0)});
+$("hMenos").addEventListener("click",function(){if(G.hues>1){G.hues--;pintaCuenta(true)}});
+$("hMas").addEventListener("click",function(){if(G.hues<P[G.prop].max){G.hues++;pintaCuenta(true)}});
+$("mesAnt").addEventListener("click",function(){G.mes=new Date(G.mes.getFullYear(),G.mes.getMonth()-1,1);pintaCal()});
+$("mesSig").addEventListener("click",function(){G.mes=new Date(G.mes.getFullYear(),G.mes.getMonth()+1,1);pintaCal()});
+
+/* ---------- Vista del dueño ---------- */
+var ORIG={airbnb:"Airbnb",booking:"Booking",directa:"WhatsApp"};
+function pintaDueno(){
+  var p=G.prop,m=G.mesD,cont=$("diasD");
+  $("mesD").textContent=MESES[m.getMonth()]+" "+m.getFullYear();
+  $("mesAntD").disabled=m<=MES0;$("mesSigD").disabled=m>=MESMAX;
+  cont.textContent="";
+  var primero=new Date(m.getFullYear(),m.getMonth(),1),ult=new Date(m.getFullYear(),m.getMonth()+1,0);
+  for(var i=0;i<primero.getDay();i++){var v=document.createElement("span");v.className="dia vacio";cont.appendChild(v)}
+  for(var d=primero;d<=ult;d=mas(d,1)){
+    var b=document.createElement("button");b.type="button";b.className="dia";b.dataset.d=iso(d);
+    var oc=ocupada(S,p,d),pe=pendiente(p,d),lbl=larga(d),t=tipo(d);
+    var h='<span class="n">'+d.getDate()+'</span>';
+    if(d<HOY){b.classList.add("pas");b.disabled=true}
+    else if(oc&&oc.t==="bloq"){b.classList.add("bloq");h+='<span class="org">bloq.</span>';lbl+=", bloqueada por ti; clic para liberarla"}
+    else if(oc){b.classList.add("ocu");h+='<span class="org"><span class="o-l">'+ORIG[oc.r.origen]+'</span><span class="o-c">'+{airbnb:"Airbnb",booking:"Bkg",directa:"WA"}[oc.r.origen]+'</span></span>';lbl+=", "+oc.r.nombre+" por "+ORIG[oc.r.origen];if(G.marca===oc.r.id)b.classList.add("marcada")}
+    else{
+      if(t==="alta")b.classList.add("alta");
+      h+='<span class="pr">'+P[p].precio[t].toLocaleString("en-US")+'</span>';
+      if(pe){b.classList.add("pend");lbl+=", la pidió "+pe.nombre+" por WhatsApp, sin anticipo";if(G.marca===pe.id)b.classList.add("marcada")}
+      else lbl+=", libre; clic para bloquearla";
+    }
+    b.innerHTML=h;b.setAttribute("aria-label",lbl);
+    b.addEventListener("click",clicDueno);
+    cont.appendChild(b);
+  }
+  pintaListas();pintaSync();
+}
+function clicDueno(e){
+  var k=e.currentTarget.dataset.d,d=deIso(k),p=G.prop,oc=ocupada(S,p,d),pe=pendiente(p,d);
+  if(oc&&oc.t==="bloq"){delete S.bloq[p][k];avisoD("Liberaste el "+corta(d)+". El huésped ya la ve libre.")}
+  else if(oc){G.marca=oc.r.id;avisoD(oc.r.nombre+", por "+ORIG[oc.r.origen]+": del "+corta(deIso(oc.r.ll))+" al "+corta(deIso(oc.r.sa))+".")}
+  else if(pe){G.marca=pe.id;avisoD(pe.nombre+" la pidió por WhatsApp. Falta su anticipo.")}
+  else{S.bloq[p][k]=1;avisoD("Bloqueaste el "+corta(d)+". En la vista del huésped ya sale ocupada.")}
+  guarda();pintaDueno();pintaCal();
+  var f=document.querySelector('#diasD [data-d="'+k+'"]');if(f)f.focus({preventScroll:true});
+}
+function avisoD(t){$("avisoD").textContent=t}
+function filaEst(r,esSol){
+  var c=cuenta(r.prop,deIso(r.ll),deIso(r.sa)),li=document.createElement("li");
+  if(G.marca===r.id)li.className="marcada";
+  li.innerHTML='<span class="quien"></span><span class="din"></span><span class="cuando"></span>';
+  var q=li.querySelector(".quien");q.textContent=r.nombre;
+  var o=document.createElement("span");o.className="origen";o.textContent=esSol?"WhatsApp":ORIG[r.origen];q.appendChild(o);
+  li.querySelector(".cuando").textContent=corta(deIso(r.ll))+" al "+corta(deIso(r.sa))+", "+c.n+(c.n===1?" noche":" noches")+", "+r.hues+(r.hues===1?" persona":" personas")+(esSol?" ("+r.cuando+")":"");
+  var din=li.querySelector(".din");din.textContent=money(c.tot);
+  var sm=document.createElement("small");
+  sm.textContent=esSol?"anticipo "+money(c.ant)+" pendiente":r.origen==="directa"?"anticipo "+money(c.ant)+" recibido":"lo cobra "+ORIG[r.origen];
+  din.appendChild(sm);
+  return li;
+}
+function pintaListas(){
+  var p=G.prop,ul=$("listaSol");ul.textContent="";
+  var sols=S.sol.filter(function(s){return s.prop===p&&deIso(s.sa)>HOY});
+  if(!sols.length){var v=document.createElement("li");v.className="vacia";v.textContent="Nada pendiente. Las que lleguen por WhatsApp aparecen aquí.";ul.appendChild(v)}
+  sols.forEach(function(s){
+    var li=filaEst(s,true),acc=document.createElement("div");acc.className="acc";
+    var ok=document.createElement("button");ok.type="button";ok.className="btn2";ok.textContent="Llegó el anticipo";
+    var choca=!libre(S,s.prop,deIso(s.ll),deIso(s.sa));
+    if(choca){ok.disabled=true;ok.textContent="Ya no está libre"}
+    ok.addEventListener("click",function(){
+      S.res.push({id:"r"+(S.n++),prop:s.prop,ll:s.ll,sa:s.sa,nombre:s.nombre,origen:"directa",hues:s.hues});
+      S.sol=S.sol.filter(function(x){return x.id!==s.id});guarda();
+      avisoD("Listo: "+s.nombre+" quedó confirmada. Esas noches ya salen ocupadas para el huésped, y en Airbnb y Booking en la siguiente lectura.");
+      pintaDueno();pintaCal();
+    });
+    var no=document.createElement("button");no.type="button";no.className="btn2 claro";no.textContent="Descartar";
+    no.addEventListener("click",function(){S.sol=S.sol.filter(function(x){return x.id!==s.id});guarda();pintaDueno()});
+    acc.appendChild(ok);acc.appendChild(no);li.appendChild(acc);ul.appendChild(li);
+  });
+  ul=$("listaRes");ul.textContent="";
+  var rs=S.res.filter(function(r){return r.prop===p&&deIso(r.sa)>HOY}).sort(function(a,b){return a.ll<b.ll?-1:1}).slice(0,8);
+  if(!rs.length){var v2=document.createElement("li");v2.className="vacia";v2.textContent="Sin estancias próximas.";ul.appendChild(v2)}
+  rs.forEach(function(r){ul.appendChild(filaEst(r,false))});
+}
+/* Sincronización simulada: lo que traería la liga iCal */
+var IMPORTA={
+  cabana:[{f:function(){return viernes(5)},n:2,nombre:"Héctor y Ale",origen:"airbnb",hues:2},{f:function(){return mas(viernes(1),-3)},n:2,nombre:"P. Leal",origen:"booking",hues:3}],
+  depto:[{f:function(){return mas(HOY,26)},n:3,nombre:"Mónica S.",origen:"booking",hues:2},{f:function(){return mas(HOY,29)},n:2,nombre:"Erick D.",origen:"airbnb",hues:1}]
+};
+function haceTxt(ts){if(!ts)return "todavía no se ha leído";var m=Math.max(0,Math.round((Date.now()-ts)/6e4));return m<1?"leída hace un momento":"leída hace "+m+" min"}
+function pintaSync(){
+  var p=G.prop,slug=p==="cabana"?"la-tejonera":"depto-obrera";
+  $("icalA").value="https://www.airbnb.mx/calendar/ical/"+(p==="cabana"?"48151623":"42108316")+".ics?s=8f3e…";
+  $("icalB").value="https://ical.booking.com/v1/export?t=c0ffee-"+slug+"…";
+  $("icalP").value="https://rentas-ofelia.ejemplo/ical/"+slug+".ics";
+  var ts=S.sync[p]||(Date.now()-12*6e4);
+  var nA=S.res.filter(function(r){return r.prop===p&&r.origen==="airbnb"&&deIso(r.sa)>HOY}).length,nB=S.res.filter(function(r){return r.prop===p&&r.origen==="booking"&&deIso(r.sa)>HOY}).length;
+  $("estA").textContent=haceTxt(ts)+", "+nA+(nA===1?" reserva":" reservas");
+  $("estB").textContent=haceTxt(ts)+", "+nB+(nB===1?" reserva":" reservas");
+  var ul=$("bitacora");ul.textContent="";
+  (S.log[p]||[]).slice(0,4).forEach(function(x,i){var li=document.createElement("li");li.textContent=x;if(i===0)li.className="nuevo";ul.appendChild(li)});
+}
+$("btnSync").addEventListener("click",function(){
+  var b=this,p=G.prop;b.disabled=true;b.innerHTML='<span class="gira" aria-hidden="true"></span>Leyendo Airbnb y Booking';
+  setTimeout(function(){
+    var nuevas=[];
+    IMPORTA[p].forEach(function(x){
+      var ll=x.f(),sa=mas(ll,x.n);
+      var ya=S.res.some(function(r){return r.prop===p&&r.nombre===x.nombre});
+      if(!ya&&ll>=HOY&&libre(S,p,ll,sa)){S.res.push({id:"r"+(S.n++),prop:p,ll:iso(ll),sa:iso(sa),nombre:x.nombre,origen:x.origen,hues:x.hues});nuevas.push(ORIG[x.origen]+": "+x.nombre+", "+corta(ll)+" al "+corta(sa))}
+    });
+    var ah=new Date(),h=p2(ah.getHours())+":"+p2(ah.getMinutes());
+    S.log[p]=S.log[p]||[];
+    S.log[p].unshift(h+"  "+(nuevas.length?nuevas.length+(nuevas.length===1?" reserva nueva. ":" reservas nuevas. ")+nuevas.join("; ")+". Esas noches ya se cerraron aquí.":"Sin cambios en Airbnb ni en Booking."));
+    S.sync[p]=Date.now();guarda();
+    b.disabled=false;b.textContent="Sincronizar ahora";
+    if(nuevas.length){var pri=S.res[S.res.length-1];G.mesD=new Date(deIso(pri.ll).getFullYear(),deIso(pri.ll).getMonth(),1);G.marca=pri.id}
+    pintaDueno();pintaCal();
+  },matchMedia("(prefers-reduced-motion:reduce)").matches?200:1100);
+});
+function fechaIcs(s){return s.replace(/-/g,"")}
+$("btnIcs").addEventListener("click",function(){
+  var p=G.prop,L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//crusol//Rentas Ofelia demo//ES","X-WR-CALNAME:"+P[p].nombre];
+  var stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  S.res.filter(function(r){return r.prop===p}).forEach(function(r){L.push("BEGIN:VEVENT","UID:"+r.id+"@rentas-ofelia.ejemplo","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+fechaIcs(r.ll),"DTEND;VALUE=DATE:"+fechaIcs(r.sa),"SUMMARY:Reservado","END:VEVENT")});
+  Object.keys(S.bloq[p]).sort().forEach(function(k){L.push("BEGIN:VEVENT","UID:b"+k+"@rentas-ofelia.ejemplo","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+fechaIcs(k),"DTEND;VALUE=DATE:"+fechaIcs(iso(mas(deIso(k),1))),"SUMMARY:Not available","END:VEVENT")});
+  L.push("END:VCALENDAR");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download=(p==="cabana"?"la-tejonera":"depto-obrera")+".ics";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+});
+$("mesAntD").addEventListener("click",function(){G.mesD=new Date(G.mesD.getFullYear(),G.mesD.getMonth()-1,1);pintaDueno()});
+$("mesSigD").addEventListener("click",function(){G.mesD=new Date(G.mesD.getFullYear(),G.mesD.getMonth()+1,1);pintaDueno()});
+
+/* ---------- Vistas ---------- */
+function cambiaVista(v){
+  var d=v==="d";
+  $("vHuesped").hidden=d;$("vDueno").hidden=!d;
+  $("tabH").setAttribute("aria-selected",String(!d));$("tabD").setAttribute("aria-selected",String(d));
+  if(d){G.mesD=G.ll?new Date(G.ll.getFullYear(),G.ll.getMonth(),1):G.mes;pintaDueno()}else{pintaCal();pintaCuenta(true)}
+  try{var u=new URL(location.href);if(d)u.searchParams.set("vista","dueno");else u.searchParams.delete("vista");history.replaceState(null,"",u)}catch(e){}
+}
+$("tabH").addEventListener("click",function(){cambiaVista("h")});
+$("tabD").addEventListener("click",function(){cambiaVista("d")});
+document.querySelector(".vistas").addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var d=$("tabH").getAttribute("aria-selected")==="true";cambiaVista(d?"d":"h");(d?$("tabD"):$("tabH")).focus()}});
+$("btnReset").addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}S=semilla();guarda();G.ll=G.sa=null;G.marca=null;G.hues=2;G.mes=mesInicial();G.mesD=mesInicial();pintaCal();pintaCuenta();pintaDueno()});
+
+/* ---------- Arranque ---------- */
+try{var q=new URLSearchParams(location.search);if(P[q.get("prop")])G.prop=q.get("prop")}catch(e){}
+llaves($("llavesH"));llaves($("llavesD"));pintaProp();pintaCal();pintaCuenta();pintaDueno();guarda();
+try{if(new URLSearchParams(location.search).get("vista")==="dueno")cambiaVista("d")}catch(e){}
+window.__hosp={G:G,S:function(){return S},P:P};
+})();
+</script>
+<script>if(window.self!==window.top)window.goatcounter={no_onload:true};</script>
+<script data-goatcounter="https://angelweb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- crusol: invitación a contacto (solo cuando el demo se abre fuera del portafolio) -->
+<div id="crcta" hidden role="complementary" aria-label="Contacto con crusol">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#f6f5f0" d="M46 4L4 4A42 42 0 0 0 46 46ZM54 96L96 96A42 42 0 0 0 54 54ZM4 54L46 54A42 42 0 0 1 4 96Z"/><path fill="#a9c4b6" d="M96 46L54 46A42 42 0 0 1 96 4Z"/></svg>
+  <p><b><em class="lg">¿Quieres que tus huéspedes reserven así?</em><em class="sm">¿Quieres reservas así?</em></b><span>La armo con tus fechas, precios y fotos.</span></p>
+  <a class="go" id="crgo" href="#">Platiquemos</a>
+  <a class="mas" href="/sistemas/" target="_top">Más ejemplos</a>
+  <button type="button" id="crx" aria-label="Cerrar">&times;</button>
+</div>
+<style>
+#crcta{position:fixed;z-index:2147483000;right:16px;bottom:16px;max-width:680px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;background:#0b2a20;color:#f6f5f0;border:1px solid rgba(169,196,182,.25);border-radius:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transform:translateY(140%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#crcta.on{transform:none;opacity:1}
+#crcta[hidden]{display:none}
+#crcta svg{width:26px;height:26px;flex:none}
+#crcta p{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+#crcta p b{font-weight:600;white-space:nowrap}#crcta em{font-style:normal}#crcta .sm{display:none}
+#crcta p span{color:#b9cbc1;font-size:13px}
+#crcta a{text-decoration:none;white-space:nowrap}
+#crcta .go{background:#f6f5f0;color:#0b2a20;font-weight:600;padding:9px 14px;border-radius:9px}
+#crcta .go:hover{background:#a9c4b6}
+#crcta .mas{color:#a9c4b6;font:12px "Geist Mono",ui-monospace,monospace;text-decoration:underline;text-underline-offset:3px}
+#crcta button{background:transparent;border:0;color:#b9cbc1;font-size:20px;line-height:1;width:28px;height:28px;border-radius:7px;cursor:pointer;flex:none}
+#crcta button:hover{background:rgba(255,255,255,.08);color:#fff}
+#crcta a:focus-visible,#crcta button:focus-visible{outline:2px solid #a9c4b6;outline-offset:2px}
+@media (max-width:640px){#crcta{left:10px;right:10px;max-width:none;flex-wrap:wrap;gap:8px 10px}
+  #crcta p{flex:1 1 0}#crcta p span{display:none}#crcta .lg{display:none}#crcta .sm{display:inline}#crcta .mas{display:none}#crcta .go{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){#crcta{transition:none}}
+@media print{#crcta{display:none!important}}
+</style>
+<script>
+(function(){try{if(window.self!==window.top)return}catch(e){return}
+  var el=document.getElementById("crcta");if(!el)return;
+  try{if(sessionStorage.getItem("crusol_cta_x"))return}catch(e){}
+  var demo=document.body.getAttribute("data-demo")||document.title;
+  document.getElementById("crgo").href="mailto:angelcruz@crusol.com.mx?subject="+encodeURIComponent("Me interesa: "+demo)+"&body="+encodeURIComponent("Hola Angel:\n\nVi el demo de "+demo+" y me gustaría algo así para mi hospedaje.\n\nNombre del lugar:\nCuántas propiedades o cuartos:\nDónde recibo reservas hoy (Airbnb, Booking, Facebook):\n\nSaludos.");
+  function show(){if(el.dataset.s)return;el.dataset.s=1;el.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("on")})})}
+  var t=setTimeout(show,12000);
+  ["click","keydown"].forEach(function(ev){document.addEventListener(ev,function f(e){if(el.contains(e.target))return;document.removeEventListener(ev,f,true);clearTimeout(t);t=setTimeout(show,6000)},true)});
+  document.getElementById("crx").addEventListener("click",function(){el.classList.remove("on");setTimeout(function(){el.hidden=true},500);try{sessionStorage.setItem("crusol_cta_x","1")}catch(e){}});
+})();
+</script>
+</body>
+</html>

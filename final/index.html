@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso del final, Interpersonal Skills</title>
+<meta name="description" content="Repaso para el examen final de Interpersonal Skills in Organizations, capítulos 1 a 15: conceptos, listas y preguntas del curso con su respuesta.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17150f" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/literata.woff2" crossorigin>
+<style>
+/* Formato: un libro de texto, una página por capítulo. Los números de arriba cambian de página; nada se desliza. */
+@font-face{font-family:Literata;src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(fonts/literata-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --papel:#f5f1e8;  /* papel de libro */
+  --tinta:#1d1b17;
+  --gris:#5d584e; --linea:#d9d2c3; --margen:#ece6d8;
+  --verde:#1f6b3a;  /* verde: respuestas y lo que es verdadero */
+  --rojo:#b3261e;   /* rojo: solo lo que es falso */
+  --marca:#f6e27a;  /* marcatextos: solo lo que encuentra la búsqueda */
+  --texto:Literata,Georgia,serif; --ui:"Instrument Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --verde:#86d19d; --rojo:#f2897d; --marca:#6b5c12; color-scheme:dark}}
+:root[data-theme="dark"]{--papel:#17150f; --tinta:#ece6d8; --gris:#a69f90; --linea:#38332a; --margen:#221f18; --verde:#86d19d; --rojo:#f2897d; --marca:#6b5c12; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--texto);font-optical-sizing:auto}
+h1,h2{font-weight:650;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+.col{width:min(46rem,100% - 32px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+
+/* barra de arriba: la portada, los 15 capítulos, buscar y practicar */
+.barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);padding-top:env(safe-area-inset-top)}
+.barra .col{display:grid;gap:8px;padding:10px 0}
+.indice{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;font:600 15px var(--ui);margin:0 -6px}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:0 0 auto;min-width:38px;min-height:40px;padding:0 6px;display:grid;place-items:center;color:var(--gris);text-decoration:none;border-bottom:2px solid transparent;position:relative}
+.indice a.visto::after{content:"";position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;background:currentColor}
+.indice a[aria-current="page"]{color:var(--tinta);border-bottom-color:var(--tinta)}
+@media (hover:hover){.indice a:hover{color:var(--tinta)}}
+.controles{display:flex;gap:8px}
+.controles input{flex:1 1 0;min-width:0;width:0;font:16px var(--ui);padding:9px 12px;border:1px solid var(--linea);border-radius:4px;background:transparent;color:var(--tinta)}
+.boton{flex:none;white-space:nowrap;font:600 15px var(--ui);min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--tinta);background:transparent;color:var(--tinta);cursor:pointer}
+.boton[aria-pressed="true"]{background:var(--tinta);color:var(--papel)}
+
+main{padding:40px 0 72px}
+
+/* portada */
+.curso{font:600 15px/1.4 var(--ui);color:var(--gris);margin:0 0 12px}
+h1{font-size:clamp(32px,5.4vw,48px);line-height:1.08;letter-spacing:-.01em}
+.inicio p{margin:16px 0 0}
+.inicio .fuente{color:var(--gris);font-size:16px}
+.como{margin:28px 0 0;padding:18px 20px;background:var(--margen)}
+.como h2{font:600 16px var(--ui);margin:0 0 8px}
+.como ol{margin:0;padding-left:1.3em}
+.como li{margin:6px 0}
+.temario{list-style:none;margin:36px 0 0;padding:0;border-top:1px solid var(--tinta)}
+.temario a{display:grid;grid-template-columns:2.4rem 1fr auto;gap:0 12px;padding:14px 4px;border-bottom:1px solid var(--linea);text-decoration:none;color:inherit;align-items:baseline}
+@media (hover:hover){.temario a:hover{background:var(--margen)}}
+.temario .n{font:600 16px var(--ui);color:var(--gris)}
+.temario b{font-weight:650}
+.temario small{grid-column:2;color:var(--gris);font-style:italic;font-size:15px}
+.temario .ok{font:600 13px var(--ui);color:var(--gris);white-space:nowrap}
+
+/* capítulo */
+.numero{font:600 15px var(--ui);color:var(--gris);margin:0 0 6px}
+.cap h2.titulo{font-size:clamp(28px,4.4vw,40px);line-height:1.1}
+.resumen{font-style:italic;color:var(--gris);margin:8px 0 0}
+.visto{display:inline-flex;gap:8px;align-items:center;font:15px var(--ui);color:var(--gris);cursor:pointer;min-height:44px;margin-top:8px}
+.visto input{width:18px;height:18px;accent-color:var(--tinta);margin:0}
+.parte{margin-top:44px}
+.parte>h3{font:600 clamp(21px,2.4vw,24px)/1.25 var(--ui);margin:0;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between;gap:12px}
+.parte>h3 span{color:var(--gris);font-weight:400}
+.para{color:var(--gris);font-size:15.5px;margin:4px 0 18px}
+
+.glosario{margin:0}
+.glosario div{padding:10px 0;border-bottom:1px solid var(--linea)}
+.glosario div:last-child{border-bottom:0}
+.glosario dt{font-weight:800;font-size:18.5px}
+.glosario dd{margin:2px 0 0}
+
+.listas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.nota{background:var(--margen);padding:14px 16px;font-size:16px;line-height:1.5}
+.nota h4{font:600 17px/1.3 var(--ui);margin:0 0 8px}
+.nota ol{margin:0;padding-left:1.4em}
+.nota li{margin:4px 0}
+.nota li b{font-weight:650}
+.ojo{list-style:none;margin:0;padding:0}
+.ojo li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.ojo li:last-child{border-bottom:0}
+.ojo q{display:block;font-style:italic;quotes:"“" "”"}
+.ojo .ver{display:block;margin-top:8px;color:var(--verde);font-weight:800}
+.ojo .ver.falso{color:var(--rojo)}
+.ojo .ver::before,.ojo .bien::before{font:600 14px var(--ui);color:var(--gris)}
+.ojo .ver::before{content:"Respuesta: "}
+.ojo .bien{display:block;margin-top:4px}
+.ojo .bien::before{content:"Por qué: "}
+
+.preguntas{margin:0;padding-left:2.2em}
+.preguntas li{padding:8px 0 14px}
+.preguntas li::marker{font:600 15px var(--ui);color:var(--gris)}
+.de{font-style:italic;color:var(--gris);font-size:15px}
+.resp{display:block;color:var(--verde);font-weight:600;margin-top:2px}
+.resp::before{content:"R: ";font:600 14px var(--ui)}
+.resp.falso{color:var(--rojo)}
+.resp.falso::before{color:var(--verde)}
+.practica .preguntas li,.practica .ojo li{cursor:pointer}
+.practica .ojo li:not(.abierta) .ver,.practica .ojo li:not(.abierta) .bien{visibility:hidden}
+.practica .preguntas li:not(.abierta) .resp{color:transparent;border-bottom:1px solid var(--linea);width:min(16em,80%);height:1.4em;user-select:none}
+.practica .preguntas li:not(.abierta) .resp::before{color:var(--verde)}
+
+.pasar{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:16px;border-top:1px solid var(--linea)}
+.pasar a{display:block;max-width:48%;text-decoration:none;color:inherit;min-height:44px}
+.pasar a span{display:block;font:600 14px var(--ui);color:var(--gris)}
+.pasar a b{font-weight:650}
+.pasar a.sig{text-align:right;margin-left:auto}
+@media (hover:hover){.pasar a:hover b{text-decoration:underline}}
+
+/* resultados de búsqueda: los capítulos que la traen, uno tras otro */
+.buscando .cap{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--linea)}
+.buscando .pasar,.buscando .visto,.buscando .para{display:none}
+.buscando .parte{margin-top:20px}
+.resultados{font:600 15px var(--ui);color:var(--gris);margin:0 0 24px}
+mark.hl{background:var(--marca);color:inherit}
+footer{color:var(--gris);font-size:15px;padding-bottom:40px}
+/* examen de prueba */
+.ex-campo{border:0;margin:28px 0 0;padding:0}
+.ex-campo legend{font:600 18px var(--ui);margin-bottom:10px;padding:0}
+.ex-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ex-chips label{position:relative}
+.ex-chips label input{position:absolute;opacity:0;pointer-events:none}
+.ex-chips label>span{display:grid;place-items:center;min-width:48px;min-height:44px;padding:0 14px;border:1px solid var(--linea);border-radius:4px;font:600 16px var(--ui);cursor:pointer}
+.ex-chips input:checked+span{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.ex-chips input:disabled+span{opacity:.35;cursor:not-allowed}
+.ex-chips input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:2px}
+.ex-otra{display:flex;gap:6px;align-items:center}
+.ex-otra input[type=number]{width:5.5em;min-height:44px;font:600 16px var(--ui);padding:0 10px;border:1px solid var(--linea);border-radius:4px;background:transparent;color:var(--tinta)}
+.ex-otra input[type=number]:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.ex-aviso{color:var(--rojo);font:600 15px var(--ui);margin:8px 0 0}
+.ex-mini{margin:10px 0 0}
+.liga{font:600 15px var(--ui);background:none;border:0;color:var(--gris);text-decoration:underline;cursor:pointer;padding:8px 4px;min-height:44px}
+.boton.lleno{background:var(--tinta);color:var(--papel)}
+.boton:disabled{opacity:.4;cursor:not-allowed}
+#exEmpezar{margin-top:8px}
+.ex-arriba{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 15px var(--ui);color:var(--gris)}
+.ex-progreso{height:3px;background:var(--linea);margin:10px 0 28px}
+.ex-progreso i{display:block;height:100%;background:var(--tinta);transform-origin:left;transform:scaleX(0);transition:transform .3s ease}
+.ex-texto{font-size:clamp(20px,2.6vw,24px);line-height:1.4;font-weight:600;margin:0}
+.ex-opciones{display:grid;gap:10px;margin-top:22px}
+.opcion{display:flex;gap:12px;align-items:flex-start;text-align:left;font:17px/1.45 var(--texto);color:var(--tinta);background:transparent;border:1px solid var(--linea);border-radius:6px;padding:14px 16px;cursor:pointer;min-height:52px}
+.opcion span{flex:none;font:600 14px/1.6 var(--ui);color:var(--gris);width:1.4em}
+@media (hover:hover){.opcion:not(:disabled):hover{border-color:var(--tinta)}}
+.opcion:disabled{cursor:default}
+.opcion.correcta{border:2px solid var(--verde);color:var(--verde);font-weight:650}
+.opcion.correcta span{color:var(--verde)}
+.opcion.mal{border:2px solid var(--rojo);color:var(--rojo)}
+.opcion.mal span{color:var(--rojo)}
+.ex-resultado{margin:18px 0 0;font-size:17px}
+.ex-resultado.si b{color:var(--verde)}
+.ex-resultado.no b{color:var(--rojo)}
+.ex-resultado span{display:block;color:var(--tinta);margin-top:8px;line-height:1.5}
+.ex-resultado b.pq{color:var(--tinta)}
+.ex-resultado .donde{color:var(--gris);font-size:15px}
+.ex-acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.ex-calif{font-size:clamp(38px,6.5vw,60px);font-weight:700;line-height:1;margin:6px 0 10px}
+.ex-falladas h3{font:600 clamp(21px,2.4vw,24px)/1.25 var(--ui);margin:40px 0 12px;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between}
+.ex-falladas h3 span{color:var(--gris);font-weight:400}
+.ex-falladas ol{padding-left:2.2em;margin:0}
+.ex-falladas li{padding:10px 0 14px}
+.ex-falladas .tuya{display:block;color:var(--rojo);font-weight:600}
+.ex-falladas .buena{display:block;color:var(--verde);font-weight:600}
+.ex-falladas .pq-f{display:block;color:var(--gris);margin-top:2px}
+.ex-falladas a{font:600 14px var(--ui);color:var(--gris)}
+@media (prefers-reduced-motion:reduce){.ex-progreso i{transition:none}}
+/* tarjetas */
+.carta{display:grid;gap:10px;align-content:center;justify-items:center;text-align:center;width:100%;min-height:min(56vh,420px);padding:28px 22px;background:var(--margen);border:1px solid var(--linea);border-radius:10px;color:var(--tinta);cursor:pointer;font:inherit}
+.carta-cap{font:600 14px var(--ui);color:var(--gris)}
+.carta-termino{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.15}
+.carta-def{display:none;font-size:19px;line-height:1.5;max-width:32em}
+.carta-pista{font:600 14px var(--ui);color:var(--gris)}
+.carta.volteada .carta-termino{font-size:clamp(20px,3vw,24px)}
+.carta.volteada .carta-def{display:block}
+.carta.volteada .carta-pista{display:none}
+@media (prefers-reduced-motion:no-preference){.carta.volteada .carta-def{animation:aparece .25s ease}}
+@keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tj-botones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tj-no{border-color:var(--rojo);color:var(--rojo)}
+.tj-si{border-color:var(--verde);color:var(--verde)}
+/* resultados guardados */
+.ex-stats{margin-top:44px}
+.ex-stats h3,.vista .parte>h3{font:600 clamp(21px,2.4vw,24px)/1.25 var(--ui);margin:0;padding-top:12px;border-top:2px solid var(--tinta);display:flex;justify-content:space-between;gap:12px}
+.ex-stats h3 span{color:var(--gris);font-weight:400}
+.ex-caps{list-style:none;margin:0;padding:0}
+.ex-caps li{display:grid;grid-template-columns:7.5em 1fr 3em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea);font:600 15px var(--ui)}
+.ex-caps a{color:var(--tinta)}
+.ex-caps b{text-align:right}
+.ex-medidor{height:8px;background:var(--linea);border-radius:4px;overflow:hidden}
+.ex-medidor i{display:block;height:100%;background:var(--verde)}
+.ex-medidor i.medio{background:var(--gris)}
+.ex-medidor i.bajo{background:var(--rojo)}
+.ex-otro-modo{margin-top:18px;display:grid;justify-items:start;gap:4px}
+.ex-otro-modo .para{margin:0}
+.vista .parte>h3 a{color:inherit;text-decoration:none}
+@media (hover:hover){.vista .parte>h3 a:hover{text-decoration:underline}}
+#pagRapido .listas{margin-top:16px}
+#pagRapido .ojo{margin-top:12px}
+.imprimir{margin-top:20px}
+
+/* papel: toda la guía, sin barra ni botones */
+@media print{
+  :root{--papel:#fff!important;--tinta:#000!important;--gris:#444!important;--margen:#f1f1f1!important;--linea:#ccc!important;--verde:#1f6b3a!important;--rojo:#b3261e!important}
+  body{font-size:11pt}
+  .barra,.vista,.examen,.como,.temario,.pasar,.visto,.imprimir,.para,.resultados,footer{display:none!important}
+  #inicio[hidden]{display:block!important}
+  .cap[hidden]{display:block!important}
+  .cap{break-before:page}
+  .nota,.ojo li,.glosario div,.preguntas li{break-inside:avoid}
+  main{padding:0}
+  a{color:inherit;text-decoration:none}
+}
+
+
+</style>
+</head>
+<body>
+<div class="barra">
+  <div class="col">
+    <nav class="indice" id="indice" aria-label="Capítulos"></nav>
+    <div class="controles">
+      <input id="buscar" type="search" placeholder="Busca: Johari, BATNA, haptics…" autocomplete="off" aria-label="Buscar en todos los capítulos">
+      <button class="boton" id="practica" aria-pressed="false" type="button">Practicar</button>
+    </div>
+  </div>
+</div>
+
+<main class="col" id="main">
+  <section class="inicio" id="inicio">
+    <p class="curso">Advanced English 2, Interpersonal Skills in Organizations (7.ª edición)</p>
+    <h1>Repaso del examen final, capítulos 1 a 15</h1>
+    <p id="cuenta">Examen: 2 de diciembre, 7:30 AM.</p>
+    <div class="como">
+      <h2>Cómo usar la guía</h2>
+      <ol>
+        <li>Cada número de arriba es un capítulo.</li>
+        <li>En cada uno vienen los conceptos, las listas, los verdadero o falso y las preguntas del curso con su respuesta.</li>
+        <li>Con <b>Practicar</b> se esconden las respuestas. Toca una pregunta para ver la suya.</li>
+        <li>Cuando acabes un capítulo, marca "Ya lo estudié".</li>
+        <li>Para los conceptos, usa las <a href="#tarjetas">tarjetas</a>.</li>
+        <li>Para medirte, haz el <a href="#examen">examen de prueba</a>. Tus resultados se guardan y puedes hacer uno solo con las que más fallas.</li>
+        <li>La noche antes, lee el <a href="#repaso">último repaso</a>.</li>
+      </ol>
+    </div>
+    <ol class="temario" id="temario"></ol>
+    <p>Las definiciones vienen del SmartBook y las preguntas son las de los Assignments, Quizzes y Videos de Connect.</p>
+    <button type="button" class="boton imprimir" id="imprimir">Imprimir la guía</button>
+    <p class="fuente">No vienen los Assessments (no dejan ver las respuestas), ni los Assignments de los capítulos 3, 7, 12 y 14, ni el Quiz 4. Esos temas igual están en los conceptos de cada capítulo.</p>
+  </section>
+  <section class="vista" id="pagTarjetas" hidden>
+    <div id="tjInicio">
+      <h2 class="titulo">Tarjetas</h2>
+      <p class="resumen">Sale el concepto, piensas qué significa y le das la vuelta. Las que no te sepas vuelven a salir.</p>
+      <fieldset class="ex-campo"><legend>¿De qué capítulos?</legend>
+        <div class="ex-chips" id="tjCaps"></div>
+        <p class="ex-mini"><button type="button" class="liga" id="tjTodos">Todos</button> <button type="button" class="liga" id="tjNinguno">Ninguno</button></p>
+      </fieldset>
+      <p class="para" id="tjDisp"></p>
+      <button type="button" class="boton lleno" id="tjEmpezar">Empezar</button>
+    </div>
+    <div id="tjJuego" hidden>
+      <div class="ex-arriba"><span id="tjAvance"></span><button type="button" class="liga" id="tjSalir">Salir</button></div>
+      <div class="ex-progreso"><i id="tjBarra"></i></div>
+      <button type="button" class="carta" id="tjCarta">
+        <span class="carta-cap" id="tjCap"></span>
+        <span class="carta-termino" id="tjTermino"></span>
+        <span class="carta-def" id="tjDef"></span>
+        <span class="carta-pista">Toca para voltear</span>
+      </button>
+      <div class="tj-botones" id="tjBotones" hidden>
+        <button type="button" class="boton tj-no" id="tjNo">No me la sabía</button>
+        <button type="button" class="boton tj-si" id="tjSi">Me la sabía</button>
+      </div>
+    </div>
+    <div id="tjFin" hidden>
+      <h2 class="titulo">Listo</h2>
+      <p class="resumen" id="tjResumen"></p>
+      <div class="ex-acciones"><button type="button" class="boton lleno" id="tjRepasar">Repasar las que no me sabía</button><button type="button" class="boton" id="tjOtra">Otra vez</button></div>
+      <div id="tjNoLista" class="ex-falladas"></div>
+    </div>
+  </section>
+  <section class="vista" id="pagRapido" hidden>
+    <h2 class="titulo">Último repaso</h2>
+    <p class="resumen">Las listas y los verdadero o falso de los 15 capítulos en una sola página. Para la noche antes o esa mañana.</p>
+    <div id="rapido"></div>
+  </section>
+  <section class="examen vista" id="pagExamen" hidden>
+    <div id="exInicio">
+      <h2 class="titulo">Examen de prueba</h2>
+      <p class="resumen">Elige cuántas preguntas y de qué capítulos. Salen al azar.</p>
+      <fieldset class="ex-campo"><legend>¿Cuántas preguntas?</legend>
+        <div class="ex-chips">
+          <label><input type="radio" name="excuantas" value="10" checked><span>10</span></label>
+          <label><input type="radio" name="excuantas" value="20"><span>20</span></label>
+          <label><input type="radio" name="excuantas" value="30"><span>30</span></label>
+          <label><input type="radio" name="excuantas" value="50"><span>50</span></label>
+          <label><input type="radio" name="excuantas" value="todas"><span>Todas</span></label>
+          <span class="ex-otra"><label><input type="radio" name="excuantas" value="otra"><span>Otra:</span></label><input type="number" id="exNum" inputmode="numeric" min="1" step="1" placeholder="15" aria-label="Cuántas preguntas quieres"></span>
+        </div>
+        <p class="ex-aviso" id="exNumAviso" hidden></p>
+      </fieldset>
+      <fieldset class="ex-campo"><legend>¿De qué capítulos?</legend>
+        <div class="ex-chips" id="exCaps"></div>
+        <p class="ex-mini"><button type="button" class="liga" id="exTodos">Todos</button> <button type="button" class="liga" id="exNinguno">Ninguno</button></p>
+      </fieldset>
+      <p class="para" id="exDisp"></p>
+      <button type="button" class="boton lleno" id="exEmpezar">Empezar</button>
+      <div class="ex-otro-modo"><button type="button" class="boton" id="exFallo" hidden>Examen con las que más fallo</button> <span class="para" id="exFalloTxt" hidden></span></div>
+      <div class="ex-stats" id="exStats" hidden></div>
+    </div>
+    <div id="exPregunta" hidden>
+      <div class="ex-arriba"><span id="exAvance"></span><span id="exBien"></span></div>
+      <div class="ex-progreso"><i id="exBarra"></i></div>
+      <p class="ex-texto" id="exTexto"></p>
+      <p class="de" id="exDe"></p>
+      <div class="ex-opciones" id="exOpciones"></div>
+      <p id="exResultado" hidden></p>
+      <div class="ex-acciones"><button type="button" class="boton lleno" id="exSiguiente" hidden>Siguiente</button><button type="button" class="liga" id="exSalir">Salir</button></div>
+    </div>
+    <div id="exFin" hidden>
+      <p class="numero">Tu calificación</p>
+      <p class="ex-calif" id="exCalif"></p>
+      <p id="exPct"></p>
+      <div class="ex-acciones"><button type="button" class="boton lleno" id="exRepetir">Repetir las que fallé</button><button type="button" class="boton" id="exOtro">Otro examen</button></div>
+      <div class="ex-falladas" id="exFalladas"></div>
+    </div>
+  </section>
+  <p class="resultados" id="resultados" hidden></p>
+  <div id="caps"></div>
+</main>
+<footer class="col">Fuente: McGraw Hill Connect, Advanced English 2 (octubre 2026).</footer>
+
+<script>
+const CH = [
+{n:1,t:"Journey into Self-Awareness",es:"Conocerte a ti mismo: personalidad, percepción y sesgos.",
+terms:[
+["Self-awareness","Knowing your motivations, preferences and personality, and how they influence your judgment, decisions and interactions."],
+["Self-analysis","Stepping back to observe, as objectively as possible, what influences your behaviors, attitudes and thoughts."],
+["Behavior","The way we conduct ourselves; the way we act."],
+["Motivation","The drive to pursue one action over another."],
+["Modes of thinking / acting / interacting","How you process inputs / the course of action you apply / how you communicate ideas and feelings with others."],
+["Personality","Relatively stable set of characteristics formed by heredity plus social, cultural and environmental factors."],
+["Self-monitoring","Ability to regulate your thinking before speaking or acting. High self-monitors adapt (and often hide) their true selves; low self-monitors show their feelings in every situation and don't care what others think."],
+["Attitudes","Settled ways of thinking about someone or something, reflected in behavior. We can choose them."],
+["Perception","Process of selecting, evaluating and organizing information to make sense of it."],
+["Stereotyping","Assumptions about a person or group based on generalized judgments, not facts."],
+["Selective perception","Keeping information that is relevant and discarding what is threatening or not relevant."],
+["Projection","Attributing your own attitudes, characteristics or shortcomings to others."],
+["Expectations","Forming an opinion about how we would like an event, situation or person to unfold or act."],
+["Interest","Basing our activities and inputs on things that appeal to us (e.g., suddenly noticing job ads when you need a job)."],
+["Attribution theory","We decide that a behavior is caused by a particular characteristic or event."],
+["Self-serving bias","Credit internal factors for successes; blame external factors for failures."],
+["Fundamental attribution error","Overestimating internal factors and underestimating external factors when judging OTHERS' behavior."],
+["Social mirror (Covey)","We form self-perceptions from what others say about us or how they react to us."],
+["Self-disclosure","Sharing thoughts, feelings and ideas with others without self-deception or distortion."],
+["Unconscious bias","Biases that come from our upbringing and background."],
+["Individualistic vs. collectivist","Define yourself independent of the group vs. in relation to what the group accepts."]],
+lists:[["Big Five personality model",["Extroversion: social, outgoing, talkative vs. shy","Agreeableness: friendly, cooperative, trusting vs. difficult","Emotional stability: calm, consistent, objective vs. anxious","Conscientiousness: dependable, keeps promises","Openness to experience: broadens horizons, curious, imaginative"]],
+["Perception filters",["Stereotyping","Selective perception","Projection","Expectations","Interest"]]],
+traps:["<b>False:</b> high conscientiousness = seen as uncaring. (Conscientious = dependable.)","<b>False:</b> managers with low self-awareness are superior performers.","<b>False:</b> fundamental attribution error underestimates INTERNAL factors. It overestimates internal and underestimates external."],
+qs:[
+["Individuals who score high on conscientiousness are more likely to be viewed as uncaring and disrespectful.","False","Ch 1 Assignment"],
+["Which statement is true of low self-monitors?","They are not at all interested in what others think.","Ch 1 Assignment · Quiz 1"],
+["Mark won't promote Grace because he believes women are not achievement-oriented. Generalized assumptions like this are known as…","stereotyping","Ch 1 Assignment"],
+["Self-awareness involves a capacity to monitor and control biases that potentially affect your decision making.","True","Ch 1 Assignment"],
+["Self-awareness can be increased by acquiring multiple experiences in diverse situations and with diverse others.","True","Ch 1 Assignment"],
+["______ is forming an opinion about how we would like an event to unfold, a situation to develop, or a person to act, think, or feel.","Expectation","Ch 1 Assignment"],
+["Judy never noticed job ads; now that she's job hunting she sees them everywhere. This perception filter is…","interest","Ch 1 Assignment"],
+["______ is attributing one's own attitudes, characteristics, or shortcomings to others.","Projection","Ch 1 Assignment"],
+["Derek always arrives late and believes everyone else will also arrive late. His perception is primarily influenced by…","projection","Ch 1 Assignment"],
+["Managers who have low self-awareness are superior performers.","False","Ch 1 Assignment"],
+["Josephine ignores her manager's email about the next project because she's focused on a 24-hour deadline. This exemplifies…","selective perception","Quiz 1"],
+["Fundamental attribution error involves underestimating the influence of internal factors when evaluating the behavior of others.","False","Quiz 1"],
+["Richard blames his supermarkets' declining sales on increasing competition. Which theory explains his behavior?","attribution theory","Quiz 1"],
+["Based on the Big Five, Trevon is most likely ___ on ___.","low; emotional stability","Ch 1 Videos"],
+["Riley doesn't follow up with others partly because of her ego. She exhibits ___ levels of ___.","low; agreeableness","Ch 1 Videos"],
+["What should Claus do to help improve Trevon's performance (Trevon has low self-esteem)?","Express confidence in Trevon's ability to get the job done.","Ch 1 Videos"],
+["Based on Claus's comments, which statement describes his personality as a leader?","He is high in openness to experience.","Ch 1 Videos"]]},
+
+{n:2,t:"Self-Disclosure and Trust",es:"Abrirte con los demás y construir confianza (Johari window).",
+terms:[
+["Self-disclosure","Making yourself known to others: letting them know what you think, feel and want."],
+["Self-description","Disclosure of NONthreatening information (age, address, major, employer). Not the same as self-disclosure."],
+["Reciprocity","Try to match the level of self-disclosure others offer you."],
+["Transparency / Authenticity","Share needed details and think before you post; anyone can google you or see your social networking sites (SNS)."],
+["CMC vs. FTF","Computer-mediated communication (through electronic devices) vs. face-to-face communication."],
+["Johari window","Luft & Ingham's model of how well we know ourselves and how much we let others know."],
+["Trust","Faith or belief in the integrity or reliability of another person or thing. It is situation-dependent and evolves over time."]],
+lists:[["Johari window: 4 areas",["Open: known to you and to others (name, job title)","Hidden: known to you, hidden from others","Blind: others know it, you don't","Unknown: neither you nor others know"]],
+["5 elements of trust",["Integrity: honesty and sincerity; ability to honestly disclose your thoughts and feelings","Competence: knowledge and ability","Consistency: you do what you say; good judgment","Loyalty: faithfulness to friends and ideals","Openness: welcomes and shares ideas"]],
+["Self-disclosure works best with",["Feelings as well as facts","Greater breadth and depth over time","Focus on the present, not the past","Reciprocity","Some amount of risk","Work focus"]]],
+traps:["<b>False:</b> self-disclosure is synonymous with self-description.","<b>False:</b> less hierarchical, team-based organizations need LESS self-disclosure. They need more.","<b>False:</b> self-disclosure is not influenced by cultural rules and norms.","<b>True:</b> the more you know your strengths/weaknesses and accept feedback, the smaller your blind area."],
+qs:[
+["Sandra's husband knows she fidgets with her hair when stressed, but she is unaware of it. Which Johari area is this?","the blind area","Ch 2 Assignment"],
+["Which statement is true of trust?","Trust is situation-dependent, and it evolves over time.","Ch 2 Assignment"],
+["Which element of trust relates to your ability to honestly disclose and share your thoughts, beliefs and feelings?","integrity","Ch 2 Assignment"],
+["Which is an INEFFECTIVE practice for building trust in your department?","limiting the employee's access to information in the department","Ch 2 Assignment"],
+["The ______ area of the Johari window is information apparent to others but not to ourselves.","blind","Ch 2 Assignment"],
+["Self-disclosure is synonymous with self-description.","False","Ch 2 Assignment"],
+["Clara knows she is nervous during a presentation but doesn't let the audience know. This is the ______ of the Johari window.","hidden area","Ch 2 Assignment"],
+["As organizations become less hierarchical and more team-based, the need for self-disclosure reduces.","False","Ch 2 Assignment"],
+["To be effective with self-disclosure, Sam should…","speak openly and transparently without hidden agendas","Ch 2 Assignment"],
+["Unlike self-awareness, self-disclosure is not influenced by cultural rules and norms.","False","Ch 2 Assignment"],
+["Daniel shares personal stories with Lisa about balancing work and family. Daniel is involved in…","self-disclosure","Quiz 1"],
+["______ is the act of sharing your thoughts, feelings and ideas with others without self-deception and without distortion.","Self-disclosure","Quiz 1"],
+["Disclosing ourselves to an appropriate person can help us validate our perceptions of reality.","True","Quiz 1"],
+["The more we understand our strengths and weaknesses and are open to others' views, the smaller the blind area.","True","Quiz 1"],
+["Gerald's marketing team is new. Which practice best helps him build trust?","facilitating self-disclosure among his team members","Quiz 1"]]},
+
+{n:3,t:"Establishing Goals Consistent with Your Values and Ethics",es:"Metas SMART, valores y ética (Kohlberg).",
+terms:[
+["Goal","A level of proficiency or standard of behavior we wish to attain within a specified time."],
+["Goal setting","Identifying work/life priorities and developing strategies to reach personal and professional objectives."],
+["SMART goals","Specific, Measurable, Attainable, Realistic, Time frame. Also: make sure the goal is yours."],
+["Resilience","The ability to persevere in the face of adversity."],
+["Personal mission statement","Written statement that formalizes your dreams and increases your sense of purpose."],
+["Values","Concepts or beliefs about desirable outcomes that transcend specific situations and guide behavior."],
+["Instrumental vs. terminal values","Instrumental = the \"how\" (standards of behavior). Terminal = the \"what\" (end states you want in life)."],
+["Tangible vs. intangible values","Tangible: things you can see or hold (car, house, income). Intangible: concepts; each person can define them differently."],
+["Ethics","Moral principles that separate right from wrong (from Greek ethos)."],
+["Ethical dilemmas","Decisions based largely on judgment rather than indisputable facts; e.g., choosing between your own interests and others'."],
+["Stakeholders","Those with an interest in the outcome of a decision."],
+["Morality","A person's belief about his or her obligations."],
+["Ethical decision making","Recognize the ethical issue, make an ethical judgment, decide to do the ethical thing, and act ethically."],
+["Code of ethics","Written statement of values and guidelines for treating employees and customers."],
+["Ethics test","Series of questions that helps employees judge a situation before deciding."],
+["Ethical audit","Agreed-upon system to check whether performance meets the organization's professed values."]],
+lists:[["Kohlberg: 3 levels of moral development (6 stages)",["Preconventional: self-interest, obey to avoid punishment; autocratic managers","Conventional: conform to society's norms; social accord and system maintenance; managers encourage cooperation","Postconventional: reasoning based on personal values and principles"]]],
+traps:["Both <b>\"cooperation and productive working relationships\"</b> and <b>\"social accord and system maintenance\"</b> = conventional level."],
+qs:[
+["According to Kohlberg, managers encourage cooperation and productive working relationships at the ______ level.","conventional","Quiz 2"],
+["Which statement is true of ethical dilemmas?","They arise when managers must choose between their own interests and those of others.","Quiz 2"],
+["______ are concepts or beliefs about desirable outcomes that transcend specific situations and guide behavior.","Values","Quiz 2"],
+["Which statement is true of values?","Intangible values can be defined differently for each person.","Quiz 2"],
+["According to Kohlberg, social accord and system maintenance are part of the ______ level.","conventional","Quiz 2"],
+["How can Julia demonstrate her commitment to resolving ethical issues caused by the former CEO?","All of these strategies (stakeholders, reputation, changing the culture) show her commitment.","Ch 3 Videos"],
+["According to Mandy, the founder's approach created a work environment that can be described as…","toxic","Ch 3 Videos"],
+["Patrick recommends Julia start culture change by first…","issuing a formal statement to employees, stakeholders, and customers","Ch 3 Videos"],
+["Ben suggests Julia change the culture by…","insisting top employees start to model better behavior and act in the company's best interests","Ch 3 Videos"],
+["Situations where people set goals or decide based largely on judgments rather than indisputable facts are called…","ethical dilemmas","Ch 3 Videos"]]},
+
+{n:4,t:"Self-Management",es:"Inteligencia emocional, manejo del tiempo y del estrés.",
+terms:[
+["Self-management","Controlling your decisions and behavior by assessing problems and setting goals and strategies. It is learned, not innate."],
+["Emotional intelligence (EQ)","Awareness of your emotional and rational responses; using emotions wisely in social settings."],
+["Time management","Behaviors that aim at an effective use of time while performing goal-directed activities."],
+["Time famine","Feeling you have too much to do and not enough time."],
+["Procrastination","Intentionally deferring or delaying work that must be completed."],
+["80/20 rule","About 80% of results come from 20% of focused time."],
+["Stress (Selye)","The nonspecific response of the body to any demand made upon it."],
+["Eustress vs. distress","Eustress is beneficial (enthusiasm, productivity). Distress dampens spirits and hurts health."],
+["Stress management","Efforts to change perceptions and behavior when external and internal demands exceed personal resources."],
+["Physiological / psychological / organizational stress","Physical problems from mental anguish / mental effects / adverse reaction to excessive work pressure."],
+["Failure to delegate","Inability to assign task responsibility to others; a source of stress."],
+["Cognitive vs. behavioral strategies","Cognitive: change thinking and emotions. Behavioral: change behavior (time management, goal planning, lifestyle)."],
+["Self-regulation","Long-term commitment to control your impulses, emotions and behaviors."],
+["Anticipatory fear","Two parts: anxiety (preoccupation with an anticipated threat) + worry (struggle to devise a way to escape it)."],
+["Good fear vs. bad fear","Good fear keeps you alert; bad fear is a misreading of a situation."],
+["Fear of failure","Avoiding an undertaking because you anticipate shame on failing. Overcome it by looking for the \"why\" and finding a solution."],
+["Mindfulness-based stress reduction","Structured program of meditation and yoga to gain control, clarity and healthy living."]],
+lists:[["5 components of EQ",["Self-awareness","Self-regulation","Motivation","Empathy","Social skills"]],
+["Organizational responses to stress",["Employee assistance programs (EAPs): counseling","Stress management training (SMT): preventive courses","Plus wellness and organizational change programs"]]],
+traps:["<b>False:</b> eustress dampens spirits. That's distress.","<b>True:</b> too little stress can be as harmful as too much."],
+qs:[
+["Which is a component of emotional intelligence?","self-awareness","Ch 4 Assignment"],
+["______ refers to efforts to change perceptions and behavior when external and internal demands exceed personal resources.","Stress management","Ch 4 Assignment"],
+["Anxiety and worry are the two components of anticipatory fear.","True","Ch 4 Assignment"],
+["Which statement is true of eustress?","It is beneficial.","Ch 4 Assignment"],
+["______ is a structured approach combining meditation and yoga to achieve control, clarity and healthy living.","Mindfulness-based stress reduction","Ch 4 Assignment"],
+["Mindfulness-based stress reduction aims at reinforcing human capacities for relaxation, awareness, insight, and behavior change.","True","Ch 4 Assignment"],
+["Eustress dampens spirits and results in debilitating effects.","False","Ch 4 Assignment"],
+["Fear of failure can be overcome by looking for the \"why\" and finding a solution.","True","Ch 4 Assignment"],
+["According to the 80/20 rule in time management…","an estimated 80 percent of results are achieved from 20 percent of focused time","Ch 4 Assignment"],
+["In anticipatory fear, ______ is a preoccupation with an anticipated threat.","anxiety","Ch 4 Assignment"]]},
+
+{n:5,t:"Understanding and Working with Diverse Others",es:"Diversidad, barreras (prejuicio, etnocentrismo) y culturas (Hofstede).",
+terms:[
+["Diversity","Any attribute that creates a perception that someone is different from another."],
+["Surface-level vs. deep-level diversity","Visible traits (age, gender, race) vs. values, attitudes and personality."],
+["Valuing vs. managing diversity","Valuing is passive. Managing diversity is supervising and directing differences so employees reach their potential while meeting strategic goals."],
+["Equal employment opportunity","Employment decisions made without regard to protected attributes."],
+["Affirmative action","Proactive steps based on race or gender to remedy past discrimination and prevent future discrimination."],
+["Americans with Disabilities Act","Law that protects against neurodiverse (disability) discrimination."],
+["Global mindset","Intellectual + psychological + social capital (Javidan, Thunderbird)."]],
+lists:[["Barriers to accepting diversity",["Prejudice: unjustified negative attitude toward a group member","Ethnocentrism: regarding your own group as superior","Stereotypes: beliefs applied to ALL members of a group","Blaming the victim: incorrect causal attributions","Discrimination: barring someone because of their group","Harassment: shunning or abusing because of group","Backlash: resentment when underrepresented groups gain power"]],
+["Hofstede's cultural dimensions",["Power distance: acceptance of unequal power","Individualism vs. collectivism","Uncertainty avoidance: threat felt from ambiguity","Masculinity vs. femininity: assertiveness vs. relationships and quality of life","Long-term vs. short-term orientation"]]],
+traps:["<b>Microaggressions</b> are NOT on the list of common barriers.","<b>False:</b> ethnocentrism tends to be inconsistent with all individuals."],
+qs:[
+["\"He got what he deserved\" about a man accidentally hit by a car illustrates…","blaming the victim","Ch 5 Assignment"],
+["Which law protects individuals against neurodiverse discrimination?","The Americans with Disabilities Act","Ch 5 Assignment"],
+["Which is NOT one of the common barriers to accepting diversity?","microaggressions","Ch 5 Assignment"],
+["Affirmative action programs seek to remedy past discrimination with proactive steps based on race or gender.","True","Ch 5 Assignment"],
+["Ethnocentrism tends to be inconsistent with all individuals.","False","Ch 5 Assignment"],
+["Diversity is best understood and managed within an open organizational culture.","True","Ch 5 Assignment"],
+["______ involves supervising, coordinating and directing the differences individuals bring so they reach their full potential while meeting strategic goals.","Managing diversity","Ch 5 Assignment"],
+["Remo believes his Harvard degree makes him superior to others. This is an example of…","ethnocentrism","Ch 5 Assignment"],
+["______ seek to remedy past discrimination by implementing proactive steps based on race or gender.","Affirmative action programs","Ch 5 Assignment"],
+["Establishing superior customer service is a positive outcome of effectively managing diversity.","True","Ch 5 Assignment"]]},
+
+{n:6,t:"Listening and Nonverbal Communication",es:"Escucha activa y lenguaje no verbal (kinesics, haptics, proxemics…).",
+terms:[
+["Listening","Hearing someone, processing it, and showing you understand the speaker's intent. It is NOT passive."],
+["3 dimensions of listening","Sensing → processing/evaluating → responding."],
+["Passive / attentive / active listening","Absorb information / genuinely interested / active or empathetic listening, the most powerful level and the most work."],
+["70/30 principle","Active listeners spend about 70% of their time listening and less than 30% talking."],
+["Speaking/listening gap","People speak 120–150 wpm but we can process 275–300 wpm (think up to 500), so we tune in and out."],
+["Selective memory","Hearing and remembering only what we want (only praise, or only criticism)."],
+["Nonverbal communication","Conveying meaning through means other than words. Trust improves when verbal and nonverbal messages align."]],
+lists:[["Nonverbal components",["Kinesics: body movement, gestures, posture","Paralanguage: tone, volume, pitch, speech rate (an unsteady voice)","Environment: layout, lighting, color (chairs around the desk = egalitarian)","Chronemics: how we use and structure TIME","Proxemics: how we use SPACE","Haptics: use of TOUCH; depends on the relationship"]],
+["Barriers to effective listening",["Physiological limitations (80% of learning is visual)","Speaking/listening gap","Selective perception","Selective memory","Forming a response before the speaker finishes"]]],
+traps:["<b>False:</b> haptics = time. Haptics = touch; chronemics = time.","<b>False:</b> selective perception is a characteristic of active listening. It's a barrier.","<b>False:</b> unlike men, women use communication to request action."],
+qs:[
+["Listening is a passive activity.","False","Ch 6 Assignment"],
+["Jeremy treasures every applause from his manager and ignores every criticism, so he doesn't improve. Which listening barrier is this?","selective memory","Ch 6 Assignment"],
+["Rhonda's voice was unsteady while presenting, so teammates thought she was nervous. This nonverbal component is…","paralanguage","Ch 6 Assignment"],
+["Harry wants his office layout to send an egalitarian message. He should…","arrange the chairs around his desk","Ch 6 Assignment"],
+["One of the most common listener mistakes is forming responses before hearing the speaker's complete message.","True","Ch 6 Assignment"],
+["______ refers to the use of touch in nonverbal communication.","Haptics","Ch 6 Assignment"],
+["Which statement is true of nonverbal messages?","Trust improves when your nonverbal and verbal communication are in alignment.","Ch 6 Assignment · Quiz 3"],
+["Which is true of haptics?","Its use depends on the type of relationship between people.","Ch 6 Assignment"],
+["Selective perception is a characteristic of active listening.","False","Ch 6 Assignment"],
+["Haptics is the study of how humans use and structure time.","False","Ch 6 Assignment · Quiz 3"],
+["The \"70/30\" principle says true active listeners spend almost 70 percent of their time…","listening and less than 30 percent of their time talking","Quiz 3"],
+["A boss says he likes your ideas while rolling his eyes. You'd believe he…","lacks confidence in your suggestions","Quiz 3"],
+["Unlike men, women tend to use communication to request action.","False","Quiz 3"]]},
+
+{n:7,t:"Communicating Effectively",es:"Proceso de comunicación, medio correcto, barreras y comunicación asertiva.",
+terms:[
+["Communication","The act of exchanging thoughts, messages or information."],
+["Encode / decode","Sender encodes the message from their perceptions; the receiver decodes (interprets) it from theirs."],
+["Communication channel","The medium the message travels through: oral, written or electronic."],
+["Feedback","The receiver sends a message back; it makes communication two-way."],
+["Noise","Anything that interferes; it can happen at any point in the process."],
+["Information richness","The information-carrying capacity of a medium. Face-to-face is the richest."],
+["Netiquette","Internet etiquette (no ALL CAPS, remember the human)."],
+["Information overload","Volume of information exceeds a person's capacity to process it."],
+["Filtering","Intentionally manipulating information to make it more favorable to the receiver."],
+["Message incongruency","Your words and your actions/nonverbals don't match."],
+["Passive communication","Indirect, avoids conflict, easily persuaded, hides real opinions."],
+["Aggressive communication","Controls, humiliates, dominates, always right, uses absolutes, blames."],
+["Assertive communication","Direct, honest and respectful; uses \"I\" messages and takes responsibility."]],
+lists:[["Communication process (4 steps)",["1. Sender encodes the message","2. Chooses the medium and sends it","3. Receiver decodes the message","4. Receiver gives feedback (noise can appear anywhere)"]],
+["Barriers to effective communication",["Information overload","Emotions","Trust and credibility","Time","Filtering","Message incongruency"]],
+["\"I\" message (3 parts)",["What happened (behavior)","How you feel","Why it matters (the effect)"]]],
+traps:["Oral communication is managers' favorite because it gives an <b>automatic two-way exchange</b>.","Drawback of written communication: you <b>can't decode nuances and gestures</b>."],
+qs:[
+["Susan praises Rob via email for his training program. Susan is engaging in the ___ process using a(n) ___ medium.","encoding; written","Ch 7 Videos"],
+["Kavitha's supervisor replies to her email asking for clarification. The reply is which step?","feedback","Ch 7 Videos"],
+["What is the third step in the communication process?","Receiver decodes the message.","Ch 7 Videos"],
+["Why is oral communication the most preferred form for managers?","because it provides an automatic two-way exchange between sender and receiver","Ch 7 Videos"],
+["Which is a drawback of written communication?","It is almost impossible to decode nuances and gestures that clarify the sender's intent.","Ch 7 Videos"]]},
+
+{n:8,t:"Persuading Individuals and Audiences",es:"Persuasión: ACE, disonancia, inoculación y los 6 principios de Cialdini.",
+terms:[
+["Persuasion","A form of influence. It gets people to accept, believe and act on ideas."],
+["Cognitive dissonance (Festinger)","Tension when beliefs don't align with behavior; a persuader helps restore consonance."],
+["Inoculation theory","Warn people ahead of time about the counterarguments so they accept your decision (explaining a temporary pay cut before objections)."],
+["ACE theory (Reardon)","Appropriateness (the right thing by norms), Consistency (with past behavior or beliefs), Effectiveness (leads to a good outcome)."],
+["Credibility","Believability of the messenger: positive appearance, trustworthiness, expertise, composure."],
+["Framing for common ground","Describe a vivid context, set boundaries and rules up front (this DEcreases the look of manipulation), and show shared benefits."],
+["Manipulation","Getting people to believe or do something not in their best interest."]],
+lists:[["The persuasion process (6 steps)",["Understand others' motivations and needs","Establish credibility","Frame for common ground","Engage in joint problem solving","Support with logic and reasoning","Reinforce with emotions and basic instincts"]],
+["Cialdini's 6 principles",["Reciprocity/obligation","Scarcity (must be accurate)","Consensus/social proof: testimonials of similar others and experts","Liking: similarity and praise","Commitment/consistency: remind people of public commitments","Authority"]]],
+traps:["<b>False:</b> you must say everything you know. Errors in reasoning give the listener reason to doubt you.","<b>False:</b> persuasion is irrelevant in nonhierarchical environments.","<b>False:</b> clarifying rules up front increases manipulation."],
+qs:[
+["Errors in reasoning can make a listener doubt you, so you must say everything you know about the subject.","False","Ch 8 Assignment"],
+["Andrew reminds Jennifer of her interview promise and her early efficiency. Which ACE characteristic is he using?","consistency","Ch 8 Assignment"],
+["For managers to be effective in persuasion, they should…","adopt a democratic approach in getting the employees to buy into their ideas","Ch 8 Assignment"],
+["Through good framing, one can create a logical structure and establish the necessary constraints for decision making.","True","Ch 8 Assignment"],
+["A persuasive presentation requires getting the audience to accept, believe and act on the ideas, not just giving information.","True","Ch 8 Assignment"],
+["How can an effective persuader use consensus/social proof?","by sharing testimonials of similar others and experts","Ch 8 Assignment"],
+["Management explains before objections that a pay cut is temporary and avoids downsizing. Which theory is this?","inoculation theory","Ch 8 Assignment"],
+["Which is true of persuasion?","It is a form of influence.","Ch 8 Assignment"],
+["Persuasion is irrelevant in a nonhierarchical environment where all levels help formulate strategy.","False","Ch 8 Assignment"],
+["When framing for common ground, clarifying the rules up front increases the appearance of manipulation.","False","Ch 8 Assignment"]]},
+
+{n:9,t:"Negotiation",es:"Negociación integrativa vs distributiva, BATNA, etapas y terceros.",
+terms:[
+["Negotiation","Two or more parties share concerns to reach mutual benefit; it occurs when parties have both shared AND opposed interests."],
+["Integrative bargaining","Win–win; best when both parties want to preserve the relationship; needs open communication."],
+["Distributive bargaining","Dividing a fixed pie; win–lose; adversarial."],
+["BATNA","Best alternative to a negotiated agreement (Fisher & Ury)."],
+["Position vs. interest","What you say you want vs. why you want it. Learn the interests behind positions."],
+["Objective criteria","Established norms for comparing the value of options."],
+["Anchoring","An opening offer or listed price sets the bounds of bargaining."],
+["Manageable vs. unmanageable questions","Manageable: start thinking and get information. Unmanageable (incl. heated questions): cause difficulty and angry responses."],
+["Caucus","A time-out to regroup and adjust strategy."],
+["Team-based negotiation","Each side has 2+ people working as a team (residents negotiating with a construction company)."],
+["Multiparty / virtual / global negotiations","More than two parties / done electronically / across cultures."],
+["Promise (verbal tactic)","\"If you lower the price by $5, I will order in bulk.\""]],
+lists:[["5 stages of negotiating",["Preparation and planning","Defining ground rules","Clarifying and justifying your case","Bargaining and problem solving","Closure and implementation"]],
+["Third parties",["Arbitrator: legal power to BIND both parties to an agreement","Mediator: neutral, no stake in the outcome","Conciliator: keeps accurate information flowing","Consultant: teaches negotiation skills"]],
+["Strategies",["Scripting","Agenda setting","Anchoring","Cultivating positive emotions","Framing","Questioning","Summarizing","Managing"]]],
+traps:["<b>False:</b> an arbitrator controls the process but not the outcome. (Arbitrator decides the outcome.)","<b>False:</b> more teams = less need for negotiation skills.","<b>False:</b> Fisher and Ury say negotiators should avoid change."],
+qs:[
+["An arbitrator controls the process but has no control over the outcome.","False","Ch 9 Assignment"],
+["Increased use of teams in the workplace has reduced the need for negotiation skills.","False","Ch 9 Assignment"],
+["An integrative bargaining strategy is most appropriate when…","both parties are committed to preserving the relationship that exists between them","Ch 9 Assignment"],
+["In negotiations, it is important for both parties to learn the interests behind the stated position.","True","Ch 9 Assignment"],
+["Richard's customer quotes an unprofitable price. Which statement would be most INEFFECTIVE?","\"You are being unfair by quoting such a low price on the product.\"","Ch 9 Assignment"],
+["Which is true about integrative bargaining?","It needs a climate that supports and promotes open communication.","Ch 9 Assignment"],
+["Wilson sells a $700 plan to a loyal customer for $650 plus free services to keep the relationship. This is…","integrative bargaining","Ch 9 Assignment"],
+["Residents of Yellowcard Avenue negotiate together with a construction company. This is…","team-based negotiation","Ch 9 Assignment"],
+["Which statement best illustrates promise as a verbal negotiation tactic?","\"If you lower the price by $5, I will order in bulk.\"","Ch 9 Assignment"],
+["Which type of question is most likely to produce defensive or angry responses?","heated questions","Ch 9 Assignment"],
+["Negotiation occurs when all parties have both shared interests and opposed interests.","True","Quiz 5"],
+["According to Fisher and Ury, negotiators should avoid change.","False","Quiz 5"]]},
+
+{n:10,t:"Building Teams and Work Groups",es:"Equipos vs grupos, tipos, etapas (forming → adjourning) y miembros problema.",
+terms:[
+["Group","People who work together but aren't necessarily working toward the same goal."],
+["Team","A formal work group working together toward a COMMON goal. Teams don't occur naturally; they need preplanning."],
+["Cross-functional team","Members from different areas; new products or company-wide problems."],
+["Self-managed team","Responsible for a complete package of work; almost complete discretion."],
+["Task force","Ad hoc, temporary team to solve a specific problem."],
+["Process improvement team","Focuses on improving a specific method or procedure."],
+["Virtual team","Works across time, space and organizational boundaries."],
+["Team norms","Informal rules a group adopts to regulate behavior (reply within 24 hours)."],
+["Team interdependence","How much members depend on each other to do their own work."],
+["High-performance team","Motivated, goal-oriented; common purpose and commitment to quality."],
+["Groupthink","Agreeing reluctantly to keep harmony instead of thinking critically."],
+["Group-hate","Negative view of working in groups that affects participation."],
+["Social loafing / free riding","Some members contribute less and let others do their share."],
+["Risky shift","A group agrees to a riskier action than any individual would alone."]],
+lists:[["Team development stages",["Forming: define the assignment, scope, objectives and resources","Storming: conflict, resistance, emotions","Norming: harmony, constructive criticism, unity","Performing: differences worked out, stable membership, eyes on the prize","Adjourning: tie up loose ends; disband or take a break"]],
+["Problem team members",["Absentee member: distracted by work or family, doesn't follow through","Social loafer: hides that they don't contribute","Procrastinator: puts things off"]]],
+traps:["<b>False:</b> teams occur naturally.","<b>False:</b> the best teams are ad hoc and unstructured.","<b>False:</b> only 10–12% of U.S. companies use teams."],
+qs:[
+["Teams occur naturally rather than through careful preplanning and thought.","False","Ch 10 Assignment"],
+["In the ______ stage, the main task is to tie up loose ends and complete final follow-up.","adjourning","Ch 10 Assignment"],
+["Which is a defining characteristic of a group?","It is a collection of people who work together but aren't necessarily working collectively toward the same goal.","Ch 10 Assignment · Quiz 5"],
+["In the ______ stage, the team has worked through differences, membership is stable, the task is clear, eyes are on the prize.","performing","Ch 10 Assignment"],
+["Team leaders who act more like coaches than managers develop more participative, motivated teams.","True","Ch 10 Assignment"],
+["The best teams are ad hoc and unstructured.","False","Ch 10 Assignment"],
+["Mary often fails to follow through on team commitments because of family responsibilities. She is a(n)…","absentee member","Ch 10 Assignment"],
+["At the adjourning stage, team members are most likely to…","disband permanently or take a temporary break","Ch 10 Assignment"],
+["Which best defines group-hate?","The negative view some people have of working in groups that can influence their participation.","Ch 10 Assignment"],
+["Some members participate much less and let others do their share. This is…","social loafing","Ch 10 Assignment"],
+["In the ______ stage, members define the initial assignment, the scope and objectives, and the resources available.","forming","Quiz 5"],
+["About 10–12% of U.S. companies use teams, making teamwork one of the least required skills.","False","Quiz 5"],
+["Kira didn't lead well in the ___ stage, so the team got stuck in the ___ stage.","forming; storming","Ch 10 Videos"],
+["The hospital group trying to fix delayed patient releases is what type of group?","task force","Ch 10 Videos"],
+["Kira allowed the conflict between Blake and Sarah to turn…","dysfunctional","Ch 10 Videos"],
+["Which is NOT a benefit of James's virtual team?","duplication of effort","Ch 10 Videos"],
+["Which best practice is James struggling with?","modifying the communications process among team members","Ch 10 Videos"],
+["Wendy relies on Bernard's work to get her tasks done. This is an example of…","team interdependence","Ch 10 Videos"],
+["Asking members to reply within 24 hours would institute a(n)…","team norm","Ch 10 Videos"],
+["Based on the interaction in James's virtual meeting, the team is probably in the ______ stage.","storming","Ch 10 Videos"]]},
+
+{n:11,t:"Managing Interpersonal and Organizational Conflict",es:"Tipos de conflicto, fuentes y las 5 estrategias.",
+terms:[
+["Conflict","Incompatible goals, cognitions or emotions that lead to opposition."],
+["Views of conflict","Traditional: always bad. Human relations (1940–70): natural, accept it. Interactionist: inevitable and helpful if some tension keeps the group energized."],
+["Task vs. relationship conflict","Encourage task conflict (diverse viewpoints) and minimize relationship conflict."],
+["Functional vs. dysfunctional conflict","Supports objectives vs. hinders performance (stress, heightened emotionality)."],
+["Intragroup vs. intergroup conflict","Between members of ONE group vs. between competing subgroups."],
+["Psychological safety","Belief you can share openly without risk of retaliation."]],
+lists:[["5 conflict strategies (choose by your goals + importance of the relationship)",["Avoiding: retreat and hope it goes away; dangerous if the matter needs attention","Accommodating (smoothing): keep the relationship over the goal","Compromising: split the difference","Competing (forcing): win at all costs; good when unpopular decisions must be issued","Collaborating (integrating): win–win; disadvantage: loss of sense of autonomy"]],
+["Sources of conflict",["Competitive and changing environment","Limited resources","Differences in goals","Miscommunication","Differing attitudes, values, perceptions","Style differences","Inability to manage stress"]]],
+traps:["<b>False:</b> conflict is positive when it has heightened emotionality.","<b>False:</b> conflicting values are the easiest source to resolve.","<b>False:</b> differences between SUBGROUPS = intragroup. That's intergroup."],
+qs:[
+["The two main factors when selecting a conflict strategy are your goals and the…","importance of relationships to you","Ch 11 Assignment"],
+["Which strategy means not dealing with issues and retreating, hoping it goes away?","avoidance","Ch 11 Assignment"],
+["Anne wins at all costs, is assertive, and compels others to follow her rules. Her strategy is…","the competition strategy","Ch 11 Assignment"],
+["Competing proves effective when unpopular decisions need to be issued.","True","Ch 11 Assignment"],
+["Conflict is viewed as positive when it is characterized by heightened emotionality.","False","Ch 11 Assignment"],
+["Conflicting values are the most easy-to-resolve source of conflict.","False","Ch 11 Assignment"],
+["Which strategy is dangerous if the matter requires one's attention?","the avoidance strategy","Ch 11 Assignment"],
+["Differences between members of one group are an…","intragroup conflict","Ch 11 Assignment · Quiz 6"],
+["Andrew humiliates Mia and her coworkers. What strategy should Mia consider?","She should try to understand the reasons behind his behavior.","Ch 11 Assignment"],
+["Some conflicts aren't worth resolving. To manage such cases, it is ideal to…","decide whether to engage in the conflict in the first place","Ch 11 Assignment"],
+["Identify the disadvantage of collaboration as a conflict strategy.","loss of sense of autonomy","Quiz 6"],
+["Differences between different subgroups of an organization lead to intragroup conflict.","False","Quiz 6"]]},
+
+{n:12,t:"Achieving Business Results through Effective Meetings",es:"Tipos de juntas, agenda y etapas de una junta.",
+terms:[
+["Synergy","The belief that two heads are better than one."],
+["Agenda","Specific plan for the meeting, created and distributed ahead of time."],
+["Calendaring","Checking or adding to a colleague's calendar (e.g., Outlook)."],
+["Operating guidelines","Norms the group agrees to follow, set at the meeting kickoff."],
+["Process check / meeting evaluation","Members say how they felt about what was accomplished and how."],
+["Virtual meeting tools","Teleconferencing, electronic messaging/chat, video- and webconferencing."]],
+lists:[["Types of meetings",["Information sharing: members report progress","Information dissemination: critical information is shared (e.g., announcing a new incentive system)","Problem solving / decision making","Symbolic/social: celebrations; the one type that needs face-to-face","Innovation: create new products or services"]],
+["Meeting stages",["Preliminary/initial: state purpose and objectives","Kickoff (heart of the meeting): set operating guidelines","Summary of accomplishments (wrap-up): review decisions with the scribe's notes","Evaluation and planning: process check; often skipped"]]],
+traps:["Reviewing decisions and recapping with the scribe's notes = <b>summary of accomplishments</b>."],
+qs:[
+["Adam reviews decisions, discusses key points and recaps with the scribe. He is in the ______ stage.","summary of accomplishments","Quiz 6"],
+["Richard calls a meeting to notify employees about the bank's new incentive system. The meeting is to…","disseminate information","Quiz 6"]]},
+
+{n:13,t:"Facilitating Team Success",es:"Facilitación: proceso vs contenido, prevenciones, intervenciones y personas problema.",
+terms:[
+["Facilitation","Activities before, during and after meetings to help a group achieve its own outcomes."],
+["Facilitator (process consultant)","Usually a neutral third party who monitors and improves the team's PROCESS (how) more than its content (what)."],
+["Task-related behaviors","Focus on content: getting the task done (e.g., summarizing)."],
+["Maintenance-related behaviors","Focus on how the group works together (harmonizing, compromising, setting norms, testing limits)."],
+["Dysfunctional behaviors","Actions that hinder the team's progress."],
+["Facilitative preventions","Done before or early to stop problems: ground rules, getting agreement on process."],
+["Intervention","Interrupting the team's process to help when problems surface."],
+["Ice-breakers / energizers","Break the stiffness at the start / revive a low-energy meeting."],
+["Graphic facilitation","Uses words and pictures to record a meeting."],
+["Objectivity","Viewing a situation without personal bias (a benefit of an outside facilitator)."]],
+lists:[["Problem people",["Know-it-all: paraphrase, then invite others","Drifter: talks about irrelevant things","Advice seeker: asks you to solve their issue with a teammate","Silent member: withdrawn, doesn't participate","Dominator, naysayer, attacker"]],
+["Limits of facilitation",["Not a remedy for all organizational challenges","A very directive facilitator makes the team depend on them","Avoid process battles"]]],
+traps:["<b>False:</b> harmonizing and compromising are task-related. They're maintenance-related.","<b>False:</b> team facilitation is a remedy for all organizational challenges."],
+qs:[
+["Which approach helps a facilitator conduct a facilitative intervention?","avoiding process battles","Ch 13 Assignment"],
+["Team facilitation is a remedy for all organizational challenges.","False","Ch 13 Assignment"],
+["Facilitators must be knowledgeable about decision-making and problem-solving tools.","True","Ch 13 Assignment"],
+["The more directive a facilitator is, the more members expect it instead of developing their own skills.","True","Ch 13 Assignment"],
+["Jane tells Matt at length about a problem with a teammate and wants his help. She is…","the advice seeker","Ch 13 Assignment"],
+["Anne asks the speaker to choose questions during or after his talk. Which prevention strategy is this?","getting agreement on process","Ch 13 Assignment"],
+["Janice talks about irrelevant things in meetings. She is a(n)…","drifter","Ch 13 Assignment"],
+["Rachel sets norms and tests limits so the team manages itself. Her behavior is…","maintenance-related","Ch 13 Assignment"],
+["Harmonizing and compromising are task-related behaviors.","False","Ch 13 Assignment"],
+["According to Schein, which is a task-related behavior monitored by facilitators?","summarizing","Ch 13 Assignment"]]},
+
+{n:14,t:"Making Decisions and Solving Problems Creatively",es:"Proceso de decisión de 7 pasos, PDCA, brainstorming y creatividad.",
+terms:[
+["Decision making","Considering and prioritizing possibilities to choose one option over others."],
+["Analysis paralysis","Being so overwhelmed by options that you never choose."],
+["Collaborative decision making","Find options that meet your priorities and the other parties'."],
+["PDCA cycle","Plan, Do, Check, Act (Shewhart; taken to Japan by Deming)."],
+["Brainstorming","Generating many ideas; variations: round robin, nominal group technique (NGT), Post-it Note brainstorming."],
+["Nominal group technique","Reduces the effect of status differences in the group."],
+["Affinitizing","Grouping brainstormed ideas into categories."],
+["Multivoting","Voting to narrow a list and build consensus."],
+["Creativity (Goman)","Bringing into existence an idea that is new to you."],
+["Convergent vs. divergent thinking","Move from a problem toward one solution vs. open up many possibilities. Creative problem solving needs both."],
+["Idea killers / idea growers","Statements that shut down creativity / keep it going."],
+["P-P-C technique","Positives, Possibilities, Concerns."],
+["Design thinking","Seeing the world as it could be."]],
+lists:[["7-step decision-making process",["Identify the core issues","Determine a decision-making approach","Generate options","Research options","Evaluate options","Reach a decision","Implement and monitor the decision"]]],
+traps:["Jumping straight to a solution skips <b>generating, researching and evaluating options</b>."],
+qs:[
+["At the start, Ava doesn't follow the decision-making process (Figure 14-1). What did she do wrong?","She quickly jumped to the solution of ordering an evacuation.","Ch 14 Videos"],
+["Which is NOT an advantage of including the Mayor and Police Chief?","authority to make the decision","Ch 14 Videos"],
+["Most likely reason Ava isn't using brainstorming?","limited time","Ch 14 Videos"]]},
+
+{n:15,t:"Effective and Ethical Use of Power and Influence",es:"Bases de poder, política organizacional y manejo de impresiones.",
+terms:[
+["Position (formal) power","Comes from your position: legitimate, reward and coercive power."],
+["Legitimate power","Based on a formal position or title (\"this policy comes from corporate\")."],
+["Reward power","Ability to give rewards."],
+["Coercive power","Subordinates comply to avoid punishment."],
+["Information power","Access to vital information and control over who gets it."],
+["Person (informal) power","Comes from your qualities: expert and referent power."],
+["Expert power","Your skills and competencies (training, volunteering for challenging projects)."],
+["Referent power","People like you and want to identify with you; built through relationships and communication."],
+["Organizational politics (politicking)","Using power and information to move resources toward preferred objectives. You can't (and shouldn't) eliminate it."],
+["Locus of control","Belief in how much control you have. Internal = you control outcomes; external = outside forces do."],
+["Machiavellianism","Using any means for personal gain; high Machs believe the end justifies the means."],
+["Impression management","Influencing the images people have of you (e.g., humor as a lead-in to substance)."],
+["Information management","Getting useful information and keeping it accessible."],
+["Managing up","Show how your ideas benefit the organization and your boss's goals."]],
+lists:[["Strategic actions for politicking",["Asserting: present ideas in a straightforward, professional way","Bridging: gain support by listening and building relationships","Negotiating: compromise or make concessions"]]],
+traps:["<b>False:</b> high Machiavellians think the end is justified only by ethical means.","<b>False:</b> a strong EXTERNAL locus of control means you control external matters.","<b>True:</b> two-way communication reduces unfair politicking."],
+qs:[
+["Liam meets a client for the first time and wants a positive impression. An effective practice is…","Liam should use humor as a lead-in to substance.","Ch 15 Assignment"],
+["High Machiavellians believe the end is justified only when met through ethical means.","False","Ch 15 Assignment"],
+["With coercive power, subordinates comply primarily because they…","want to avoid punishment","Ch 15 Assignment"],
+["Which is true of bridging?","It refers to gaining support by listening and by building relationships.","Ch 15 Assignment"],
+["As a manager, ensure there is no scope for politicking in the organization.","False","Ch 15 Assignment"],
+["Using training opportunities and volunteering for challenging projects adds to your…","expert power","Ch 15 Assignment"],
+["A strong external locus of control means you see yourself as having extensive control over external matters.","False","Ch 15 Assignment"],
+["An environment that supports two-way communication helps reduce unfair politicking.","True","Ch 15 Assignment"],
+["Which strategic action for politicking involves compromising or making concessions?","negotiating","Ch 15 Assignment"],
+["Which is a characteristic of referent power?","It involves building relationships with others through effective communication and interpersonal skills.","Ch 15 Assignment"],
+["Mark: \"This is a policy straight from corporate. We have to follow it.\" What type of power?","legitimate","Ch 15 Videos"],
+["In Mark's absence, what power does Sherry (assistant manager) have to enforce the holiday policy?","legitimate","Ch 15 Videos"],
+["Amir works harder because he thinks Mark is a great person. What power explains this?","referent","Ch 15 Videos"]]}
+];
+
+// Trampas: [veredicto, cómo venía en el curso, lo correcto]. "F" falso, "V" verdadero, "D" dato que preguntan.
+const TRAMPAS = {
+1:[["F","Individuals who score high on conscientiousness are more likely to be viewed as uncaring and disrespectful.","Conscientious es alguien confiable, que cumple."],
+   ["F","Managers who have low self-awareness are superior performers.","Tener poca autoconciencia no hace mejores gerentes."],
+   ["F","Fundamental attribution error involves underestimating the influence of internal factors when evaluating the behavior of others.","Es al revés: sobreestima lo interno (la persona) y subestima lo externo (la situación)."]],
+2:[["F","Self-disclosure is synonymous with self-description.","Self-description son datos básicos (edad, carrera). Self-disclosure es contar lo que piensas y sientes."],
+   ["F","As organizations become less hierarchical and more team-based, the need for self-disclosure reduces.","Con más trabajo en equipo se necesita más self-disclosure."],
+   ["F","Unlike self-awareness, self-disclosure is not influenced by cultural rules and norms.","La cultura sí influye."],
+   ["V","The more we understand our strengths and weaknesses and are open to others' views, the smaller the blind area.","Entre más feedback aceptas, más chica es el área ciega."]],
+3:[["D","Managers encourage cooperation and productive working relationships. / Social accord and system maintenance.","Las dos son del nivel conventional de Kohlberg."]],
+4:[["F","Eustress dampens spirits and results in debilitating effects.","Eso es distress. Eustress es el estrés bueno."],
+   ["V","Too little stress can be as harmful as too much.","Muy poco estrés aburre y desmotiva, y mucho te desgasta. Lo sano es un punto medio."]],
+5:[["D","Microaggressions","No está en la lista de barreras comunes para aceptar la diversidad."],
+   ["F","Ethnocentrism tends to be inconsistent with all individuals.","Todos tendemos un poco al etnocentrismo; es algo común en todas las personas, no algo raro."]],
+6:[["F","Haptics refers to time.","Haptics es el tacto. El tiempo es chronemics."],
+   ["F","Selective perception is a characteristic of active listening.","Es una barrera para escuchar, no parte de la escucha activa."],
+   ["F","Unlike men, women use communication to request action.","Según el libro es al revés: los hombres tienden a usar la comunicación para pedir acción, y las mujeres para crear relación."]],
+7:[["D","Why is oral communication managers' favorite?","Automatic two-way exchange: hay respuesta al momento."],
+   ["D","A drawback of written communication.","Can't decode nuances and gestures: no ves gestos ni tono."]],
+8:[["F","You must say everything you know.","Si te equivocas en algo, el otro empieza a dudar de ti."],
+   ["F","Persuasion is irrelevant in nonhierarchical environments.","Sin jerarquía no puedes mandar, tienes que convencer. Por eso la persuasión importa más."],
+   ["F","Clarifying rules up front increases manipulation.","Aclarar las reglas desde el principio da transparencia, y eso reduce la sensación de manipulación."]],
+9:[["F","An arbitrator controls the process but not the outcome.","El arbitrator sí decide el resultado."],
+   ["F","The more teams an organization uses, the less it needs negotiation skills.","Con más equipos se negocia más, no menos."],
+   ["F","According to Fisher and Ury, negotiators should avoid change.","Fisher y Ury dicen lo contrario: sé flexible y abierto a opciones nuevas que beneficien a los dos."]],
+10:[["F","Teams occur naturally.","Los equipos se planean; no salen solos."],
+    ["F","The best teams are ad hoc and unstructured.","Los mejores equipos tienen estructura, metas y roles claros."],
+    ["F","Only 10–12% of U.S. companies use teams.","La mayoría de las empresas usa equipos, así que es de las habilidades que más piden."]],
+11:[["F","Conflict is positive when it has heightened emotionality.","El conflicto positivo (functional) se enfoca en las ideas. Cuando las emociones se calientan, se vuelve negativo."],
+    ["F","Conflicting values are the easiest source of conflict to resolve.","Los valores son lo más difícil de resolver porque son creencias profundas."],
+    ["F","Differences between subgroups are intragroup conflict.","Entre subgrupos es intergroup."]],
+12:[["D","Reviewing decisions and recapping with the scribe's notes.","Es la etapa summary of accomplishments."]],
+13:[["F","Harmonizing and compromising are task-related.","Son de mantenimiento (maintenance-related)."],
+    ["F","Team facilitation is a remedy for all organizational challenges.","La facilitación ayuda, pero no arregla todos los problemas de una organización."]],
+14:[["D","Jumping straight to a solution.","Te saltas generating, researching and evaluating options."]],
+15:[["F","High Machiavellians think the end is justified only by ethical means.","Los high Machiavellians creen que el fin justifica los medios, sean éticos o no."],
+    ["F","A strong external locus of control means you control external matters.","Con un locus of control externo crees que lo que te pasa depende de otros o de la suerte, o sea, sientes poco control."],
+    ["V","Two-way communication reduces unfair politicking.","Con comunicación abierta hay menos rumores y menos juegos de poder."]]
+};
+
+const esc = s => s.replace(/&(?!amp;|lt;|gt;)/g, "&amp;");
+// en las listas, lo que va antes de los dos puntos es el nombre del elemento
+const lista = x => { x = x.replace(/^\d+\.\s*/, ""); const i = x.indexOf(": "); return i > 0 && i < 48 ? `<b>${esc(x.slice(0, i))}</b>: ${esc(x.slice(i + 2))}` : esc(x); };
+const $ = id => document.getElementById(id);
+let visto = {}; try { visto = JSON.parse(localStorage.getItem("final-done") || "{}"); } catch (e) {}
+const N = CH.length;
+
+$("caps").innerHTML = CH.map((c, i) => `
+<article class="cap" id="ch-${c.n}" hidden>
+  <p class="numero">Capítulo ${c.n} de ${N}</p>
+  <h2 class="titulo">${c.t}</h2>
+  <p class="resumen">${c.es}</p>
+  <label class="visto"><input type="checkbox" data-n="${c.n}" ${visto[c.n] ? "checked" : ""}> Ya lo estudié</label>
+
+  <section class="parte">
+    <h3>Conceptos <span>${c.terms.length}</span></h3>
+    <p class="para">Lo que viene en el libro.</p>
+    <dl class="glosario">${c.terms.map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
+  </section>
+  ${c.lists.length ? `<section class="parte">
+    <h3>Listas para memorizar <span>${c.lists.length}</span></h3>
+    <p class="para">Pueden preguntar qué incluye cada una: ${c.lists.map(([h]) => `qué forma «${h.replace(/\s*\(.*\)$/, "").replace(/:.*$/, "")}»`).join(c.lists.length > 2 ? ", " : " y ").replace(/, ([^,]*)$/, " y $1")}. Las numeradas van en orden.</p>
+    <div class="listas">${c.lists.map(([h, items]) => { const t = /stage|step|process|level/i.test(h) ? "ol" : "ul"; return `<div class="nota"><h4>${h}</h4><${t}>${items.map(x => `<li>${lista(x)}</li>`).join("")}</${t}></div>`; }).join("")}</div>
+  </section>` : ""}
+  ${TRAMPAS[c.n].length ? `<section class="parte">
+    ${TRAMPAS[c.n].some(([v]) => v !== "D")
+      ? `<h3>Verdadero o falso <span>${TRAMPAS[c.n].length}</span></h3>
+    <p class="para">Las que más se confunden. Contesta antes de ver la respuesta.</p>`
+      : `<h3>Lo que más preguntan <span>${TRAMPAS[c.n].length}</span></h3>
+    <p class="para">Lo que preguntan y qué contestar.</p>`}
+    <ul class="ojo">${TRAMPAS[c.n].map(([v, f, b]) => v === "D"
+      ? `<li><q lang="en">${esc(f)}</q><span class="ver">${esc(b)}</span></li>`
+      : `<li><q lang="en">${esc(f)}</q><span class="ver${v === "F" ? " falso" : ""}">${v === "F" ? "Falso" : "Verdadero"}</span>${b ? `<span class="bien">${esc(b)}</span>` : ""}</li>`).join("")}</ul>
+  </section>` : ""}
+  <section class="parte">
+    <h3>Preguntas del curso <span>${c.qs.length}</span></h3>
+    <p class="para">De los Assignments, Quizzes y Videos.</p>
+    <ol class="preguntas">${c.qs.map(([q, a, s]) => `<li>${esc(q)} <span class="de">(${s.replace(/ · /g, ", ")})</span><span class="resp${a.trim() === "False" ? " falso" : ""}">${esc(a)}</span></li>`).join("")}</ol>
+  </section>
+  <nav class="pasar" aria-label="Cambiar de capítulo">
+    ${i > 0 ? `<a href="#cap-${CH[i - 1].n}"><span>Anterior: capítulo ${CH[i - 1].n}</span><b>${CH[i - 1].t}</b></a>` : `<a href="#inicio"><span>Regresar</span><b>Portada</b></a>`}
+    ${i < N - 1 ? `<a class="sig" href="#cap-${CH[i + 1].n}"><span>Siguiente: capítulo ${CH[i + 1].n}</span><b>${CH[i + 1].t}</b></a>` : `<a class="sig" href="#inicio"><span>Terminaste</span><b>Regresar a la portada</b></a>`}
+  </nav>
+</article>`).join("");
+
+const totalQ = CH.reduce((s, c) => s + c.qs.length, 0), totalT = CH.reduce((s, c) => s + c.terms.length, 0);
+$("cuenta").textContent = `${N} capítulos, ${totalT} conceptos y ${totalQ} preguntas con respuesta. Examen: 2 de diciembre, 7:30 AM.`;
+
+const VISTAS = { "#examen": ["pagExamen", "Examen de prueba"], "#tarjetas": ["pagTarjetas", "Tarjetas"], "#repaso": ["pagRapido", "Último repaso"] };
+function pintarIndice() {
+  const actual = location.hash.replace("#cap-", "");
+  const enPortada = !/^\d+$/.test(actual) && !VISTAS[location.hash];
+  $("indice").innerHTML = `<a href="#inicio" ${enPortada ? 'aria-current="page"' : ""}>Portada</a>` +
+    [["#tarjetas", "Tarjetas"], ["#examen", "Examen"], ["#repaso", "Último repaso"]].map(([h, t]) => `<a href="${h}" ${location.hash === h ? 'aria-current="page"' : ""}>${t}</a>`).join("") +
+    CH.map(c => `<a href="#cap-${c.n}" class="${visto[c.n] ? "visto" : ""}" aria-label="Capítulo ${c.n}${visto[c.n] ? ", ya estudiado" : ""}" ${actual == c.n ? 'aria-current="page"' : ""}>${c.n}</a>`).join("");
+  $("temario").innerHTML = CH.map(c => `<li><a href="#cap-${c.n}"><span class="n">${c.n}</span><b>${c.t}</b>${visto[c.n] ? '<span class="ok">Ya lo estudié</span>' : "<span></span>"}<small>${c.es}</small></a></li>`).join("");
+}
+
+// una página a la vez: el número del hash decide qué se ve
+function mostrar() {
+  if ($("buscar").value.trim()) return;
+  const n = location.hash.replace("#cap-", "");
+  const cap = /^\d+$/.test(n) && $("ch-" + n);
+  const v = VISTAS[location.hash];
+  $("inicio").hidden = !!cap || !!v;
+  document.querySelectorAll(".vista").forEach(x => x.hidden = !v || x.id !== v[0]);
+  document.querySelectorAll(".cap").forEach(a => a.hidden = a !== cap);
+  document.title = cap ? `${n}. ${CH[n - 1].t}, repaso del final` : v ? `${v[1]}, repaso del final` : "Repaso del final, Interpersonal Skills";
+  pintarIndice();
+  scrollTo(0, 0);
+  const activo = $("indice").querySelector('[aria-current="page"]');
+  if (activo) activo.scrollIntoView({ block: "nearest", inline: "center" });
+}
+addEventListener("hashchange", mostrar);
+mostrar();
+
+// práctica: las respuestas se tapan; tocar la pregunta la destapa
+const pBtn = $("practica");
+function destapar(li) { li.classList.toggle("abierta"); li.setAttribute("aria-expanded", li.classList.contains("abierta")); }
+pBtn.addEventListener("click", () => {
+  const on = document.body.classList.toggle("practica");
+  pBtn.setAttribute("aria-pressed", on);
+  pBtn.textContent = on ? "Ver respuestas" : "Practicar";
+  document.querySelectorAll(".preguntas li, .ojo li").forEach(li => {
+    li.classList.remove("abierta");
+    if (on) { li.tabIndex = 0; li.setAttribute("role", "button"); li.setAttribute("aria-expanded", "false"); }
+    else { li.removeAttribute("tabindex"); li.removeAttribute("role"); li.removeAttribute("aria-expanded"); }
+  });
+});
+$("main").addEventListener("click", e => {
+  const li = e.target.closest(".preguntas li, .ojo li");
+  if (li && document.body.classList.contains("practica")) destapar(li);
+});
+$("main").addEventListener("keydown", e => {
+  const li = e.target.closest(".preguntas li, .ojo li");
+  if (li && (e.key === "Enter" || e.key === " ") && document.body.classList.contains("practica")) { e.preventDefault(); destapar(li); }
+});
+$("main").addEventListener("change", e => {
+  if (!e.target.matches("input[type=checkbox]")) return;
+  visto[e.target.dataset.n] = e.target.checked;
+  try { localStorage.setItem("final-done", JSON.stringify(visto)); } catch (err) {}
+  pintarIndice();
+});
+
+// búsqueda en todos los capítulos: se ven solo los que traen la palabra, con la palabra marcada
+const input = $("buscar"), resultados = $("resultados");
+function marcar(el, term) {
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodos = [];
+  while (w.nextNode()) nodos.push(w.currentNode);
+  for (const t of nodos) {
+    const i = t.data.toLowerCase().indexOf(term);
+    if (i < 0) continue;
+    const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + term.length);
+    const m = document.createElement("mark"); m.className = "hl"; r.surroundContents(m);
+  }
+}
+input.addEventListener("input", () => {
+  const term = input.value.trim().toLowerCase();
+  document.querySelectorAll("mark.hl").forEach(m => { const p = m.parentNode; m.replaceWith(m.textContent); p.normalize(); });
+  document.querySelectorAll(".cap [hidden], .cap .parte").forEach(el => { if (!el.classList.contains("cap")) el.hidden = false; });
+  if (!term) { document.body.classList.remove("buscando"); resultados.hidden = true; mostrar(); return; }
+  document.body.classList.add("buscando");
+  $("inicio").hidden = true; document.querySelectorAll(".vista").forEach(x => x.hidden = true);
+  let caps = 0, hits = 0;
+  document.querySelectorAll(".cap").forEach(sec => {
+    let algo = false;
+    sec.querySelectorAll(".glosario div, .preguntas li, .nota li, .ojo li").forEach(el => {
+      const si = el.textContent.toLowerCase().includes(term);
+      el.hidden = !si;
+      if (si) { algo = true; hits++; marcar(el, term); }
+    });
+    sec.querySelectorAll(".nota").forEach(n => n.hidden = !n.querySelector("li:not([hidden])"));
+    sec.querySelectorAll(".parte").forEach(p => p.hidden = !p.querySelector(".glosario div:not([hidden]), .preguntas li:not([hidden]), .nota:not([hidden]), .ojo li:not([hidden])"));
+    sec.hidden = !algo;
+    if (algo) caps++;
+  });
+  resultados.hidden = false;
+  resultados.textContent = hits ? `“${input.value.trim()}”: ${hits} ${hits === 1 ? "resultado" : "resultados"} en ${caps} ${caps === 1 ? "capítulo" : "capítulos"}.` : `No salió nada con “${input.value.trim()}”. Búscalo en inglés.`;
+});
+// El porqué de cada pregunta del curso, en el mismo orden que c.qs de datos.js.
+const PORQUE = {
+1:[
+"Conscientiousness es ser organizado, confiable y cumplido. Lo de \"uncaring and disrespectful\" describe a alguien bajo en agreeableness.",
+"Los low self-monitors muestran lo que sienten en cualquier situación y no les importa lo que piensen los demás. Los high self-monitors son los que se adaptan.",
+"Stereotyping es suponer algo de alguien por el grupo al que pertenece (aquí, por ser mujer) y no por hechos sobre esa persona.",
+"Parte de la autoconciencia es darte cuenta de tus sesgos para que no decidan por ti.",
+"Entre más situaciones y personas distintas conoces, más ves cómo reaccionas tú y más te conoces.",
+"Expectation es lo que esperas que pase o que alguien haga, y eso filtra lo que percibes.",
+"Interest: percibes más lo que te interesa en ese momento. Como ahora busca trabajo, ve los anuncios en todos lados.",
+"Projection es pasarle a otros tus propias actitudes, rasgos o defectos.",
+"Es projection: él llega tarde y supone que todos van a llegar tarde, o sea, les pasa su defecto a los demás.",
+"Es al revés: los gerentes con mucha autoconciencia son los que rinden mejor.",
+"Selective perception: se queda con lo que le sirve ahora (la entrega de 24 horas) y descarta lo demás.",
+"Es al revés: el error fundamental de atribución sobreestima lo interno (la persona) y subestima lo externo (la situación).",
+"Attribution theory explica cómo le buscamos causa a lo que pasa. Richard lo atribuye a algo externo: la competencia.",
+"Emotional stability baja es la persona insegura y nerviosa, que se estresa fácil. Trevon tiene la autoestima baja, así que encaja.",
+"Agreeableness baja es ser poco cooperativo y poner el ego antes que a los demás. Por eso no da seguimiento.",
+"Con alguien de autoestima baja, lo que más ayuda es que el jefe le diga que confía en que sí puede hacerlo.",
+"Openness to experience alta es ser curioso y abierto a ideas nuevas y a probar cosas distintas."
+],
+2:[
+"Blind area es lo que los demás ven de ti y tú no. El esposo lo sabe y ella no.",
+"La confianza depende de la situación y de la persona, y se construye (o se pierde) con el tiempo.",
+"Integrity es ser honesto y congruente: decir lo que de verdad piensas y sientes.",
+"Limitar la información hace lo contrario: la gente siente que le escondes cosas. Compartir información es lo que genera confianza.",
+"Blind area es lo que otros ven de ti y tú no.",
+"Self-description son datos básicos (edad, carrera). Self-disclosure es contar lo que piensas y sientes.",
+"Hidden area es lo que tú sabes de ti pero no le enseñas a los demás. Clara sabe que está nerviosa y lo esconde.",
+"Con más trabajo en equipo se necesita más self-disclosure, no menos.",
+"Abrirte sirve si es honesto: hablar claro y sin agendas escondidas.",
+"La cultura sí influye en cuánto y qué cuenta uno de sí mismo.",
+"Contar cosas personales, como cómo equilibra trabajo y familia, es self-disclosure.",
+"Es la definición de self-disclosure: compartir lo que piensas y sientes sin engañarte ni distorsionar.",
+"Al contarle algo a alguien de confianza, te dice si lo estás viendo bien. Así compruebas tu percepción.",
+"Entre más feedback aceptas, más chica es el área ciega.",
+"En un equipo nuevo la confianza crece cuando la gente se conoce, por eso ayuda que compartan cosas de sí mismos."
+],
+3:[
+"Kohlberg tiene tres niveles. En el preconventional mandan los premios, los castigos y el interés propio. En el conventional se cumplen las reglas y se busca llevarse bien. El postconventional se guía por principios propios. Fomentar la cooperación y las buenas relaciones es del conventional.",
+"Un dilema ético aparece cuando lo que te conviene a ti choca con lo que es justo para otros.",
+"Values son creencias sobre lo que es deseable, y guían lo que haces en cualquier situación.",
+"Los valores intangibles (honestidad, éxito, respeto) significan cosas distintas para cada persona.",
+"El nivel conventional es social accord (llevarse bien con los demás) y system maintenance (respetar las reglas y el sistema).",
+"Hablar con los stakeholders, cuidar la reputación y cambiar la cultura muestran compromiso. Por eso la respuesta es \"todas\".",
+"Tóxico es el ambiente de trabajo dañino, y es como Mandy describe lo que dejó el fundador.",
+"Patrick propone empezar por un comunicado formal a empleados, stakeholders y clientes: reconocer el problema antes que nada.",
+"Ben se va por el ejemplo: que los empleados de arriba modelen la conducta correcta.",
+"En un ethical dilemma decides con tu juicio, porque no hay hechos indiscutibles que te den la respuesta."
+],
+4:[
+"La inteligencia emocional (Goleman) tiene cinco partes: self-awareness, self-regulation, motivation, empathy y social skills. Self-awareness es una de ellas.",
+"Stress management es lo que haces para cambiar cómo ves las cosas y cómo actúas cuando lo que te piden supera lo que tienes.",
+"El anticipatory fear tiene dos partes: anxiety (preocuparte por una amenaza que esperas) y worry (pensamientos negativos que dan vueltas).",
+"Eustress es el estrés bueno, el que te motiva. El malo es distress.",
+"MBSR combina meditación y yoga para lograr control, claridad y una vida sana.",
+"Ese es justo el objetivo del MBSR: relajarte, darte cuenta de las cosas, entenderte y cambiar conductas.",
+"Eso describe al distress. El eustress es el estrés bueno.",
+"Preguntarte por qué tienes miedo te deja ver qué hay detrás y buscarle solución.",
+"Con la regla 80/20, el 80 % de los resultados sale del 20 % del tiempo bien enfocado.",
+"Anxiety es la preocupación por una amenaza que esperas. Worry son los pensamientos negativos que se repiten."
+],
+5:[
+"Blaming the victim es decir que a la persona le pasó algo malo por su culpa.",
+"La Americans with Disabilities Act protege contra la discriminación por discapacidad, y eso incluye la neurodiversidad.",
+"La lista de barreras del libro incluye prejuicio, etnocentrismo, estereotipos, discriminación, blaming the victim y acoso. Microaggressions no está en esa lista.",
+"Esa es la definición de affirmative action: pasos proactivos para corregir la discriminación del pasado.",
+"Todos tendemos un poco al etnocentrismo; es algo común en todas las personas, no algo raro.",
+"En una cultura abierta la gente puede hablar de sus diferencias, y así la diversidad se maneja mejor.",
+"Es la definición de managing diversity: dirigir las diferencias de cada quien para que rinda al máximo y se cumplan las metas.",
+"Etnocentrismo es creer que tu grupo (aquí, los de Harvard) es mejor que los demás.",
+"Los affirmative action programs buscan corregir la discriminación del pasado con pasos proactivos.",
+"Un equipo diverso entiende mejor a clientes diversos, y eso mejora el servicio."
+],
+6:[
+"Escuchar es activo: pones atención, interpretas y respondes.",
+"Selective memory: se queda solo con lo que le gusta (los aplausos) y olvida lo demás (las críticas).",
+"Paralanguage es cómo suena la voz (tono, volumen, que tiemble), no las palabras.",
+"Las sillas alrededor, sin el escritorio de por medio, dan un mensaje de iguales. Sentarte detrás del escritorio marca jerarquía.",
+"Si estás pensando tu respuesta, dejas de escuchar lo que te dicen.",
+"Haptics es el tacto. El uso del tiempo es chronemics.",
+"Cuando lo que dices y tus gestos coinciden, te creen más.",
+"Qué tanto tocas a alguien depende de la relación: no es lo mismo con tu familia que con tu jefe.",
+"La selective perception es una barrera para escuchar, no parte de la escucha activa.",
+"Haptics es el tacto. El uso del tiempo es chronemics.",
+"Con la regla 70/30, quien escucha de verdad pasa cerca del 70 % del tiempo escuchando y menos del 30 % hablando.",
+"Cuando las palabras y los gestos no coinciden, la gente le cree al gesto.",
+"Según el libro es al revés: los hombres tienden a usar la comunicación para pedir acción, y las mujeres para crear relación."
+],
+7:[
+"Encoding es cuando el emisor convierte su idea en mensaje, y el email es un medio escrito.",
+"Feedback es la respuesta del receptor al emisor.",
+"El proceso va así: el emisor codifica el mensaje, lo manda por un medio, el receptor lo decodifica y luego viene el feedback.",
+"Lo oral tiene respuesta al momento: es una ida y vuelta automática.",
+"Por escrito no ves gestos ni oyes el tono, así que es difícil saber qué quiso decir la persona."
+],
+8:[
+"Los errores te restan credibilidad, por eso no conviene decir todo: di solo lo que puedes sostener.",
+"Le recuerda lo que prometió y lo que ya hizo: apela a que sea consistente con eso.",
+"Hoy funciona más involucrar a la gente (un estilo democrático) que dar órdenes.",
+"El framing define cómo se ve el problema y pone los límites para decidir.",
+"Persuadir es lograr que acepten, crean y actúen. Solo informar no basta.",
+"La gente hace lo que hacen otros parecidos a ella o los expertos, por eso funcionan los testimonios.",
+"Inoculation theory es adelantarte a las objeciones antes de que la gente las diga.",
+"La persuasión es una forma de influencia.",
+"Sin jerarquía no puedes mandar, tienes que convencer. Por eso la persuasión importa más.",
+"Aclarar las reglas desde el principio da transparencia, y eso reduce la sensación de manipulación."
+],
+9:[
+"El arbitrator sí decide el resultado. El que no decide es el mediator.",
+"Con más equipos se negocia más, no menos.",
+"El integrative bargaining (ganar-ganar) conviene cuando importa la relación. El distributive es para tratos de una sola vez.",
+"Fisher y Ury: enfócate en los intereses, no en las posiciones.",
+"Decirle \"eres injusto\" ataca a la persona y la pone a la defensiva. Hay que separar a la persona del problema.",
+"El integrative bargaining necesita comunicación abierta para encontrar lo que le importa a cada quien.",
+"Cede en el precio para cuidar a un cliente leal y los dos ganan: es integrative bargaining.",
+"Si varios del mismo lado negocian juntos, es team-based negotiation.",
+"Promise es \"si tú haces X, yo hago Y\", ofreciendo algo bueno. Si fuera algo malo, sería una amenaza (threat).",
+"Las heated questions tienen carga emocional y provocan enojo o que el otro se ponga a la defensiva.",
+"Se negocia porque hay intereses compartidos (quieren llegar a un trato) y opuestos (cada quien quiere lo suyo).",
+"Fisher y Ury dicen lo contrario: sé flexible y abierto a opciones nuevas que beneficien a los dos."
+],
+10:[
+"Los equipos se planean; no salen solos.",
+"Adjourning es la última etapa: se cierran pendientes y se da el seguimiento final.",
+"Un grupo trabaja junto pero no necesariamente hacia la misma meta. Un equipo sí comparte la meta.",
+"Performing: ya resolvieron sus diferencias y están enfocados en la meta.",
+"El líder que actúa como coach involucra a la gente, y eso la motiva a participar.",
+"Los mejores equipos tienen estructura, metas y roles claros.",
+"El absentee member no cumple o no se presenta, sea por la razón que sea.",
+"En adjourning el equipo termina: se separan del todo o se toman un descanso.",
+"Group-hate es la mala opinión que algunos tienen de trabajar en grupo y que hace que participen menos.",
+"Social loafing es dejar que otros hagan tu parte.",
+"Forming es la primera etapa: definen la tarea, el alcance, los objetivos y los recursos.",
+"La mayoría de las empresas usa equipos, así que es de las habilidades que más piden.",
+"Las etapas son forming, storming, norming, performing y adjourning. Si en forming no se aclaran metas y roles, el equipo se atora en storming, peleando.",
+"Una task force es un grupo temporal que se arma para resolver un problema específico.",
+"El dysfunctional conflict se vuelve personal y estorba al trabajo. El functional, en cambio, ayuda a mejorar las ideas.",
+"La duplicación de esfuerzos (dos haciendo lo mismo) es un problema, no un beneficio.",
+"En un equipo virtual hay que ajustar cómo se comunican (herramientas, horarios, reglas), y eso es lo que se le complica a James.",
+"Interdependence: el trabajo de una persona depende del de otra.",
+"Una team norm es una regla de conducta que acuerda el equipo, como contestar en 24 horas.",
+"Storming es la etapa de los choques y los desacuerdos sobre cómo trabajar."
+],
+11:[
+"La estrategia se elige según qué tan importantes son tus metas y qué tan importante es la relación.",
+"Avoidance es no enfrentar el problema y esperar a que se vaya solo.",
+"Competition: ganar a toda costa, ser asertivo y cooperar poco.",
+"Competir sirve cuando hay que tomar una decisión impopular, y rápido.",
+"El conflicto positivo (functional) se enfoca en las ideas. Cuando las emociones se calientan, se vuelve negativo.",
+"Los valores son lo más difícil de resolver porque son creencias profundas.",
+"Avoidance es peligrosa si el problema sí necesita atención, porque crece.",
+"Intragroup es dentro de un mismo grupo. Intergroup es entre grupos.",
+"Antes de reaccionar, conviene entender por qué la otra persona se comporta así.",
+"No todo conflicto vale la pena, así que primero decides si entras o no.",
+"Colaborar lleva tiempo y decides con otros, por eso puedes sentir que pierdes autonomía.",
+"Entre subgrupos es intergroup. Intragroup es dentro de un mismo grupo."
+],
+12:[
+"Summary of accomplishments es el cierre de la junta: se repasan las decisiones y los pendientes con las notas del scribe.",
+"El propósito de esa junta es informar (disseminate information), no decidir."
+],
+13:[
+"El facilitador interviene sin enfrascarse en peleas sobre cómo hacer las cosas.",
+"La facilitación ayuda, pero no arregla todos los problemas de una organización.",
+"El facilitador necesita herramientas para guiar decisiones y resolver problemas.",
+"Si el facilitador dirige mucho, el equipo se acostumbra y no aprende a manejarse solo.",
+"El advice seeker busca al facilitador para que le resuelva sus problemas.",
+"Ponerse de acuerdo en el proceso antes evita problemas después.",
+"El drifter se va del tema.",
+"Las conductas de mantenimiento cuidan cómo funciona el equipo (normas, límites), no la tarea.",
+"Harmonizing y compromising cuidan la relación, así que son de mantenimiento (maintenance-related).",
+"Según Schein, summarizing es task-related porque ayuda a avanzar la tarea."
+],
+14:[
+"El proceso empieza por definir el problema. Ava brincó directo a la solución y se saltó generar, investigar y evaluar opciones.",
+"Sumarlos aporta información y apoyo, pero la decisión no es de ellos. Por eso \"autoridad para decidir\" no es una ventaja.",
+"Una lluvia de ideas lleva tiempo, y en una emergencia no hay."
+],
+15:[
+"Un poco de humor rompe el hielo, y luego pasas al tema.",
+"Los high Machiavellians creen que el fin justifica los medios, sean éticos o no.",
+"Con coercive power la gente obedece por miedo al castigo.",
+"Bridging es ganar apoyo escuchando y creando relaciones.",
+"La política siempre existe en una organización; hay que manejarla, no eliminarla.",
+"El expert power viene de lo que sabes y sabes hacer.",
+"Con un locus of control externo crees que lo que te pasa depende de otros o de la suerte, o sea, sientes poco control.",
+"Con comunicación abierta hay menos rumores y menos juegos de poder.",
+"Negotiating es ceder algo para ganar otra cosa.",
+"Con referent power la gente te sigue porque te admira, y eso se construye con relaciones.",
+"Legitimate power viene del puesto o de la organización (\"viene de corporativo\").",
+"Como subgerente, su puesto le da autoridad: es legitimate power.",
+"Le hace caso porque lo admira: es referent power."
+]
+};
+// Las de verdadero o falso que son la misma pregunta del curso con otras palabras: [capítulo, texto de la trampa, índice en c.qs]
+const TRAMPA_ES = [[6,"Haptics refers to time.",9],[6,"Unlike men, women use communication to request action.",12],[8,"You must say everything you know.",0],[8,"Clarifying rules up front increases manipulation.",9],[9,"The more teams an organization uses, the less it needs negotiation skills.",1],[10,"Teams occur naturally.",0],[10,"Only 10–12% of U.S. companies use teams.",11],[11,"Conflict is positive when it has heightened emotionality.",4],[11,"Differences between subgroups are intragroup conflict.",11],[15,"High Machiavellians think the end is justified only by ethical means.",1],[15,"Two-way communication reduces unfair politicking.",7]];
+
+// ===== Examen de prueba: preguntas al azar de los capítulos que escojas =====
+const norm = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const POOL = [], vistos = new Set();
+// "Ch 10 Videos · Quiz 5" -> "los videos del capítulo 10 y el Quiz 5"
+const fuente = s => s.split(" · ").map(x => { const m = x.match(/^Ch (\d+) (Assignment|Videos)$/); return m ? (m[2] === "Videos" ? `los videos del capítulo ${m[1]}` : `la tarea del capítulo ${m[1]}`) : `el ${x}`; }).join(" y ");
+CH.forEach(c => {
+  c.qs.forEach(([q, a, s], k) => { const n = norm(q); if (vistos.has(n)) return; vistos.add(n); POOL.push({ cap: c.n, q, a: a.trim(), por: PORQUE[c.n][k], de: `Sale de ${fuente(s)} (McGraw Hill Connect).` }); });
+  // las de verdadero o falso que no son ya una pregunta del curso
+  TRAMPAS[c.n].forEach(([v, f, b]) => {
+    if (v === "D") return;
+    const k = norm(f).slice(0, 25);
+    if (c.qs.some(q => norm(q[0]).slice(0, 25) === k) || TRAMPA_ES.some(t => t[0] === c.n && t[1] === f) || vistos.has(norm(f))) return;
+    vistos.add(norm(f));
+    POOL.push({ cap: c.n, q: f, a: v === "F" ? "False" : "True", por: b, de: `Sale del repaso de verdadero o falso del capítulo ${c.n}.` });
+  });
+});
+const esVF = a => a === "True" || a === "False";
+const revolver = arr => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const opciones = p => {
+  if (esVF(p.a)) return ["True", "False"];
+  const otras = x => x.filter(o => !esVF(o.a) && o.a !== p.a).map(o => o.a);
+  let pool = [...new Set(otras(POOL.filter(o => o.cap === p.cap)))];
+  if (pool.length < 3) pool = [...new Set([...pool, ...revolver(otras(POOL))])];
+  return revolver([p.a, ...revolver(pool).slice(0, 3)]);
+};
+const txt = a => esVF(a) ? (a === "True" ? "Verdadero" : "Falso") : a;
+
+const ex = $("pagExamen");
+let ronda = [], i = 0, aciertos = 0, falladas = [];
+const caps = () => [...ex.querySelectorAll('input[name="excap"]:checked')].map(x => +x.value);
+const disponibles = () => POOL.filter(p => caps().includes(p.cap)).length;
+function contar() {
+  const n = disponibles();
+  $("exDisp").textContent = n ? `${n} preguntas disponibles.` : "Elige al menos un capítulo.";
+  ex.querySelectorAll('input[name="excuantas"]').forEach(r => {
+    r.disabled = !n || (!isNaN(+r.value) && +r.value > n);
+    if (r.value === "todas") r.nextElementSibling.textContent = `Todas (${n})`;
+  });
+  // respeta la cantidad que escogiste; si no alcanza, se usan todas las que hay
+  const quiere = ex.querySelector(`input[name="excuantas"][value="${cuantas}"]`);
+  (quiere && !quiere.disabled ? quiere : ex.querySelector('input[name="excuantas"][value="todas"]')).checked = true;
+  $("exNum").max = n; $("exNum").disabled = !n;
+  revisarNum();
+}
+// "Otra": cada quien escribe cuántas quiere, de 1 a las que haya
+function revisarNum() {
+  const otra = ex.querySelector('input[name="excuantas"]:checked')?.value === "otra";
+  const n = disponibles(), k = parseInt($("exNum").value, 10);
+  const mal = otra && !(k >= 1 && k <= n);
+  $("exNumAviso").hidden = !mal || !n || $("exNum").value === "";
+  $("exNumAviso").textContent = n ? `Pon un número del 1 al ${n}.` : "";
+  $("exEmpezar").disabled = !n || mal;
+}
+$("exNum").addEventListener("focus", () => { const r = ex.querySelector('input[name="excuantas"][value="otra"]'); if (!r.checked) { r.checked = true; cuantas = "otra"; } revisarNum(); });
+$("exNum").addEventListener("input", revisarNum);
+$("exNum").addEventListener("keydown", e => { if (e.key === "Enter" && !$("exEmpezar").disabled) $("exEmpezar").click(); });
+$("exCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="excap" value="${c.n}"><span>${c.n}</span></label>`).join("");
+let cuantas = "10";
+ex.addEventListener("change", e => {
+  if (e.target.name === "excuantas") { cuantas = e.target.value; if (cuantas === "otra") $("exNum").focus(); revisarNum(); }
+  if (e.target.name === "excap") contar();
+});
+$("exTodos").addEventListener("click", () => { ex.querySelectorAll('input[name="excap"]').forEach(x => x.checked = true); contar(); });
+$("exNinguno").addEventListener("click", () => { ex.querySelectorAll('input[name="excap"]').forEach(x => x.checked = false); contar(); });
+contar();
+
+function empezar(lista) {
+  ronda = lista; i = 0; aciertos = 0; falladas = [];
+  $("exInicio").hidden = true; $("exFin").hidden = true; $("exPregunta").hidden = false;
+  pregunta();
+}
+$("exEmpezar").addEventListener("click", () => {
+  const sel = ex.querySelector('input[name="excuantas"]:checked').value;
+  const pool = revolver(POOL.filter(p => caps().includes(p.cap)));
+  const k = sel === "todas" ? pool.length : sel === "otra" ? parseInt($("exNum").value, 10) : +sel;
+  empezar(pool.slice(0, k));
+});
+function pregunta() {
+  const p = ronda[i];
+  $("exAvance").textContent = `${i + 1} de ${ronda.length} (capítulo ${p.cap})`;
+  $("exBien").textContent = `${aciertos} ${aciertos === 1 ? "correcta" : "correctas"}`;
+  $("exBarra").style.transform = `scaleX(${i / ronda.length})`;
+  $("exTexto").textContent = p.q;
+  $("exDe").textContent = p.de;
+  $("exOpciones").innerHTML = opciones(p).map((o, k) => `<button type="button" class="opcion" data-o="${encodeURIComponent(o)}"><span>${esVF(p.a) ? (o === "True" ? "V" : "F") : "ABCD"[k]}</span>${esVF(p.a) ? (o === "True" ? "Verdadero (True)" : "Falso (False)") : esc(o)}</button>`).join("");
+  $("exResultado").hidden = true; $("exSiguiente").hidden = true;
+  scrollTo(0, 0);
+}
+$("exOpciones").addEventListener("click", e => {
+  const b = e.target.closest(".opcion"); if (!b || b.disabled) return;
+  const p = ronda[i], elegida = decodeURIComponent(b.dataset.o), bien = elegida === p.a;
+  $("exOpciones").querySelectorAll(".opcion").forEach(x => { x.disabled = true; if (decodeURIComponent(x.dataset.o) === p.a) x.classList.add("correcta"); });
+  if (bien) aciertos++; else { b.classList.add("mal"); falladas.push({ ...p, elegida }); }
+  registrar(p, bien);
+  $("exResultado").className = "ex-resultado " + (bien ? "si" : "no");
+  $("exResultado").innerHTML = (bien ? "<b>¡Bien!</b>" : `<b>No.</b> Era: ${esc(txt(p.a))}`) + (p.por ? `<span><b class="pq">Por qué:</b> ${esc(p.por)}</span>` : "") + `<span class="donde">Está en el capítulo ${p.cap}: ${esc(CH.find(c => c.n === p.cap).t)}.</span>`;
+  $("exResultado").hidden = false;
+  $("exBien").textContent = `${aciertos} ${aciertos === 1 ? "correcta" : "correctas"}`;
+  $("exSiguiente").textContent = i + 1 < ronda.length ? "Siguiente" : "Ver resultado";
+  $("exSiguiente").hidden = false; $("exSiguiente").focus({ preventScroll: true });
+});
+$("exSiguiente").addEventListener("click", () => { i++; if (i < ronda.length) pregunta(); else fin(); });
+function fin() {
+  $("exPregunta").hidden = true; $("exFin").hidden = false;
+  guardarExamen(aciertos, ronda.length);
+  const pct = Math.round(aciertos / ronda.length * 100);
+  $("exCalif").textContent = `Sacaste ${aciertos} de ${ronda.length}`;
+  $("exPct").textContent = `${pct}%. ` + (pct >= 90 ? "¡Muy bien!" : pct >= 70 ? "Nada mal. Checa las que fallaste." : "Hay que repasar. Checa las que fallaste.");
+  $("exFalladas").innerHTML = falladas.length
+    ? `<h3>Las que fallaste <span>${falladas.length}</span></h3><ol>${falladas.map(f => `<li>${esc(f.q)}<span class="tuya">Pusiste: ${esc(txt(f.elegida))}</span><span class="buena">Era: ${esc(txt(f.a))}</span>${f.por ? `<span class="pq-f">${esc(f.por)}</span>` : ""}<a href="#cap-${f.cap}">Ver capítulo ${f.cap}</a></li>`).join("")}</ol>`
+    : "<p>No fallaste ninguna.</p>";
+  $("exRepetir").hidden = !falladas.length;
+  scrollTo(0, 0);
+}
+$("exRepetir").addEventListener("click", () => empezar(revolver(falladas.map(({ elegida, ...p }) => p))));
+$("exOtro").addEventListener("click", () => { $("exFin").hidden = true; $("exInicio").hidden = false; contar(); pintarStats(); scrollTo(0, 0); });
+$("exSalir").addEventListener("click", () => { if (confirm("¿Seguro que quieres salir? Se pierde lo que llevas.")) { $("exPregunta").hidden = true; $("exInicio").hidden = false; pintarStats(); scrollTo(0, 0); } });
+
+// ===== Resultados guardados en este celular o compu =====
+const CLAVE = "final-stats";
+let stats = { q: {}, examenes: [] };
+try { stats = Object.assign(stats, JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) {}
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(stats)); } catch (e) {} };
+const llave = p => norm(p.q).slice(0, 90);
+function registrar(p, bien) {
+  const k = llave(p), r = stats.q[k] || [0, 0];
+  r[0]++; if (!bien) r[1]++;
+  stats.q[k] = r; guardar();
+}
+function guardarExamen(bien, total) {
+  stats.examenes.push([Date.now(), bien, total]);
+  stats.examenes = stats.examenes.slice(-30); guardar();
+}
+const fallasDe = p => (stats.q[llave(p)] || [0, 0])[1];
+function pintarStats() {
+  const ex = stats.examenes, caja = $("exStats");
+  const porCap = {};
+  POOL.forEach(p => { const r = stats.q[llave(p)]; if (!r) return; const c = porCap[p.cap] || (porCap[p.cap] = [0, 0]); c[0] += r[0]; c[1] += r[1]; });
+  const caps = Object.entries(porCap).map(([c, [v, f]]) => ({ c, v, pct: Math.round((v - f) / v * 100) })).sort((a, b) => a.pct - b.pct);
+  const fallo = POOL.filter(p => fallasDe(p) > 0).length;
+  $("exFallo").hidden = !fallo;
+  $("exFalloTxt").hidden = !fallo;
+  $("exFalloTxt").textContent = fallo ? `Tienes ${fallo} ${fallo === 1 ? "pregunta fallada" : "preguntas falladas"} guardadas.` : "";
+  if (!ex.length) { caja.hidden = true; return; }
+  const [t, b, n] = ex[ex.length - 1];
+  caja.hidden = false;
+  caja.innerHTML = `<h3>Tus resultados <span>${ex.length} ${ex.length === 1 ? "examen" : "exámenes"}</span></h3>
+    <p class="para">El último: ${b} de ${n} (${Math.round(b / n * 100)}%). Se guardan solo en este dispositivo. Arriba van los capítulos donde más fallas.</p>
+    <ul class="ex-caps">${caps.map(x => `<li><a href="#cap-${x.c}">Capítulo ${x.c}</a><span class="ex-medidor"><i style="width:${x.pct}%" class="${x.pct < 60 ? "bajo" : x.pct < 80 ? "medio" : ""}"></i></span><b>${x.pct}%</b></li>`).join("")}</ul>
+    <button type="button" class="liga" id="exBorrar">Borrar mis resultados</button>`;
+  $("exBorrar").onclick = () => { if (confirm("¿Borrar tus resultados guardados?")) { stats = { q: {}, examenes: [] }; guardar(); pintarStats(); } };
+}
+// examen con las que más fallas
+$("exFallo").addEventListener("click", () => {
+  const sel = ex.querySelector('input[name="excuantas"]:checked').value;
+  const tasa = p => { const r = stats.q[llave(p)] || [1, 0]; return r[1] / r[0]; };
+  const pool = POOL.filter(p => fallasDe(p) > 0).sort((a, b) => tasa(b) - tasa(a) || fallasDe(b) - fallasDe(a));
+  const k = sel === "todas" ? pool.length : sel === "otra" ? parseInt($("exNum").value, 10) || 10 : +sel;
+  empezar(revolver(pool.slice(0, k)));
+});
+pintarStats();
+
+// ===== Tarjetas: el concepto de un lado, la definición del otro =====
+const TARJ = CH.flatMap(c => c.terms.map(([t, d]) => ({ cap: c.n, t, d })));
+const tj = $("pagTarjetas");
+let mazo = [], noSabia = new Set(), sabidas = 0, totalMazo = 0;
+$("tjCaps").innerHTML = CH.map(c => `<label><input type="checkbox" name="tjcap" value="${c.n}"><span>${c.n}</span></label>`).join("");
+const tjCaps = () => [...tj.querySelectorAll('input[name="tjcap"]:checked')].map(x => +x.value);
+function tjContar() {
+  const n = TARJ.filter(x => tjCaps().includes(x.cap)).length;
+  $("tjDisp").textContent = n ? `${n} tarjetas.` : "Elige al menos un capítulo.";
+  $("tjEmpezar").disabled = !n;
+}
+tj.addEventListener("change", e => { if (e.target.name === "tjcap") tjContar(); });
+$("tjTodos").addEventListener("click", () => { tj.querySelectorAll('input[name="tjcap"]').forEach(x => x.checked = true); tjContar(); });
+$("tjNinguno").addEventListener("click", () => { tj.querySelectorAll('input[name="tjcap"]').forEach(x => x.checked = false); tjContar(); });
+tjContar();
+function tjEmpezar(lista) {
+  mazo = revolver(lista); totalMazo = mazo.length; noSabia = new Set(); sabidas = 0;
+  $("tjInicio").hidden = true; $("tjFin").hidden = true; $("tjJuego").hidden = false;
+  tjMostrar();
+}
+$("tjEmpezar").addEventListener("click", () => tjEmpezar(TARJ.filter(x => tjCaps().includes(x.cap))));
+function tjMostrar() {
+  const c = mazo[0];
+  $("tjAvance").textContent = `Te sabes ${sabidas} de ${totalMazo}`;
+  $("tjBarra").style.transform = `scaleX(${sabidas / totalMazo})`;
+  $("tjCap").textContent = `Capítulo ${c.cap}`;
+  $("tjTermino").textContent = c.t;
+  $("tjDef").textContent = c.d;
+  $("tjCarta").classList.remove("volteada");
+  $("tjCarta").setAttribute("aria-label", `${c.t}. Toca para ver la definición`);
+  $("tjBotones").hidden = true;
+  $("tjCarta").focus({ preventScroll: true });
+}
+$("tjCarta").addEventListener("click", () => {
+  const v = $("tjCarta").classList.toggle("volteada");
+  $("tjBotones").hidden = !v;
+  $("tjCarta").setAttribute("aria-label", v ? `${mazo[0].t}: ${mazo[0].d}` : `${mazo[0].t}. Toca para ver la definición`);
+});
+$("tjSi").addEventListener("click", () => { mazo.shift(); sabidas++; mazo.length ? tjMostrar() : tjFin(); });
+$("tjNo").addEventListener("click", () => { const c = mazo.shift(); noSabia.add(c); mazo.push(c); tjMostrar(); });
+function tjFin() {
+  $("tjJuego").hidden = true; $("tjFin").hidden = false;
+  const primera = totalMazo - noSabia.size;
+  $("tjResumen").textContent = `Te supiste ${primera} de ${totalMazo} a la primera.`;
+  $("tjNoLista").innerHTML = noSabia.size ? `<h3>Las que no te sabías <span>${noSabia.size}</span></h3><dl class="glosario">${[...noSabia].map(c => `<div><dt>${esc(c.t)}</dt><dd>${esc(c.d)}</dd></div>`).join("")}</dl>` : "";
+  $("tjRepasar").hidden = !noSabia.size;
+  scrollTo(0, 0);
+}
+$("tjRepasar").addEventListener("click", () => tjEmpezar([...noSabia]));
+$("tjOtra").addEventListener("click", () => { $("tjFin").hidden = true; $("tjInicio").hidden = false; scrollTo(0, 0); });
+$("tjSalir").addEventListener("click", () => { $("tjJuego").hidden = true; $("tjInicio").hidden = false; scrollTo(0, 0); });
+
+// ===== Último repaso: listas y verdadero o falso de todos los capítulos =====
+$("rapido").innerHTML = CH.map(c => (c.lists.length || TRAMPAS[c.n].length) ? `
+  <section class="parte">
+    <h3><a href="#cap-${c.n}">Capítulo ${c.n}. ${c.t}</a></h3>
+    ${c.lists.length ? `<div class="listas">${c.lists.map(([h, items]) => { const t = /stage|step|process|level/i.test(h) ? "ol" : "ul"; return `<div class="nota"><h4>${h}</h4><${t}>${items.map(x => `<li>${lista(x)}</li>`).join("")}</${t}></div>`; }).join("")}</div>` : ""}
+    ${TRAMPAS[c.n].length ? `<ul class="ojo">${TRAMPAS[c.n].map(([v, f, b]) => v === "D"
+      ? `<li><q lang="en">${esc(f)}</q><span class="ver">${esc(b)}</span></li>`
+      : `<li><q lang="en">${esc(f)}</q><span class="ver${v === "F" ? " falso" : ""}">${v === "F" ? "Falso" : "Verdadero"}</span>${b ? `<span class="bien">${esc(b)}</span>` : ""}</li>`).join("")}</ul>` : ""}
+  </section>` : "").join("");
+
+// ===== Imprimir =====
+$("imprimir").addEventListener("click", () => print());
+let practicaAntes = false;
+addEventListener("beforeprint", () => { practicaAntes = document.body.classList.contains("practica"); document.body.classList.remove("practica"); });
+addEventListener("afterprint", () => { if (practicaAntes) document.body.classList.add("practica"); });
+</script>
+</body>
+</html>
