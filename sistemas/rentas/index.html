@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Patio Norte · Control de equipos en renta · Demo</title>
+<link rel="canonical" href="https://crusol.com.mx/sistemas/rentas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="crusol">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://crusol.com.mx/sistemas/rentas/">
+<meta property="og:title" content="Control de equipos en renta · Demo de crusol">
+<meta property="og:description" content="Qué equipo está rentado, con quién y cuándo vence. Y la cotización con la tarifa que más conviene, en un minuto.">
+<meta property="og:image" content="https://crusol.com.mx/og/og-rentas.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pizarrón de rentas con los equipos, sus obras y los días que faltan">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Demo de sistema: control de equipos en renta, vencimientos y cotizaciones, con una empresa ficticia. Hecho por crusol.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2A20">
+<style>
+@font-face{font-family:"Sofia Sans";src:url("../../fonts/demos/sofia-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url("../../fonts/demos/sofia-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url("../../fonts/demos/sofia-sans-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Sofia Cond";src:url("../../fonts/demos/sofia-sans-extra-condensed-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("../../fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* El pizarrón del patio: lámina blanca, cuadrícula impresa y una tira imantada por renta. */
+:root{--lamina:#fbfcfa;--marco:#c6ccc9;--pared:#e3e7e4;--tinta:#1c2422;--suave:#56615d;--raya:#d5dbd8;--raya2:#e8ecea;
+ --renta:#1f5f8b;--renta-f:#dbe9f3;--pronto:#8a5a00;--pronto-f:#ffe3a3;--tarde:#b3261e;--tarde-f:#ffd9d4;--serv:#59625f;--aparta:#2f6b43;--aparta-f:#d8eddc;
+ --col:56px;--izq:214px;--f:"Sofia Sans",system-ui,sans-serif;--c:"Sofia Cond","Sofia Sans",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--pared)}
+body{font:16px/1.4 var(--f);color:var(--tinta);background:var(--pared);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--renta);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#0b2a20;color:#b9cbc1;font:12px/1.4 "Geist Mono",ui-monospace,monospace;padding:4px 16px}
+.cbar b{color:#f6f5f0;font-weight:500}.cbar span:last-child{white-space:nowrap;flex:none}
+.cbar a,.cbar button{color:#f6f5f0;background:none;border:0;padding:6px 0;font:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block}
+.cbar button{margin-right:12px}
+.top{display:flex;align-items:end;gap:14px 28px;flex-wrap:wrap;padding:18px 24px 14px}
+.top h1{font:800 40px/.9 var(--c);letter-spacing:.005em}
+.top .fecha{color:var(--suave);font-size:15px;margin-top:5px}
+.tipos{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tipos button{background:none;border:0;min-height:44px;padding:0 11px;border-radius:4px;font-weight:600;color:var(--suave)}
+.tipos button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.b{border:1px solid var(--tinta);background:var(--lamina);min-height:44px;padding:0 16px;border-radius:4px;font-weight:600}
+.b.p{background:var(--tinta);color:#fff}
+.b:active{transform:scale(.98)}
+@media(hover:hover){.b:hover{background:#eef2f0}.b.p:hover{background:#33403c}.tipos button:not([aria-pressed=true]):hover{color:var(--tinta)}}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:20px;padding:0 24px 28px;align-items:start}
+/* pizarrón */
+.piz{background:var(--lamina);border:7px solid var(--marco);border-radius:6px;overflow:auto;max-height:calc(100dvh - 150px);min-height:420px;overscroll-behavior-x:contain}
+.fila{display:grid;grid-template-columns:var(--izq) calc(var(--col)*var(--n));width:max-content;border-bottom:1px solid var(--raya)}
+.eq{position:sticky;left:0;z-index:3;background:var(--lamina);border-right:2px solid var(--tinta);padding:7px 10px;display:grid;grid-template-columns:52px 1fr;gap:0 8px;align-items:center;min-height:56px}
+.eq b{font:800 25px/1 var(--c)}.eq span{font-size:14px;line-height:1.2}.eq small{display:block;color:var(--suave);font-size:13px}
+.eq small.ser{color:var(--tarde);font-weight:600}
+.dias{position:relative;display:grid;grid-template-columns:repeat(var(--n),var(--col));background:repeating-linear-gradient(90deg,transparent 0 calc(var(--col) - 1px),var(--raya2) calc(var(--col) - 1px) var(--col))}
+.cab{position:sticky;top:0;z-index:5;background:var(--lamina);border-bottom:2px solid var(--tinta)}
+.cab .eq{z-index:6;min-height:50px;display:flex;font-weight:600}
+.cab .d{text-align:center;font-size:13px;color:var(--suave);padding:6px 0 4px;line-height:1.15}.cab .d b{display:block;font:800 22px/1 var(--c);color:var(--tinta)}
+.cab .d.hoy{background:var(--tinta);color:#fff}.cab .d.hoy b{color:#fff}.cab .d.dom{opacity:.6}
+.hoyr{position:absolute;top:0;bottom:0;left:calc(var(--col)*var(--h));width:var(--col);background:rgba(28,36,34,.055);pointer-events:none}
+.tira{position:absolute;top:6px;bottom:6px;border:0;border-left:5px solid var(--renta);background:var(--renta-f);color:#123c59;text-align:left;padding:3px 8px;border-radius:2px;overflow:clip;white-space:nowrap;line-height:1.2;box-shadow:0 1px 2px rgba(28,36,34,.22)}
+.tira b,.tira span{display:block;position:sticky;left:calc(var(--izq) + 9px);width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis}.tira b{font-weight:800;font-size:15px}.tira span{font-size:13px}
+.tira.pronto{border-color:#d99a12;background:var(--pronto-f);color:#4d3300}
+.tira.tarde{border-color:var(--tarde);background:var(--tarde-f);color:#6d120c}
+.tira.serv{border-color:var(--serv);background:#e4e8e6;color:#38413e}
+.tira.aparta{border-color:var(--aparta);background:var(--aparta-f);color:#1b4529}
+.tira.nueva{animation:pega .32s cubic-bezier(.23,1,.32,1)}@keyframes pega{from{opacity:0;transform:translateY(-10px) scale(1.03)}}
+@media(hover:hover){.tira:hover{filter:brightness(.97)}}
+/* pendientes */
+.pend h2{font:800 27px/1 var(--c);margin-bottom:10px}
+.pend ul{list-style:none;padding:0;border-top:2px solid var(--tinta)}
+.pend li{border-bottom:1px solid #cbd2ce}
+.pend li button{display:grid;grid-template-columns:54px 1fr;gap:2px 10px;width:100%;text-align:left;background:none;border:0;padding:10px 4px;min-height:60px}
+.pend li b.u{font:800 25px/1.05 var(--c);grid-row:span 2}.pend li em{font-style:normal;font-weight:600}
+.pend li em.tarde{color:var(--tarde)}.pend li em.pronto{color:var(--pronto)}.pend li em.serv{color:var(--serv)}
+.pend li span{color:var(--suave);font-size:15px}
+@media(hover:hover){.pend li button:hover{background:rgba(255,255,255,.6)}}
+.pend .res{margin-top:14px;color:var(--suave)}.pend .res b{color:var(--tinta)}
+.pend .b{width:100%;margin-top:14px}
+/* hojas */
+dialog{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--lamina);color:var(--tinta);border-radius:6px;box-shadow:0 24px 70px rgba(12,24,20,.35);overflow:auto}
+dialog.ancha{width:min(860px,calc(100vw - 24px))}
+dialog::backdrop{background:rgba(20,30,27,.5)}
+dialog[open]{animation:sube .22s cubic-bezier(.23,1,.32,1)}@keyframes sube{from{opacity:0;transform:translateY(10px)}}
+.h{padding:20px 22px 22px}.h header{display:flex;justify-content:space-between;gap:14px;align-items:start;margin-bottom:14px}
+.h h2{font:800 34px/.95 var(--c)}.h header p{color:var(--suave);margin-top:4px}
+.x{border:0;background:none;width:44px;height:44px;margin:-8px -10px 0 0;font-size:28px;line-height:1;flex:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin-bottom:16px}dt{color:var(--suave)}dd{font-weight:600;margin:0;text-align:right}
+.acc{display:flex;flex-wrap:wrap;gap:8px}
+.msj{margin-top:16px;border-top:1px solid var(--raya);padding-top:14px}.msj p{background:#e2f3d8;padding:11px 13px;border-radius:6px;white-space:pre-line}.msj small{display:block;color:var(--suave);margin-top:7px;font-size:14px}
+.cot{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cot label{display:block;font-weight:600;margin-bottom:12px}.cot input,.cot select{display:block;width:100%;min-height:46px;margin-top:4px;border:1px solid #8b9591;border-radius:4px;background:#fff;padding:0 10px;font-weight:400;font-size:16px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lib{border:0;padding:0;min-width:0}.lib legend{font-weight:600;margin-bottom:6px;padding:0}
+.lib label{display:flex;align-items:center;gap:10px;font-weight:400;min-height:46px;border-bottom:1px solid var(--raya);margin:0}.lib input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--tinta);flex:none}.lib b{font:800 22px/1 var(--c);min-width:48px}
+.hoja{background:#fff;border:1px solid var(--raya);padding:16px 18px;align-self:start}
+.hoja h3{font:800 26px/1 var(--c);margin-bottom:10px}
+.hoja table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.hoja td{padding:7px 0;border-bottom:1px solid var(--raya2);vertical-align:top}.hoja td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.hoja tr.t td{font-weight:800;font-size:20px;border:0;padding-top:11px}.hoja .nota{margin-top:8px;font-size:15px;color:var(--aparta);font-weight:600}
+.no{color:var(--tarde);font-weight:600;padding:10px 0}
+.aviso{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:4px;transition:opacity .2s,transform .2s;pointer-events:none;z-index:40;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 2px 0;font-size:14px;color:var(--suave)}.leyenda i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border-left:4px solid}
+@media(max-width:980px){.mesa{grid-template-columns:minmax(0,1fr)}.pend{order:-1}.piz{max-height:none}}
+@media(max-width:640px){:root{--col:44px;--izq:118px}
+ .top{padding:14px 14px 10px;align-items:center}.top>div:first-child{flex:1}.top h1{font-size:33px}.tipos{order:3;margin:0 -14px;padding:0 14px;overflow-x:auto;flex-wrap:nowrap;width:calc(100% + 28px);scrollbar-width:none}.tipos button{white-space:nowrap;flex:none}
+ .mesa{padding:0 14px 24px}.piz{border-width:5px}.eq{grid-template-columns:1fr;padding:5px 8px}.eq span{font-size:13px}.cab .eq{align-items:center}
+ .cbar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cot{grid-template-columns:1fr;gap:16px}.h{padding:16px}
+ .acc .b{flex:1 1 46%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.cbar,.top,.mesa,.x,.acc,.cot>div:first-child{display:none!important}dialog{position:static;box-shadow:none;width:100%}.cot{display:block}}
+</style>
+</head>
+<body>
+<div class="cbar"><span><b>Demo</b> con empresa ficticia. No manda datos a ningún lado</span><span><button type="button" id="reset">Reiniciar</button><a href="../../sistemas/">Hecho por crusol</a></span></div>
+<header class="top">
+  <div><h1>Patio Norte</h1><p class="fecha" id="fecha"></p></div>
+  <div class="tipos" id="tipos" role="group" aria-label="Filtrar equipos"></div>
+  <button class="b p" type="button" id="nueva">Cotizar renta</button>
+</header>
+<main class="mesa">
+  <div>
+    <div class="piz" id="piz" tabindex="0" role="region" aria-label="Pizarrón de rentas por día"></div>
+    <div class="leyenda"><span><i style="border-color:#1f5f8b;background:#dbe9f3"></i>Rentado</span><span><i style="border-color:#d99a12;background:#ffe3a3"></i>Vence en 3 días o menos</span><span><i style="border-color:#b3261e;background:#ffd9d4"></i>Ya venció y no ha vuelto</span><span><i style="border-color:#2f6b43;background:#d8eddc"></i>Apartado</span><span><i style="border-color:#59625f;background:#e4e8e6"></i>En servicio</span></div>
+  </div>
+  <aside class="pend" aria-labelledby="t-p"><h2 id="t-p">Pendientes de hoy</h2><ul id="pend"></ul><p class="res" id="res"></p></aside>
+</main>
+<dialog id="ficha" aria-labelledby="f-t"><div class="h" id="f"></div></dialog>
+<dialog id="cot" class="ancha" aria-labelledby="c-t"><div class="h">
+  <header><div><h2 id="c-t">Cotizar renta</h2><p>Solo salen los equipos libres en esas fechas.</p></div><button class="x" type="button" data-x aria-label="Cerrar">×</button></header>
+  <form class="cot" id="fc">
+    <div>
+      <label>Equipo<select id="q-tipo"></select></label>
+      <div class="par"><label>Desde<input type="date" id="q-ini" required></label><label>Días<input type="number" id="q-dias" min="1" max="90" value="9" inputmode="numeric" required></label></div>
+      <label>Cliente<input id="q-cli" value="Constructora Ventisca" maxlength="40" autocomplete="off" required></label>
+      <label>Obra o planta<input id="q-obra" value="Nave 4, Ciénega de Flores" maxlength="50" autocomplete="off"></label>
+      <fieldset class="lib" id="lib"></fieldset>
+    </div>
+    <div><div class="hoja" id="hoja" aria-live="polite"></div>
+      <div class="acc" style="margin-top:14px"><button class="b p" type="submit" id="aparta">Apartar equipo</button><button class="b" type="button" id="pdf">Imprimir o PDF</button></div></div>
+  </form>
+</div></dialog>
+<div class="aviso" id="aviso" role="status"></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=24,H=5,DIA=864e5,hoy=new Date();hoy.setHours(12,0,0,0);
+const f=n=>{const d=new Date(hoy);d.setDate(d.getDate()+n);return d};
+const corta=n=>f(n).toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(',','');
+const larga=n=>f(n).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}).replace(',','');
+const $$=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dias=n=>n===1?'1 día':n+' días';
+// tarifa por día, semana y 28 días
+const M={tj8:['Tijera','Tijera eléctrica 8 m',1180,4350,10900,900],tj12:['Tijera','Tijera eléctrica 12 m',1690,6200,15800,900],ar14:['Articulada','Articulada diésel 14 m',3150,11400,28600,1650],ar20:['Articulada','Articulada diésel 20 m',4700,17200,42900,2100],mc25:['Montacargas','Montacargas gas 2.5 t',1450,5300,13700,1100],mc5:['Montacargas','Montacargas diésel 5 t',2680,9800,24500,1650],gn:['Generador','Generador 100 kVA',2950,10700,26800,1400]};
+const U=[['T-03','tj8',212,250],['T-07','tj8',148,250],['T-11','tj8',243,250],['T-14','tj12',96,250],['T-15','tj12',187,250],['A-02','ar14',231,250],['A-05','ar14',64,250],['A-06','ar20',171,250],['M-01','mc25',388,400],['M-04','mc25',205,400],['M-09','mc25',122,400],['M-12','mc5',317,400],['G-02','gn',226,300],['G-03','gn',81,300]].map(([id,m,h,s])=>({id,m,h,s}));
+const base=()=>[
+ ['T-03',-9,-2,'Aceros Pilón','Planta Apodaca'],['T-07',-4,2,'Montajes Río Verde','Bodega 12, Escobedo'],['T-11',3,8,'Grupo Tepozán','Plaza Las Lomas'],
+ ['T-14',-12,9,'Constructora Ventisca','Nave 4, Ciénega de Flores'],['A-02',-3,0,'Pinturas Cardón','Fachada, Santa Catarina'],['A-05',-1,5,'Eléctrica Anáhuac Sur','Subestación, García'],
+ ['A-06',-6,14,'Techumbres Sabinal','Nave 2, Salinas Victoria'],['M-01',-20,7,'Empaques Mezquite','Almacén, Guadalupe'],['M-04',-5,1,'Logística Cumbre Alta','Cedis Apodaca'],['M-12',-2,4,'Aceros Pilón','Planta Apodaca'],
+ ['G-02',-7,3,'Eventos La Ceiba','Parque Fundidora'],['G-03',6,12,'Constructora Ventisca','Nave 4, Ciénega de Flores'],['M-09',0,2,'','Servicio de 400 h','s'],['T-15',-1,0,'','Cambio de baterías','s']
+].map(([u,a,b,c,o,k],i)=>({i,u,a,b,c,o,k:k||(a>0?'a':'r')}));
+let R,sec,filtro='Todos',nuevo=-1;
+const carga=()=>{try{const g=JSON.parse(sessionStorage.getItem('rentas'));if(g&&g.d===iso(hoy)){R=g.R;sec=g.sec;return}}catch(e){}R=base();sec=R.length};
+const guarda=()=>{try{sessionStorage.setItem('rentas',JSON.stringify({d:iso(hoy),R,sec}))}catch(e){}};
+const est=r=>r.k==='s'?'serv':r.a>0?'aparta':r.b<0?'tarde':r.b<=3?'pronto':'';
+const uni=id=>U.find(u=>u.id===id),nom=u=>M[u.m][1].replace(/ (\S+) (m|t|kVA)$/,' $1\u00a0$2');
+// la combinación más barata de meses, semanas y días
+const tarifa=(m,n)=>{const[, ,d,s,x]=M[m];let best=null;for(let a=0;a<=Math.ceil(n/28);a++)for(let b=0;b<=Math.ceil(Math.max(0,n-a*28)/7);b++){const c=Math.max(0,n-a*28-b*7),t=a*x+b*s+c*d;if(!best||t<best.t)best={t,a,b,c}}return best};
+const libre=(id,a,b)=>!R.some(r=>r.u===id&&r.a<=b&&Math.max(r.b,est(r)==='tarde'?0:r.b)>=a);
+const vence=r=>r.b<0?`Venció hace ${dias(-r.b)}`:r.b===0?'Vence hoy':r.b===1?'Vence mañana':`Vence el ${corta(r.b)}`;
+
+function pinta(){
+ const us=U.filter(u=>filtro==='Todos'||M[u.m][0]===filtro);
+ let h=`<div class="fila cab"><div class="eq">Equipo</div><div class="dias">${Array.from({length:N},(_,i)=>{const d=f(i-H);return`<div class="d${i===H?' hoy':''}${d.getDay()?'':' dom'}">${i===H?'hoy':d.toLocaleDateString('es-MX',{weekday:'short'}).replace('.','')}<b>${d.getDate()}</b></div>`}).join('')}</div></div>`;
+ for(const u of us){const q=u.s-u.h;
+  h+=`<div class="fila"><div class="eq"><b>${u.id}</b><span>${nom(u)}<small class="${q<=15?'ser':''}">${q<=15?`Servicio en ${q} h`:`${u.h} h`}</small></span></div><div class="dias"><i class="hoyr"></i>`;
+  for(const r of R.filter(r=>r.u===u.id)){const e=est(r),a=Math.max(r.a,-H),b=Math.min(e==='tarde'?0:r.b,N-H-1);if(b<a)continue;
+   h+=`<button type="button" class="tira ${e}${r.i===nuevo?' nueva':''}" data-r="${r.i}" style="left:calc(var(--col)*${a+H} + 2px);width:calc(var(--col)*${b-a+1} - 5px)" aria-label="${u.id}, ${esc(r.c||r.o)}, ${e==='serv'?'en servicio':vence(r)}"><b>${esc(r.c||'Servicio')}</b><span>${esc(r.o)}</span></button>`}
+  h+='</div></div>'}
+ const p=$('#piz'),x=p.scrollLeft,y=p.scrollTop;p.style.setProperty('--n',N);p.style.setProperty('--h',H);p.innerHTML=h;p.scrollLeft=x;p.scrollTop=y;
+ const v=R.filter(r=>r.k!=='s'&&r.a<=0&&r.b<=2).sort((a,b)=>a.b-b.b).map(r=>`<li><button type="button" data-r="${r.i}"><b class="u">${r.u}</b><em class="${est(r)}">${vence(r)}</em><span>${esc(r.c)}, ${esc(r.o)}</span></button></li>`);
+ const s=U.filter(u=>u.s-u.h<=15).map(u=>`<li><button type="button" data-s="${u.id}"><b class="u">${u.id}</b><em class="serv">Le faltan ${u.s-u.h} h para servicio</em><span>${nom(u)}</span></button></li>`);
+ $('#pend').innerHTML=v.concat(s).join('')||'<li style="padding:14px 4px">Nada pendiente.</li>';
+ const fuera=U.filter(u=>R.some(r=>r.u===u.id&&r.k!=='s'&&r.a<=0)).length,lib=U.filter(u=>libre(u.id,0,0)).length;
+ $('#res').innerHTML=`<b>${fuera} de ${U.length}</b> equipos en obra y <b>${lib}</b> ${lib===1?'libre':'libres'} en el patio.`;
+ $('#tipos').innerHTML=['Todos',...new Set(Object.values(M).map(m=>m[0]))].map(t=>`<button type="button" aria-pressed="${t===filtro}" data-t="${t}">${t}</button>`).join('');
+ guarda()}
+const avisa=t=>{const a=$('#aviso');a.textContent=t;a.classList.add('ver');clearTimeout(avisa.t);avisa.t=setTimeout(()=>a.classList.remove('ver'),3200)};
+const abre=d=>{if(!d.open)d.showModal()};
+
+function ficha(i){const r=R.find(r=>r.i===i);if(!r)return;const u=uni(r.u),e=est(r),n=(e==='tarde'?0:r.b)-r.a+1,t=tarifa(u.m,n);
+ const tit=`<header><div><h2 id="f-t">${u.id}, ${nom(u)}</h2><p>${esc(r.c?r.c+', '+r.o:r.o)}</p></div><button class="x" type="button" data-x aria-label="Cerrar">×</button></header>`;
+ if(r.k==='s'){$('#f').innerHTML=tit+`<dl><dt>Sale del taller</dt><dd>${corta(r.b)}</dd><dt>Horómetro</dt><dd>${u.h} h</dd></dl><div class="acc"><button class="b p" type="button" data-a="listo" data-i="${i}">Ya quedó, regresarlo al patio</button></div>`;return abre($('#ficha'))}
+ const m=e==='tarde'?`Hola, buen día. La renta de su ${nom(u).toLowerCase()} (${u.id}) en ${r.o} venció el ${larga(r.b)}.\n¿La renovamos una semana más o pasamos a recogerla?`:`Hola, buen día. Su ${nom(u).toLowerCase()} (${u.id}) en ${r.o} vence el ${larga(r.b)}.\n¿La renovamos una semana más o programamos la recolección?`;
+ $('#f').innerHTML=tit+`<dl><dt>Salió</dt><dd>${corta(r.a)}</dd><dt>Regresa</dt><dd>${corta(r.b)}</dd><dt>Estado</dt><dd>${r.a>0?'Apartado':vence(r)}</dd><dt>${r.a>0?'Importe':'Lleva'} (${dias(n)})</dt><dd>${$$(t.t)} más IVA</dd></dl>
+ <div class="acc">${r.a>0?`<button class="b p" type="button" data-a="sale" data-i="${i}">Entregar hoy</button><button class="b" type="button" data-a="quita" data-i="${i}">Cancelar apartado</button>`:`<button class="b p" type="button" data-a="renueva" data-i="${i}">Renovar 7 días</button><button class="b" type="button" data-a="quita" data-i="${i}">Ya regresó</button>`}</div>
+ ${r.a>0?'':`<div class="msj"><p>${esc(m)}</p><small>${e==='tarde'?'Este aviso sale solo por WhatsApp cuando se pasa la fecha.':'Este aviso sale solo por WhatsApp 2 días antes de vencer.'} En el demo no se manda.</small></div>`}`;
+ abre($('#ficha'))}
+function acc(a,i){const r=R.find(r=>r.i===i);let t='';nuevo=-1;
+ if(a==='renueva'){const b=Math.max(r.b,-1)+7,c=R.filter(o=>o.u===r.u&&o.i!==i&&o.a>r.b&&o.a<=b)[0];if(c){avisa(`No se puede: ${r.u} ya está apartado desde el ${corta(c.a)}.`);return}r.b=b;nuevo=i;t=`${r.u} renovado hasta el ${corta(b)}.`}
+ if(a==='sale'){if(!libre(r.u,0,0)){avisa(`${r.u} no está en el patio.`);return}const n=r.b-r.a;r.a=0;r.b=n;r.k='r';nuevo=i;t=`${r.u} salió a ${r.o}.`}
+ if(a==='quita'||a==='listo'){R=R.filter(o=>o.i!==i);t=`${r.u} está libre en el patio.`}
+ $('#ficha').close();pinta();avisa(t)}
+
+// cotizador
+let Q=null;
+function cotiza(){const m=$('#q-tipo').value,n=Math.min(90,Math.max(1,parseInt($('#q-dias').value)||1)),d=$('#q-ini').value?new Date($('#q-ini').value+'T12:00'):hoy,a=Math.max(0,Math.round((d-hoy)/DIA)),b=a+n-1;
+ const L=U.filter(u=>u.m===m&&libre(u.id,a,b)),prev=($('#lib input:checked')||{}).value,sel=(L.find(u=>u.id===prev)||L[0]||{}).id;
+ $('#lib').innerHTML='<legend>Libres del '+corta(a)+' al '+corta(b)+'</legend>'+(L.map(u=>`<label><input type="radio" name="u" value="${u.id}" ${u.id===sel?'checked':''}><b>${u.id}</b><span>${u.s-u.h} h para su servicio</span></label>`).join('')||'<p class="no">Ninguno. Cambia las fechas o el equipo.</p>');
+ const t=tarifa(m,n),X=M[m],p=[];if(t.a)p.push([t.a===1?'1 mes (28 días)':t.a+' meses (28 días)',t.a*X[4]]);if(t.b)p.push([t.b===1?'1 semana':t.b+' semanas',t.b*X[3]]);if(t.c)p.push([dias(t.c),t.c*X[2]]);
+ p.push(['Entrega y recolección',X[5]]);const sub=p.reduce((s,x)=>s+x[1],0),iva=Math.round(sub*.16),ah=n*X[2]-t.t;
+ Q={u:sel,a,b};$('#aparta').disabled=!sel;$('#aparta').style.opacity=sel?1:.45;
+ $('#hoja').innerHTML=`<h3>${X[1]}</h3><p style="margin-bottom:8px;color:var(--suave)">${esc($('#q-cli').value||'Cliente')}${$('#q-obra').value?', '+esc($('#q-obra').value):''}<br>${corta(a)} al ${corta(b)}, ${dias(n)}</p><table>${p.map(x=>`<tr><td>${x[0]}</td><td>${$$(x[1])}</td></tr>`).join('')}<tr><td>IVA</td><td>${$$(iva)}</td></tr><tr class="t"><td>Total</td><td>${$$(sub+iva)}</td></tr></table>${ah>0?`<p class="nota">Pagaría ${$$(ah)} más si se cobrara todo por día.</p>`:''}`}
+$('#q-tipo').innerHTML=Object.entries(M).map(([k,m])=>`<option value="${k}">${m[1]}</option>`).join('');
+$('#nueva').onclick=()=>{$('#q-ini').min=$('#q-ini').value=iso(f(1));$('#q-tipo').value='tj12';cotiza();abre($('#cot'))};
+$('#fc').addEventListener('input',cotiza);
+$('#fc').addEventListener('submit',e=>{e.preventDefault();cotiza();if(!Q.u)return;nuevo=sec;R.push({i:sec++,u:Q.u,a:Q.a,b:Q.b,c:$('#q-cli').value.trim(),o:$('#q-obra').value.trim()||'Obra por confirmar',k:Q.a>0?'a':'r'});$('#cot').close();filtro='Todos';pinta();
+ const t=document.querySelector(`.tira[data-r="${nuevo}"]`);if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});avisa(`${Q.u} apartado del ${corta(Q.a)} al ${corta(Q.b)}.`)});
+$('#pdf').onclick=()=>print();
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(e.target.nodeName==='DIALOG')return e.target.close();if(!t)return;
+ if('x'in t.dataset)t.closest('dialog').close();else if(t.dataset.a)acc(t.dataset.a,+t.dataset.i);else if(t.dataset.r)ficha(+t.dataset.r);else if(t.dataset.t){filtro=t.dataset.t;pinta();document.querySelector(`[data-t="${filtro}"]`).focus()}
+ else if(t.dataset.s){const u=uni(t.dataset.s),r=R.find(r=>r.u===u.id&&r.a<=0);if(r)ficha(r.i);else avisa(`${u.id} está en el patio. Es buen momento para su servicio.`)}});
+$('#reset').onclick=()=>{try{sessionStorage.removeItem('rentas')}catch(e){}filtro='Todos';carga();pinta();avisa('El demo empezó de nuevo.')};
+$('#fecha').textContent=hoy.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase());
+carga();pinta();if(innerWidth<641)$('#piz').scrollLeft=44*3;
+})();
+</script>
+<script data-goatcounter="https://angelweb.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

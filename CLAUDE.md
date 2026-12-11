@@ -43,6 +43,7 @@ Sitio de **crusol**, estudio de Angel Cruz: software a la medida, automatizació
   - Agenda: calendario del mes, indicadores y equipo en la columna lateral (`.side`); el detalle de la cita se abre en un panel (`#det`).
   - Las citas de ejemplo se generan relativas a la fecha de hoy; estado en localStorage (`crusol_agenda_demo_v1`), se regenera si tiene 5 días o más.
   - La reserva pide verificar el celular con un código de 6 dígitos "enviado por WhatsApp" (simulado, se muestra en pantalla) para evitar citas falsas.
+- `sistemas/rentas/`: Patio Norte (ficticia, 10 dic 2026), control de equipos en renta: pizarrón por días, pendientes de hoy y cotizador con la mejor combinación de día, semana y mes. Un solo HTML hecho a mano.
 - `sistemas/taller/`: Taller Ríos, seguimiento de servicio automotriz. Tablero de llegadas tipo aeropuerto con letras que giran (`flap()`/`setF()`): etapa, entrega y estado de cada vehículo, reloj, cifras y cinta de avisos. Big Shoulders Display + Saira + Space Mono, naranja #FF6B1A. Desde el 29 nov 2026 las letras que giran solo están en el reloj y la etapa; las cifras y la entrega van en texto quieto (`plano()`, clase `.pl`).
   - Vistas: Taller (tablero con panel de orden de servicio), Seguimiento del cliente (folio + últimos 3 de la placa; pase de servicio y cotización como ticket que se autoriza) y Mensajes (bitácora y WhatsApp simulado por etapa).
   - Parámetros `?vista=cliente|mensajes` y `?folio=TR-1042`. Estado en `crusol_taller_demo_v1`.
