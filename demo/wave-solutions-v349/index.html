@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Wave Solutions, paneles solares en Monterrey</title>
+<meta name="description" content="Paneles solares, inversores y baterías para casa, comercio e industria en Monterrey. Calcula cuántos paneles necesitas con lo que pagas de luz.">
+<meta name="theme-color" content="#2D6A41">
+<link rel="icon" href="img/icono.png">
+<style>
+@font-face{font-family:Montserrat;src:url(montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --franja:#2D6A41;   /* franja de sus carteles */
+  --verde:#358E55;    /* verde oscuro de su logo */
+  --claro:#43BB72;    /* verde claro de su logo */
+  --sol:#FFCB5B;      /* amarillo de su cartel de bifaciales: solo el boton principal */
+  --tinta:#141816;    /* negro de SOLUTIONS en su logo */
+  --lado:clamp(20px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 17px/1.55 Montserrat,system-ui,sans-serif;color:var(--tinta);background:#fff;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--sol);color:var(--tinta)}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+h2{font-weight:700;font-size:clamp(25px,2.7vw,38px);line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
+
+/* ---------- cartel: franja, techo, franja ---------- */
+.cartel{position:relative;height:100vh;height:100svh;min-height:690px;max-height:1050px;display:flex;flex-direction:column;overflow:hidden;background:#223a2c;color:#fff}
+.techos,.techos picture,.techos img{position:absolute;inset:0;width:100%;height:100%}
+.techos picture{opacity:0;transition:opacity .45s ease}
+.techos picture.on{opacity:1}
+.techos img{object-fit:cover;object-position:var(--p,50% 50%)}
+.franja{position:relative;background:color-mix(in srgb,var(--franja) 93%,transparent);padding-inline:var(--lado)}
+.arriba{background:rgba(255,255,255,.95);color:var(--tinta);display:flex;align-items:center;gap:clamp(24px,4vw,64px);padding-block:18px}
+.arriba img{width:148px;height:auto;flex:none}
+h1{font-weight:600;font-size:clamp(20px,2.15vw,31px);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.arriba a{margin-left:auto;font-weight:600;text-decoration:none;white-space:nowrap;padding:10px 0}
+.hueco{flex:1;position:relative;min-height:0}
+.lugar{position:absolute;right:var(--lado);top:16px;font-weight:600;font-size:15px;background:color-mix(in srgb,var(--franja) 93%,transparent);padding:7px 13px;border-radius:8px}
+
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:20px clamp(28px,4.5vw,80px);align-items:end;padding-block:24px max(26px,env(safe-area-inset-bottom))}
+.tarifa{border:0;padding:0;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0}
+.tarifa legend{float:left;font-weight:500;margin-right:8px}
+.tarifa label{position:relative;cursor:pointer}
+.tarifa input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.tarifa span{display:block;padding:9px 15px;border-radius:8px;font-weight:600;font-size:15px;background:rgba(255,255,255,.13);transition:background-color .16s ease}
+.tarifa input:checked+span{background:#fff;color:#1f5030}
+.tarifa input:focus-visible+span{outline:3px solid var(--sol);outline-offset:2px}
+.pago label{display:block;font-weight:500}
+.monto{display:flex;align-items:baseline;font-weight:700;font-size:clamp(50px,6.2vw,92px);line-height:1;letter-spacing:-.045em}
+.monto input{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;width:6.4ch;padding:0;caret-color:var(--sol);border-radius:6px;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:grab;margin:0;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--v,30%),rgba(255,255,255,.3) var(--v,30%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(8,30,16,.45)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(8,30,16,.45)}
+.res{padding-bottom:9px}
+.res b{display:block;font-size:clamp(27px,2.45vw,38px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.res p{margin-top:7px;line-height:1.45}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:10px;background:var(--sol);color:var(--tinta);font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .16s ease,transform .12s ease-out}
+.boton svg{width:24px;height:24px;flex:none;margin-right:11px}
+.boton:active{transform:scale(.97)}
+.calc .boton{margin-bottom:9px}
+@media (hover:hover) and (pointer:fine){.boton:hover{background:#ffd97f}.tarifa label:hover input:not(:checked)+span{background:rgba(255,255,255,.22)}}
+
+/* ---------- recibo ---------- */
+.recibo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(32px,6vw,110px);align-items:stretch}
+.recibo .txt{padding:clamp(64px,9vw,136px) 0 clamp(56px,7vw,104px) var(--lado)}
+.recibo .txt h2{font-size:clamp(30px,4vw,58px);font-weight:700;line-height:1.1;max-width:15.5em}
+.recibo figure{position:relative;min-height:420px}
+.recibo figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pagos{list-style:none;padding:0;margin-top:clamp(32px,4vw,56px);max-width:620px}
+.pagos li{display:grid;grid-template-columns:6.2em 1fr;gap:18px;align-items:baseline;padding:15px 0;border-top:1px solid #d5dfd8}
+.pagos b{white-space:nowrap;font-size:24px;letter-spacing:-.02em;color:#2b7646}
+
+/* ---------- vuelta ---------- */
+.vuelta{background:var(--franja);color:#fff;padding:46px 0 0}
+.vuelta header{padding:0 var(--lado) 26px;display:flex;flex-wrap:wrap;gap:8px 48px;align-items:baseline}
+.vuelta p{max-width:34em}
+.tira{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--claro) transparent;overscroll-behavior-x:contain}
+.tira img{flex:0 0 min(74vw,860px);height:min(64vh,620px);object-fit:cover;scroll-snap-align:center}
+
+/* ---------- teja ---------- */
+.teja{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.teja img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.teja p{position:relative;margin:clamp(28px,4vw,60px) var(--lado);max-width:24em;background:var(--franja);border-radius:10px;padding:20px 24px;font-weight:600;font-size:clamp(18px,1.5vw,22px);line-height:1.4}
+
+/* ---------- equipo ---------- */
+.equipo{padding:clamp(60px,7vw,104px) var(--lado) clamp(64px,8vw,120px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:28px clamp(32px,6vw,110px)}
+.equipo dl{display:grid;gap:26px}
+.equipo dt{font-weight:700;font-size:clamp(21px,1.9vw,27px);letter-spacing:-.015em}
+.equipo dd{margin:4px 0 0;max-width:33em}
+
+/* ---------- cierre ---------- */
+.cierre{position:relative;background:#141816;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px 60px;align-items:end;padding:clamp(150px,21vw,330px) var(--lado) 44px;overflow:hidden}
+.cierre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#000 35%,transparent 88%);mask:linear-gradient(#000 35%,transparent 88%)}
+.cierre>div{position:relative}
+.cierre address{font-style:normal;margin-top:12px;line-height:1.7}
+.cierre .tel{font-size:clamp(34px,5.4vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1;text-decoration:none;white-space:nowrap}
+.demo{background:#141816;color:#c3cbc6;padding:20px var(--lado) 30px;font-size:14px;line-height:1.6;border-top:1px solid #313a35}
+.demo details{margin-top:8px}
+.demo summary{cursor:pointer;padding:8px 0;font-weight:600;color:#fff}
+.demo p{max-width:62em}
+.barra{display:none}
+
+@media (max-width:1020px) and (min-width:761px){
+  .calc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .calc .boton{grid-column:1/-1}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .techos{height:70%}
+  .cartel{min-height:640px}
+  .arriba{flex-wrap:wrap;gap:8px 16px;padding-block:12px 14px;justify-content:space-between}
+  .arriba img{width:112px}
+  .arriba a{margin:0;font-size:15px}
+  h1{order:3;width:100%;font-size:21px}
+  .lugar{left:var(--lado);right:auto;top:10px;font-size:14px;padding:5px 10px}
+  .calc{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:15px max(16px,env(safe-area-inset-bottom))}
+  .tarifa{gap:6px;flex-wrap:nowrap;display:grid;grid-template-columns:repeat(3,auto)}
+  .tarifa legend{font-size:15px;margin:0 0 5px;float:none;padding:0}
+  .tarifa span{padding:11px 6px;font-size:14px;text-align:center;white-space:nowrap}
+  .pago label{font-size:15px}
+  .monto{font-size:52px}
+  .res{padding:0}
+  .res b{font-size:27px}
+  .res p{margin-top:3px;font-size:15px}
+  .calc .boton{margin:3px 0 0;width:100%;min-height:54px}
+  .recibo{grid-template-columns:minmax(0,1fr)}
+  .recibo .txt{padding:54px var(--lado) 42px}
+  .recibo figure{min-height:0;aspect-ratio:5/4}
+  .pagos li{grid-template-columns:5.4em 1fr;gap:12px}
+  .pagos b{font-size:20px}
+  .tira img{flex-basis:86vw;height:auto;aspect-ratio:4/3.6}
+  .teja{min-height:78vh}
+  .equipo{grid-template-columns:minmax(0,1fr)}
+  .cierre{grid-template-columns:minmax(0,1fr);padding-top:230px;align-items:start}
+  .barra{display:block;position:fixed;inset:auto 0 0;z-index:5;padding:10px var(--lado) max(10px,env(safe-area-inset-bottom));background:var(--franja);transform:translateY(110%);visibility:hidden;transition:transform .22s cubic-bezier(.23,1,.32,1),visibility 0s .22s}
+  .barra.on{transform:none;visibility:visible;transition:transform .22s cubic-bezier(.23,1,.32,1)}
+  .barra .boton{width:100%}
+  .demo{padding-bottom:104px}
+}
+@media (max-width:760px) and (max-height:700px){.monto{font-size:42px}.arriba img{width:94px}h1{font-size:18px}.cartel{min-height:600px}}
+@media (max-width:375px){.boton{font-size:15px;padding:0 12px}.boton svg{margin-right:8px;width:22px;height:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+<main>
+<section class="cartel" id="calcula">
+  <div class="techos" aria-hidden="true">
+    <picture data-t="teja" style="--p:50% 78%"><source media="(max-width:760px)" srcset="img/teja-c.webp"><img src="img/teja.webp" alt=""></picture>
+    <picture data-t="casa" class="on" style="--p:50% 58%"><source media="(max-width:760px)" srcset="img/casa-c.webp"><img src="img/casa.webp" alt="" fetchpriority="high"></picture>
+    <picture data-t="mitras" style="--p:60% 48%"><source media="(max-width:760px)" srcset="img/mitras-c.webp"><img src="img/mitras.webp" alt=""></picture>
+    <picture data-t="blanco" style="--p:50% 38%"><source media="(max-width:760px)" srcset="img/blanco-c.webp"><img src="img/blanco.webp" alt=""></picture>
+    <picture data-t="nave" style="--p:30% 30%"><source media="(max-width:760px)" srcset="img/nave-c.webp"><img src="img/nave.webp" alt=""></picture>
+  </div>
+  <div class="franja arriba">
+    <img src="img/logo.png" alt="Wave Solutions" width="640" height="180">
+    <h1>Energía solar que sí se refleja en tu recibo de luz</h1>
+    <a class="num" href="tel:+528117836530">81 1783 6530</a>
+  </div>
+  <div class="hueco"><p class="lugar" id="lugar">Casa en Monterrey, 12 paneles</p></div>
+  <form class="franja calc" id="calc" onsubmit="return false">
+    <fieldset class="tarifa">
+      <legend>La tarifa que dice tu recibo</legend>
+      <label><input type="radio" name="t" value="1C" checked><span>Casa, 1C</span></label>
+      <label><input type="radio" name="t" value="DAC"><span>Casa, DAC</span></label>
+      <label><input type="radio" name="t" value="PDBT"><span>Negocio, PDBT</span></label>
+    </fieldset>
+    <div class="pago">
+      <label for="monto">Pago de luz cada dos meses</label>
+      <div class="monto num"><span aria-hidden="true">$</span><input id="monto" inputmode="numeric" autocomplete="off" maxlength="7" value="4,200"></div>
+      <input type="range" id="rango" aria-label="Pago de luz cada dos meses, en pesos">
+    </div>
+    <div class="res num" aria-live="polite"><b id="paneles">9 a 11 paneles</b><p id="detalle"></p></div>
+    <a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a>
+  </form>
+</section>
+
+<section class="recibo">
+  <div class="txt">
+    <h2>Mándanos tu recibo y te decimos cuánto puedes ahorrar, cuándo recuperas tu inversión y cómo lo puedes pagar.</h2>
+    <ul class="pagos">
+      <li><b>5%</b><span>de enganche para instalar</span></li>
+      <li><b>6 meses</b><span>sin intereses</span></li>
+      <li><b>Contado</b><span>o con tarjeta de débito y crédito</span></li>
+    </ul>
+  </div>
+  <figure><img src="img/cuadrilla.webp" loading="lazy" alt="Dos instaladores cargan un panel en una azotea de San Pedro, con la ciudad y el cerro al fondo"></figure>
+</section>
+
+<section class="vuelta" aria-labelledby="v">
+  <header><h2 id="v">La misma casa desde el dron</h2><p>Monterrey, octubre de 2026. Doce paneles en dos hileras, levantados con estructura sobre la losa.</p></header>
+  <div class="tira" tabindex="0" role="group" aria-label="Cuatro fotos de la instalación">
+    <img src="img/vuelta1.webp" loading="lazy" alt="Vista desde la esquina derecha, con los paneles inclinados sobre la losa">
+    <img src="img/vuelta2.webp" loading="lazy" alt="Vista de la fachada y los doce paneles">
+    <img src="img/vuelta3.webp" loading="lazy" alt="Vista de frente, con la calle detrás">
+    <img src="img/vuelta4.webp" loading="lazy" alt="Vista desde arriba, del lado del jardín">
+  </div>
+</section>
+
+<section class="teja">
+  <img src="img/teja.webp" loading="lazy" alt="Paneles sobre un techo de teja en San Pedro, con la sierra al fondo">
+  <p>Instalación solar sobre teja, diseñada para integrarse al hogar sin comprometer estética ni desempeño. San Pedro, mayo de 2026.</p>
+</section>
+
+<section class="equipo">
+  <h2>Lo que instalamos en casas, comercios e industria</h2>
+  <dl>
+    <div><dt>Paneles bifaciales</dt><dd>Aprovechan el sol por las dos caras: el directo y el que rebota en tu techo.</dd></div>
+    <div><dt>Inversores</dt><dd>Convierten la energía de los paneles en la corriente que usa tu casa.</dd></div>
+    <div><dt>Bancos de baterías</dt><dd>Guardan lo que te sobra de día para usarlo en la noche.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <div class="cierre">
+    <img src="img/panel.webp" loading="lazy" alt="">
+    <div><a class="tel num" href="tel:+528117836530">81 1783 6530</a>
+      <address>Av. José Vasconcelos 345, San Pedro Garza García<br>Instalamos en Monterrey, Ciudad de México y Mérida<br><a href="https://www.instagram.com/wavesolutionsmx/">@wavesolutionsmx</a></address></div>
+    <div><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a></div>
+  </div>
+  <div class="demo">
+    <p>Muestra hecha por crusol. No es el sitio oficial de Wave Solutions. Fotos, textos, formas de pago y datos de contacto tomados de su Facebook, su Instagram y su anuncio el 12 de diciembre de 2026.</p>
+    <details><summary>Cómo se calcula</summary>
+      <p>El pago se convierte en consumo con las cuotas de CFE de 2026 más IVA: tarifa 1C (promedio de verano y fuera de verano), DAC región Noreste y PDBT en Monterrey. Cada panel se cuenta de 580 watts, con 155 kWh cada dos meses y 2.6 m² de techo. El ahorro máximo es el 95% que Wave Solutions anuncia. Es un estimado: la cotización sale de tu recibo y de la visita a tu techo.</p>
+    </details>
+  </div>
+</footer>
+<div class="barra" id="barra"><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a></div>
+
+<script>
+(()=>{
+// ---- Lo que Wave puede ajustar ----
+const CFG={
+  wa:'528117836530', iva:1.16,
+  kwhPanel:155,     // kWh que da un panel de 580 W cada dos meses
+  m2Panel:2.6, ahorroMax:.95,
+  // CFE, cuotas de julio y diciembre de 2026 (pesos por kWh, sin IVA)
+  t:{
+    '1C':{min:800,max:6000,paso:100,ini:4200,nom:'1C',costo:k=>(bloques(k,[[300,1.010],[300,1.171],[300,1.505],[1/0,4.016]])+bloques(k,[[150,1.148],[200,1.393],[1/0,4.08]]))/2},
+    DAC:{min:3000,max:30000,paso:250,ini:9000,nom:'DAC',costo:k=>2*148.43+k*6.24},
+    PDBT:{min:3000,max:60000,paso:500,ini:28000,nom:'PDBT (negocio)',costo:k=>2*50.2+k*3.43}
+  }
+};
+function bloques(k,b){let s=0;for(const [n,p] of b){const x=Math.min(k,n);s+=x*p;k-=x;if(k<=0)break}return s}
+const LUGAR={teja:'Casa en San Pedro, sobre teja',casa:'Casa en Monterrey, 12 paneles',mitras:'Azotea en San Pedro, 12 paneles',blanco:'Negocio en Monterrey',nave:'Nave en Monterrey'};
+const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('es-MX');
+const rango=$('#rango'),monto=$('#monto');
+let tarifa='1C',pago=4200,foto='casa';
+function kwh(p){const c=CFG.t[tarifa].costo;let a=0,b=60000;for(let i=0;i<40;i++){const m=(a+b)/2;c(m)*CFG.iva<p?a=m:b=m}return a}
+function pinta(escribir=true){
+  const T=CFG.t[tarifa],k=kwh(pago),n=k/CFG.kwhPanel;
+  const lo=Math.max(2,Math.floor(n*.93)),hi=Math.max(lo+1,Math.ceil(n*1.07));
+  rango.min=T.min;rango.max=T.max;rango.step=T.paso;rango.value=pago;
+  rango.style.setProperty('--v',(Math.min(1,Math.max(0,(pago-T.min)/(T.max-T.min)))*100)+'%');
+  rango.setAttribute('aria-valuetext','$'+f(pago));
+  if(escribir)monto.value=f(pago);
+  $('#paneles').textContent=lo+' a '+hi+' paneles';
+  $('#detalle').textContent='Ocupan unos '+f(hi*CFG.m2Panel)+' m² de techo. Tu recibo puede quedar desde $'+f(pago*(1-CFG.ahorroMax))+'.';
+  const q=hi<=8?'teja':hi<=14?'casa':hi<=28?'mitras':hi<=62?'blanco':'nave';
+  if(q!==foto){foto=q;document.querySelectorAll('.techos picture').forEach(e=>e.classList.toggle('on',e.dataset.t===q));$('#lugar').textContent=LUGAR[q]}
+  const msg='Hola, pago $'+f(pago)+' de luz cada dos meses, tarifa '+T.nom+'. En su página me salieron de '+lo+' a '+hi+' paneles. Les mando mi recibo para cotizar.';
+  document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg));
+}
+rango.addEventListener('input',()=>{pago=+rango.value;pinta()});
+monto.addEventListener('focus',()=>monto.select());
+monto.addEventListener('input',()=>{const v=+monto.value.replace(/\D/g,'');if(v>=CFG.t[tarifa].min/2){pago=Math.min(v,CFG.t[tarifa].max);pinta(false)}});
+monto.addEventListener('change',()=>{const T=CFG.t[tarifa],v=+monto.value.replace(/\D/g,'')||T.ini;pago=Math.min(T.max,Math.max(T.min,v));pinta()});
+monto.addEventListener('keydown',e=>{if(e.key==='Enter')monto.blur()});
+document.querySelectorAll('[name=t]').forEach(r=>r.addEventListener('change',()=>{tarifa=r.value;pago=CFG.t[tarifa].ini;pinta()}));
+pinta();
+const fin=document.querySelector('.cierre .boton');let h=true,c=false;const b=$('#barra'),u=()=>b.classList.toggle('on',!h&&!c);
+new IntersectionObserver(([e])=>{h=e.isIntersecting;u()}).observe($('.calc .boton'));
+new IntersectionObserver(([e])=>{c=e.isIntersecting;u()}).observe(fin);
+})();
+</script>
+</body></html>
