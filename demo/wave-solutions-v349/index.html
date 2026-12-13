@@ -66,7 +66,13 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:10px;background:var(--sol);color:var(--tinta);font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .16s ease,transform .12s ease-out}
 .boton svg{width:24px;height:24px;flex:none;margin-right:11px}
 .boton:active{transform:scale(.97)}
-.calc .boton{margin-bottom:9px}
+.accion{display:grid;grid-template-columns:minmax(0,1fr)}
+.sin{display:block;text-align:center;padding:11px 0 0;min-height:36px;font-size:15px;font-weight:500;text-underline-offset:3px}
+.duda{font:500 15px/1.2 Montserrat,sans-serif;color:inherit;background:none;border:0;padding:12px 6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ayuda{position:absolute;left:var(--lado);bottom:calc(100% + 12px);width:min(430px,calc(100% - 2*var(--lado)));background:#fff;color:var(--tinta);border-radius:12px;padding:18px 20px;font-size:15px;line-height:1.4;box-shadow:0 8px 30px rgba(8,30,16,.35)}
+.ayuda dl{margin-top:10px}
+.ayuda dl div{display:grid;grid-template-columns:8.4em 1fr;gap:10px;padding:9px 0;border-top:1px solid #d5dfd8}
+.ayuda dt{font-weight:700}.ayuda dd{margin:0}
 @media (hover:hover) and (pointer:fine){.boton:hover{background:#ffd97f}.tarifa label:hover input:not(:checked)+span{background:rgba(255,255,255,.22)}}
 
 /* ---------- recibo ---------- */
@@ -113,7 +119,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 
 @media (max-width:1020px) and (min-width:761px){
   .calc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-  .calc .boton{grid-column:1/-1}
+  .accion{grid-column:1/-1}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -127,13 +133,17 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   .calc{grid-template-columns:minmax(0,1fr);gap:12px;padding-block:15px max(16px,env(safe-area-inset-bottom))}
   .tarifa{gap:6px;flex-wrap:nowrap;display:grid;grid-template-columns:repeat(3,auto)}
   .tarifa legend{font-size:15px;margin:0 0 5px;float:none;padding:0}
+  .calc{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
   .tarifa span{padding:11px 6px;font-size:14px;text-align:center;white-space:nowrap}
   .pago label{font-size:15px}
   .monto{font-size:52px}
   .res{padding:0}
-  .res b{font-size:27px}
+  .res b{font-size:25px}
   .res p{margin-top:3px;font-size:15px}
-  .calc .boton{margin:3px 0 0;width:100%;min-height:54px}
+  .calc .boton{margin:3px 0 0;width:100%;min-height:54px;padding:0 10px}
+  .sin{padding-top:10px;min-height:32px}
+  .tarifa{position:relative}
+  .duda{position:absolute;right:0;bottom:calc(100% - 4px);padding:12px 0}
   .recibo{grid-template-columns:minmax(0,1fr)}
   .recibo .txt{padding:54px var(--lado) 42px}
   .recibo figure{min-height:0;aspect-ratio:5/4}
@@ -146,10 +156,11 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   .barra{right:0;left:0;bottom:0;padding:10px var(--lado) max(10px,env(safe-area-inset-bottom));background:var(--franja);transform:translateY(110%)}
   .barra.on{transform:none}
   .barra .boton{width:100%;box-shadow:none}
+  .cierre .boton{width:100%;padding:0 10px}
   .demo{padding-bottom:104px}
 }
-@media (max-width:760px) and (max-height:700px){.monto{font-size:42px}.arriba img{width:94px}h1{font-size:18px}.cartel{min-height:600px}}
-@media (max-width:375px){.boton{font-size:15px;padding:0 12px}.boton svg{margin-right:8px;width:22px;height:22px}}
+@media (max-width:760px) and (max-height:700px){.monto{font-size:42px}.arriba img{width:94px}h1{font-size:18px}.cartel{min-height:680px}}
+@media (max-width:375px){.res b{font-size:22px}.boton{font-size:15px;padding:0 12px}.boton svg{margin-right:8px;width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -172,18 +183,24 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   <div class="hueco"><p class="lugar" id="lugar">Casa en Monterrey, 12 paneles</p></div>
   <form class="franja calc" id="calc" onsubmit="return false">
     <fieldset class="tarifa">
-      <legend>La tarifa que dice tu recibo</legend>
-      <label><input type="radio" name="t" value="1C" checked><span>Casa, 1C</span></label>
-      <label><input type="radio" name="t" value="DAC"><span>Casa, DAC</span></label>
-      <label><input type="radio" name="t" value="PDBT"><span>Negocio, PDBT</span></label>
+      <legend>¿Para qué es?</legend>
+      <label><input type="radio" name="t" value="1C" checked><span>Casa</span></label>
+      <label><input type="radio" name="t" value="DAC"><span>Casa, recibo alto</span></label>
+      <label><input type="radio" name="t" value="PDBT"><span>Negocio</span></label>
+      <button type="button" class="duda" id="duda" aria-expanded="false" aria-controls="ayuda">¿Cuál es la mía?</button>
     </fieldset>
+    <div class="ayuda" id="ayuda" hidden>
+      <p>Busca la palabra <b>Tarifa</b> en tu recibo de CFE.</p>
+      <dl><div><dt>1, 1A, 1B o 1C</dt><dd>Casa</dd></div><div><dt>DAC</dt><dd>Casa, recibo alto. CFE ya te cobra sin subsidio.</dd></div><div><dt>PDBT</dt><dd>Negocio</dd></div></dl>
+    </div>
     <div class="pago">
       <label for="monto">Pago de luz cada dos meses</label>
       <div class="monto num"><span aria-hidden="true">$</span><input id="monto" inputmode="numeric" autocomplete="off" maxlength="7" value="4,200"></div>
       <input type="range" id="rango" aria-label="Pago de luz cada dos meses, en pesos">
     </div>
-    <div class="res num" aria-live="polite"><b id="paneles">9 a 11 paneles</b><p id="detalle"></p></div>
-    <a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a>
+    <div class="res num" aria-live="polite"><b id="queda"></b><p id="detalle"></p></div>
+    <div class="accion"><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a>
+    <a class="sin" data-sin href="https://wa.me/528117836530">¿No lo tienes a la mano? Escríbenos igual</a></div>
   </form>
 </section>
 
@@ -229,7 +246,8 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
     <img src="img/panel.webp" loading="lazy" alt="">
     <div><a class="tel num" href="tel:+528117836530">81 1783 6530</a>
       <address>Av. José Vasconcelos 345, San Pedro Garza García<br>Instalamos en Monterrey, Ciudad de México y Mérida<br><a href="https://www.instagram.com/wavesolutionsmx/">@wavesolutionsmx</a></address></div>
-    <div><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a></div>
+    <div><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a>
+      <a class="sin" data-sin href="https://wa.me/528117836530">¿No lo tienes a la mano? Escríbenos igual</a></div>
   </div>
   <div class="demo">
     <p>Muestra hecha por crusol. No es el sitio oficial de Wave Solutions. Fotos, textos, formas de pago y datos de contacto tomados de su Facebook, su Instagram y su anuncio el 12 de diciembre de 2026.</p>
@@ -238,7 +256,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
     </details>
   </div>
 </footer>
-<div class="barra" id="barra"><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a></div>
+<div class="barra" id="barra"><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span id="sigue" class="num">Mandar mi recibo por WhatsApp</span></a></div>
 
 <script>
 (()=>{
@@ -249,16 +267,16 @@ const CFG={
   m2Panel:2.6, ahorroMax:.95,
   // CFE, cuotas de julio y diciembre de 2026 (pesos por kWh, sin IVA)
   t:{
-    '1C':{min:800,max:6000,paso:100,ini:4200,nom:'1C',costo:k=>(bloques(k,[[300,1.010],[300,1.171],[300,1.505],[1/0,4.016]])+bloques(k,[[150,1.148],[200,1.393],[1/0,4.08]]))/2},
-    DAC:{min:3000,max:30000,paso:250,ini:9000,nom:'DAC',costo:k=>2*148.43+k*6.24},
-    PDBT:{min:3000,max:60000,paso:500,ini:28000,nom:'PDBT (negocio)',costo:k=>2*50.2+k*3.43}
+    '1C':{min:800,max:6000,paso:100,ini:4200,nom:'casa, tarifa 1C',costo:k=>(bloques(k,[[300,1.010],[300,1.171],[300,1.505],[1/0,4.016]])+bloques(k,[[150,1.148],[200,1.393],[1/0,4.08]]))/2},
+    DAC:{min:3000,max:30000,paso:250,ini:9000,nom:'casa, tarifa DAC',costo:k=>2*148.43+k*6.24},
+    PDBT:{min:3000,max:60000,paso:500,ini:28000,nom:'negocio, tarifa PDBT',costo:k=>2*50.2+k*3.43}
   }
 };
 function bloques(k,b){let s=0;for(const [n,p] of b){const x=Math.min(k,n);s+=x*p;k-=x;if(k<=0)break}return s}
 const LUGAR={teja:'Casa en San Pedro, sobre teja',casa:'Casa en Monterrey, 12 paneles',mitras:'Azotea en San Pedro, 12 paneles',blanco:'Negocio en Monterrey',nave:'Nave en Monterrey'};
 const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('es-MX');
 const rango=$('#rango'),monto=$('#monto');
-let tarifa='1C',pago=4200,foto='casa';
+let tocada=false,tarifa='1C',pago=4200,foto='casa';
 function kwh(p){const c=CFG.t[tarifa].costo;let a=0,b=60000;for(let i=0;i<40;i++){const m=(a+b)/2;c(m)*CFG.iva<p?a=m:b=m}return a}
 function pinta(escribir=true){
   const T=CFG.t[tarifa],k=kwh(pago),n=k/CFG.kwhPanel;
@@ -267,20 +285,28 @@ function pinta(escribir=true){
   rango.style.setProperty('--v',(Math.min(1,Math.max(0,(pago-T.min)/(T.max-T.min)))*100)+'%');
   rango.setAttribute('aria-valuetext','$'+f(pago));
   if(escribir)monto.value=f(pago);
-  $('#paneles').textContent=lo+' a '+hi+' paneles';
-  $('#detalle').textContent='Ocupan unos '+f(hi*CFG.m2Panel)+' m² de techo. Tu recibo puede quedar desde $'+f(pago*(1-CFG.ahorroMax))+'.';
+  $('#queda').textContent='Podrías pagar desde $'+f(pago*(1-CFG.ahorroMax));
+  $('#detalle').textContent='Con '+lo+' a '+hi+' paneles, que ocupan unos '+f(hi*CFG.m2Panel)+' m² de techo.';
   const q=hi<=8?'teja':hi<=14?'casa':hi<=28?'mitras':hi<=62?'blanco':'nave';
   if(q!==foto){foto=q;document.querySelectorAll('.techos picture').forEach(e=>e.classList.toggle('on',e.dataset.t===q));$('#lugar').textContent=LUGAR[q]}
-  const msg='Hola, pago $'+f(pago)+' de luz cada dos meses, tarifa '+T.nom+'. En su página me salieron de '+lo+' a '+hi+' paneles. Les mando mi recibo para cotizar.';
-  document.querySelectorAll('[data-wa]').forEach(a=>a.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(msg));
+  // Mientras nadie mueva la calculadora, el mensaje no inventa cifras
+  const datos='Pago $'+f(pago)+' de luz cada dos meses ('+T.nom+') y en su página me salieron de '+lo+' a '+hi+' paneles.';
+  const liga=(sel,m)=>document.querySelectorAll(sel).forEach(a=>a.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(m));
+  liga('[data-wa]',tocada?'Hola, quiero cotizar paneles solares. '+datos+' Les mando mi recibo.':'Hola, quiero cotizar paneles solares. Les mando mi recibo de luz.');
+  liga('[data-sin]','Hola, quiero cotizar paneles solares. '+(tocada?datos+' ':'')+'No tengo mi recibo a la mano, ¿qué datos necesitan?');
+  if(tocada)$('#sigue').textContent='Cotizar mis '+lo+' a '+hi+' paneles';
 }
-rango.addEventListener('input',()=>{pago=+rango.value;pinta()});
+rango.addEventListener('input',()=>{tocada=true;pago=+rango.value;pinta()});
 monto.addEventListener('focus',()=>monto.select());
-monto.addEventListener('input',()=>{const v=+monto.value.replace(/\D/g,'');if(v>=CFG.t[tarifa].min/2){pago=Math.min(v,CFG.t[tarifa].max);pinta(false)}});
+monto.addEventListener('input',()=>{tocada=true;const v=+monto.value.replace(/\D/g,'');if(v>=CFG.t[tarifa].min/2){pago=Math.min(v,CFG.t[tarifa].max);pinta(false)}});
 monto.addEventListener('change',()=>{const T=CFG.t[tarifa],v=+monto.value.replace(/\D/g,'')||T.ini;pago=Math.min(T.max,Math.max(T.min,v));pinta()});
 monto.addEventListener('keydown',e=>{if(e.key==='Enter')monto.blur()});
-document.querySelectorAll('[name=t]').forEach(r=>r.addEventListener('change',()=>{tarifa=r.value;pago=CFG.t[tarifa].ini;pinta()}));
+document.querySelectorAll('[name=t]').forEach(r=>r.addEventListener('change',()=>{tocada=true;tarifa=r.value;pago=CFG.t[tarifa].ini;pinta()}));
 pinta();
+const du=$('#duda'),ay=$('#ayuda'),abre=v=>{ay.hidden=!v;du.setAttribute('aria-expanded',v)};
+du.addEventListener('click',()=>abre(ay.hidden));
+document.addEventListener('click',e=>{if(!ay.hidden&&!ay.contains(e.target)&&e.target!==du)abre(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ay.hidden){abre(false);du.focus()}});
 const fin=document.querySelector('.cierre .boton');let h=true,c=false;const b=$('#barra'),u=()=>b.classList.toggle('on',!h&&!c);
 new IntersectionObserver(([e])=>{h=e.isIntersecting;u()}).observe($('.calc .boton'));
 new IntersectionObserver(([e])=>{c=e.isIntersecting;u()}).observe(fin);
