@@ -25,6 +25,7 @@ img{display:block;max-width:100%}
 a{color:inherit}
 ::selection{background:var(--sol);color:var(--tinta)}
 :focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:4px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums}
 h2{font-weight:700;font-size:clamp(25px,2.7vw,38px);line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
 
@@ -92,6 +93,15 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .tira{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--claro) transparent;overscroll-behavior-x:contain}
 .tira img{flex:0 0 min(74vw,860px);height:min(64vh,620px);object-fit:cover;scroll-snap-align:center}
 
+/* con scroll, el dron rodea la casa; sin JS o con movimiento reducido queda la tira */
+.giro{height:330vh;height:330svh;padding:0}
+.giro .marco{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.giro header{padding:26px var(--lado) 20px}
+.giro .tira{flex:1;min-height:0;position:relative;display:block;overflow:hidden}
+.giro .tira img{position:absolute;left:0;top:0;width:1300px;height:975px;max-width:none;flex:none;opacity:0;transform-origin:0 0;will-change:transform,opacity}
+.giro .tira img:first-child{opacity:1}
+.giro .avance{height:4px;background:var(--claro);transform:scaleX(0);transform-origin:0 50%}
+
 /* ---------- teja ---------- */
 .teja{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
 .teja img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
@@ -138,7 +148,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   .pago label{font-size:15px}
   .monto{font-size:52px}
   .res{padding:0}
-  .res b{font-size:25px}
+  .res b{font-size:23px;white-space:nowrap}
   .res p{margin-top:3px;font-size:15px}
   .calc .boton{margin:3px 0 0;width:100%;min-height:54px;padding:0 10px}
   .sin{padding-top:10px;min-height:32px}
@@ -149,7 +159,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   .recibo figure{min-height:0;aspect-ratio:5/4}
   .pagos li{grid-template-columns:5.4em 1fr;gap:12px}
   .pagos b{font-size:20px}
-  .tira img{flex-basis:86vw;height:auto;aspect-ratio:4/3.6}
+  .vuelta:not(.giro) .tira img{flex-basis:86vw;height:auto;aspect-ratio:4/3.6}
   .teja{min-height:78vh}
   .equipo{grid-template-columns:minmax(0,1fr)}
   .cierre{grid-template-columns:minmax(0,1fr);padding-top:230px;align-items:start}
@@ -160,7 +170,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   .demo{padding-bottom:104px}
 }
 @media (max-width:760px) and (max-height:700px){.monto{font-size:42px}.arriba img{width:94px}h1{font-size:18px}.cartel{min-height:680px}}
-@media (max-width:375px){.res b{font-size:22px}.boton{font-size:15px;padding:0 12px}.boton svg{margin-right:8px;width:22px;height:22px}}
+@media (max-width:375px){.res b{font-size:20px}.boton{font-size:15px;padding:0 12px}.boton svg{margin-right:8px;width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -198,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
       <div class="monto num"><span aria-hidden="true">$</span><input id="monto" inputmode="numeric" autocomplete="off" maxlength="7" value="4,200"></div>
       <input type="range" id="rango" aria-label="Pago de luz cada dos meses, en pesos">
     </div>
-    <div class="res num" aria-live="polite"><b id="queda"></b><p id="detalle"></p></div>
+    <div class="res num"><b id="queda"></b><p id="detalle"></p><span class="oculto" id="voz" aria-live="polite"></span></div>
     <div class="accion"><a class="boton" data-wa href="https://wa.me/528117836530"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Mandar mi recibo por WhatsApp</a>
     <a class="sin" data-sin href="https://wa.me/528117836530">¿No lo tienes a la mano? Escríbenos igual</a></div>
   </form>
@@ -216,7 +226,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
   <figure><img src="img/cuadrilla.webp" loading="lazy" alt="Dos instaladores cargan un panel en una azotea de San Pedro, con la ciudad y el cerro al fondo"></figure>
 </section>
 
-<section class="vuelta" aria-labelledby="v">
+<section class="vuelta" id="vuelta" aria-labelledby="v"><div class="marco">
   <header><h2 id="v">La misma casa desde el dron</h2><p>Monterrey, octubre de 2026. Doce paneles en dos hileras, levantados con estructura sobre la losa.</p></header>
   <div class="tira" tabindex="0" role="group" aria-label="Cuatro fotos de la instalación">
     <img src="img/vuelta1.webp" loading="lazy" alt="Vista desde la esquina derecha, con los paneles inclinados sobre la losa">
@@ -224,7 +234,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
     <img src="img/vuelta3.webp" loading="lazy" alt="Vista de frente, con la calle detrás">
     <img src="img/vuelta4.webp" loading="lazy" alt="Vista desde arriba, del lado del jardín">
   </div>
-</section>
+</div></section>
 
 <section class="teja">
   <img src="img/teja.webp" loading="lazy" alt="Paneles sobre un techo de teja en San Pedro, con la sierra al fondo">
@@ -276,6 +286,15 @@ function bloques(k,b){let s=0;for(const [n,p] of b){const x=Math.min(k,n);s+=x*p
 const LUGAR={teja:'Casa en San Pedro, sobre teja',casa:'Casa en Monterrey, 12 paneles',mitras:'Azotea en San Pedro, 12 paneles',blanco:'Negocio en Monterrey',nave:'Nave en Monterrey'};
 const $=s=>document.querySelector(s),f=n=>Math.round(n).toLocaleString('es-MX');
 const rango=$('#rango'),monto=$('#monto');
+const queda=n=>'Podrías pagar desde $'+f(n),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cuenta=0;
+// Al soltar, el pago baja contando desde lo que paga hoy
+function baja(){
+  const a=pago,z=pago*(1-CFG.ahorroMax);$('#voz').textContent=queda(z)+'. '+$('#detalle').textContent;
+  if(quieto)return;cancelAnimationFrame(cuenta);let t0;
+  const paso=t=>{t0??=t;const k=Math.min(1,(t-t0)/750),e=1-Math.pow(1-k,4);$('#queda').textContent=queda(a+(z-a)*e);if(k<1)cuenta=requestAnimationFrame(paso)};
+  cuenta=requestAnimationFrame(paso);
+}
 let tocada=false,tarifa='1C',pago=4200,foto='casa';
 function kwh(p){const c=CFG.t[tarifa].costo;let a=0,b=60000;for(let i=0;i<40;i++){const m=(a+b)/2;c(m)*CFG.iva<p?a=m:b=m}return a}
 function pinta(escribir=true){
@@ -285,7 +304,7 @@ function pinta(escribir=true){
   rango.style.setProperty('--v',(Math.min(1,Math.max(0,(pago-T.min)/(T.max-T.min)))*100)+'%');
   rango.setAttribute('aria-valuetext','$'+f(pago));
   if(escribir)monto.value=f(pago);
-  $('#queda').textContent='Podrías pagar desde $'+f(pago*(1-CFG.ahorroMax));
+  cancelAnimationFrame(cuenta);$('#queda').textContent=queda(pago*(1-CFG.ahorroMax));
   $('#detalle').textContent='Con '+lo+' a '+hi+' paneles, que ocupan unos '+f(hi*CFG.m2Panel)+' m² de techo.';
   const q=hi<=8?'teja':hi<=14?'casa':hi<=28?'mitras':hi<=62?'blanco':'nave';
   if(q!==foto){foto=q;document.querySelectorAll('.techos picture').forEach(e=>e.classList.toggle('on',e.dataset.t===q));$('#lugar').textContent=LUGAR[q]}
@@ -297,16 +316,45 @@ function pinta(escribir=true){
   if(tocada)$('#sigue').textContent='Cotizar mis '+lo+' a '+hi+' paneles';
 }
 rango.addEventListener('input',()=>{tocada=true;pago=+rango.value;pinta()});
+rango.addEventListener('change',baja);
 monto.addEventListener('focus',()=>monto.select());
 monto.addEventListener('input',()=>{tocada=true;const v=+monto.value.replace(/\D/g,'');if(v>=CFG.t[tarifa].min/2){pago=Math.min(v,CFG.t[tarifa].max);pinta(false)}});
-monto.addEventListener('change',()=>{const T=CFG.t[tarifa],v=+monto.value.replace(/\D/g,'')||T.ini;pago=Math.min(T.max,Math.max(T.min,v));pinta()});
+monto.addEventListener('change',()=>{const T=CFG.t[tarifa],v=+monto.value.replace(/\D/g,'')||T.ini;pago=Math.min(T.max,Math.max(T.min,v));pinta();baja()});
 monto.addEventListener('keydown',e=>{if(e.key==='Enter')monto.blur()});
-document.querySelectorAll('[name=t]').forEach(r=>r.addEventListener('change',()=>{tocada=true;tarifa=r.value;pago=CFG.t[tarifa].ini;pinta()}));
-pinta();
+document.querySelectorAll('[name=t]').forEach(r=>r.addEventListener('change',()=>{tocada=true;tarifa=r.value;pago=CFG.t[tarifa].ini;pinta();baja()}));
+pinta();setTimeout(()=>{if(!tocada)baja()},500);
 const du=$('#duda'),ay=$('#ayuda'),abre=v=>{ay.hidden=!v;du.setAttribute('aria-expanded',v)};
 du.addEventListener('click',()=>abre(ay.hidden));
 document.addEventListener('click',e=>{if(!ay.hidden&&!ay.contains(e.target)&&e.target!==du)abre(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ay.hidden){abre(false);du.focus()}});
+// Vuelta de dron
+if(!quieto){
+  const V=$('#vuelta'),T=V.querySelector('.tira'),I=[...T.children],av=document.createElement('div');
+  V.classList.add('giro');T.removeAttribute('tabindex');av.className='avance';T.before(av);
+  // Esquinas de los 12 paneles en cada foto (1300 x 975): frente izq, frente der, fondo der, fondo izq
+  const W=1300,H=975,Q=[[[441.8,424.7],[549.3,648.9],[826.6,493],[646.6,322.6]],[[392.8,455.7],[711.1,574.2],[825.6,377.4],[529.2,303.7]],
+    [[494.4,512.8],[789.2,512],[772.8,359.2],[510.3,360]],[[656.4,641.6],[857.6,429.1],[694.8,293.5],[465.1,466.2]]];
+  const C=Q.map(q=>[0,1].map(e=>q.reduce((a,v)=>a+v[e],0)/4)),Z=[1.02,1.02,1.3,1.02];
+  // Matriz que lleva las cuatro esquinas a a las cuatro esquinas b
+  const lleva=(a,b)=>{const M=[];a.forEach(([x,y],k)=>{const [u,v]=b[k];M.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])});
+    for(let c=0;c<8;c++){let m=c;for(let r=c+1;r<8;r++)if(Math.abs(M[r][c])>Math.abs(M[m][c]))m=r;[M[c],M[m]]=[M[m],M[c]];
+      for(let r=0;r<8;r++)if(r!==c){const k=M[r][c]/M[c][c];for(let n=c;n<9;n++)M[r][n]-=k*M[c][n]}}
+    const h=M.map((f,n)=>f[8]/f[n]);return 'matrix3d('+[h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1].join(',')+')'};
+  let pide=false;const suave=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+  const gira=()=>{pide=false;const q=V.getBoundingClientRect(),p=Math.min(1,Math.max(0,-q.top/(q.height-innerHeight)));
+    if(q.top>innerHeight||q.bottom<0)return;
+    const w=T.clientWidth,h=T.clientHeight,cx=w/2,cy=h*.47;
+    const esc=k=>Math.max(cx/C[k][0],(w-cx)/(W-C[k][0]),cy/C[k][1],(h-cy)/(H-C[k][1]))*Z[k];
+    // esquinas en pantalla, en angulo y radio desde el centro, para que giren y no se encojan
+    const pol=k=>Q[k].map(([x,y])=>{const X=(x-C[k][0])*esc(k),Y=(y-C[k][1])*esc(k);return [Math.atan2(Y,X),Math.hypot(X,Y)]});
+    const x=p*(I.length-1),i=Math.min(I.length-2,Math.floor(x)),m=suave(x-i,.12,.88),A=pol(i),B=pol(i+1);
+    const R=A.map(([g,r],n)=>{let d=B[n][0]-g;d-=2*Math.PI*Math.round(d/(2*Math.PI));const t=g+d*m,l=(r+(B[n][1]-r)*m)*(1+(w>h?.34:.2)*Math.sin(Math.PI*m));return [cx+l*Math.cos(t),cy+l*Math.sin(t)]});
+    av.style.transform='scaleX('+p+')';
+    I.forEach((im,k)=>{const si=k===i||k===i+1;im.style.visibility=si?'visible':'hidden';if(si){im.style.transform=lleva(Q[k],R);im.style.opacity=k===i?1:suave(m,.44,.56)}})};
+  const pideGiro=()=>{if(!pide){pide=true;requestAnimationFrame(gira)}};
+  addEventListener('scroll',pideGiro,{passive:true});addEventListener('resize',pideGiro);gira();
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){I.forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'1200px'}).observe(V);
+}
 const fin=document.querySelector('.cierre .boton');let h=true,c=false;const b=$('#barra'),u=()=>b.classList.toggle('on',!h&&!c);
 new IntersectionObserver(([e])=>{h=e.isIntersecting;u()}).observe($('.calc .boton'));
 new IntersectionObserver(([e])=>{c=e.isIntersecting;u()}).observe(fin);
