@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GENRENT · Renta de generadores en Saltillo</title>
+<meta name="description" content="Renta y venta de generadores en Saltillo, de 6,500 watts a 70 kVA. Generac, Wacker Neuson, Multiquip, Airman y marca propia. Leasing para planta de emergencia.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="GENRENT · Renta de generadores en Saltillo">
+<meta property="og:description" content="De 6,500 watts a 70 kVA. Energía confiable para tu operación.">
+<meta property="og:image" content="img/obra-airman.webp">
+<meta name="theme-color" content="#111111">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"GENRENT","slogan":"Energía confiable para tu operación","telephone":"+528441607669","address":{"@type":"PostalAddress","streetAddress":"Nueva Almadén 444, Urdiñola","postalCode":"25020","addressLocality":"Saltillo","addressRegion":"Coahuila","addressCountry":"MX"},"openingHours":["Mo-Fr 08:00-18:30","Sa 08:00-13:00"]}
+</script>
+<style>
+@font-face{font-family:"Montserrat";src:url(montserrat.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(montserrat-italic.woff2) format("woff2");font-weight:700 900;font-style:italic;font-display:swap}
+:root{
+  --negro:#111111;   /* el negro de "GEN" en su logo (muestreado #010101, un poco más suave en pantalla) */
+  --blanco:#F4F3EF;  /* el piso de concreto claro de las naves donde entregan (fotos a03, a06) */
+  --amarillo:#FEB908;/* el amarillo de "RENT" y del generador de su logo; solo en WhatsApp */
+  --gris:#5d5b55;
+  --linea:#d9d6cf;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:"Montserrat",system-ui,sans-serif;background:var(--blanco);color:var(--negro);font-size:17px;line-height:1.55;font-weight:450;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.ancho{max-width:1200px;margin:0 auto;padding:0 22px}
+
+/* encabezado: su logo sobre blanco, como lo mandaron */
+.tira{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--linea)}
+.tira .ancho{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.tira .logo img{height:40px;width:auto}
+.tira nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+.tira nav a{text-decoration:none}
+.tira nav a:not(.wa):hover{text-decoration:underline;text-underline-offset:4px}
+
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--amarillo);color:var(--negro);text-decoration:none;font-weight:800;border-radius:6px;padding:15px 24px;font-size:17px;min-height:52px;transition:transform .16s ease,background-color .16s ease,opacity .2s ease}
+.wa .ico-wa{width:22px;height:22px;flex:none}
+@media (hover:hover){.wa:hover{background:#ffc93a}}
+.wa:active{transform:scale(.97)}
+.tira .wa{padding:10px 16px;min-height:44px;font-size:15px}
+body:not(.paso) .tira .wa{opacity:0;pointer-events:none}
+
+/* portada */
+.portada{background:#fff}
+.portada .ancho{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.portada .donde{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--gris);margin-bottom:14px}
+h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;font-weight:850;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:900}
+.portada p.sub{margin:20px 0 30px;font-size:19px;max-width:30ch;color:#2b2a27}
+.portada figure{position:relative}
+.portada figure img{border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%}
+figcaption{font-size:13px;color:var(--gris);margin-top:8px}
+
+/* capacidades: la escalera */
+.capas{background:var(--negro);color:#fff;padding:72px 0 80px}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:850;letter-spacing:-.015em}
+.capas .intro{color:#bdbab2;margin-top:12px;max-width:52ch}
+.escalera{display:flex;align-items:flex-end;gap:6px;margin:40px 0 10px;list-style:none}
+.escalera li{flex:1}
+.escalera button{width:100%;font:inherit;color:#fff;background:transparent;border:0;cursor:pointer;text-align:left;padding:0 2px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s ease,color .15s ease}
+.escalera .barra-c{display:block;background:#2a2927;border-radius:3px 3px 0 0;margin-bottom:10px;transition:background-color .15s ease}
+.escalera b{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
+.escalera small{font-size:12px;color:#9a978f;font-weight:600}
+.escalera button[aria-pressed="true"] .barra-c{background:#fff}
+@media (hover:hover){.escalera button:hover .barra-c{background:#55534e}.escalera button[aria-pressed="true"]:hover .barra-c{background:#fff}}
+.escalera button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.grupo{display:flex;justify-content:space-between;font-size:12px;color:#9a978f;font-weight:700;letter-spacing:.04em;margin-bottom:40px}
+.eleccion{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
+.eleccion figure img{border-radius:4px;aspect-ratio:4/3;object-fit:cover;width:100%;transition:opacity .25s ease}
+.eleccion figcaption{color:#9a978f}
+.eleccion .cual{font-size:clamp(44px,6vw,80px);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.eleccion .tipo{font-size:19px;margin:14px 0 26px;color:#dedbd3;max-width:34ch}
+.modo{display:inline-flex;border:1px solid #4a4844;border-radius:6px;padding:3px;margin-bottom:22px}
+.modo button{font:inherit;font-size:15px;font-weight:700;color:#cfccc4;background:transparent;border:0;border-radius:4px;padding:9px 18px;cursor:pointer;min-height:44px}
+.modo button[aria-pressed="true"]{background:#fff;color:var(--negro)}
+.modo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.marcas{margin-top:56px;padding-top:24px;border-top:1px solid #33322f;display:flex;flex-wrap:wrap;gap:8px 30px;align-items:baseline;color:#dedbd3;font-size:18px}.marcas b{font-weight:700}
+.marcas span:first-child{font-size:13px;color:#9a978f;font-weight:600;width:100%}
+
+/* en obra */
+.obra{padding:76px 0}
+.obra .fotos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:30px}
+.obra .fotos img{border-radius:4px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.obra .fotos figure:first-child img{aspect-ratio:auto;height:100%;max-height:520px}
+.obra .fotos figure:first-child{grid-row:span 1}
+
+/* leasing */
+.leasing{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:56px 0;background:#fff}
+.leasing .ancho{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
+.leasing p{font-size:19px;max-width:44ch}
+.liga{display:inline-block;margin-top:14px;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;padding:8px 0}
+
+/* contacto */
+.contacto{padding:72px 0 90px}
+.contacto .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}
+.contacto h3{font-size:13px;color:var(--gris);font-weight:700;letter-spacing:.03em;margin-bottom:6px}
+.contacto .datos p{font-size:18px;font-weight:600}
+.contacto .datos a{text-underline-offset:4px}
+.contacto .accion{margin-top:36px}
+
+footer{background:var(--negro);color:#a9a69e;font-size:13px;padding:26px 0 30px}
+footer p+p{margin-top:6px}
+
+/* barra fija en celular: solo cuando no hay otro botón de WhatsApp a la vista */
+.barra{display:none}
+@media (max-width:900px){
+  body{font-size:16px}
+  .tira .ancho{height:58px}
+  .tira .logo img{height:32px}
+  .tira nav a:not(.wa){display:none}
+  .tira .wa{display:none}
+  .portada .ancho{grid-template-columns:1fr;gap:22px;padding-top:22px;padding-bottom:40px}
+  .portada figure{order:-1}
+  .portada p.sub{font-size:17px;margin:14px 0 22px}
+  .portada .wa{width:100%}
+  .capas{padding:56px 0 60px}
+  .escalera{gap:3px;margin-top:30px}
+  .escalera b{font-size:15px}
+  .escalera small{font-size:10px}
+  .eleccion{grid-template-columns:1fr;gap:24px}
+  .eleccion .wa{width:100%}
+  .obra{padding:56px 0}
+  .obra .fotos{grid-template-columns:1fr 1fr}
+  .obra .fotos figure:first-child{grid-column:span 2}
+  .obra .fotos figure:first-child img{aspect-ratio:4/3;height:auto}
+  .leasing .ancho{grid-template-columns:1fr;gap:12px}
+  .contacto .datos{grid-template-columns:1fr;gap:20px}
+  .contacto .wa{width:100%}
+  footer{padding-bottom:100px}
+  .barra{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;transition:opacity .2s ease,transform .2s ease}
+  .barra .wa{width:100%;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+  body:not(.paso) .barra{opacity:0;pointer-events:none;transform:translateY(16px)}
+}
+@media (max-width:420px){
+  .escalera small{display:none}
+  .escalera b{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="tira">
+  <div class="ancho">
+    <a class="logo" href="#" aria-label="GENRENT, inicio"><img src="img/logo.jpg" alt="GENRENT · Renta de generadores · Energía confiable para tu operación" width="720" height="155"></a>
+    <nav aria-label="Secciones">
+      <a href="#capacidades">Capacidades</a>
+      <a href="#obra">En obra</a>
+      <a href="#contacto">Contacto</a>
+      <a class="wa" data-msg="Hola, quiero cotizar la renta de un generador."><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="portada">
+  <div class="ancho">
+    <div>
+      <p class="donde">Saltillo, Coahuila · renta y venta</p>
+      <h1>Generadores en renta, de 6,500 watts a <em>70 kVA</em></h1>
+      <p class="sub">Para obra, naves y plantas. Generac, Wacker Neuson, Multiquip, Airman y marca propia.</p>
+      <a class="wa" data-msg="Hola, quiero cotizar la renta de un generador."><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar un generador</a>
+    </div>
+    <figure>
+      <img src="img/obra-airman.webp" alt="Generador Airman de 25 kVA sobre remolque, trabajando en una obra" width="1600" height="1200" fetchpriority="high">
+      <figcaption>Airman de 25 kVA en obra.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="capas" id="capacidades" aria-labelledby="t-capas">
+  <div class="ancho">
+    <h2 id="t-capas">¿De cuánto lo necesita?</h2>
+    <p class="intro">Escoja la capacidad y le preguntamos por WhatsApp si está disponible.</p>
+
+    <ul class="escalera" id="escalera"></ul>
+    <div class="grupo"><span>PORTÁTILES</span><span>SOBRE REMOLQUE</span></div>
+
+    <div class="eleccion">
+      <figure>
+        <img id="foto-cap" src="img/nave-entrega.webp" alt="" width="1600" height="1200" loading="lazy">
+        <figcaption id="pie-cap"></figcaption>
+      </figure>
+      <div>
+        <div class="modo" role="group" aria-label="Renta o venta">
+          <button type="button" aria-pressed="true" data-modo="rentar">Renta</button>
+          <button type="button" aria-pressed="false" data-modo="comprar">Venta</button>
+        </div>
+        <p class="cual" id="cual" aria-live="polite">25 kVA</p>
+        <p class="tipo" id="tipo"></p>
+        <a class="wa" id="pedir" data-msg=""><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span id="pedir-txt">Pedir el de 25 kVA</span></a>
+      </div>
+    </div>
+
+    <p class="marcas"><span>Marcas con las que trabajamos</span><b>Generac</b><b>Wacker Neuson</b><b>Multiquip</b><b>Airman</b><b>Marca propia</b></p>
+  </div>
+</section>
+
+<section class="obra" id="obra" aria-labelledby="t-obra">
+  <div class="ancho">
+    <h2 id="t-obra">Trabajando</h2>
+    <div class="fotos">
+      <figure><img src="img/nave-panel.webp" alt="Generador Airman conectado dentro de una nave, con el tablero abierto" width="1600" height="1200" loading="lazy"><figcaption>Conectado dentro de una nave.</figcaption></figure>
+      <figure><img src="img/nave-entrega.webp" alt="Generador sobre remolque entregado frente a una nave industrial" width="1600" height="1200" loading="lazy"><figcaption>Entregado en planta.</figcaption></figure>
+      <figure><img src="img/portatil.webp" alt="Generador portátil amarillo con ruedas" width="900" height="1600" loading="lazy"><figcaption>Portátil, con ruedas.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="leasing" aria-labelledby="t-leasing">
+  <div class="ancho">
+    <h2 id="t-leasing">Planta de emergencia, en leasing</h2>
+    <div>
+      <p>¿Su empresa necesita una planta de emergencia? Además de venderla, hay opción de leasing para tenerla en su planta.</p>
+      <a class="liga" data-msg="Hola, me interesa el leasing de una planta de emergencia.">Preguntar por el leasing</a>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="ancho">
+    <h2 id="t-contacto">Contacto</h2>
+    <div class="datos">
+      <div><h3>WhatsApp</h3><p><a href="tel:+528441607669">844 160 7669</a></p></div>
+      <div><h3>Dónde estamos</h3><p><a href="https://www.google.com/maps/place/SM+Plantas+de+Luz/@25.4156239,-100.979251,17z" target="_blank" rel="noopener">Nueva Almadén 444, Col. Urdiñola, Saltillo</a></p></div>
+      <div><h3>Horario</h3><p>Lunes a viernes, 8:00 a 6:30<br>Sábado, 8:00 a 1:00</p></div>
+    </div>
+    <div class="accion"><a class="wa" data-msg="Hola, quiero cotizar la renta de un generador."><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar por WhatsApp</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <p>Demo de crusol, no es el sitio oficial de GENRENT.</p>
+    <p>Logo, fotos, capacidades y marcas: enviados por GENRENT el 15 de diciembre de 2026. Dirección y horario: su ficha de Google Maps.</p>
+  </div>
+</footer>
+
+<div class="barra"><a class="wa" data-msg="Hola, quiero cotizar la renta de un generador."><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar un generador</a></div>
+
+<script>
+(function(){
+  var tel='528441607669';
+  var caps=[
+    {v:'6,500',u:'watts',h:22,t:'p'},{v:'8,500',u:'watts',h:26,t:'p'},{v:'10,000',u:'watts',h:30,t:'p'},
+    {v:'25',u:'kVA',h:52,t:'r'},{v:'35',u:'kVA',h:64,t:'r'},{v:'50',u:'kVA',h:80,t:'r'},{v:'60',u:'kVA',h:92,t:'r'},{v:'70',u:'kVA',h:104,t:'r'}
+  ];
+  var fotos={
+    p:{src:'img/portatiles.webp',alt:'Generadores portátiles en el taller',pie:'Portátiles en el taller.',tipo:'Portátil, con ruedas.'},
+    r:{src:'img/nave-entrega.webp',alt:'Generador sobre remolque entregado en una nave',pie:'En la foto, un Airman de 25 kVA.',tipo:'Sobre remolque, para obra o nave.'}
+  };
+  var ul=document.getElementById('escalera'),foto=document.getElementById('foto-cap'),pie=document.getElementById('pie-cap'),
+      cual=document.getElementById('cual'),tipo=document.getElementById('tipo'),pedir=document.getElementById('pedir'),txt=document.getElementById('pedir-txt');
+  var sel=3,modo='rentar';
+  caps.forEach(function(c,i){
+    var li=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-pressed',i===sel?'true':'false');
+    b.setAttribute('aria-label',c.v+' '+c.u);
+    b.innerHTML='<span class="barra-c" style="height:'+c.h+'px"></span><b>'+c.v+'</b><small>'+c.u+'</small>';
+    b.addEventListener('click',function(){sel=i;pinta()});
+    li.appendChild(b);ul.appendChild(li);
+  });
+  document.querySelectorAll('.modo button').forEach(function(b){
+    b.addEventListener('click',function(){modo=b.dataset.modo;document.querySelectorAll('.modo button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pinta()});
+  });
+  function pinta(){
+    var c=caps[sel],f=fotos[c.t],nombre=c.v+' '+c.u;
+    ul.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===sel?'true':'false')});
+    if(foto.getAttribute('src')!==f.src){foto.src=f.src}
+    foto.alt=f.alt;pie.textContent=f.pie;tipo.textContent=f.tipo;cual.textContent=nombre;
+    txt.textContent=(modo==='rentar'?'Rentar':'Comprar')+' el de '+nombre;
+    pedir.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola, me interesa '+(modo==='rentar'?'rentar':'comprar')+' un generador de '+nombre+'. ¿Lo tienen disponible?');
+    pedir.target='_blank';pedir.rel='noopener';
+  }
+  document.querySelectorAll('[data-msg]').forEach(function(a){if(!a.dataset.msg)return;a.href='https://wa.me/'+tel+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+  pinta();
+
+  var otros=[].filter.call(document.querySelectorAll('a.wa'),function(a){return !a.closest('.barra,.tira')});
+  if(!('IntersectionObserver' in window)){document.body.classList.add('paso');return}
+  var vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});document.body.classList.toggle('paso',vis.size===0)});
+  otros.forEach(function(a){io.observe(a)});
+})();
+</script>
+</body>
+</html>
