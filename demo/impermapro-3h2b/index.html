@@ -125,7 +125,7 @@ footer p{max-width:80ch}
 @media (max-width:900px){
   body{font-size:16px}
   .tira nav{display:none}
-  .tira .wa{margin-left:auto}
+  .tira .wa{display:none}
   .portada .ancho{grid-template-columns:1fr;gap:30px;padding:30px 0 44px}
   .portada figure{justify-self:stretch;width:100%}
   .portada figure img{aspect-ratio:4/3}
@@ -155,6 +155,11 @@ footer p{max-width:80ch}
   .portada p.lead{animation-delay:.12s}
   .portada .acciones{animation-delay:.2s}
 }
+
+/* Un solo botón a la vista: el de arriba y la barra salen cuando el de la portada ya no se ve */
+.tira .wa,.barra{transition:opacity .25s ease,transform .25s ease}
+body:not(.paso) .tira .wa{opacity:0;pointer-events:none;transform:translateY(-6px)}
+body:not(.paso) .barra{opacity:0;pointer-events:none;transform:translateY(16px)}
 @keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes prende{0%{opacity:0;box-shadow:none}35%{opacity:1;box-shadow:0 0 6px 1px rgba(255,210,140,.3)}50%{opacity:.55}100%{opacity:1}}
 </style>
@@ -293,6 +298,9 @@ document.querySelectorAll('[data-msg]').forEach(function(a){
   a.href='https://wa.me/528132485539?text='+encodeURIComponent(a.dataset.msg);
   a.target='_blank';a.rel='noopener';
 });
+
+var ancla=document.querySelector('.portada .acciones');
+if('IntersectionObserver' in window&&ancla){new IntersectionObserver(function(e){document.body.classList.toggle('paso',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(ancla)}else{document.body.classList.add('paso')}
 </script>
 </body>
 </html>
