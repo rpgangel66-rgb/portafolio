@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impermapro · Plafones con luz LED y tablaroca en Monterrey</title>
+<meta name="description" content="Plafones decorativos con luz LED indirecta, muros de tablaroca, oficinas en naves, pintura y reparaciones en Monterrey. Cotización sin compromiso por WhatsApp.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Impermapro · Tablaroca Monterrey">
+<meta property="og:description" content="Porque tu techo también merece diseño. Plafones con luz LED, muros de tablaroca y pintura.">
+<meta property="og:image" content="img/sala-led.webp">
+<meta name="theme-color" content="#152C3F">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Impermapro Tablaroca Monterrey","slogan":"Porque tu techo también merece diseño","telephone":["+528132485539","+528121533135"],"areaServed":"Monterrey, Nuevo León","address":{"@type":"PostalAddress","addressLocality":"Monterrey","addressRegion":"NL","addressCountry":"MX"},"sameAs":["https://www.facebook.com/impermaprotablaroca/"]}
+</script>
+<style>
+@font-face{font-family:Antonio;src:url(antonio-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(hanken-grotesk-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --marino:#152C3F;   /* fondo de su logo (Mr. Imperma Pro), muestreado */
+  --yeso:#F4F1EB;     /* el blanco de sus muros recién pintados */
+  --oro:#E9C27A;      /* el dorado de su logo; solo en el botón de WhatsApp */
+  --luz:#FFF1D6;      /* el tono de su luz indirecta, para la línea de luz */
+  --tinta:#16212C;
+  --gris:#5C6670;
+  --borde:rgba(21,44,63,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--tinta);background:var(--yeso);line-height:1.5;font-size:17px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ancho{width:min(1180px,100% - 40px);margin-inline:auto}
+h2,.cartel{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.06}
+
+/* Botón de la acción: lo único dorado de la página */
+.wa{display:inline-flex;align-items:center;gap:.55em;background:var(--oro);color:var(--marino);font-weight:700;text-decoration:none;border-radius:999px;padding:.85em 1.35em;min-height:48px;transition:transform .16s ease,filter .16s ease}
+.wa svg{width:20px;height:20px;flex:none}
+.wa:active{transform:scale(.97)}
+@media (hover:hover){.wa:hover{filter:brightness(1.06)}}
+.liga{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* Tira de arriba */
+.tira{background:var(--marino);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08)}
+.tira .ancho{display:flex;align-items:center;gap:18px;min-height:68px}
+.tira img{width:46px;height:auto;border-radius:6px}
+.tira b{font-family:Antonio,sans-serif;text-transform:uppercase;font-size:1.15rem;letter-spacing:.02em;line-height:1.05}
+.tira b small{display:block;font-family:"Hanken Grotesk",sans-serif;text-transform:none;font-weight:500;font-size:.75rem;letter-spacing:0;opacity:.7}
+.tira nav{margin-left:auto;display:flex;gap:22px;font-size:.92rem}
+.tira nav a{text-decoration:none;opacity:.85}
+.tira nav a:hover{opacity:1}
+.tira .wa{padding:.6em 1.1em;font-size:.92rem;min-height:44px}
+
+/* Portada: mira hacia arriba */
+.portada{background:var(--marino);color:#fff;overflow:hidden;padding:0}
+.portada .ancho{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:44px 0 52px}
+.portada h1{font-size:1rem;font-weight:600;letter-spacing:.02em;opacity:.8;max-width:30ch}
+.portada .cartel{font-size:clamp(2.7rem,5.2vw,4.6rem);margin:16px 0 0;max-width:14ch}
+.portada .cartel em{font-style:normal;color:var(--luz);text-shadow:0 0 28px rgba(255,214,150,.45)}
+.linea-luz{height:3px;width:min(340px,70%);margin:26px 0 24px;border-radius:3px;background:var(--luz);box-shadow:0 0 18px 4px rgba(255,210,140,.55),0 0 60px 10px rgba(255,210,140,.18)}
+.portada p.lead{font-size:1.1rem;max-width:44ch;opacity:.9}
+.portada .acciones{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:28px}
+.portada .acciones .liga{color:#fff;opacity:.85}
+.portada figure{position:relative;justify-self:end;width:min(400px,100%)}
+.portada figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:4px}
+.portada figcaption{font-size:.82rem;opacity:.7;margin-top:10px}
+
+/* Secciones */
+section{padding:84px 0}
+.portada.portada{padding:0}
+.encabezado{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:34px}
+.encabezado h2{font-size:clamp(2.1rem,4.4vw,3.4rem);color:var(--marino);max-width:16ch}
+.encabezado p{max-width:46ch;color:var(--gris);margin-top:12px}
+.nota-pedido{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--marino);border:1px solid var(--borde);border-radius:999px;padding:.35em .9em;margin-bottom:16px}
+
+/* Techos: tira de fotos altas */
+.techos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.techos figure{position:relative}
+.techos img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;border-radius:4px}
+.techos figcaption{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:rgba(21,44,63,.86);color:#fff;font-size:.86rem;padding:.55em .8em;border-radius:4px}
+.techos figcaption a{white-space:nowrap;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* La obra: de principio a fin */
+.obra{background:#fff;border-block:1px solid var(--borde)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:paso}
+.pasos li{list-style:none}
+.pasos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.pasos b{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:1.05rem;color:var(--marino)}
+.pasos b::before{counter-increment:paso;content:counter(paso);font-family:Antonio,sans-serif;font-size:1.6rem;line-height:1}
+.pasos span{display:block;color:var(--gris);font-size:.95rem;margin-top:2px}
+.pasos li:last-child img{box-shadow:0 0 0 3px var(--marino)}
+
+/* Naves */
+.naves-rejilla{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.naves-rejilla figure:first-child{grid-row:span 2}
+.naves-rejilla img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:3/4}
+.naves-rejilla figure:not(:first-child) img{aspect-ratio:1/1}
+.lista{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.lista li{list-style:none;border:1px solid var(--borde);background:#fff;border-radius:999px;padding:.45em 1em;font-size:.95rem}
+
+/* Pintura y reparaciones */
+.pintura .ancho{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;align-items:start}
+.pintura .texto{padding-right:20px}
+.pintura h2{font-size:clamp(2rem,3.6vw,2.9rem);color:var(--marino)}
+.pintura p{color:var(--gris);margin:14px 0 22px}
+.pintura img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:4px}
+
+/* Contacto */
+.contacto{background:var(--marino);color:#fff;padding:90px 0 100px}
+.contacto .ancho{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.contacto h2{font-size:clamp(2.4rem,5vw,4rem)}
+.contacto .tel{font-family:Antonio,sans-serif;font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:.02em;margin:18px 0 6px;display:block;text-decoration:none}
+.contacto p{opacity:.85;max-width:44ch}
+.contacto .datos{display:grid;gap:14px;font-size:.98rem}
+.contacto .datos div{border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+.contacto .datos small{display:block;opacity:.6;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.contacto .linea-luz{margin:26px 0}
+
+footer{background:#0E1E2B;color:rgba(255,255,255,.65);font-size:.82rem;padding:26px 0 30px}
+footer p{max-width:80ch}
+
+.barra{display:none}
+
+@media (max-width:900px){
+  body{font-size:16px}
+  .tira nav{display:none}
+  .tira .wa{margin-left:auto}
+  .portada .ancho{grid-template-columns:1fr;gap:30px;padding:30px 0 44px}
+  .portada figure{justify-self:stretch;width:100%}
+  .portada figure img{aspect-ratio:4/3}
+  .portada .cartel{margin-top:12px}
+  section{padding:60px 0}
+  .encabezado{grid-template-columns:1fr}
+  .techos{grid-template-columns:1fr 1fr;gap:10px}
+  .techos figure:nth-child(1){grid-column:span 2}
+  .techos figure:nth-child(1) img{aspect-ratio:4/4.2}
+  .techos figcaption{font-size:.8rem;left:6px;right:6px;bottom:6px}
+  .pasos{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;gap:12px;margin-right:-20px;padding-right:20px}
+  .pasos li{scroll-snap-align:start}
+  .naves-rejilla{grid-template-columns:1fr 1fr;gap:10px}
+  .naves-rejilla figure:first-child{grid-column:span 2;grid-row:auto}
+  .naves-rejilla figure:first-child img{aspect-ratio:4/3.6}
+  .pintura .ancho{grid-template-columns:1fr 1fr;gap:10px}
+  .pintura .texto{grid-column:span 2;padding:0 0 10px}
+  .contacto .ancho{grid-template-columns:1fr;gap:30px}
+  .contacto{padding:64px 0 80px}
+  footer{padding-bottom:96px}
+  .barra{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+  .barra .wa{width:100%;justify-content:center;font-size:1.02rem;min-height:54px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .portada .cartel,.portada .linea-luz,.portada p.lead,.portada .acciones{animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
+  .portada .linea-luz{animation:prende 1.1s .35s ease-out both}
+  .portada p.lead{animation-delay:.12s}
+  .portada .acciones{animation-delay:.2s}
+}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes prende{0%{opacity:0;box-shadow:none}35%{opacity:1;box-shadow:0 0 6px 1px rgba(255,210,140,.3)}50%{opacity:.55}100%{opacity:1}}
+</style>
+</head>
+<body>
+
+<header class="tira">
+  <div class="ancho">
+    <img src="img/logo.jpg" alt="Logo de Mr. Imperma Pro" width="46" height="49">
+    <b>Impermapro<small>Tablaroca Monterrey</small></b>
+    <nav aria-label="Secciones">
+      <a href="#plafones">Plafones</a>
+      <a href="#obra">Una obra</a>
+      <a href="#naves">Naves</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="wa" data-msg="Hola, quiero cotizar un proyecto." href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar</a>
+  </div>
+</header>
+
+<main>
+<section class="portada" aria-labelledby="titulo">
+  <div class="ancho">
+    <div>
+      <h1 id="titulo">Plafones con luz LED, muros de tablaroca y pintura en Monterrey</h1>
+      <p class="cartel">Porque tu techo también merece <em>diseño.</em></p>
+      <div class="linea-luz" aria-hidden="true"></div>
+      <p class="lead">Plafones decorativos con luz indirecta, muros y oficinas de tablaroca, pintura y reparaciones. Mándanos foto o medidas de tu espacio y te cotizamos sin compromiso.</p>
+      <div class="acciones">
+        <a class="wa" data-msg="Hola, quiero cotizar un plafón con luz LED." href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotiza por WhatsApp</a>
+        <a class="liga" href="#plafones">Ver plafones</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/sala-led.webp" alt="Sala con plafón de doble cajillo y luz LED indirecta a lo largo del techo" width="900" height="1199" fetchpriority="high">
+      <figcaption>Doble cajillo con luz indirecta en una sala.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="plafones" aria-labelledby="t-plafones">
+  <div class="ancho">
+    <div class="encabezado">
+      <div>
+        <span class="nota-pedido">Lo que más nos piden</span>
+        <h2 id="t-plafones">Plafón con cajillo y luz LED indirecta</h2>
+        <p>La luz va escondida en el cajillo y pega en el techo, así no deslumbra. Va en salas, recámaras, pasillos y oficinas.</p>
+      </div>
+    </div>
+    <div class="techos">
+      <figure><img src="img/cajillo.webp" alt="Plafón con cajillo perimetral, luz LED indirecta y spots" width="900" height="1200" loading="lazy"><figcaption><span>Cajillo perimetral con spots</span><a data-msg="Hola, me interesa un cajillo perimetral con luz LED como el de su página." href="#contacto">Quiero uno así</a></figcaption></figure>
+      <figure><img src="img/cajillo-oficina.webp" alt="Cajillo perimetral con luz indirecta en un espacio amplio" width="900" height="1200" loading="lazy"><figcaption><span>Espacio amplio</span><a data-msg="Hola, me interesa un plafón con luz LED para un espacio amplio." href="#contacto">Quiero uno así</a></figcaption></figure>
+      <figure><img src="img/figura-led.webp" alt="Plafón con figura geométrica iluminada y spots" width="900" height="1200" loading="lazy"><figcaption><span>Figura con luz</span><a data-msg="Hola, me interesa un plafón con figura iluminada como el de su página." href="#contacto">Quiero uno así</a></figcaption></figure>
+      <figure><img src="img/recamara-led.webp" alt="Recámara con cajillo perimetral y luz LED cálida" width="900" height="1200" loading="lazy"><figcaption><span>Recámara</span><a data-msg="Hola, me interesa un plafón con luz LED para una recámara." href="#contacto">Quiero uno así</a></figcaption></figure>
+      <figure><img src="img/pasillo-led.webp" alt="Pasillo con plafón de cajillo, centro oscuro y lámpara" width="900" height="1200" loading="lazy"><figcaption><span>Pasillo con lámpara</span><a data-msg="Hola, me interesa un plafón con luz LED para un pasillo." href="#contacto">Quiero uno así</a></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="obra" class="obra" aria-labelledby="t-obra">
+  <div class="ancho">
+    <div class="encabezado">
+      <div>
+        <h2 id="t-obra">Una sala, de principio a fin</h2>
+        <p>Tres fotos del mismo cuarto: como estaba, con la tablaroca puesta y ya con su luz.</p>
+      </div>
+    </div>
+    <ol class="pasos">
+      <li><img src="img/antes.webp" alt="Sala antes: techo viejo pintado de rojo con una lámpara al centro" width="900" height="1200" loading="lazy"><b>Así estaba</b><span>Techo viejo, una sola lámpara.</span></li>
+      <li><img src="img/tablaroca.webp" alt="La misma sala con muros y techo de tablaroca ya colocados, en obra" width="900" height="1200" loading="lazy"><b>Tablaroca puesta</b><span>Muros forrados de tablaroca.</span></li>
+      <li><img src="img/terminado.webp" alt="La misma sala terminada con cajillo perimetral y luz LED indirecta" width="900" height="1200" loading="lazy"><b>Con su luz</b><span>Cajillo perimetral y spots.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="naves" aria-labelledby="t-naves">
+  <div class="ancho">
+    <div class="encabezado">
+      <div>
+        <h2 id="t-naves">Oficinas y muros dentro de naves</h2>
+        <p>También trabajamos para empresas: oficinas dentro de la nave, cuartos, divisiones y muros de tablaroca.</p>
+      </div>
+      <a class="wa" data-msg="Hola, quiero cotizar oficinas o muros de tablaroca dentro de una nave." href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar para mi empresa</a>
+    </div>
+    <div class="naves-rejilla">
+      <figure><img src="img/oficina-nave.webp" alt="Oficina con ventanales armada dentro de una nave industrial" width="900" height="1200" loading="lazy"><figcaption class="oculto">Oficina dentro de nave</figcaption></figure>
+      <figure><img src="img/oficina-bodega.webp" alt="Oficina de tablaroca con ventanas hacia la bodega y spots en el plafón" width="900" height="1200" loading="lazy"><figcaption class="oculto">Oficina con vista a la bodega</figcaption></figure>
+      <figure><img src="img/cuarto-nave.webp" alt="Cuarto de tablaroca construido dentro de una nave" width="900" height="1200" loading="lazy"><figcaption class="oculto">Cuarto dentro de nave</figcaption></figure>
+      <figure><img src="img/oficina-nave-2.webp" alt="Oficinas con cancel de vidrio dentro de una nave" width="900" height="1200" loading="lazy"><figcaption class="oculto">Oficinas con cancel</figcaption></figure>
+      <figure><img src="img/muro-proceso.webp" alt="Trabajador colocando un muro de tablaroca en una nave" width="900" height="1200" loading="lazy"><figcaption class="oculto">Muro en proceso</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pintura" aria-labelledby="t-pintura">
+  <div class="ancho">
+    <div class="texto">
+      <h2 id="t-pintura">Pintura, reparaciones y mantenimiento</h2>
+      <p>Pintura profesional, reparaciones y mantenimiento, también para lo que ya tienes hecho.</p>
+      <a class="liga" data-msg="Hola, quiero cotizar pintura o una reparación." href="#contacto">Cotizar pintura o reparación</a>
+    </div>
+    <img src="img/pintura.webp" alt="Pasillo pintado en verde agua con puertas oscuras" width="900" height="1200" loading="lazy">
+    <img src="img/pintura-mural.webp" alt="Cuarto infantil pintado con mural de árbol" width="900" height="1200" loading="lazy">
+  </div>
+</section>
+</main>
+
+<section id="contacto" class="contacto" aria-labelledby="t-contacto">
+  <div class="ancho">
+    <div>
+      <h2 id="t-contacto">Pide tu cotización sin compromiso</h2>
+      <div class="linea-luz" aria-hidden="true"></div>
+      <p>Mándanos por WhatsApp una foto de tu espacio, las medidas aproximadas y qué te gustaría.</p>
+      <a class="tel" data-msg="Hola, quiero cotizar un proyecto." href="#contacto">81 3248 5539</a>
+      <a class="wa" data-msg="Hola, quiero cotizar un proyecto." href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Escribir por WhatsApp</a>
+    </div>
+    <div class="datos">
+      <div><small>Otro teléfono</small><a href="tel:+528121533135">81 2153 3135</a></div>
+      <div><small>Dónde trabajamos</small>Monterrey, Nuevo León</div>
+      <div><small>Qué hacemos</small>Muros de tablaroca · Plafones decorativos · Diseño interior con iluminación · Reparaciones y mantenimiento · Pintura</div>
+      <div><small>Facebook</small><a href="https://www.facebook.com/impermaprotablaroca/" target="_blank" rel="noopener">Impermapro Tablaroca Monterrey</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ancho">
+    <p>Muestra hecha por crusol. No es el sitio oficial de Impermapro. Fotos, logo, servicios, frase y teléfonos tomados de su página de Facebook (Impermapro Tablaroca Monterrey) el 15 de diciembre de 2026.</p>
+  </div>
+</footer>
+
+<div class="barra"><a class="wa" data-msg="Hola, quiero cotizar un proyecto." href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotiza por WhatsApp</a></div>
+
+<script>
+document.querySelectorAll('[data-msg]').forEach(function(a){
+  a.href='https://wa.me/528132485539?text='+encodeURIComponent(a.dataset.msg);
+  a.target='_blank';a.rel='noopener';
+});
+</script>
+</body>
+</html>
