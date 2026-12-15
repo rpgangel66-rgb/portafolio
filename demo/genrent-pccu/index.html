@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="GENRENT · Renta de generadores en Saltillo">
 <meta property="og:description" content="De 6,500 watts a 70 kVA. Energía confiable para tu operación.">
-<meta property="og:image" content="img/obra-airman.webp">
+<meta property="og:image" content="https://crusol.com.mx/demo/genrent-pccu/img/obra-airman.webp">
 <meta name="theme-color" content="#111111">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"GENRENT","slogan":"Energía confiable para tu operación","telephone":"+528441607669","address":{"@type":"PostalAddress","streetAddress":"Nueva Almadén 444, Urdiñola","postalCode":"25020","addressLocality":"Saltillo","addressRegion":"Coahuila","addressCountry":"MX"},"openingHours":["Mo-Fr 08:00-18:30","Sa 08:00-13:00"]}
@@ -107,6 +107,22 @@ h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:850;letter-spac
 footer{background:var(--negro);color:#a9a69e;font-size:13px;padding:26px 0 30px}
 footer p+p{margin-top:6px}
 
+.datos-top{margin-top:22px;font-size:14px;color:var(--gris);line-height:1.6}
+.datos-top a{text-underline-offset:3px}
+a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:3px;border-radius:4px}
+.capas a:focus-visible,.capas .wa:focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .portada .ancho>*{animation:sube .6s cubic-bezier(.2,.7,.2,1) both}
+  .portada figure{animation-delay:.08s!important}
+  @keyframes sube{from{opacity:0;transform:translateY(14px)}}
+  .escalera .barra-c{transform-origin:bottom;transition:background-color .15s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+  .escalera:not(.vista) .barra-c{transform:scaleY(.15)}
+  .escalera li:nth-child(2) .barra-c{transition-delay:0s,.04s}.escalera li:nth-child(3) .barra-c{transition-delay:0s,.08s}
+  .escalera li:nth-child(4) .barra-c{transition-delay:0s,.12s}.escalera li:nth-child(5) .barra-c{transition-delay:0s,.16s}
+  .escalera li:nth-child(6) .barra-c{transition-delay:0s,.2s}.escalera li:nth-child(7) .barra-c{transition-delay:0s,.24s}
+  .escalera li:nth-child(8) .barra-c{transition-delay:0s,.28s}
+}
+@media (max-width:360px){.escalera b{font-size:11.5px;letter-spacing:-.02em}}
 /* barra fija en celular: solo cuando no hay otro botón de WhatsApp a la vista */
 .barra{display:none}
 @media (max-width:900px){
@@ -165,6 +181,7 @@ footer p+p{margin-top:6px}
       <h1>Generadores en renta, de 6,500 watts a <em>70 kVA</em></h1>
       <p class="sub">Para obra, naves y plantas. Generac, Wacker Neuson, Multiquip, Airman y marca propia.</p>
       <a class="wa" data-msg="Hola, quiero cotizar la renta de un generador."><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar un generador</a>
+      <p class="datos-top"><a href="https://www.google.com/maps/place/SM+Plantas+de+Luz/@25.4156239,-100.979251,17z" target="_blank" rel="noopener">Nueva Almadén 444, Col. Urdiñola</a><br>Lunes a viernes de 8:00 a 6:30, sábado de 8:00 a 1:00</p>
     </div>
     <figure>
       <img src="img/obra-airman.webp" alt="Generador Airman de 25 kVA sobre remolque, trabajando en una obra" width="1600" height="1200" fetchpriority="high">
@@ -176,7 +193,7 @@ footer p+p{margin-top:6px}
 <section class="capas" id="capacidades" aria-labelledby="t-capas">
   <div class="ancho">
     <h2 id="t-capas">¿De cuánto lo necesita?</h2>
-    <p class="intro">Escoja la capacidad y le preguntamos por WhatsApp si está disponible.</p>
+    <p class="intro">Escoja la capacidad y pregunte por WhatsApp si está disponible.</p>
 
     <ul class="escalera" id="escalera"></ul>
     <div class="grupo"><span>PORTÁTILES</span><span>SOBRE REMOLQUE</span></div>
@@ -281,6 +298,7 @@ footer p+p{margin-top:6px}
   document.querySelectorAll('[data-msg]').forEach(function(a){if(!a.dataset.msg)return;a.href='https://wa.me/'+tel+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
   pinta();
 
+  if('IntersectionObserver' in window){var ve=new IntersectionObserver(function(es){if(es[0].isIntersecting){ul.classList.add('vista');ve.disconnect()}},{threshold:.4});ve.observe(ul)}else ul.classList.add('vista');
   var otros=[].filter.call(document.querySelectorAll('a.wa'),function(a){return !a.closest('.barra,.tira')});
   if(!('IntersectionObserver' in window)){document.body.classList.add('paso');return}
   var vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});document.body.classList.toggle('paso',vis.size===0)});
