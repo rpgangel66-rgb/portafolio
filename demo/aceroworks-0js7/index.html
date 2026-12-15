@@ -134,6 +134,9 @@ footer{background:var(--acero);color:#b6b9bf;padding:22px var(--lado) 30px;font-
 footer p{max-width:62em}
 
 .barra{display:none}
+.banda .wa,.barra{transition:opacity .25s ease,transform .25s ease}
+body:not(.paso) .banda .wa{opacity:0;pointer-events:none}
+body:not(.paso) .barra{opacity:0;pointer-events:none;transform:translateY(16px)}
 :focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
 
 @media (max-width:900px){
@@ -300,6 +303,11 @@ footer p{max-width:62em}
 
 <script>
 document.querySelectorAll('[data-msg]').forEach(a=>{a.href='https://wa.me/528180152222?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+/* La barra y el botón de arriba solo salen cuando no se ve ningún otro botón de WhatsApp */
+(function(){var otros=[].filter.call(document.querySelectorAll('a.wa'),function(a){return !a.closest('.barra,.tira,.banda')});
+if(!('IntersectionObserver' in window)){document.body.classList.add('paso');return}
+var vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});document.body.classList.toggle('paso',vis.size===0)});
+otros.forEach(function(a){io.observe(a)});if(!otros.length)document.body.classList.add('paso')})();
 </script>
 </body>
 </html>

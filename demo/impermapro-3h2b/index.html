@@ -299,8 +299,11 @@ document.querySelectorAll('[data-msg]').forEach(function(a){
   a.target='_blank';a.rel='noopener';
 });
 
-var ancla=document.querySelector('.portada .acciones');
-if('IntersectionObserver' in window&&ancla){new IntersectionObserver(function(e){document.body.classList.toggle('paso',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(ancla)}else{document.body.classList.add('paso')}
+/* La barra y el botón de arriba solo salen cuando no se ve ningún otro botón de WhatsApp */
+(function(){var otros=[].filter.call(document.querySelectorAll('a.wa'),function(a){return !a.closest('.barra,.tira,.banda')});
+if(!('IntersectionObserver' in window)){document.body.classList.add('paso');return}
+var vis=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});document.body.classList.toggle('paso',vis.size===0)});
+otros.forEach(function(a){io.observe(a)});if(!otros.length)document.body.classList.add('paso')})();
 </script>
 </body>
 </html>
