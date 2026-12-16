@@ -63,8 +63,9 @@ h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:850;letter-spac
 .capas .intro{color:#bdbab2;margin-top:12px;max-width:52ch}
 .escalera{display:flex;align-items:flex-end;gap:6px;margin:40px 0 10px;list-style:none}
 .escalera li{flex:1}
+.escalera li:nth-child(3){margin-right:14px}
 .escalera button{width:100%;font:inherit;color:#fff;background:transparent;border:0;cursor:pointer;text-align:left;padding:0 2px;display:flex;flex-direction:column;gap:2px;transition:border-color .15s ease,color .15s ease}
-.escalera .barra-c{display:block;background:#2a2927;border-radius:3px 3px 0 0;margin-bottom:10px;transition:background-color .15s ease}
+.escalera .barra-c{display:block;background:#3a3936;border-radius:3px 3px 0 0;margin-bottom:10px;transition:background-color .15s ease}
 .escalera b{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
 .escalera small{font-size:12px;color:#9a978f;font-weight:600}
 .escalera button[aria-pressed="true"] .barra-c{background:#fff}
@@ -143,6 +144,8 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
   .escalera b{font-size:15px}
   .escalera small{font-size:10px}
   .eleccion{grid-template-columns:1fr;gap:24px}
+  .eleccion figure{order:2}
+  .escalera li:nth-child(3){margin-right:8px}
   .eleccion .wa{width:100%}
   .obra{padding:56px 0}
   .obra .fotos{grid-template-columns:1fr 1fr}
@@ -199,7 +202,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
     <p class="intro">Escoja la capacidad y pregunte por WhatsApp si está disponible.</p>
 
     <ul class="escalera" id="escalera"></ul>
-    <div class="grupo"><span>PORTÁTILES</span><span>SOBRE REMOLQUE</span></div>
+    <div class="grupo"><span>PORTÁTILES · WATTS</span><span>SOBRE REMOLQUE · kVA</span></div>
 
     <div class="eleccion">
       <figure>
@@ -232,7 +235,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
 
 <section class="obra" id="obra" aria-labelledby="t-obra">
   <div class="ancho">
-    <h2 id="t-obra">Trabajando</h2>
+    <h2 id="t-obra">En obra y en nave</h2>
     <div class="fotos">
       <figure><img src="img/nave-panel.webp" alt="Generador Airman conectado dentro de una nave, con el tablero abierto" width="1600" height="1200" loading="lazy"><figcaption>Conectado dentro de una nave.</figcaption></figure>
       <figure><img src="img/nave-entrega.webp" alt="Generador sobre remolque entregado frente a una nave industrial" width="1600" height="1200" loading="lazy"><figcaption>Entregado en planta.</figcaption></figure>
@@ -245,7 +248,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
   <div class="ancho">
     <h2 id="t-leasing">Planta de emergencia, en leasing</h2>
     <div>
-      <p>¿Su empresa necesita una planta de emergencia? Además de venderla, hay opción de leasing para tenerla en su planta.</p>
+      <p>¿Necesita una planta de emergencia? Se vende, y también hay opción de leasing.</p>
       <a class="liga" data-msg="Hola, me interesa el leasing de una planta de emergencia.">Preguntar por el leasing</a>
     </div>
   </div>
@@ -255,7 +258,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
   <div class="ancho">
     <h2 id="t-contacto">Contacto</h2>
     <div class="datos">
-      <div><h3>WhatsApp</h3><p><a href="tel:+528441607669">844 160 7669</a></p></div>
+      <div><h3>WhatsApp</h3><p><a href="https://wa.me/528441607669" target="_blank" rel="noopener">844 160 7669</a></p></div>
       <div><h3>Dónde estamos</h3><p><a href="https://www.google.com/maps/place/SM+Plantas+de+Luz/@25.4156239,-100.979251,17z" target="_blank" rel="noopener">Nueva Almadén 444, Col. Urdiñola, Saltillo</a></p></div>
       <div><h3>Horario</h3><p>Lunes a viernes, 8:00 a 6:30<br>Sábado, 8:00 a 1:00</p></div>
     </div>
@@ -286,17 +289,17 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
   };
   var ul=document.getElementById('escalera'),foto=document.getElementById('foto-cap'),pie=document.getElementById('pie-cap'),
       cual=document.getElementById('cual'),tipo=document.getElementById('tipo'),pedir=document.getElementById('pedir'),txt=document.getElementById('pedir-txt');
-  var sel=3,modo='rentar';
+  var sel=3,modo='rentar',tocado=false;
   caps.forEach(function(c,i){
     var li=document.createElement('li'),b=document.createElement('button');
     b.type='button';b.setAttribute('aria-pressed',i===sel?'true':'false');
     b.setAttribute('aria-label',c.v+' '+c.u);
     b.innerHTML='<span class="barra-c" style="height:'+c.h+'px"></span><b>'+c.v+'</b><small>'+c.u+'</small>';
-    b.addEventListener('click',function(){sel=i;pinta()});
+    b.addEventListener('click',function(){sel=i;tocado=true;pinta()});
     li.appendChild(b);ul.appendChild(li);
   });
   document.querySelectorAll('.modo button').forEach(function(b){
-    b.addEventListener('click',function(){modo=b.dataset.modo;document.querySelectorAll('.modo button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pinta()});
+    b.addEventListener('click',function(){modo=b.dataset.modo;tocado=true;document.querySelectorAll('.modo button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pinta()});
   });
   function pinta(){
     var c=caps[sel],f=fotos[c.t],nombre=c.v+' '+c.u;
@@ -306,6 +309,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
     txt.textContent=(modo==='rentar'?'Rentar':'Comprar')+' el de '+nombre;
     pedir.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola, me interesa '+(modo==='rentar'?'rentar':'comprar')+' un generador de '+nombre+'. ¿Lo tienen disponible?');
     pedir.target='_blank';pedir.rel='noopener';
+    if(tocado){document.querySelectorAll('.barra a.wa,.tira a.wa').forEach(function(a){a.href=pedir.href});document.querySelector('.barra a.wa').lastChild.textContent=txt.textContent}
   }
   document.querySelectorAll('[data-msg]').forEach(function(a){if(!a.dataset.msg)return;a.href='https://wa.me/'+tel+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
   pinta();
