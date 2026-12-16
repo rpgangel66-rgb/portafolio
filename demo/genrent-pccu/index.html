@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GENRENT · Renta de generadores en Saltillo</title>
-<meta name="description" content="Renta y venta de generadores en Saltillo, de 6,500 watts a 70 kVA. Generac, Wacker Neuson, Multiquip, Airman y marca propia. Leasing para planta de emergencia.">
+<meta name="description" content="Renta de generadores en Saltillo, de 6,500 watts a 70 kVA. Generac, Wacker Neuson, Multiquip, Airman y marca propia. Leasing para planta de emergencia.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="GENRENT · Renta de generadores en Saltillo">
 <meta property="og:description" content="De 6,500 watts a 70 kVA. Energía confiable para tu operación.">
@@ -77,10 +77,6 @@ h2{font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:850;letter-spac
 .eleccion figcaption{color:#9a978f}
 .eleccion .cual{font-size:clamp(44px,6vw,80px);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .eleccion .tipo{font-size:19px;margin:14px 0 26px;color:#dedbd3;max-width:34ch}
-.modo{display:inline-flex;border:1px solid #4a4844;border-radius:6px;padding:3px;margin-bottom:22px}
-.modo button{font:inherit;font-size:15px;font-weight:700;color:#cfccc4;background:transparent;border:0;border-radius:4px;padding:9px 18px;cursor:pointer;min-height:44px}
-.modo button[aria-pressed="true"]{background:#fff;color:var(--negro)}
-.modo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .marcas{margin-top:56px;padding-top:24px;border-top:1px solid #33322f}
 .marcas p{font-size:13px;color:#9a978f;font-weight:600;margin-bottom:22px}
 .marcas ul{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:26px 52px}
@@ -183,7 +179,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
 <section class="portada">
   <div class="ancho">
     <div>
-      <p class="donde">Saltillo, Coahuila · renta y venta</p>
+      <p class="donde">Saltillo, Coahuila</p>
       <h1>Generadores en renta, de 6,500 watts a <em>70 kVA</em></h1>
       <p class="sub">Para obra, naves y plantas. Generac, Wacker Neuson, Multiquip, Airman y marca propia.</p>
       <a class="wa" data-msg="Hola, quiero cotizar la renta de un generador."><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Cotizar un generador</a>
@@ -210,10 +206,6 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
         <figcaption id="pie-cap"></figcaption>
       </figure>
       <div>
-        <div class="modo" role="group" aria-label="Renta o venta">
-          <button type="button" aria-pressed="true" data-modo="rentar">Renta</button>
-          <button type="button" aria-pressed="false" data-modo="comprar">Venta</button>
-        </div>
         <p class="cual" id="cual" aria-live="polite">25 kVA</p>
         <p class="tipo" id="tipo"></p>
         <a class="wa" id="pedir" data-msg=""><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-wa"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span id="pedir-txt">Pedir el de 25 kVA</span></a>
@@ -248,7 +240,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
   <div class="ancho">
     <h2 id="t-leasing">Planta de emergencia, en leasing</h2>
     <div>
-      <p>¿Necesita una planta de emergencia? Se vende, y también hay opción de leasing.</p>
+      <p>¿Necesita una planta de emergencia para su empresa? Pregunte por la opción de leasing.</p>
       <a class="liga" data-msg="Hola, me interesa el leasing de una planta de emergencia.">Preguntar por el leasing</a>
     </div>
   </div>
@@ -289,7 +281,7 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
   };
   var ul=document.getElementById('escalera'),foto=document.getElementById('foto-cap'),pie=document.getElementById('pie-cap'),
       cual=document.getElementById('cual'),tipo=document.getElementById('tipo'),pedir=document.getElementById('pedir'),txt=document.getElementById('pedir-txt');
-  var sel=3,modo='rentar',tocado=false;
+  var sel=3,tocado=false;
   caps.forEach(function(c,i){
     var li=document.createElement('li'),b=document.createElement('button');
     b.type='button';b.setAttribute('aria-pressed',i===sel?'true':'false');
@@ -298,16 +290,13 @@ a:focus-visible,.wa:focus-visible{outline:3px solid var(--negro);outline-offset:
     b.addEventListener('click',function(){sel=i;tocado=true;pinta()});
     li.appendChild(b);ul.appendChild(li);
   });
-  document.querySelectorAll('.modo button').forEach(function(b){
-    b.addEventListener('click',function(){modo=b.dataset.modo;tocado=true;document.querySelectorAll('.modo button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});pinta()});
-  });
   function pinta(){
     var c=caps[sel],f=fotos[c.t],nombre=c.v+' '+c.u;
     ul.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===sel?'true':'false')});
     if(foto.getAttribute('src')!==f.src){foto.src=f.src}
     foto.alt=f.alt;pie.textContent=f.pie;tipo.textContent=f.tipo;cual.textContent=nombre;
-    txt.textContent=(modo==='rentar'?'Rentar':'Comprar')+' el de '+nombre;
-    pedir.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola, me interesa '+(modo==='rentar'?'rentar':'comprar')+' un generador de '+nombre+'. ¿Lo tienen disponible?');
+    txt.textContent='Rentar el de '+nombre;
+    pedir.href='https://wa.me/'+tel+'?text='+encodeURIComponent('Hola, me interesa rentar un generador de '+nombre+'. ¿Lo tienen disponible?');
     pedir.target='_blank';pedir.rel='noopener';
     if(tocado){document.querySelectorAll('.barra a.wa,.tira a.wa').forEach(function(a){a.href=pedir.href});document.querySelector('.barra a.wa').lastChild.textContent=txt.textContent}
   }
