@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://crusol.com.mx/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
-  <url><loc>https://crusol.com.mx/google-maps/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
-  <url><loc>https://crusol.com.mx/sitios/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
-  <url><loc>https://crusol.com.mx/pedidos/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
-  <url><loc>https://crusol.com.mx/sistemas/</loc><lastmod>2026-11-28</lastmod><priority>0.9</priority></url>
+  <url><loc>https://crusol.com.mx/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+  <url><loc>https://crusol.com.mx/google-maps/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://crusol.com.mx/sitios/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://crusol.com.mx/pedidos/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://crusol.com.mx/sistemas/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://crusol.com.mx/giros/acero-y-herreria/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/constructoras-e-impermeabilizantes/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/renta-de-maquinaria-y-generadores/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/paneles-solares/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/abogados-y-despachos/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/contadores/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/clinicas-y-consultorios/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/restaurantes-y-comida/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/tiendas-y-catalogos/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/inmobiliarias-y-fraccionamientos/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/talleres-mecanicos/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/hoteles-y-hospedajes/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/videos-y-campanas/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://crusol.com.mx/giros/otro-giro/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://crusol.com.mx/privacidad.html</loc><lastmod>2026-10-09</lastmod><priority>0.3</priority></url>
 </urlset>
