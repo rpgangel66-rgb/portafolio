@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Fumigadora El Tecolote · Asistente fuera de horario · Demo</title>
+<link rel="canonical" href="https://crusol.com.mx/sistemas/fuera-de-horario/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="crusol">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://crusol.com.mx/sistemas/fuera-de-horario/">
+<meta property="og:title" content="Asistente que contesta fuera de horario · Demo de crusol">
+<meta property="og:description" content="Un cliente escribe el sábado a las 11:48 p.m. El asistente le contesta como tu empresa, le aparta una visita y a las 8:00 a.m. tú solo revisas y confirmas.">
+<meta name="description" content="Demo de sistema: asistente automático que contesta los mensajes de noche y en fin de semana para un servicio a domicilio, con una empresa ficticia de control de plagas en Monterrey. Hecho por crusol.">
+<meta name="theme-color" content="#10161C">
+<style>
+@font-face{font-family:"Anybody";src:url("/fonts/demos/anybody-var.woff2") format("woff2");font-weight:100 900;font-stretch:50% 150%;font-style:normal;font-display:swap}
+@font-face{font-family:"Kalam";src:url("/fonts/demos/kalam-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kalam";src:url("/fonts/demos/kalam-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* noche: el cuarto con la luz apagada a las 11:48 p.m. del sábado */
+  --noche:#10161C; --noche2:#18212A; --noche3:#22303B; --nocheTx:#E7ECEF; --nocheMut:#9AA8B2;
+  /* globo del cliente: la luz de la lámpara del buró */
+  --lampara:#3B3122; --lamparaTx:#F7ECD8;
+  /* la camioneta: vinil verde sobre lámina blanca, con el ocre de los ojos del tecolote */
+  --verde:#1E4A3B; --verde2:#163A2E; --ocre:#E0A23A; --ocre2:#F2C46F;
+  /* la orden de servicio: papel autocopiante canario y su copia rosa, folio en rojo */
+  --canario:#F6EAB0; --canario2:#EBDC97; --rosa:#F3D3CC; --folio:#B8322A; --impreso:#2C5A45;
+  /* libreta de citas: renglón azul, margen rojo, pluma azul, lápiz */
+  --hoja:#FCFBF5; --renglon:#C9DAEA; --margen:#E3A0A0; --pluma:#1D3E94; --lapiz:#77736B;
+  /* escritorio de lámina de la oficina, domingo en la mañana */
+  --mesa:#E7E5DF; --mesa2:#D9D6CE; --tinta:#1D2125; --gris:#5B6168;
+  --sans:"Anybody",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mano:"Kalam","Segoe Print",cursive;
+  --out:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--nocheTx);font:400 16px/1.5 var(--sans);font-stretch:100%;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body.manana{background:var(--mesa);color:var(--tinta)}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--ocre);color:#141414}
+:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}
+body.manana :focus-visible{outline-color:var(--pluma)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0}
+
+/* barra crusol */
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;background:#0b2a20;color:#b9cbc1;font:12px/1.4 "Geist Mono",ui-monospace,monospace;padding:7px 16px;letter-spacing:.02em}
+.cbar b{color:#f6f5f0;font-weight:500}
+.cbar a,.cbar button{color:#f6f5f0;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cbar button{min-height:24px}
+
+/* interruptor */
+.top{position:sticky;top:0;z-index:20;background:var(--noche);border-bottom:1px solid var(--noche3);padding:10px 16px}
+body.manana .top{background:var(--mesa);border-color:var(--mesa2)}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:640px;margin:0 auto;background:var(--noche2);border-radius:12px;padding:4px;position:relative}
+body.manana .switch{background:#D3D0C7}
+.switch button{position:relative;z-index:1;border:0;background:transparent;border-radius:9px;min-height:52px;padding:6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--nocheMut);transition:color .2s}
+body.manana .switch button{color:#4F555B}
+.switch button b{font-weight:650;font-size:15px;line-height:1.2;text-align:center}
+.switch button small{font:500 12px/1.2 var(--sans);font-stretch:118%;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.switch button[aria-pressed="true"]{color:#141414}
+.switch .ficha{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:var(--ocre);transition:transform .35s var(--out),background .35s}
+body.manana .switch .ficha{transform:translateX(100%);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* ====== vista del cliente: la noche ====== */
+.vista[hidden]{display:none!important}
+.cli{display:grid;grid-template-columns:minmax(220px,1fr) minmax(340px,410px) minmax(270px,350px);gap:clamp(24px,3.4vw,52px);max-width:1260px;margin:0 auto;padding:clamp(20px,3vw,36px) clamp(16px,3vw,40px) 56px;align-items:start}
+.escena{padding-top:8px}
+.hora{font:800 clamp(56px,5.7vw,84px)/.86 var(--sans);font-stretch:132%;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;margin-left:-.04em}
+.hora span{display:block;font-size:.34em;font-weight:700;letter-spacing:.02em;color:var(--ocre2);margin-top:.35em}
+.dia{margin-top:18px;font-weight:600;font-size:18px;color:var(--nocheTx)}
+.guion{margin-top:10px;max-width:30ch;color:var(--nocheMut);text-wrap:pretty}
+.guion b{color:var(--nocheTx);font-weight:600}
+.sabe{margin-top:28px;border-top:1px solid var(--noche3);padding-top:4px;max-width:36ch}
+.sabe summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--nocheTx)}
+.sabe summary::-webkit-details-marker{display:none}
+.sabe summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ocre);border-bottom:2px solid var(--ocre);transform:rotate(-45deg);transition:transform .2s;margin-right:2px}
+.sabe[open] summary::before{transform:rotate(45deg)}
+.sabe .cuerpo{font-size:14px;color:var(--nocheMut);display:grid;gap:12px;padding-bottom:10px}
+.sabe h3{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--nocheTx);font-stretch:118%}
+.sabe table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.sabe td{padding:4px 0;border-bottom:1px solid var(--noche3);vertical-align:top}
+.sabe td+td{text-align:right;white-space:nowrap;padding-left:10px;color:var(--nocheTx)}
+.nota-ia{margin-top:22px;max-width:34ch;font-size:13.5px;color:var(--nocheMut);border-left:2px solid var(--ocre);padding-left:12px;text-wrap:pretty}
+
+/* el chat */
+.tel{background:#0B1015;border:1px solid var(--noche3);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:min(680px,calc(100svh - 150px));min-height:520px;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.tel-cab{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--noche2);border-bottom:1px solid var(--noche3)}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--verde);display:grid;place-items:center;flex:none}
+.ava svg{width:26px;height:26px}
+.tel-cab b{display:block;font-weight:650;font-size:15.5px;line-height:1.2}
+.tel-cab small{display:block;font-size:12.5px;color:var(--nocheMut);line-height:1.3}
+.log{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;overscroll-behavior:contain}
+.fecha{align-self:center;font-size:12px;color:var(--nocheMut);background:var(--noche2);padding:3px 10px;border-radius:7px;margin:4px 0 8px}
+.aviso{align-self:center;max-width:88%;text-align:center;font-size:12.5px;color:#D9C9A6;background:#2A2416;padding:6px 12px;border-radius:8px;margin-bottom:8px;text-wrap:pretty}
+.m{max-width:84%;padding:7px 10px 5px;border-radius:12px;font-size:15px;line-height:1.42;position:relative;text-wrap:pretty;animation:entra .22s var(--out) both}
+.m .h{display:block;text-align:right;font-size:11px;color:inherit;opacity:.62;margin-top:2px;font-variant-numeric:tabular-nums}
+.m.bot{align-self:flex-start;background:var(--noche3);color:var(--nocheTx);border-top-left-radius:4px}
+.m.bot .quien{display:block;font-size:12px;font-weight:700;color:var(--ocre2);margin-bottom:2px}
+.m.yo{align-self:flex-end;background:var(--lampara);color:var(--lamparaTx);border-top-right-radius:4px}
+.m.sis{align-self:center;background:transparent;color:var(--nocheMut);font-size:12.5px;text-align:center;padding:6px 0}
+.escribe{align-self:flex-start;background:var(--noche3);border-radius:12px;padding:10px 12px;display:flex;gap:4px}
+.escribe i{width:6px;height:6px;border-radius:50%;background:var(--nocheMut);animation:punto 1s infinite}
+.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
+@keyframes punto{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pie-chat{border-top:1px solid var(--noche3);background:var(--noche2);padding:10px 10px 12px}
+.opciones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.opciones:empty{display:none}
+.op{border:1px solid #5A4A2C;background:#1C1A14;color:var(--lamparaTx);border-radius:12px;padding:9px 12px;min-height:44px;text-align:left;font-size:14.5px;line-height:1.3;cursor:pointer;transition:background .15s,border-color .15s}
+.op:hover{background:#2B2518;border-color:var(--ocre)}
+.op:active{transform:scale(.98)}
+.op.fuerte{background:var(--ocre);border-color:var(--ocre);color:#141414;font-weight:650}
+.op.fuerte:hover{background:var(--ocre2)}
+.escribir{display:flex;gap:8px}
+.escribir input{flex:1;min-width:0;background:#0B1015;border:1px solid var(--noche3);border-radius:12px;padding:10px 12px;min-height:44px;color:var(--nocheTx);caret-color:var(--ocre);font-size:16px}
+.escribir input::placeholder{color:#7C8993}
+.escribir input:disabled{opacity:.5}
+.escribir button{border:0;background:var(--ocre);color:#141414;border-radius:12px;min-width:44px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer}
+.escribir button:disabled{background:var(--noche3);color:var(--nocheMut);cursor:default}
+
+/* la orden de servicio que se va llenando */
+.orden-wrap{position:relative;padding:0 8px 8px 0}
+.orden-tit{font-weight:650;font-size:15px;color:var(--nocheTx);margin:6px 0 4px}
+.orden-sub{font-size:13.5px;color:var(--nocheMut);margin-bottom:14px;text-wrap:pretty}
+.papel{position:relative}
+.papel::before{content:"";position:absolute;inset:0;background:var(--rosa);border-radius:3px;transform:translate(7px,8px) rotate(-.6deg);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.orden{position:relative;z-index:1;background:var(--canario);color:#26241B;border-radius:3px;padding:16px 16px 18px;transform:rotate(.6deg);box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.orden .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid var(--impreso);padding-bottom:8px;margin-bottom:6px}
+.orden .marca{color:var(--impreso);font-weight:800;font-stretch:140%;font-size:15px;line-height:1.05;letter-spacing:.01em}
+.orden .marca small{display:block;font-weight:500;font-stretch:100%;font-size:11.5px;letter-spacing:0;margin-top:3px}
+.orden .folio{color:var(--folio);font:600 17px/1 "Geist Mono",ui-monospace,monospace;white-space:nowrap}
+.orden .folio small{display:block;color:var(--impreso);font:600 10.5px/1.2 var(--sans);text-align:right;margin-bottom:3px}
+.campo{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:end;padding:7px 0 5px;border-bottom:1px solid rgba(44,90,69,.35)}
+.campo>span{font-size:11.5px;font-weight:600;color:var(--impreso);line-height:1.2;padding-bottom:2px}
+.campo>output{font-size:14.5px;font-weight:550;line-height:1.35;min-height:1.35em;color:#22201A;font-variant-numeric:tabular-nums}
+.campo>output.vacio{color:rgba(34,32,26,.32);font-weight:400}
+.campo>output.nuevo{animation:marca 1.1s var(--out)}
+@keyframes marca{0%{background:rgba(224,162,58,.55)}100%{background:transparent}}
+.cajas{display:flex;gap:16px}
+.caja{display:inline-flex;align-items:center;gap:6px}
+.caja i{width:15px;height:15px;border:1.5px solid var(--impreso);display:grid;place-items:center;font:700 13px/1 var(--sans);font-style:normal;color:#22201A}
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;font-size:11.5px;color:var(--impreso)}
+.firmas div{border-top:1px solid var(--impreso);padding-top:3px}
+.firmas b{display:block;color:#22201A;font-weight:550;font-size:13px}
+.sello{position:absolute;right:10px;bottom:10px;transform:rotate(-8deg) scale(.6);opacity:0;border:2.5px solid currentColor;border-radius:6px;padding:5px 9px;font-weight:800;font-stretch:125%;font-size:13px;line-height:1.15;text-align:center;letter-spacing:.02em;max-width:62%;white-space:pre-line;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;background:rgba(246,234,176,.95)}
+.sello.on{transform:rotate(-8deg) scale(1);opacity:.92}
+.orden.sellada{padding-bottom:76px}
+.sello.verde{color:var(--impreso)}.sello.rojo{color:var(--folio)}.sello.azul{color:var(--pluma)}
+
+/* ====== vista del dueño: la mañana ====== */
+.due{max-width:1260px;margin:0 auto;padding:clamp(22px,3vw,40px) clamp(16px,3vw,40px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);gap:clamp(24px,3.4vw,52px);align-items:start}
+.cab-due h2{margin:0;font:800 clamp(30px,3.6vw,48px)/1 var(--sans);font-stretch:140%;letter-spacing:-.015em;color:var(--tinta);text-wrap:balance}
+.cab-due .res{margin-top:14px;font-size:17px;max-width:56ch;color:#33393F;text-wrap:pretty}
+.cuentas{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding:0;list-style:none;font-weight:600;font-size:15px}
+.cuentas li{display:flex;align-items:center;gap:7px}
+.cuentas i{width:11px;height:11px;border-radius:2px;flex:none}
+.grupo{margin-top:30px}
+.grupo h3{margin:0 0 10px;font-size:14px;font-weight:700;font-stretch:118%;color:var(--gris);letter-spacing:.01em}
+.hojas{display:grid;gap:14px}
+.hoja{position:relative;background:var(--canario);border-radius:3px;padding:14px 16px 14px 18px;box-shadow:0 1px 0 var(--canario2),0 10px 24px -16px rgba(0,0,0,.45);border-left:5px solid var(--c,var(--impreso))}
+.hoja.t-visita{--c:var(--impreso)}.hoja.t-precio{--c:var(--pluma)}.hoja.t-urgente{--c:var(--folio)}.hoja.t-nosiguio{--c:#8A877E}
+.hoja.tuya{background:#FFF3C4;outline:2px dashed var(--ocre);outline-offset:3px}
+.hoja .fila1{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hoja .quien{font-weight:700;font-size:16.5px}
+.hoja .quien small{font-weight:500;color:#4B4A43;font-size:14px}
+.hoja .meta{font:500 12.5px/1.2 "Geist Mono",ui-monospace,monospace;color:#5B584E;white-space:nowrap}
+.hoja .meta b{color:var(--folio);font-weight:600}
+.hoja .etiqueta{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;font-stretch:120%;letter-spacing:.03em;color:var(--c);border:1.5px solid var(--c);border-radius:4px;padding:1px 6px}
+.hoja .linea{margin-top:6px;font-size:16px;line-height:1.45;max-width:60ch;text-wrap:pretty;color:#1F1E19}
+.hoja .precio{margin-top:4px;font-size:14px;color:#4B4A43;font-variant-numeric:tabular-nums}
+.acciones{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
+.acciones[hidden]{display:none}
+.btn{border:0;border-radius:10px;min-height:44px;padding:10px 16px;font-weight:650;cursor:pointer;background:var(--verde);color:#fff;font-size:15px}
+.btn:hover{background:var(--verde2)}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:transparent;color:var(--tinta);text-decoration:underline;text-underline-offset:3px;padding:10px 4px;font-weight:550}
+.btn.sec:hover{background:transparent;color:var(--verde)}
+.ver{margin-top:6px}
+.ver summary{cursor:pointer;min-height:40px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#4B4A43;text-decoration:underline;text-underline-offset:3px}
+.ver .conv{display:grid;gap:5px;margin-top:6px;padding:10px;background:rgba(255,255,255,.45);border-radius:8px;font-size:14px}
+.ver .conv p{max-width:85%;padding:5px 9px;border-radius:9px;line-height:1.38}
+.ver .conv .c{justify-self:end;background:#F0DFAF}
+.ver .conv .a{justify-self:start;background:#fff}
+.ver .conv .a::before{content:"Asistente: ";font-weight:700;color:var(--impreso)}
+.edit{margin-top:12px;display:grid;gap:10px;padding:12px;background:rgba(255,255,255,.55);border-radius:8px}
+.edit[hidden]{display:none}
+.edit label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#4B4A43}
+.edit select,.edit textarea{background:#fff;border:1px solid #CFC7A6;border-radius:8px;padding:9px 10px;min-height:44px;font-size:16px;color:var(--tinta);caret-color:var(--pluma)}
+.edit textarea{min-height:120px;resize:vertical;line-height:1.45}
+.edit .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.edit select{width:100%;min-width:0}
+.edit .nota{font-size:13px;color:#5B584E}
+.llego{margin-top:12px;display:grid;gap:6px}
+.llego>span{font-size:13px;font-weight:600;color:#4B4A43;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.llego .bur{justify-self:start;max-width:92%;background:var(--noche3);color:var(--nocheTx);border-radius:12px;border-top-left-radius:4px;padding:8px 11px 6px;font-size:14.5px;line-height:1.42;animation:entra .3s var(--out) both}
+.llego .bur small{display:block;text-align:right;font-size:11px;opacity:.65;margin-top:2px}
+.listo{display:inline-block;font-weight:800;font-stretch:125%;font-size:13px;letter-spacing:.03em;color:var(--impreso);border:2px solid var(--impreso);border-radius:5px;padding:2px 8px;transform:rotate(-3deg)}
+.listo.azul{color:var(--pluma);border-color:var(--pluma)}
+.irlib{font-size:14px;margin-top:6px}
+
+/* la libreta de citas */
+.libreta{position:sticky;top:96px}
+.lib-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.lib-cab h3{margin:0;font-size:15px;font-weight:700;font-stretch:118%}
+.lib-cab small{font-size:13px;color:var(--gris)}
+.paginas{display:grid;gap:14px}
+.pagina{position:relative;background:var(--hoja);background-image:linear-gradient(transparent 0 33px,var(--renglon) 33px 34px);background-size:100% 34px;background-position:0 52px;padding:10px 14px 16px 46px;border-radius:2px 6px 6px 2px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 30px -20px rgba(0,0,0,.5);min-height:240px}
+.pagina::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1.5px;background:var(--margen)}
+.pagina::after{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:10px;background:radial-gradient(circle at 5px 5px,var(--mesa) 4px,transparent 4.5px) 0 0/10px 34px repeat-y}
+.pagina h4{margin:0 0 6px;font:700 24px/42px var(--mano);color:var(--pluma)}
+.pagina h4 small{font:400 15px var(--mano);color:var(--lapiz);margin-left:8px}
+.cita{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:baseline;font:400 17px/34px var(--mano);color:var(--pluma);min-height:34px}
+.cita .hr{font-weight:700}
+.cita .cam{font-size:15px;white-space:nowrap}
+.cita.lapiz{color:var(--lapiz)}
+.cita.lapiz .que::after{content:" ¿?"}
+.cita.lapiz .cam::after{content:" (propuesta)";font-size:13px}
+.cita.recien{animation:tinta .9s var(--out) both}
+@keyframes tinta{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lib-nota{margin-top:10px;font-size:13px;color:var(--gris);text-wrap:pretty}
+
+/* antes y después */
+.antes{background:var(--verde);color:#EAF1EC;margin-top:24px}
+.antes-in{max-width:1260px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(16px,3vw,40px) clamp(36px,4vw,60px)}
+.antes h2{margin:0;font:800 clamp(26px,3vw,40px)/1.05 var(--sans);font-stretch:145%;color:#fff;letter-spacing:-.01em;max-width:22ch;text-wrap:balance}
+.antes .intro{margin-top:12px;max-width:62ch;font-size:16.5px;color:#C9DBD0;text-wrap:pretty}
+.gantt{margin-top:28px;display:grid;gap:4px}
+.g-eje,.g-fila{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center}
+.g-eje .regla{position:relative;height:22px;font:500 12px/1 "Geist Mono",ui-monospace,monospace;color:#A9C2B4}
+.g-eje .regla span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.g-eje .regla span:first-child{transform:none}
+.g-fila .t{font:500 13px/1 "Geist Mono",ui-monospace,monospace;color:#D6E4DB;text-align:right}
+.carril{position:relative;height:30px;border-top:1px solid rgba(255,255,255,.08)}
+.carril .linea8{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--ocre2);opacity:.7}
+.b-antes{position:absolute;top:6px;height:7px;background:repeating-linear-gradient(90deg,#8FA79A 0 6px,#6F887B 6px 9px);border-radius:2px;transform-origin:left;}
+.b-antes::after{content:"";position:absolute;right:-4px;top:-2.5px;width:11px;height:11px;border-radius:50%;background:#C9D8CF}
+.b-ahora{position:absolute;top:18px;height:7px;background:rgba(242,196,111,.35);border-radius:2px}
+.b-ahora::before{content:"";position:absolute;left:-3px;top:-2.5px;width:11px;height:11px;border-radius:50%;background:var(--ocre2)}
+.b-ahora::after{content:"";position:absolute;right:-5px;top:-2.5px;width:11px;height:11px;border-radius:2px;background:#fff}
+.otro{position:absolute;top:1px;font-size:12px;line-height:16px;color:#F6CFC8;white-space:nowrap;transform:translateX(calc(-100% - 10px));background:var(--verde);padding:0 6px}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13.5px;color:#C9DBD0;padding-left:98px}
+.leyenda span{display:inline-flex;align-items:center;gap:7px}
+.leyenda i{display:inline-block;flex:none}
+.l1{width:26px;height:7px;background:repeating-linear-gradient(90deg,#8FA79A 0 6px,#6F887B 6px 9px)}
+.l2{width:11px;height:11px;border-radius:50%;background:var(--ocre2)}
+.l3{width:11px;height:11px;border-radius:2px;background:#fff}
+.l4{width:0;height:16px;border-left:1.5px dashed var(--ocre2)}
+.cifras{margin-top:34px;border-collapse:collapse;width:100%;max-width:760px;font-variant-numeric:tabular-nums}
+.cifras th,.cifras td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid rgba(255,255,255,.16);vertical-align:top}
+.cifras thead th{font-size:13px;font-weight:700;font-stretch:118%;color:#A9C2B4}
+.cifras tbody th{font-weight:500;color:#C9DBD0;font-size:15px;width:34%}
+.cifras td{font-size:17px;font-weight:600;color:#fff}
+.cifras td.antes-c{color:#C9D8CF;font-weight:500}
+.cifras td small{display:block;font-size:13px;font-weight:400;color:#A9C2B4}
+.pie-antes{margin-top:18px;max-width:66ch;font-size:14px;color:#A9C2B4;text-wrap:pretty}
+.cierre{margin-top:28px;font-size:18px;font-weight:600;color:#fff;max-width:52ch;text-wrap:pretty}
+
+.ir-due{margin-top:4px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:2147483100;pointer-events:none;transition:opacity .2s,transform .3s var(--out);max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1080px){
+  .cli{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .escena{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:6px 28px;align-items:end}
+  .escena .hora{grid-row:span 2}
+  .sabe,.nota-ia{grid-column:1/-1;max-width:60ch}
+  .due{grid-template-columns:1fr}
+  .libreta{position:static}
+  .paginas{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .cli{grid-template-columns:1fr;padding-top:14px;gap:18px}
+  .escena{display:block;padding-top:0}
+  .hora{font-size:54px;display:flex;align-items:baseline;gap:10px}
+  .hora span{display:inline;font-size:20px;margin:0}
+  .dia{margin-top:6px;font-size:16px}
+  .guion{max-width:none;font-size:15px}
+  .escena .sabe,.escena .nota-ia{display:none}
+  .solo-movil{display:grid!important}
+  .tel{height:calc(100svh - 200px);min-height:500px;border-radius:20px}
+  .m{max-width:90%}
+  .paginas{grid-template-columns:1fr}
+  .g-eje,.g-fila{grid-template-columns:64px 1fr;gap:8px}
+  .g-fila .t{font-size:11.5px}
+  .g-eje .regla span.par{display:none}
+  .g-eje .regla{font-size:11px}
+  .leyenda{padding-left:0}
+  .otro{display:none}
+  .cifras tbody th{width:auto}
+  .cifras th,.cifras td{padding-right:8px}
+  .cifras td{font-size:15.5px}
+  .campo{grid-template-columns:84px 1fr}
+  .edit .dos{grid-template-columns:minmax(0,1fr)}
+  .pagina{padding-left:42px}
+  .pagina::before{left:31px}
+  .cita{grid-template-columns:46px 1fr auto;gap:6px;font-size:16px}
+  .cita .cam{font-size:14px}
+  .cita.lapiz .cam::after{content:""}
+}
+.solo-movil{display:none}
+.extra-movil{gap:4px}
+.extra-movil .sabe{margin-top:0;max-width:none}
+.extra-movil .nota-ia{margin-top:8px;max-width:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body data-demo="Asistente fuera de horario">
+<!-- crusol: la cortina verde termina de subir al llegar desde el portafolio -->
+<div id="crin" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483600;background:#0b2a20;display:grid;place-items:center;transition:transform .75s cubic-bezier(.7,0,.2,1);will-change:transform"><svg viewBox="0 0 100 100" style="width:56px;height:56px;animation:crin-g 1.6s cubic-bezier(.7,0,.2,1) infinite"><path fill="#f6f5f0" d="M46 4L4 4A42 42 0 0 0 46 46ZM54 96L96 96A42 42 0 0 0 54 54ZM4 54L46 54A42 42 0 0 1 4 96Z"/><path fill="#a9c4b6" d="M96 46L54 46A42 42 0 0 1 96 4Z"/></svg><style>@keyframes crin-g{0%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}to{transform:rotate(360deg)}}</style></div>
+<script>(function(){var c=document.getElementById("crin");function off(){c.remove()}
+try{var r=document.referrer?new URL(document.referrer):null;if(window.top!==window.self||!r||r.host!==location.host||!/^\/((google-maps|sitios|pedidos|sistemas)\/)?(index\.html)?$/.test(r.pathname)||matchMedia("(prefers-reduced-motion: reduce)").matches){off();return}}catch(e){off();return}
+function go(){if(go.d)return;go.d=1;setTimeout(function(){c.style.transform="translateY(-101%)";setTimeout(off,800)},120)}
+if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);setTimeout(go,1800);
+addEventListener("pageshow",function(e){if(e.persisted&&c.parentNode)off()})})();</script>
+<div class="cbar"><span><b>Demo</b> con empresa ficticia. El asistente está simulado con respuestas de ejemplo; nada se envía a nadie</span><span><button type="button" id="reset">Reiniciar demo</button> Hecho por <a href="https://crusol.com.mx/" target="_top">crusol</a></span></div>
+
+<h1 class="sr">Fumigadora El Tecolote: el asistente que contesta los mensajes de noche y en fin de semana (demo)</h1>
+
+<div class="top">
+  <div class="switch" role="group" aria-label="Qué lado ver">
+    <span class="ficha" aria-hidden="true"></span>
+    <button type="button" data-v="cli" aria-pressed="true"><b>Lo que ve tu cliente</b><small>Sábado 11:48 p.m.</small></button>
+    <button type="button" data-v="due" aria-pressed="false"><b>Lo que ves tú en la mañana</b><small>Domingo 8:00 a.m.</small></button>
+  </div>
+</div>
+
+<main>
+<!-- ============ EL CLIENTE, DE NOCHE ============ -->
+<section class="vista" id="v-cli" aria-label="Lo que ve tu cliente">
+  <div class="cli">
+    <div class="escena">
+      <p class="hora">11:48 <span>p.m.</span></p>
+      <p class="dia">Sábado 19 de diciembre</p>
+      <p class="guion">La fumigadora cerró a las 2 de la tarde. <b>Tú eres el cliente:</b> escoge qué escribirles o escríbelo con tus palabras.</p>
+      <details class="sabe" id="sabe1"></details>
+      <p class="nota-ia">Las respuestas salen de ejemplos preparados. Con tu empresa, el asistente contesta en tu WhatsApp con tu lista de precios, tu horario y los huecos reales de tu agenda.</p>
+    </div>
+
+    <div class="tel" aria-label="Chat con Fumigadora El Tecolote">
+      <div class="tel-cab">
+        <span class="ava" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="8.5" cy="12" r="5" fill="#F7ECD8"/><circle cx="17.5" cy="12" r="5" fill="#F7ECD8"/><circle cx="8.5" cy="12" r="2.6" fill="#E0A23A"/><circle cx="17.5" cy="12" r="2.6" fill="#E0A23A"/><circle cx="8.5" cy="12" r="1.1" fill="#10161C"/><circle cx="17.5" cy="12" r="1.1" fill="#10161C"/><path d="M11.6 17.2L13 20l1.4-2.8z" fill="#E0A23A"/><path d="M3.5 7.5L6 4l3 3.2M22.5 7.5L20 4l-3 3.2" stroke="#F7ECD8" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg></span>
+        <div><b>Fumigadora El Tecolote</b><small>Asistente automático fuera de horario</small></div>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div class="pie-chat">
+        <div class="opciones" id="opciones" aria-label="Respuestas para escoger"></div>
+        <form class="escribir" id="escribir" autocomplete="off">
+          <label class="sr" for="txt">Escribe tu mensaje</label>
+          <input id="txt" type="text" placeholder="O escríbelo tú…" enterkeyhint="send">
+          <button type="submit" id="mandar" aria-label="Mandar">Mandar</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="orden-wrap" aria-label="La orden de servicio que va quedando anotada">
+      <p class="orden-tit">Lo que va quedando anotado</p>
+      <p class="orden-sub">Cada respuesta llena la orden de servicio. El dueño la recibe a las 8:00 a.m. con todo esto ya escrito.</p>
+      <div class="papel"><div class="orden" id="orden">
+        <div class="cab">
+          <p class="marca">FUMIGADORA<br>EL TECOLOTE<small>Control de plagas. Orden de servicio</small></p>
+          <p class="folio"><small>No.</small><span id="o-folio">0415</span></p>
+        </div>
+        <div class="campo"><span>Recibida</span><output id="o-recibida">Sáb 19 dic 2026, 11:48 p.m.</output></div>
+        <div class="campo"><span>Cliente</span><output id="o-cliente">WhatsApp 81 5550 0128</output></div>
+        <div class="campo"><span>Colonia</span><output id="o-colonia" class="vacio">sin anotar</output></div>
+        <div class="campo"><span>Lugar</span><output id="o-lugar"><span class="cajas"><span class="caja"><i id="o-casa"></i>Casa</span><span class="caja"><i id="o-neg"></i>Negocio</span></span></output></div>
+        <div class="campo"><span>Plaga o problema</span><output id="o-problema" class="vacio">sin anotar</output></div>
+        <div class="campo"><span>Precio de lista</span><output id="o-precio" class="vacio">sin anotar</output></div>
+        <div class="campo"><span>Visita</span><output id="o-visita" class="vacio">sin anotar</output></div>
+        <div class="firmas"><div>Recibió<b>Asistente automático</b></div><div>Confirma<b id="o-confirma">Oficina, 8:00 a.m.</b></div></div>
+        <div class="sello" id="o-sello" aria-live="polite"></div>
+      </div></div>
+      <div class="extra-movil solo-movil" id="extraMovil"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ EL DUEÑO, EN LA MAÑANA ============ -->
+<section class="vista" id="v-due" aria-label="Lo que ves tú en la mañana" hidden>
+  <div class="due">
+    <div>
+      <div class="cab-due">
+        <h2>Domingo 20 de diciembre, 8:00 a.m.</h2>
+        <p class="res" id="res"></p>
+        <ul class="cuentas" id="cuentas"></ul>
+      </div>
+      <div id="grupos"></div>
+    </div>
+    <aside class="libreta" id="libreta" aria-label="Libreta de citas">
+      <div class="lib-cab"><h3>Libreta de citas</h3><small>Camioneta 1: Jair. Camioneta 2: Brenda</small></div>
+      <div class="paginas" id="paginas"></div>
+      <p class="lib-nota">A pluma, lo que ya está confirmado. A lápiz, lo que apartó el asistente anoche y espera tu visto bueno.</p>
+    </aside>
+  </div>
+
+  <section class="antes" aria-labelledby="antes-t">
+    <div class="antes-in">
+      <h2 id="antes-t">Los 7 mensajes de anoche, antes y ahora</h2>
+      <p class="intro">Antes, lo que llegaba de noche se contestaba el domingo a mediodía, entre servicio y servicio. Para entonces, 4 de esos 7 clientes ya le habían hablado a otra fumigadora.</p>
+      <div class="gantt" id="gantt" role="img" aria-label="Línea de tiempo de sábado 7 p.m. a domingo 2 p.m.: antes cada mensaje esperaba entre 11 y 16 horas su respuesta; con el asistente se contesta al momento y el dueño confirma a las 8 a.m."></div>
+      <div class="leyenda" aria-hidden="true">
+        <span><i class="l1"></i>Antes: esperando respuesta</span>
+        <span><i class="l2"></i>El asistente contesta</span>
+        <span><i class="l3"></i>Tú confirmas o contestas</span>
+        <span><i class="l4"></i>8:00 a.m., abres el resumen</span>
+      </div>
+      <table class="cifras">
+        <thead><tr><th scope="col"><span class="sr">Medida</span></th><th scope="col">Antes</th><th scope="col">Con el asistente</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Primera respuesta</th><td class="antes-c" id="c-prom"></td><td>Al momento<small>menos de 1 minuto, a cualquier hora</small></td></tr>
+          <tr><th scope="row">Visitas apartadas antes de abrir</th><td class="antes-c">0</td><td>3<small>a lápiz, esperando tu visto bueno</small></td></tr>
+          <tr><th scope="row">Tu tiempo en la mañana</th><td class="antes-c">35 min<small>preguntando colonia y problema, uno por uno</small></td><td>8 min<small>leer el resumen, confirmar y contestar</small></td></tr>
+        </tbody>
+      </table>
+      <p class="pie-antes">Son números de ejemplo para enseñar la idea, no una promesa. Con tu empresa se miden con tus propios mensajes del primer mes.</p>
+      <p class="cierre">El asistente contesta, aparta y anota. Quien atiende la oficina sigue decidiendo: confirma, cambia la hora o contesta en persona.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- datos de la empresa ---------- */
+var IVA=0.16;
+function pesos(n){return "$"+n.toLocaleString("es-MX",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+function pesos2(n){return "$"+n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function conIva(n){return Math.round(n*(1+IVA)*100)/100}
+function rango(r){return pesos(r[0])+" a "+pesos(r[1])+" más IVA ("+pesos2(conIva(r[0]))+" a "+pesos2(conIva(r[1]))+" con IVA)"}
+
+var PRECIOS={
+  general:{txt:"Cucaracha, hormiga o araña en casa",r:[890,1640],nota:"según los metros: hasta 90 m² de $890 a $1,180, y de 90 a 180 m² de $1,180 a $1,640"},
+  negocio:{txt:"Negocio de comida o local hasta 150 m², con certificado para Salud",r:[1460,2290]},
+  alacran:{txt:"Alacrán, casa con patio",r:[1240,1690]},
+  chinche:{txt:"Chinche de cama, dos visitas",r:[1980,2860]},
+  raton:{txt:"Roedores con cebaderos, casa u oficina",r:[1090,1560]},
+  termita:{txt:"Termita, revisión (se descuenta si se hace el servicio)",r:[480,480]}
+};
+var SLOTS={
+  "lun-am":{dia:"lun",txt:"lunes 21",hora:"9:00 a 11:00 a.m.",ini:"9:00",min:540},
+  "lun-pm":{dia:"lun",txt:"lunes 21",hora:"4:00 a 6:00 p.m.",ini:"4:00",min:960},
+  "mar-tem":{dia:"mar",txt:"martes 22",hora:"7:00 a 8:30 a.m.",ini:"7:00",min:420},
+  "mar-am":{dia:"mar",txt:"martes 22",hora:"10:00 a 12:00",ini:"10:00",min:600}
+};
+var TEC={1:"Jair",2:"Brenda"};
+var COLS=[
+  {t:"Cumbres 4.º sector",m:"Monterrey"},{t:"Linda Vista",m:"Guadalupe"},{t:"Anáhuac",m:"San Nicolás"},{t:"Contry",m:"Monterrey"}
+];
+var CONOCIDAS={"cumbres":"Monterrey","mitras":"Monterrey","contry":"Monterrey","obispado":"Monterrey","centro":"Monterrey","valle oriente":"San Pedro","del valle":"San Pedro","san jer":"Monterrey","chepevera":"Monterrey","anáhuac":"San Nicolás","anahuac":"San Nicolás","linda vista":"Guadalupe","tecnológico":"Monterrey","tecnologico":"Monterrey","cerradas de anáhuac":"Escobedo","apodaca":"Apodaca","santa catarina":"Santa Catarina","escobedo":"Escobedo","guadalupe":"Guadalupe","san nicol":"San Nicolás","san pedro":"San Pedro","industrial":"Monterrey","lomas":"Monterrey","vista hermosa":"Monterrey"};
+
+/* "Lo que sabe el asistente" */
+function sabeHTML(){
+  var filas=Object.keys(PRECIOS).map(function(k){var p=PRECIOS[k];return "<tr><td>"+p.txt+"</td><td>"+(p.r[0]===p.r[1]?pesos(p.r[0]):pesos(p.r[0])+" a "+pesos(p.r[1]))+"</td></tr>"}).join("");
+  return '<summary>Lo que sabe el asistente</summary><div class="cuerpo">'+
+  '<div><h3>Horario</h3>Lunes a viernes de 8:00 a.m. a 6:00 p.m. Sábado de 8:00 a.m. a 2:00 p.m. Domingo, guardia para urgencias de 9:00 a.m. a 1:00 p.m.</div>'+
+  '<div><h3>Lista de precios, más IVA</h3><table>'+filas+'</table></div>'+
+  '<div><h3>Huecos en la agenda</h3>Lunes 21: 9 a 11 a.m. y 4 a 6 p.m. Martes 22: 7 a 8:30 a.m. (para negocios, antes de abrir) y 10 a 12.</div>'+
+  '<div><h3>Lo que no hace</h3>No da precios fuera de la lista ni promete garantías. Las urgencias y las quejas las ve una persona.</div></div>';
+}
+$("sabe1").innerHTML=sabeHTML();
+var ex=$("extraMovil");ex.innerHTML='<details class="sabe">'+sabeHTML()+'</details><p class="nota-ia">Las respuestas salen de ejemplos preparados. Con tu empresa, el asistente contesta en tu WhatsApp con tu lista de precios, tu horario y los huecos reales de tu agenda.</p>';
+
+/* ---------- reloj de la conversación ---------- */
+var gen=0, minuto=0;
+function horaCli(){var m=48+minuto;var h=11;if(m>=60){m-=60;h=12;return "12:"+(m<10?"0":"")+m+" a.m."}return h+":"+m+" p.m."}
+function later(fn,ms){var g=gen;setTimeout(function(){if(g===gen)fn()},RM?Math.min(ms,120):ms)}
+
+/* ---------- chat ---------- */
+var log=$("log"),opc=$("opciones"),form=$("escribir"),txt=$("txt"),btnM=$("mandar");
+var C,primeraBot;
+function nuevo(){
+  C={ruta:null,colonia:"",mun:"",lugar:"",problema:"",precioK:"",slot:"",pref:"",fecha:"",estado:"abierta",linea:"",chat:[]};
+  primeraBot=true;minuto=0;
+}
+function abajo(){log.scrollTop=log.scrollHeight}
+function burbuja(quien,texto){
+  var d=document.createElement("div");d.className="m "+(quien==="cli"?"yo":quien);
+  if(quien==="bot"&&primeraBot){var q=document.createElement("span");q.className="quien";q.textContent="Asistente automático";d.appendChild(q);primeraBot=false}
+  var s=document.createElement("span");s.textContent=texto;d.appendChild(s);
+  if(quien!=="sis"){var h=document.createElement("span");h.className="h";h.textContent=horaCli();d.appendChild(h)}
+  log.appendChild(d);abajo();
+  if(quien==="cli")C.chat.push(["c",texto]);else if(quien==="bot")C.chat.push(["a",texto]);
+}
+function bot(lineas,luego){
+  bloquear(true);
+  var i=0;
+  function sig(){
+    if(i>=lineas.length){bloquear(false);if(luego)luego();return}
+    var t=document.createElement("div");t.className="escribe";t.setAttribute("aria-hidden","true");t.innerHTML="<i></i><i></i><i></i>";log.appendChild(t);abajo();
+    var l=lineas[i++];
+    later(function(){t.remove();burbuja("bot",l);later(sig,320)},Math.min(1500,550+l.length*9));
+  }
+  later(sig,280);
+}
+var esperando=null;
+function bloquear(b){txt.disabled=b;btnM.disabled=b;opc.querySelectorAll("button").forEach(function(x){x.disabled=b})}
+function ofrecer(ops,alEscoger,alEscribir,ph){
+  opc.innerHTML="";
+  ops.forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.className="op"+(o.fuerte?" fuerte":"");b.textContent=o.t;
+    b.addEventListener("click",function(){
+      if(o.accion){o.accion();return}
+      opc.innerHTML="";esperando=null;burbuja("cli",o.t);minuto++;alEscoger(o.v,o.t)});
+    opc.appendChild(b);
+  });
+  esperando=alEscribir||null;
+  txt.placeholder=ph||"O escríbelo tú…";
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();var v=txt.value.trim();if(!v||!esperando)return;
+  var f=esperando;esperando=null;opc.innerHTML="";txt.value="";burbuja("cli",v);minuto++;f(v);
+});
+
+/* ---------- orden de servicio ---------- */
+function setO(id,val){var o=$(id);o.textContent=val;o.classList.remove("vacio");o.classList.remove("nuevo");void o.offsetWidth;o.classList.add("nuevo")}
+function setLugar(l){C.lugar=l;$("o-casa").textContent=l==="Casa"?"X":"";$("o-neg").textContent=l==="Negocio"?"X":"";var o=$("o-lugar");o.classList.remove("nuevo");void o.offsetWidth;o.classList.add("nuevo")}
+function sello(txt,color){$("orden").classList.add("sellada");var s=$("o-sello");s.className="sello "+color;s.textContent=txt;void s.offsetWidth;s.classList.add("on")}
+function limpiarOrden(){
+  ["o-colonia","o-problema","o-precio","o-visita"].forEach(function(id){var o=$(id);o.textContent="sin anotar";o.className="vacio"});
+  $("o-casa").textContent="";$("o-neg").textContent="";$("o-sello").className="sello";$("o-sello").textContent="";$("orden").classList.remove("sellada");
+  $("o-confirma").textContent="Oficina, 8:00 a.m.";
+}
+
+/* ---------- la conversación ---------- */
+var APERTURAS=[
+  {v:"a",t:"Buenas noches, me están saliendo cucarachas en la cocina"},
+  {v:"b",t:"¿Cuánto cobran por fumigar un restaurante?"},
+  {v:"c",t:"Acabo de encontrar un alacrán en el cuarto de mi niño"},
+  {v:"d",t:"Ustedes fumigaron hace dos semanas y siguen saliendo cucarachas"}
+];
+var SALUDO="Buenas noches. Le contesta el asistente automático de Fumigadora El Tecolote. La oficina abre el lunes a las 8:00 (el domingo hay guardia para urgencias). Le voy dejando todo anotado para que nadie le vuelva a preguntar lo mismo.";
+
+function inicio(){
+  log.innerHTML='<p class="fecha">Sábado 19 de diciembre</p><p class="aviso">Los mensajes fuera de horario los contesta un asistente automático. Una persona revisa todo a primera hora.</p>';
+  ofrecer(APERTURAS,abrir,abrirTexto,"Escribe como cliente…");
+}
+function clasificar(s){
+  s=s.toLowerCase();
+  if(/alacr|escorpi|me pic|lo pic|la pic/.test(s))return "c";
+  if(/siguen|otra vez|garant|queja|no sirvi|no funcion|ya fumigaron|fumigaron hace|no qued/.test(s))return "d";
+  if(/restaur|negocio|local|oficina|taquer|tienda|bodega/.test(s))return "b";
+  if(/cu[aá]nto|precio|cobran|costo|cotiza/.test(s))return "a";
+  if(/cucarach|hormig|ara[ñn]|plaga|fumig|bicho|chinche|rat[oó]n|rata|termit|mosc|pulga|garrapat/.test(s))return "a";
+  return null;
+}
+function problemaDe(s){
+  s=s.toLowerCase();
+  if(/chinche/.test(s))return ["Chinche de cama","chinche"];
+  if(/rat[oó]n|rata|roedor/.test(s))return ["Ratones","raton"];
+  if(/termit/.test(s))return ["Termita","termita"];
+  if(/hormig/.test(s))return ["Hormiga","general"];
+  if(/ara[ñn]/.test(s))return ["Araña","general"];
+  if(/pulga|garrapat/.test(s))return ["Pulga o garrapata","general"];
+  return ["Cucaracha","general"];
+}
+function abrirTexto(s){
+  var r=clasificar(s);
+  if(!r){
+    bot(["Perdón, no le entendí bien. Soy un asistente automático y solo sé de plagas, precios y visitas. Puede escoger una de estas o escribirlo con otras palabras."],function(){ofrecer(APERTURAS,abrir,abrirTexto,"Escribe como cliente…")});
+    return;
+  }
+  abrir(r,s);
+}
+function abrir(r,texto){
+  C.ruta=r;
+  if(r==="a"){
+    var p=problemaDe(texto||"cucarachas en la cocina");
+    C.problema=p[0]+(/cocina/i.test(texto||"")?" en la cocina":"");C.precioK=p[1];
+    setO("o-problema",C.problema);
+    bot([SALUDO,"¿En qué colonia es?"],pedirColonia);
+  }else if(r==="b"){
+    C.problema="Fumigación de restaurante";C.precioK="negocio";setLugar("Negocio");
+    setO("o-problema",C.problema);
+    bot([SALUDO,"Para darle el precio de la lista: ¿en qué colonia está el restaurante?"],pedirColonia);
+  }else if(r==="c"){
+    C.problema="Alacrán dentro de la casa (cuarto de un niño)";setLugar("Casa");
+    setO("o-problema",C.problema);
+    sello("URGENTE\nlo ve una persona","rojo");
+    bot([SALUDO,"Si alguien ya tiene una picadura, no espere: vaya a urgencias o llame al 911.","Esto lo marco como urgente y no le voy a dar una cita a ciegas: mañana domingo a las 9:00 le habla la persona de guardia para ver cuándo vamos. Para que ya lleve todo: ¿en qué colonia es?"],pedirColonia);
+  }else{
+    C.problema="Queja: siguen saliendo cucarachas después del servicio";
+    setO("o-problema",C.problema);
+    sello("QUEJA\nURGENTE","rojo");
+    bot([SALUDO,"Siento que sigan saliendo. Eso no lo resuelvo yo: lo marco como queja urgente y mañana domingo a las 9:00 le escribe una persona de la oficina.","Para que no tenga que repetir nada: ¿en qué colonia fue el servicio?"],pedirColonia);
+  }
+}
+function pedirColonia(){
+  ofrecer(COLS.map(function(c){return {v:c,t:c.t+", "+c.m}}),function(c){ponColonia(c.t,c.m)},function(s){
+    var k=s.toLowerCase(),m="";
+    Object.keys(CONOCIDAS).forEach(function(n){if(!m&&k.indexOf(n)>-1)m=CONOCIDAS[n]});
+    var t=s.replace(/^(es en|en la|en|col\.?|colonia)\s+/i,"").replace(/\s+/g," ");
+    t=t.charAt(0).toUpperCase()+t.slice(1);
+    ponColonia(t,m);
+  },"Escribe tu colonia…");
+}
+function ponColonia(t,m){
+  C.colonia=t;C.mun=m;
+  setO("o-colonia",t+(m?", "+m:" (municipio por confirmar)"));
+  if(C.ruta==="a")bot(["Anotado. ¿Es casa o negocio?"],pedirLugar);
+  else if(C.ruta==="b")darPrecio();
+  else if(C.ruta==="c")cerrarUrgente();
+  else bot(["Gracias. ¿Se acuerda del día del servicio o tiene el folio a la mano?"],pedirFecha);
+}
+function pedirLugar(){
+  ofrecer([{v:"Casa",t:"Casa"},{v:"Negocio",t:"Negocio"}],function(v){setLugar(v);darPrecio()},function(s){
+    var k=s.toLowerCase();
+    if(/negocio|local|restaur|oficina|taquer|tienda|bodega|consultorio/.test(k)){setLugar("Negocio");darPrecio()}
+    else if(/casa|depa|departamento|hogar|vivienda/.test(k)){setLugar("Casa");darPrecio()}
+    else bot(["Nada más para saber qué precio de la lista darle: ¿es casa o negocio?"],pedirLugar);
+  },"Casa o negocio…");
+}
+function darPrecio(){
+  if(C.lugar==="Negocio"&&C.precioK==="general")C.precioK="negocio";
+  var p=PRECIOS[C.precioK],l=[];
+  if(C.precioK==="termita"){
+    setO("o-precio","Revisión "+pesos(480)+" + IVA = "+pesos2(conIva(480)));
+    l.push("La revisión de termita cuesta $480 más IVA ("+pesos2(conIva(480))+"). Si se hace el servicio, se descuenta.");
+  }else{
+    setO("o-precio",pesos(p.r[0])+" a "+pesos(p.r[1])+" + IVA = "+pesos2(conIva(p.r[0]))+" a "+pesos2(conIva(p.r[1])));
+    if(C.precioK==="general")l.push("Por "+C.problema.toLowerCase().replace(/ en la cocina/,"")+" en casa, la lista dice de "+pesos(p.r[0])+" a "+pesos(p.r[1])+" más IVA, según los metros ("+pesos2(conIva(p.r[0]))+" a "+pesos2(conIva(p.r[1]))+" ya con IVA). El técnico le confirma el precio exacto antes de empezar.");
+    else if(C.precioK==="negocio")l.push("Para restaurante o local de comida de hasta 150 m², la lista dice de "+rango(p.r)+". Incluye el certificado de fumigación que le pide Salud. El técnico le confirma el precio al ver el local.");
+    else if(C.precioK==="chinche")l.push("Para chinche de cama son dos visitas con 15 días de diferencia: de "+rango(p.r)+", según cuántos cuartos.");
+    else l.push("Para roedores ponemos cebaderos y regresamos a revisarlos: de "+rango(p.r)+".");
+  }
+  if(C.ruta==="b"){l.push("¿Le aparto una visita? Para negocios tengo el martes 22 de 7:00 a 8:30 a.m., antes de que abra.");bot(l,pedirSiVisita)}
+  else{l.push("¿Cuándo le queda? Para "+C.colonia+" tengo estos horarios:");bot(l,pedirCuando)}
+}
+function pedirSiVisita(){
+  ofrecer([{v:1,t:"Sí, apártemela"},{v:0,t:"Nada más quería el precio"}],function(v){
+    if(v)bot(["Va. ¿Cuál le queda mejor?"],pedirCuando);
+    else{C.estado="precio";setO("o-visita","No pidió visita");sello("PIDIÓ\nPRECIO","azul");bot(["Va. Le dejo la cotización anotada con su colonia. Si quiere visita, escriba aquí a cualquier hora y le aparto un horario. Buenas noches."],fin)}
+  },function(s){
+    if(/^(s[ií]|va|ok|claro|dale|ap[aá]rt)/i.test(s.trim()))bot(["Va. ¿Cuál le queda mejor?"],pedirCuando);
+    else{C.estado="precio";setO("o-visita","No pidió visita");sello("PIDIÓ\nPRECIO","azul");bot(["Va. Le dejo la cotización anotada. Si quiere visita, escriba aquí a cualquier hora. Buenas noches."],fin)}
+  },"Sí o no…");
+}
+function pedirCuando(){
+  var orden=C.lugar==="Negocio"?["mar-tem","lun-pm","mar-am"]:["lun-am","lun-pm","mar-am"];
+  ofrecer(orden.map(function(k){var s=SLOTS[k];return {v:k,t:s.txt.charAt(0).toUpperCase()+s.txt.slice(1)+", de "+s.hora}}),apartar,function(s){
+    var k=s.toLowerCase(),slot="";
+    if(/lunes/.test(k))slot=/tarde|4|5|6/.test(k)?"lun-pm":"lun-am";
+    else if(/martes/.test(k))slot=/temprano|7|antes/.test(k)?"mar-tem":"mar-am";
+    if(slot)apartar(slot);
+    else{C.pref=s;C.estado="visita";setO("o-visita","Pidió: “"+s+"”. Confirmar hora.");sello("POR CONFIRMAR\n8:00 a.m.","verde");
+      bot(["Lo anoto como me lo pidió: “"+s+"”. Mañana a las 8:00 una persona revisa la agenda y le confirma la hora por aquí. Buenas noches."],fin)}
+  },"Qué día te queda…");
+}
+function apartar(k){
+  var s=SLOTS[k];C.slot=k;C.estado="visita";
+  setO("o-visita",s.txt.charAt(0).toUpperCase()+s.txt.slice(1)+", "+s.hora+" (propuesta)");
+  sello("POR CONFIRMAR\n8:00 a.m.","verde");
+  bot(["Listo. Le dejé apartado el "+s.txt+" de "+s.hora+" en "+C.colonia+".","Queda como propuesta: mañana a las 8:00 la revisa una persona de la oficina y le confirma por aquí quién va y en qué camioneta. Buenas noches."],fin);
+}
+function cerrarUrgente(){
+  C.estado="urgente";setO("o-visita","Le habla la guardia el domingo a las 9:00");
+  setO("o-precio","No se da: lo ve una persona");
+  bot(["Quedó anotado como urgente: alacrán dentro de la casa, en "+C.colonia+". Mañana domingo a las 9:00 le habla la persona de guardia.","El precio y la hora no se los doy yo; eso lo decide quien revise su caso. Si mientras tanto ve otro, puede mandar foto por aquí."],fin);
+}
+function pedirFecha(){
+  ofrecer([{v:"El 4 de diciembre",t:"Fue el 4 de diciembre"},{v:"",t:"No me acuerdo"}],function(v){ponFecha(v)},function(s){ponFecha(s)},"Fecha o folio…");
+}
+function ponFecha(v){
+  C.fecha=v;C.estado="urgente";
+  setO("o-visita","Le escribe la oficina el domingo a las 9:00");
+  setO("o-precio","No se da: es queja");
+  var a=v?"Anotado: servicio del "+v.replace(/^fue (el )?/i,"").replace(/^el /i,"")+" en "+C.colonia+".":"No se preocupe, con su colonia y su número lo buscan.";
+  bot([a,"No le puedo decir si entra en garantía; eso lo ve la persona que le escriba mañana a las 9:00. Buenas noches."],fin);
+}
+function fin(){
+  C.done=true;
+  burbuja("sis","El asistente terminó. Todo quedó en la orden de servicio.");
+  ofrecer([{t:"Ver lo que le llega al dueño a las 8:00 a.m.",fuerte:true,accion:function(){ver("due",true)}},{t:"Empezar otra conversación",accion:function(){reinicioChat()}}],null,null,"Conversación terminada");
+  txt.disabled=true;btnM.disabled=true;
+  pintarDue();
+}
+function reinicioChat(){gen++;nuevo();limpiarOrden();inicio();txt.disabled=false;btnM.disabled=false;pintarDue()}
+
+/* ---------- el resumen de la mañana ---------- */
+var BASE=[
+  {id:"daniela",m:12,t:"7:12 p.m.",nombre:"Daniela R.",col:"Cumbres 3.er sector, Monterrey",tipo:"visita",
+   linea:"Cucaracha en la cocina, casa de dos plantas. Le quedó el lunes en la mañana.",r:[1180,1640],slot:"lun-am",cam:2,que:"cucaracha, casa",
+   chat:[["c","Buenas noches, ¿fumigan cucaracha? Me salen en la cocina"],["a","¿En qué colonia es?"],["c","Cumbres 3er sector"],["a","¿Casa o negocio?"],["c","Casa, de dos pisos"],["a","De $1,180 a $1,640 más IVA según los metros. Tengo lunes 21 de 9 a 11, ¿le queda?"],["c","Sí, el lunes"]]},
+  {id:"hector",m:97,t:"8:37 p.m.",nombre:"Héctor G.",col:"Industrial, Monterrey",tipo:"visita",
+   linea:"Taquería de 80 m². Necesita el certificado para Salud; quiere que vayan antes de abrir.",r:[1460,2290],slot:"mar-tem",cam:1,que:"taquería, certificado",
+   chat:[["c","Cuánto por fumigar una taquería, me piden el certificado"],["a","¿En qué colonia está?"],["c","Col. Industrial"],["a","De $1,460 a $2,290 más IVA, con certificado. Martes 22 de 7:00 a 8:30, antes de abrir"],["c","Va, el martes"]]},
+  {id:"ricardo",m:125,t:"9:05 p.m.",nombre:"Ricardo T.",col:"Del Paseo Residencial, Monterrey",tipo:"precio",
+   linea:"Chinches en el colchón de un departamento. Preguntó el precio; no dijo día.",r:[1980,2860],
+   draft:"Buenos días, Ricardo. Soy Arturo, de Fumigadora El Tecolote. Para chinche son dos visitas con 15 días de diferencia, de $1,980 a $2,860 más IVA según cuántos cuartos. Tengo lugar el martes 22 en la tarde, ¿se lo aparto?",
+   chat:[["c","Precio para chinches? Es un depa"],["a","¿En qué colonia?"],["c","Del Paseo"],["a","Son dos visitas: de $1,980 a $2,860 más IVA. ¿Le aparto día?"],["c","Lo checo y le digo"]]},
+  {id:"laura",m:201,t:"10:21 p.m.",nombre:"Laura V.",col:"Anáhuac, San Nicolás",tipo:"urgente",queja:true,
+   linea:"Queja: le fumigamos el 4 de diciembre (folio 0391) y siguen saliendo cucarachas.",
+   draft:"Buenos días, Laura. Soy Arturo, de Fumigadora El Tecolote. Ya vi su servicio del 4 de diciembre (folio 0391). ¿Le puedo marcar hoy a las 9:30 para ver qué está pasando y cuándo pasamos a revisar?",
+   chat:[["c","Ustedes fumigaron el 4 y siguen saliendo, ya no sé qué hacer"],["a","Lo marco como queja urgente; mañana a las 9:00 le escribe una persona. ¿Tiene el folio?"],["c","0391"]]},
+  {id:"sofia",m:316,t:"12:16 a.m.",nombre:"Sofía M.",col:"Linda Vista, Guadalupe",tipo:"visita",
+   linea:"Alacranes en el patio; nadie picado. Le quedó el lunes en la tarde.",r:[1240,1690],slot:"lun-pm",cam:1,que:"alacrán, patio",
+   chat:[["c","Hola, ando viendo alacranes en el patio"],["a","Si alguien tiene una picadura, vaya a urgencias. ¿Alguien picado?"],["c","No, nadie"],["a","De $1,240 a $1,690 más IVA. Lunes 21 de 4 a 6, ¿le queda?"],["c","Sí porfa"]]},
+  {id:"karla",m:362,t:"1:02 a.m.",nombre:"Karla P.",col:"Obispado, Monterrey",tipo:"precio",
+   linea:"Ratones en una oficina de 60 m². Pidió precio para ver si es el lunes.",r:[1090,1560],
+   draft:"Buenos días, Karla. Soy Arturo, de Fumigadora El Tecolote. Para ratones en oficina ponemos cebaderos y regresamos a revisarlos: de $1,090 a $1,560 más IVA. ¿Le queda el lunes 21 a las 4 de la tarde?",
+   chat:[["c","Buenas, cuánto cobran por ratones en una oficina"],["a","¿En qué colonia?"],["c","Obispado, son como 60 m2"],["a","Con cebaderos: de $1,090 a $1,560 más IVA. ¿Le aparto visita?"],["c","Mañana le confirmo"]]},
+  {id:"termita",m:451,t:"2:31 a.m.",nombre:"81 5550 0193",col:"no dijo colonia",tipo:"nosiguio",
+   linea:"Preguntó si fumigamos termita. Le pregunté la colonia y ya no contestó.",
+   draft:"Buenos días. Soy Arturo, de Fumigadora El Tecolote. Sí atendemos termita: la revisión cuesta $480 más IVA y se descuenta si se hace el servicio. ¿En qué colonia es?",
+   chat:[["c","Fumigan termitas?"],["a","Sí. ¿En qué colonia es?"]]}
+];
+var FIJAS=[
+  {dia:"lun",min:690,ini:"11:30",que:"Valle Oriente, chinche 2.ª visita",cam:1},
+  {dia:"lun",min:750,ini:"12:30",que:"Del Valle, restaurante mensual",cam:2},
+  {dia:"mar",min:540,ini:"9:00",que:"Mitras Centro, cebaderos",cam:1},
+  {dia:"mar",min:900,ini:"3:00",que:"Contry, revisión de termita",cam:2}
+];
+var ANTES=[1002,1018,1035,1051,1070,1100,1135]; /* minutos desde el sábado 7:00 p.m. en que se contestaba antes */
+var OTRO={daniela:1,ricardo:1,sofia:1,karla:1};
+var D={}; /* estado de cada hoja: {hecho, slot, cam, texto, hora} */
+var reloj=0;
+function horaDue(){var m=reloj;return "8:"+(m<10?"0":"")+m+" a.m."}
+
+function tuya(){
+  if(!C||!C.ruta)return null;
+  var tipo=C.estado==="visita"?"visita":C.estado==="precio"?"precio":C.estado==="urgente"?"urgente":"nosiguio";
+  var p=C.precioK&&PRECIOS[C.precioK];
+  var linea;
+  if(C.ruta==="c")linea="Alacrán dentro de la casa, en el cuarto de un niño. Pidió ayuda de noche; no se le dio precio ni hora.";
+  else if(C.ruta==="d")linea="Queja: dice que fumigamos"+(C.fecha?" el "+C.fecha.replace(/^fue (el )?/i,"").replace(/^el /i,""):" hace dos semanas")+" y siguen saliendo cucarachas.";
+  else if(tipo==="nosiguio")linea=C.problema+". Se quedó a medias"+(C.colonia?" después de dar la colonia":" antes de dar la colonia")+".";
+  else linea=C.problema+(C.lugar?", "+C.lugar.toLowerCase():"")+"."+(C.slot?" Le quedó el "+SLOTS[C.slot].txt+".":C.pref?" Pidió: “"+C.pref+"”.":" Pidió precio; no quiso visita todavía.");
+  var o={id:"tuya",m:288,t:"11:48 p.m.",nombre:"Tú, hace rato",col:C.colonia?(C.colonia+(C.mun?", "+C.mun:"")):"sin colonia",tipo:tipo,queja:C.ruta==="d",tuya:true,linea:linea,
+    r:p&&C.precioK!=="termita"?p.r:null,slot:C.slot||(C.pref?"lun-am":""),cam:camLibre(C.slot||(C.pref?"lun-am":""),C.lugar==="Negocio"?1:2),que:(C.problema.split(" ")[0]+", "+(C.lugar||"casa")).toLowerCase(),chat:C.chat.slice()};
+  if(tipo!=="visita"){
+    if(C.ruta==="c")o.draft="Buenos días. Soy Arturo, de la guardia de Fumigadora El Tecolote. Vi su mensaje del alacrán en el cuarto. ¿Están todos bien? Hoy domingo puede pasar Jair a las 11:00 a revisar, ¿le queda?";
+    else if(C.ruta==="d")o.draft="Buenos días. Soy Arturo, de Fumigadora El Tecolote. Ya vi su mensaje del servicio. ¿Le puedo marcar hoy a las 9:30 para ver qué está pasando y cuándo pasamos a revisar?";
+    else if(tipo==="precio")o.draft="Buenos días. Soy Arturo, de Fumigadora El Tecolote. Le dejo la cotización: "+(p?pesos(p.r[0])+" a "+pesos(p.r[1])+" más IVA":"")+". Si quiere, le aparto el martes 22 de 7:00 a 8:30, antes de que abra.";
+    else o.draft="Buenos días. Soy Arturo, de Fumigadora El Tecolote. Vi que anoche nos escribió. ¿En qué le podemos ayudar?";
+  }
+  return o;
+}
+function todas(){var t=BASE.slice();var y=tuya();if(y)t.push(y);t.sort(function(a,b){return a.m-b.m});t.forEach(function(x,i){x.folio="04"+(11+i)});return t}
+
+function pintarDue(){
+  var L=todas();
+  var n={visita:0,precio:0,urgente:0,nosiguio:0},quejas=0,conf=0,cont=0;
+  L.forEach(function(x){if(D[x.id]&&D[x.id].hecho){if(x.tipo==="visita")conf++;else cont++;return}n[x.tipo]++;if(x.queja)quejas++});
+  $("res").textContent="Anoche entraron "+L.length+" conversaciones, entre las 7:12 p.m. y las 2:31 a.m. El asistente contestó cada una al momento y dejó la orden de servicio escrita. Te toca revisar.";
+  var urgTxt=n.urgente===1?(quejas?"1 queja marcada como urgente":"1 urgente"):n.urgente+" urgentes"+(quejas?" ("+quejas+(quejas===1?" queja)":" quejas)"):"");
+  $("cuentas").innerHTML=
+    (n.visita?'<li><i style="background:var(--impreso)"></i>'+n.visita+' con visita propuesta</li>':'')+
+    (n.precio?'<li><i style="background:var(--pluma)"></i>'+n.precio+(n.precio===1?' pidió precio':' pidieron precio')+'</li>':'')+
+    (n.urgente?'<li><i style="background:var(--folio)"></i>'+urgTxt+'</li>':'')+
+    (n.nosiguio?'<li><i style="background:#8A877E"></i>'+n.nosiguio+' no siguió</li>':'')+
+    (conf?'<li><i style="background:transparent;border:2px solid var(--impreso)"></i>'+conf+(conf===1?' visita confirmada':' visitas confirmadas')+'</li>':'')+
+    (cont?'<li><i style="background:transparent;border:2px solid var(--pluma)"></i>'+cont+(cont===1?' ya contestada':' ya contestadas')+'</li>':'');
+  var G=[["urgente","Primero lo urgente: lo atiende una persona"],["visita","Visitas que apartó el asistente"],["precio","Pidieron precio"],["nosiguio","No siguieron"]];
+  var h="";
+  G.forEach(function(g){
+    var xs=L.filter(function(x){return x.tipo===g[0]});if(!xs.length)return;
+    h+='<section class="grupo"><h3>'+g[1]+'</h3><div class="hojas">'+xs.map(hoja).join("")+'</div></section>';
+  });
+  $("grupos").innerHTML=h;
+  $("antes-t").textContent=(L.length>BASE.length?"Los otros 7 mensajes de anoche":"Los 7 mensajes de anoche")+", antes y ahora";
+  pintarLibreta();
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function etiqueta(x){if(D[x.id]&&D[x.id].hecho)return x.tipo==="visita"?"VISITA CONFIRMADA":"YA SE LE CONTESTÓ";return x.tipo==="visita"?"VISITA PROPUESTA":x.tipo==="precio"?"PIDIÓ PRECIO":x.tipo==="urgente"?(x.queja?"QUEJA URGENTE":"URGENTE"):"NO SIGUIÓ"}
+function hoja(x){
+  var st=D[x.id]||{};
+  var s='<article class="hoja t-'+x.tipo+(x.tuya?' tuya':'')+'" id="h-'+x.id+'" aria-label="'+esc(x.nombre)+'">'+
+    '<div class="fila1"><p class="quien">'+esc(x.nombre)+' <small>'+esc(x.col)+'</small></p><p class="meta">'+x.t+'  No. <b>'+x.folio+'</b></p></div>'+
+    '<span class="etiqueta">'+etiqueta(x)+'</span>'+
+    '<p class="linea">'+esc(x.linea)+'</p>'+
+    (x.r?'<p class="precio">Lista: '+pesos(x.r[0])+' a '+pesos(x.r[1])+' + IVA ('+pesos2(conIva(x.r[0]))+' a '+pesos2(conIva(x.r[1]))+')</p>':'');
+  if(st.hecho){
+    s+='<div class="llego"><span>'+(x.tipo==="visita"?'<span class="listo">CONFIRMADA '+st.hora+'</span>':'<span class="listo azul">CONTESTADA '+st.hora+'</span>')+'<span>Esto le llegó'+(x.tuya?' a ti':'')+':</span></span><p class="bur">'+esc(st.texto)+'<small>'+st.hora+'</small></p></div>';
+    if(x.tipo==="visita")s+='<p class="irlib"><a href="#libreta" class="btn sec" data-lib="1">Ver en la libreta</a></p>';
+  }else{
+    s+='<div class="acciones">'+(x.tipo==="visita"?'<button type="button" class="btn" data-abrir="'+x.id+'">Confirmar visita</button>':'<button type="button" class="btn" data-abrir="'+x.id+'">Contestar</button>')+'</div>';
+    s+='<div class="edit" id="e-'+x.id+'" hidden>'+editor(x)+'</div>';
+  }
+  if(x.chat&&x.chat.length)s+='<details class="ver"><summary>Ver la conversación</summary><div class="conv">'+x.chat.map(function(c){return '<p class="'+c[0]+'">'+esc(c[1])+'</p>'}).join("")+'</div></details>';
+  return s+'</article>';
+}
+function editor(x){
+  if(x.tipo==="visita"){
+    var op=Object.keys(SLOTS).map(function(k){var s=SLOTS[k];return '<option value="'+k+'"'+(k===x.slot?' selected':'')+'>'+s.txt.charAt(0).toUpperCase()+s.txt.slice(1)+', '+s.hora+'</option>'}).join("");
+    var tc=[1,2].map(function(c){return '<option value="'+c+'"'+(c===x.cam?' selected':'')+'>'+TEC[c]+', camioneta '+c+'</option>'}).join("");
+    return '<div class="dos"><label>Hora<select id="s-'+x.id+'">'+op+'</select></label><label>Quién va<select id="t-'+x.id+'">'+tc+'</select></label></div>'+
+      '<p class="nota" id="n-'+x.id+'" aria-live="polite">'+choque(x.id,x.slot,x.cam)+'</p>'+
+      '<div class="acciones" style="margin-top:0"><button type="button" class="btn" data-conf="'+x.id+'">Confirmar y avisarle</button><button type="button" class="btn sec" data-cerrar="'+x.id+'">Cancelar</button></div>';
+  }
+  return '<label>Borrador del asistente. Cámbialo si quieres<textarea id="d-'+x.id+'">'+esc(x.draft||"")+'</textarea></label>'+
+    '<div class="acciones" style="margin-top:0"><button type="button" class="btn" data-mand="'+x.id+'">Mandar</button><button type="button" class="btn sec" data-cerrar="'+x.id+'">Cancelar</button></div>';
+}
+function ocupado(id,slot,cam,lista){
+  var s=SLOTS[slot],r=null;
+  (lista||todas()).forEach(function(y){if(y.id===id||y.tipo!=="visita")return;var st=D[y.id],sl=st&&st.slot||y.slot,c=st&&st.cam||y.cam;if(sl===slot&&c===cam)r=y.col.split(",")[0]});
+  FIJAS.forEach(function(f){if(f.dia===s.dia&&f.cam===cam&&Math.abs(f.min-s.min)<120)r=r||f.que.split(",")[0]});
+  return r;
+}
+/* la camioneta que el asistente propone: la que no choca con lo que ya había en la libreta */
+function camLibre(slot,pref){if(!SLOTS[slot])return pref;return [pref,3-pref].filter(function(c){return !ocupado("tuya",slot,c,BASE)})[0]||pref}
+function choque(id,slot,cam){var o=ocupado(id,slot,cam);return o?"Ojo: "+TEC[cam]+" ya tiene "+o+" a esa hora en la libreta.":"Si cambias la hora o quién va, el mensaje al cliente sale con lo nuevo."}
+function buscar(id){return todas().filter(function(x){return x.id===id})[0]}
+$("grupos").addEventListener("change",function(e){
+  var t=e.target;if(t.tagName!=="SELECT")return;var id=t.id.slice(2);
+  $("n-"+id).textContent=choque(id,$("s-"+id).value,+$("t-"+id).value);
+});
+$("grupos").addEventListener("click",function(e){
+  var b=e.target.closest("button,a");if(!b)return;
+  if(b.dataset.abrir){var ed=$("e-"+b.dataset.abrir);ed.hidden=false;b.parentNode.hidden=true;var f=ed.querySelector("select,textarea");if(f)f.focus()}
+  else if(b.dataset.cerrar){var id=b.dataset.cerrar;$("e-"+id).hidden=true;var a=$("h-"+id).querySelector(".acciones");a.hidden=false;a.querySelector("button").focus()}
+  else if(b.dataset.conf){confirmar(b.dataset.conf)}
+  else if(b.dataset.mand){mandar(b.dataset.mand)}
+  else if(b.dataset.lib){e.preventDefault();$("libreta").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+});
+function confirmar(id){
+  var x=buscar(id),slot=$("s-"+id).value,cam=+$("t-"+id).value,s=SLOTS[slot];
+  reloj++;
+  var saludo=x.tuya?"Buenos días.":"Buenos días, "+x.nombre.split(" ")[0]+".";
+  var texto=saludo+" Soy Arturo, de Fumigadora El Tecolote. Quedó su visita el "+s.txt+" de "+s.hora+" en "+x.col.split(",")[0]+". Va "+TEC[cam]+" en la camioneta "+cam+", blanca con letras verdes. Le escribimos cuando vaya en camino.";
+  D[id]={hecho:true,slot:slot,cam:cam,texto:texto,hora:horaDue(),recien:true};
+  if(x.tuya){$("o-confirma").textContent="Arturo, "+horaDue();sello("CONFIRMADA\n"+s.txt,"verde")}
+  pintarDue();
+  var h=$("h-"+id);if(h){var a=h.querySelector("[data-lib]");if(a)a.focus()}
+  toast("Anotada a pluma en la libreta: "+s.txt+", "+s.hora+(/\.$/.test(s.hora)?"":"."));
+}
+function mandar(id){
+  var x=buscar(id),t=$("d-"+id).value.trim();if(!t){$("d-"+id).focus();return}
+  reloj++;
+  D[id]={hecho:true,texto:t,hora:horaDue()};
+  pintarDue();
+  var h=$("h-"+id);if(h)h.querySelector(".llego").setAttribute("tabindex","-1"),h.querySelector(".llego").focus();
+  toast("Mensaje enviado a "+(x.tuya?"ti":x.nombre)+" (en la demo no sale a nadie).");
+}
+function pintarLibreta(){
+  var L=todas(),E={lun:[],mar:[]};
+  FIJAS.forEach(function(f){E[f.dia].push({min:f.min,ini:f.ini,que:f.que,cam:f.cam,tinta:true})});
+  L.forEach(function(x){
+    if(x.tipo!=="visita")return;
+    var st=D[x.id],slot=st&&st.slot||x.slot,cam=st&&st.cam||x.cam,s=SLOTS[slot];if(!s)return;
+    E[s.dia].push({min:s.min,ini:s.ini,que:x.col.split(",")[0]+", "+x.que,cam:cam,tinta:!!(st&&st.hecho),recien:!!(st&&st.recien),nombre:x.nombre});
+    if(st)st.recien=false;
+  });
+  var dias=[["lun","Lunes 21"],["mar","Martes 22"]];
+  $("paginas").innerHTML=dias.map(function(d){
+    var xs=E[d[0]].sort(function(a,b){return a.min-b.min});
+    var pend=xs.filter(function(c){return !c.tinta}).length;
+    return '<div class="pagina"><h4>'+d[1]+(pend?'<small>'+pend+' a lápiz</small>':'')+'</h4>'+xs.map(function(c){
+      return '<p class="cita '+(c.tinta?'':'lapiz ')+(c.recien?'recien':'')+'"><span class="hr">'+c.ini+'</span><span class="que">'+esc(c.que)+'</span><span class="cam">Cam. '+c.cam+'</span></p>';
+    }).join("")+'</div>';
+  }).join("");
+}
+
+/* ---------- antes y después ---------- */
+function pintarGantt(){
+  var T=1140; /* de sábado 7:00 p.m. a domingo 2:00 p.m. */
+  var marcas=[[0,"7 p.m."],[180,"10 p.m."],[360,"1 a.m."],[540,"4 a.m."],[720,"7 a.m."],[900,"10 a.m."],[1080,"1 p.m."]];
+  var pc=function(m){return (m/T*100).toFixed(2)+"%"};
+  var h='<div class="g-eje" aria-hidden="true"><span></span><div class="regla">'+marcas.map(function(k,i){return '<span'+(i%2?' class="par"':'')+' style="left:'+pc(k[0])+'">'+k[1]+'</span>'}).join("")+'</div></div>';
+  var suma=0;
+  BASE.forEach(function(x,i){
+    var ant=ANTES[i];suma+=ant-x.m;
+    h+='<div class="g-fila" aria-hidden="true"><span class="t">'+x.t.replace(" ","\u00a0")+'</span><div class="carril"><span class="linea8" style="left:'+pc(780)+'"></span>'+
+      '<span class="b-antes" style="left:'+pc(x.m)+';width:calc('+pc(ant-x.m)+' - 4px)"></span>'+
+      (OTRO[x.id]?'<span class="otro" style="left:'+pc(ant)+'">ya le habló a otro</span>':'')+
+      '<span class="b-ahora" style="left:'+pc(x.m)+';width:calc('+pc(780+i+1-x.m)+')"></span></div></div>';
+  });
+  $("gantt").innerHTML=h;
+  var prom=Math.round(suma/BASE.length),hh=Math.floor(prom/60),mm=prom%60;
+  $("c-prom").innerHTML=hh+" h "+mm+" min<small>en promedio; el domingo entre 11:42 a.m. y 1:55 p.m.</small>";
+}
+
+/* ---------- interruptor ---------- */
+var btns=document.querySelectorAll(".switch button");
+function ver(v,foco){
+  var due=v==="due";
+  document.body.classList.toggle("manana",due);
+  $("v-cli").hidden=due;$("v-due").hidden=!due;
+  btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))});
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",due?"#E7E5DF":"#10161C");
+  if(due)pintarDue();
+  window.scrollTo(0,0);
+  if(foco){var b=document.querySelector('.switch button[data-v="'+v+'"]');b.focus()}
+}
+btns.forEach(function(b){b.addEventListener("click",function(){ver(b.dataset.v)})});
+
+/* ---------- toast y reinicio ---------- */
+var tt;function toast(s){var t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2600)}
+$("reset").addEventListener("click",function(){D={};reloj=0;reinicioChat();ver("cli");toast("Demo reiniciada")});
+
+nuevo();inicio();pintarGantt();pintarDue();
+window.__demo={ver:ver,C:function(){return C},D:function(){return D}};
+})();
+</script>
+
+<!-- crusol: invitación a contacto (solo cuando el demo se abre fuera del portafolio) -->
+<div id="crcta" hidden role="complementary" aria-label="Contacto con crusol">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#f6f5f0" d="M46 4L4 4A42 42 0 0 0 46 46ZM54 96L96 96A42 42 0 0 0 54 54ZM4 54L46 54A42 42 0 0 1 4 96Z"/><path fill="#a9c4b6" d="M96 46L54 46A42 42 0 0 1 96 4Z"/></svg>
+  <p><b><em class="lg">¿Te gustaría uno así para tu empresa?</em><em class="sm">¿Quieres uno así?</em></b><span>Lo adapto a tus servicios, precios y horarios.</span></p>
+  <a class="go" id="crgo" href="#">Platiquemos</a>
+  <a class="mas" href="/#sistemas" target="_top">Más ejemplos</a>
+  <button type="button" id="crx" aria-label="Cerrar">&times;</button>
+</div>
+<style>
+#crcta{position:fixed;z-index:2147483000;right:16px;bottom:16px;max-width:680px;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 14px;background:#0b2a20;color:#f6f5f0;border:1px solid rgba(169,196,182,.25);border-radius:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.45);font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transform:translateY(140%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
+#crcta.on{transform:none;opacity:1}
+#crcta[hidden]{display:none}
+#crcta svg{width:26px;height:26px;flex:none}
+#crcta p{margin:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+#crcta p b{font-weight:600;white-space:nowrap}#crcta em{font-style:normal}#crcta .sm{display:none}
+#crcta p span{color:#b9cbc1;font-size:13px}
+#crcta a{text-decoration:none;white-space:nowrap}
+#crcta .go{background:#f6f5f0;color:#0b2a20;font-weight:600;padding:9px 14px;border-radius:9px}
+#crcta .go:hover{background:#a9c4b6}
+#crcta .mas{color:#a9c4b6;font:12px "Geist Mono",ui-monospace,monospace;text-decoration:underline;text-underline-offset:3px}
+#crcta button{background:transparent;border:0;color:#b9cbc1;font-size:20px;line-height:1;width:28px;height:28px;border-radius:7px;cursor:pointer;flex:none}
+#crcta button:hover{background:rgba(255,255,255,.08);color:#fff}
+#crcta a:focus-visible,#crcta button:focus-visible{outline:2px solid #a9c4b6;outline-offset:2px}
+@media (max-width:640px){#crcta{left:10px;right:10px;bottom:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:none;flex-wrap:wrap;gap:8px 10px}
+  #crcta p{flex:1 1 0}#crcta p span{display:none}#crcta .lg{display:none}#crcta .sm{display:inline}#crcta .mas{display:none}#crcta .go{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){#crcta{transition:none}}
+@media print{#crcta{display:none!important}}
+</style>
+<script>
+(function(){try{if(window.self!==window.top)return}catch(e){return}
+  var el=document.getElementById("crcta");if(!el)return;
+  try{if(sessionStorage.getItem("crusol_cta_x"))return}catch(e){}
+  var demo=document.body.getAttribute("data-demo")||document.title;
+  document.getElementById("crgo").href="mailto:angelcruz@crusol.com.mx?subject="+encodeURIComponent("Me interesa: "+demo)+"&body="+encodeURIComponent("Hola Angel:\n\nVi el demo de "+demo+" y me gustaría algo así para mi empresa.\n\nEmpresa:\nGiro:\nQué me gustaría resolver:\n\nSaludos.");
+  function show(){if(el.dataset.s)return;el.dataset.s=1;el.hidden=false;if(innerWidth<=640)document.body.style.paddingBottom="76px";requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("on")})})}
+  var t=setTimeout(show,9000);
+  ["click","keydown"].forEach(function(ev){document.addEventListener(ev,function f(e){if(el.contains(e.target))return;document.removeEventListener(ev,f,true);clearTimeout(t);t=setTimeout(show,4000)},true)});
+  document.getElementById("crx").addEventListener("click",function(){el.classList.remove("on");setTimeout(function(){el.hidden=true;document.body.style.paddingBottom=""},500);try{sessionStorage.setItem("crusol_cta_x","1")}catch(e){}});
+})();
+</script>
+</body>
+</html>
