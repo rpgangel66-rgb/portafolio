@@ -83,6 +83,12 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 .fila label span{display:block;opacity:.85;border-bottom:3px solid transparent;padding-bottom:1px}
 .fila input:checked+span{opacity:1;font-weight:750;border-color:currentColor}
 .fila input:focus-visible+span{outline:3px solid #FFD98A;outline-offset:3px}
+/* Si los sistemas de la hoja no caben en un renglón, se vuelven una lista */
+.fila select{display:none;font:inherit;font-weight:750;color:#fff;background:none;border:0;border-bottom:3px solid #fff;border-radius:0;padding:6px 2px 5px;min-height:44px;max-width:100%;cursor:pointer}
+.fila select{text-overflow:ellipsis}.fila select option{color:var(--losa);background:var(--cal);font-weight:500}
+.fila.muchos select{display:block;flex:0 1 auto;min-width:0}
+.fila.muchos label{display:none}
+.esperando .res{opacity:0}
 .liga{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
 .ayuda{font-size:1rem;margin:0 0 6px;max-width:44ch}
 .res{margin-top:16px;line-height:1.45;max-width:44ch}
@@ -136,13 +142,19 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 .pie .f{max-width:56ch}
 .pie :focus-visible{outline-color:#FFD98A}
 
-.precios{border:0;border-radius:10px;padding:26px 28px 28px;width:min(480px,calc(100vw - 32px));color:var(--losa);background:var(--cal);max-height:calc(100dvh - 32px);overflow:auto}
+.precios{border:0;border-radius:10px;padding:24px 26px 24px;width:min(480px,calc(100vw - 32px));color:var(--losa);background:var(--cal);max-height:calc(100dvh - 32px);overflow:auto}
 .precios::backdrop{background:rgba(12,10,8,.66)}
 .precios h2{font-size:1.5rem;font-weight:800;line-height:1.2}
 .precios p{color:var(--gris);margin:4px 0 14px}
-.precios label{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0;font-weight:500}
-.precios input{width:122px;min-height:46px;text-align:right;border:1.5px solid #A79F93;border-radius:6px;background:#fff;padding:8px 12px;font-weight:650}
-.precios .fin{display:flex;gap:22px;align-items:center;margin-top:16px}
+.hoja{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
+.hoja th,.hoja td{border:1px solid #BDB5A8;padding:0;text-align:left}
+.hoja th{background:#E6DFD2;font-size:.9375rem;font-weight:650;padding:7px 10px}
+.hoja .c2{width:84px}.hoja .c3{width:96px}
+.hoja input{display:block;width:100%;min-height:46px;border:0;border-radius:0;background:none;padding:8px 10px;font-size:1rem;font-weight:500}
+.hoja td+td input{text-align:right;font-weight:650}
+.hoja input:focus{outline:3px solid var(--rojo);outline-offset:-2px;position:relative}
+.hoja .fijo td:first-child{padding:8px 10px;color:var(--gris)}
+.precios .fin{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .precios .ok{border:0;background:var(--losa);color:#fff;min-height:50px;padding:10px 24px;border-radius:6px;font-weight:700}
 
 @media (hover:hover) and (pointer:fine){.bt:hover{background:#3FE07B}.liga:hover,.cbar button:hover{text-decoration-thickness:2px}}
@@ -168,10 +180,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
   .capas{margin:28px -18px 0}.capas li{grid-template-columns:1fr;padding:18px}
   .dudas .lista{columns:1;margin-top:28px}
   .pie{padding:40px 18px}
+  .precios{padding:20px 16px}.hoja .c2{width:76px}.hoja .c3{width:80px}.hoja th{padding:7px 8px;font-size:.875rem}.hoja input,.hoja .fijo td:first-child{padding:8px}
 }
 @media (max-aspect-ratio:4/5) and (max-height:700px){
   .col{padding-top:8px}.col h1{font-size:1.0625rem}
-  input[type=range]{height:36px}.fila label,.fila legend,.fila .eti{padding:4px 0}#duda{padding:4px 0}
+  input[type=range]{height:36px}.fila label,.fila legend,.fila .eti{padding:4px 0}.fila select{min-height:36px;padding:2px}#duda{padding:4px 0}
   .res .n{font-size:1.25rem}.res{font-size:.9375rem}.bt{min-height:50px}
   .dando #p2 .res{display:none}.datos .campo{margin-top:6px}.datos .campo input{min-height:44px;margin-top:2px}.datos .mal:empty{display:none}.datos .accion{margin-top:8px!important}
 }
@@ -201,11 +214,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
       <input type="range" id="rango" aria-label="Metros cuadrados del techo">
       <button type="button" class="liga" id="duda" aria-expanded="false" aria-controls="ayuda">No sé cuánto mide</button>
       <p class="ayuda" id="ayuda" hidden>Camínalo: un paso largo es casi un metro. Cuenta los pasos de largo y de ancho, y multiplícalos.</p>
-      <fieldset class="fila"><legend>Garantía</legend>
-        <label><input type="radio" name="g" value="0"><span>5 años</span></label>
-        <label><input type="radio" name="g" value="1" checked><span>7 años</span></label>
-        <label><input type="radio" name="g" value="2"><span>10 años</span></label>
-      </fieldset>
+      <fieldset class="fila" id="sistemas"><legend>Sistema</legend><select id="lista" aria-label="Sistema"></select></fieldset>
       <fieldset class="fila"><legend>Color</legend>
         <label><input type="radio" name="c" value="rojo" checked><span>Rojo</span></label>
         <label><input type="radio" name="c" value="blanco"><span>Blanco</span></label>
@@ -254,7 +263,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
     <ol class="capas">
       <li style="--cf:#6F6A62"><h3>Limpieza</h3><p>Se barre, se lava y se quita lo que ya está suelto o ampollado.</p></li>
       <li style="--cf:#5A554E"><h3>Grietas y puntos críticos</h3><p>Se resanan grietas, bajadas de agua, base del tinaco y soportes de los climas, que es por donde más se mete.</p></li>
-      <li style="--cf:#E9E2D3;--ct:#1F1C19"><h3>Sellador y malla</h3><p>El sellador hace que pegue. La malla va en los puntos críticos en 5 y 7 años, y en todo el techo en 10 años.</p></li>
+      <li style="--cf:#E9E2D3;--ct:#1F1C19"><h3>Sellador y malla</h3><p>El sellador hace que pegue. La malla va en los puntos críticos, y en todo el techo si escoges malla total.</p></li>
       <li style="--cf:#A84C37"><h3>Dos manos de impermeabilizante</h3><p>Cruzadas, una a lo largo y otra a lo ancho. La segunda se da cuando la primera ya secó.</p></li>
     </ol>
   </section>
@@ -277,31 +286,67 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 
 <dialog class="precios" id="precios" aria-labelledby="tp">
   <form method="dialog">
-    <h2 id="tp">Aquí van tus precios</h2>
-    <p>Cámbialos y la página cotiza con ellos. Precio por metro cuadrado, con material, mano de obra e IVA.</p>
-    <label>Con 5 años de garantía<input inputmode="numeric" data-p="0"></label>
-    <label>Con 7 años de garantía<input inputmode="numeric" data-p="1"></label>
-    <label>Con 10 años de garantía<input inputmode="numeric" data-p="2"></label>
-    <label>Lo mínimo que cobras por ir<input inputmode="numeric" data-p="min"></label>
+    <h2 id="tp">Tus precios van en una hoja</h2>
+    <p>En tu página es una hoja de Google que abres en el celular. Cambias un precio o agregas un renglón y la página ya cotiza con eso. Pruébalo aquí:</p>
+    <table class="hoja"><thead><tr><th scope="col">Sistema</th><th scope="col" class="c2">Garantía</th><th scope="col" class="c3">Por m²</th></tr></thead>
+      <tbody id="renglones"></tbody>
+      <tbody><tr class="fijo"><td colspan="2" id="tmin">Lo mínimo que cobras por ir</td><td><input inputmode="numeric" data-p="min" aria-labelledby="tmin"></td></tr></tbody></table>
+    <button type="button" class="liga" id="agrega">Agregar un renglón</button>
     <div class="fin"><button class="ok" value="ok">Listo</button><button type="button" class="liga" id="fabrica">Volver a los del ejemplo</button></div>
   </form>
 </dialog>
 
 <script>
 (()=>{
-const EJEMPLO={precio:[119,149,198],min:6500},CFG={precio:[...EJEMPLO.precio],min:EJEMPLO.min,anios:[5,7,10],de:30,a:600};
+// La hoja de precios del negocio (Google Sheets, compartida como "cualquiera con el enlace, lector").
+// Vacía, la página usa los precios de abajo; también los usa si la hoja no contesta.
+// ?hoja=ID sirve para probar una hoja en esta demo. En la página de un cliente se quita y se pone su ID en HOJA.
+const HOJA=(new URLSearchParams(location.search).get('hoja')||'').match(/^[\w-]{25,80}$/)?.[0]||'';
+const EJEMPLO={filas:[{n:'Básico',a:5,p:119},{n:'Reforzado',a:7,p:149},{n:'Malla total',a:10,p:198}],min:6500};
+const copia=e=>({filas:e.filas.map(x=>({...x})),min:e.min}),CFG={...copia(EJEMPLO),de:30,a:600};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const f=n=>Math.round(n).toLocaleString('es-MX'),num=s=>+String(s).replace(/\D/g,'')||0;
 const az=$('#azotea'),foto=$('#foto'),col=$('#col'),campo=$('#metros'),rango=$('#rango'),monto=$('#monto'),mide=$('#mide'),pan=$('#llega');
 const parada=matchMedia('(max-aspect-ratio:4/5)');
-let m2=120,g=1,color='rojo',c={};
+let m2=120,g=1,color='rojo',c={},pendiente=null;
+
+// ---- Los precios salen de la hoja: una columna "Sistema", una "Garantía", una "Precio" y, si quiere, "Se muestra" ----
+const csv=t=>{const R=[[]];let x='',q=false;for(let i=0;i<t.length;i++){const k=t[i];
+  if(q){if(k!=='"')x+=k;else if(t[i+1]==='"'){x+='"';i++}else q=false}
+  else if(k==='"')q=true;else if(k===','){R.at(-1).push(x);x=''}else if(k==='\n'){R.at(-1).push(x);x='';R.push([])}else if(k!=='\r')x+=k}
+  R.at(-1).push(x);return R};
+const plano=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+// "$1,490.00", "149 pesos" o "149,50" se entienden; con dos cantidades ("149 a 160") no se adivina
+const dinero=t=>{const n=String(t||'').replace(/m2|m²/gi,'').match(/\d[\d.,]*/g);if(n?.length!==1)return 0;
+  let v=n[0].replace(/[.,]$/,'');if(/^\d+,\d{1,2}$/.test(v))v=v.replace(',','.');return parseFloat(v.replace(/,/g,''))||0};
+function lee(R){
+  const h=R.findIndex(r=>r.some(x=>/sistema|servicio/.test(plano(x)))&&r.some(x=>/precio/.test(plano(x))));if(h<0)return null;
+  const donde=e=>R[h].findIndex(x=>e.test(plano(x))),iS=donde(/sistema|servicio/),iG=donde(/garantia/),iP=donde(/precio/),iV=donde(/muestra/),d={filas:[],min:0};
+  for(const r of R.slice(h+1)){
+    const n=(r[iS]||'').trim().replace(/\s+/g,' ').slice(0,48),p=dinero(r[iP]);
+    if(!n||!p)continue;
+    if(/minimo/.test(plano(n))){if(p<=200000)d.min=p;continue}
+    if(plano(r[iV])==='no'||p<10||p>20000||d.filas.length>=12)continue;
+    d.filas.push({n,a:parseInt(r[iG])||0,p});
+  }
+  return d.filas.length?d:null;
+}
+async function traeHoja(){
+  const b='https://docs.google.com/spreadsheets/d/'+HOJA;
+  for(const u of ['/export?format=csv','/gviz/tq?tqx=out:csv&headers=1'])try{
+    const r=await fetch(b+u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(5000)});
+    if(r.ok&&/csv/.test(r.headers.get('content-type'))){const d=lee(csv(await r.text()));if(d)return d}
+  }catch{}
+  return null;
+}
+function usa(d){const antes=CFG.filas[g]?.n;Object.assign(CFG,copia(d));const i=CFG.filas.findIndex(x=>x.n===antes);g=i<0?Math.min(1,CFG.filas.length-1):i;sistemas();todo()}
 
 // La barra avanza parejo en los techos de casa y más rápido en los grandes
 const aRango=m=>Math.sqrt((m-CFG.de)/(CFG.a-CFG.de))*1000,deRango=v=>{const m=CFG.de+(v/1000)**2*(CFG.a-CFG.de);return Math.round(m/5)*5};
 rango.min=0;rango.max=1000;rango.step=1;
 
 function calcula(){
-  const solo=m2*CFG.precio[g],total=Math.max(CFG.min,solo);
+  const solo=m2*CFG.filas[g].p,total=Math.max(CFG.min,solo);
   return {total,minimo:solo<CFG.min,dias:1+Math.max(1,Math.ceil(m2/100))};
 }
 
@@ -324,7 +369,23 @@ function cambiaColor(n){
   e.style.transition='none';e.style.clipPath=mano(0);e.offsetWidth;e.style.transition='';e.style.clipPath=mano(avance());
 }
 
+// ---- Los sistemas: a la vista si caben en un renglón; si no, en una lista ----
+function sistemas(){
+  const s=$('#sistemas'),l=$('#lista');s.querySelectorAll('label').forEach(e=>e.remove());l.textContent='';
+  CFG.filas.forEach((x,i)=>{
+    const e=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span');
+    r.type='radio';r.name='g';r.value=i;r.checked=i===g;t.textContent=x.n;e.append(r,t);s.append(e);
+    l.append(new Option(x.n,i,false,i===g));
+  });
+  caben();
+}
+function caben(){
+  const s=$('#sistemas');if(!s.offsetParent)return;
+  s.classList.remove('muchos');const L=[...s.querySelectorAll('label')];
+  s.classList.toggle('muchos',L.at(-1).offsetTop>L[0].offsetTop+4||L[0].offsetTop>s.offsetTop+s.querySelector('legend').offsetHeight*.7||s.scrollWidth>s.clientWidth+1);
+}
 function acomoda(){
+  caben();
   const W=az.clientWidth,H=az.clientHeight,v=parada.matches,iw=v?1024:1536,ih=v?1536:1024,s=Math.max(W/iw,H/ih);
   const ox=v?Math.min(0,Math.max(W-iw*s,-138*s)):(W-iw*s)/2,oy=(H-ih*s)*(v?.5:.3);
   foto.style.cssText=`width:${iw}px;height:${ih}px;transform:translate(${ox}px,${oy}px) scale(${s})`;
@@ -338,12 +399,13 @@ function letra(){
   mide.style.fontStretch=a+'%';monto.style.fontSize=tam+'px';monto.style.fontStretch=a+'%';
   mide.textContent=t;campo.style.width=mide.offsetWidth+4+'px';
 }
+const anios=()=>CFG.filas[g].a+(CFG.filas[g].a===1?' año':' años');
 function pinta(escribe=true){
   c=calcula();rango.value=aRango(m2);rango.style.setProperty('--v',aRango(m2)/10+'%');rango.setAttribute('aria-valuetext',m2+' metros cuadrados, $'+f(c.total));
   if(escribe)campo.value=m2;
   letra();
   $('#n').textContent='$'+f(c.total)+' ya con todo';
-  $('#det').textContent=(c.minimo?'Es el precio mínimo por ir. ':'')+'Material, mano de obra e IVA. '+CFG.anios[g]+' años de garantía por escrito. Queda en unos '+c.dias+' días.';
+  $('#det').textContent=(c.minimo?'Es el precio mínimo por ir. ':'')+'Material, mano de obra e IVA. '+(CFG.filas[g].a?anios()+' de garantía por escrito. ':'')+'Queda en unos '+c.dias+' días.';
   $('#n2').textContent=f(m2)+' m², $'+f(c.total);
   if(pan.classList.contains('on'))mensaje();
   pintaTecho();
@@ -357,13 +419,13 @@ monto.addEventListener('click',e=>{if(e.target!==campo)campo.focus()});
 campo.addEventListener('input',()=>{const v=num(campo.value);campo.value=v||'';if(v>=CFG.de){m2=Math.min(v,CFG.a);pinta(false)}else letra()});
 campo.addEventListener('change',()=>{m2=Math.min(CFG.a,Math.max(CFG.de,num(campo.value)||120));pinta()});
 campo.addEventListener('keydown',e=>{if(e.key==='Enter')campo.blur()});
-$$('[name=g]').forEach(r=>r.addEventListener('change',()=>{g=+r.value;pinta()}));
+$('#sistemas').addEventListener('change',e=>{g=+e.target.value;$('#lista').value=g;$$('[name=g]')[g].checked=true;pinta()});
 $$('[name=c]').forEach(r=>r.addEventListener('change',()=>{color=r.value;cambiaColor(color);if(pan.classList.contains('on'))mensaje()}));
 $('#duda').addEventListener('click',()=>{const a=$('#ayuda');a.hidden=!a.hidden;$('#duda').setAttribute('aria-expanded',!a.hidden)});
 
 function paso(k){$('#p1').hidden=k!==1;$('#p2').hidden=k!==2;$('#p3').hidden=k!==3;col.classList.toggle('dando',k!==1);pan.classList.toggle('on',k===3)}
 $('#pedir').addEventListener('click',()=>{paso(2);$('#mal').textContent='';$('#nombre').focus({preventScroll:true})});
-const otra=()=>{paso(1);$('#pedir').focus({preventScroll:true})};
+const otra=()=>{paso(1);if(pendiente){usa(pendiente);pendiente=null}else caben();$('#pedir').focus({preventScroll:true})};
 $('#atras').addEventListener('click',otra);$('#otra').addEventListener('click',otra);
 $('#p2').addEventListener('submit',e=>{
   e.preventDefault();const no=$('#nombre').value.trim(),co=$('#colonia').value.trim();
@@ -375,23 +437,41 @@ $$('#nombre,#colonia').forEach(i=>i.addEventListener('input',()=>{$('#mal').text
 function mensaje(){
   const no=$('#nombre').value.trim(),d=$('#msj');$('#de').textContent=no;
   $('#hora').textContent=new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});d.textContent='';
-  for(const [k,v] of [['Nombre',no],['Colonia',$('#colonia').value.trim()],['Techo',f(m2)+' m²'],['Garantía',CFG.anios[g]+' años, en '+color],['Ya tiene goteras',$('[name=gota]:checked').value],['Precio que vio','$'+f(c.total)+' con IVA']]){
+  for(const [k,v] of [['Nombre',no],['Colonia',$('#colonia').value.trim()],['Techo',f(m2)+' m²'],['Sistema',CFG.filas[g].n+(CFG.filas[g].a?', '+anios():'')+', en '+color],['Ya tiene goteras',$('[name=gota]:checked').value],['Precio que vio','$'+f(c.total)+' con IVA']]){
     const r=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k+': ';b.textContent=v;r.append(a,b);d.append(r)}
 }
 $('#cierra').addEventListener('click',()=>{if(parada.matches)otra();else{pan.classList.remove('on');$('#otra').focus({preventScroll:true})}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pan.classList.contains('on')&&!$('#precios').open)$('#cierra').click()});
 
-const dlg=$('#precios'),campos=$$('[data-p]'),llena=()=>campos.forEach(i=>i.value=f(i.dataset.p==='min'?CFG.min:CFG.precio[i.dataset.p]));
+// ---- La hoja, para probarla aquí mismo ----
+const dlg=$('#precios'),tb=$('#renglones'),pm=$('[data-p=min]');
+function renglon(x,i){
+  const tr=document.createElement('tr');
+  [['Sistema',x.n,'n'],['Garantía en años',x.a||'','a'],['Precio por metro cuadrado',x.p?f(x.p):'','p']].forEach(([et,v,k])=>{
+    const td=document.createElement('td'),e=document.createElement('input');e.value=v;e.dataset.k=k;e.setAttribute('aria-label',et+', renglón '+(i+1));
+    if(k==='n')e.maxLength=34;else e.inputMode='numeric';if(k==='p')e.dataset.p=i;if(k==='n')e.dataset.n=i;td.append(e);tr.append(td)});
+  tb.append(tr);return tr;
+}
+function llena(){tb.textContent='';CFG.filas.forEach(renglon);pm.value=f(CFG.min);$('#agrega').hidden=false}
+function delaHoja(){
+  const F=[...tb.rows].map(r=>{const v=k=>r.querySelector('[data-k='+k+']').value;return{n:v('n').trim(),a:Math.min(99,num(v('a'))),p:num(v('p'))}}).filter(x=>x.n&&x.p>=10&&x.p<=20000);
+  if(F.length)usa({filas:F,min:Math.min(200000,num(pm.value))});
+}
 $$('[data-precios]').forEach(b=>b.addEventListener('click',()=>{llena();dlg.showModal()}));
-campos.forEach(i=>{i.addEventListener('focus',()=>i.select());i.addEventListener('input',()=>{const v=num(i.value);i.value=v?f(v):'';
-  if(i.dataset.p==='min'){if(v<=100000)CFG.min=v}else if(v>=20&&v<=5000)CFG.precio[i.dataset.p]=v;pinta()})});
-dlg.addEventListener('close',llena);
-$('#fabrica').addEventListener('click',()=>{CFG.precio=[...EJEMPLO.precio];CFG.min=EJEMPLO.min;llena();pinta()});
+dlg.addEventListener('focusin',e=>{if(e.target.matches('input[inputmode]'))e.target.select()});
+dlg.addEventListener('input',e=>{if(e.target===pm||e.target.dataset.k==='p'){const v=num(e.target.value);e.target.value=v?f(v):''}delaHoja()});
+$('#agrega').addEventListener('click',()=>{const r=renglon({n:''},tb.rows.length);r.querySelector('input').focus();$('#agrega').hidden=tb.rows.length>=8});
+$('#fabrica').addEventListener('click',()=>{Object.assign(CFG,copia(EJEMPLO));g=1;sistemas();todo();llena()});
 
 // En el celular la sombra llega hasta donde llegan los controles, para que se lean sobre el techo blanco
 new ResizeObserver(()=>{const a=$('.arriba');$('.sombra').style.setProperty('--a',Math.min(66,(a.offsetTop+a.offsetHeight)/az.clientHeight*100)+'%')}).observe($('.arriba'));
 let q=0;addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{if(document.activeElement&&/INPUT/.test(document.activeElement.tagName)&&parada.matches)return;todo()})});
-todo();(document.fonts?.ready||Promise.resolve()).then(todo);
+sistemas();todo();(document.fonts?.ready||Promise.resolve()).then(todo);
+// Mientras llega la hoja no se enseña un precio que puede cambiar; a los 2.5 segundos se sigue con los guardados
+if(HOJA){
+  az.classList.add('esperando');const ya=()=>az.classList.remove('esperando');setTimeout(ya,2500);
+  traeHoja().then(d=>{if(d){if($('#p1').hidden)pendiente=d;else usa(d)}ya()});
+}
 })();
 </script>
 </body>
