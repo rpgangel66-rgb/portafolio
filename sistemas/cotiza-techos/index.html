@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impermeabilización en Monterrey con precio al momento (demo) | crusol</title>
+<meta name="description" content="Demo de página que cotiza: el cliente pone cuántos metros mide su techo, escoge la garantía, ve el precio estimado, y al impermeabilizador le llega todo por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://crusol.com.mx/sistemas/cotiza-techos/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="crusol">
+<meta property="og:url" content="https://crusol.com.mx/sistemas/cotiza-techos/">
+<meta property="og:title" content="¿Cuánto mide tu techo? Mira el precio al momento">
+<meta property="og:description" content="Muestra de una página que cotiza impermeabilización: el cliente pone sus metros, ve el precio y a ti te llega por WhatsApp.">
+<meta property="og:image" content="https://crusol.com.mx/sistemas/cotiza-techos/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#1F1C19">
+<style>
+@font-face{font-family:"Archivo";src:url("archivo-var.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  /* losa mojada, y el concreto y el terracota de la foto */
+  --losa:#1F1C19; --losa-2:#4B453E; --concreto:#8D8982; --rojo:#B4553F;
+  /* bolsa de cal */
+  --cal:#F5F1E8; --gris:#4A443D;
+  /* solo para mandar por WhatsApp */
+  --wa:#25D366; --wa-t:#04240F;
+  --sal:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--losa);font:400 1.0625rem/1.5 "Archivo","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd,ol,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #FFD98A;outline-offset:3px;border-radius:4px}
+.abajo :focus-visible,.precios :focus-visible,.cabeza :focus-visible{outline-color:var(--rojo)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--losa);color:#C9C2B7;font-size:.8125rem;line-height:1.35;padding:4px 48px;min-height:34px}
+.cbar b{color:#fff;font-weight:600}
+.cbar button{color:#fff;background:none;border:0;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+.cbar .corto{display:none}
+.cabeza{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 48px;height:52px;background:var(--cal)}
+.cabeza p{font-weight:500}
+.cabeza b{font-weight:850;font-stretch:112%;letter-spacing:-.01em}
+.cabeza nav{display:flex;gap:26px}
+.cabeza nav a{text-decoration:none;font-weight:500;padding:12px 0}
+.cabeza nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* La azotea es la página: concreto, y la pintura avanza con los metros */
+.azotea{position:relative;height:calc(100svh - 86px);min-height:580px;overflow:hidden;background:var(--concreto);color:#fff;isolation:isolate}
+.foto{position:absolute;left:0;top:0;transform-origin:0 0;z-index:-2}
+.foto picture,.foto img{display:block}
+.mano{position:absolute;inset:0;transition:clip-path .5s var(--sal)}
+.mano.on{z-index:1}
+.sombra{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(24,20,17,.86),rgba(24,20,17,.68) 32%,rgba(24,20,17,0) 56%)}
+
+.col{position:absolute;left:48px;top:0;bottom:0;width:var(--col,460px);display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.col h1{font-size:1.375rem;line-height:1.2;font-weight:700}
+.monto{display:flex;align-items:baseline;font-weight:900;line-height:.92;letter-spacing:-.02em;margin:8px 0 2px;white-space:nowrap;cursor:text}
+.monto input{border:0;background:none;padding:0;margin:0;font:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;height:.98em;min-width:0;border-radius:0}
+.monto input:focus{outline:0;box-shadow:0 5px 0 -1px currentColor}
+.monto span{margin-left:.12em}
+.mide{position:absolute;visibility:hidden;white-space:nowrap;font-weight:900;letter-spacing:-.02em;pointer-events:none}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 4px;background:none;cursor:grab;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,40%),rgba(255,255,255,.32) var(--v,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,40%),rgba(255,255,255,.32) var(--v,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .16s var(--sal)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+.fila{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.fila legend,.fila .eti{float:left;font-weight:500;padding:10px 0}
+.fila legend{transform:translateY(-2px)}
+.fila label{position:relative;cursor:pointer;padding:10px 0;font-weight:500}
+.fila input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.fila label span{display:block;opacity:.85;border-bottom:3px solid transparent;padding-bottom:1px}
+.fila input:checked+span{opacity:1;font-weight:750;border-color:currentColor}
+.fila input:focus-visible+span{outline:3px solid #FFD98A;outline-offset:3px}
+.liga{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.ayuda{font-size:1rem;margin:0 0 6px;max-width:44ch}
+.res{margin-top:16px;line-height:1.45;max-width:44ch}
+.res .n{display:block;font-size:1.75rem;line-height:1.16;font-weight:800;margin-bottom:6px;letter-spacing:-.01em;text-wrap:balance}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border:0;border-radius:6px;background:var(--wa);color:var(--wa-t);font-weight:750;font-size:1.125rem;text-decoration:none;transition:transform .12s ease-out,background-color .16s}
+.bt svg{width:24px;height:24px;flex:none}
+.bt:active{transform:scale(.97)}
+.accion{margin-top:18px;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.accion small{font-size:.9375rem;opacity:.9}
+.datos .campo{display:block;font-weight:600;margin-top:12px}
+.datos .campo input{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 14px;border:0;border-radius:6px;background:var(--cal);color:var(--losa);font-size:1.0625rem}
+.datos .fila{margin-top:8px}
+.datos .fila legend{font-weight:600}
+.datos .mal{font-weight:600;min-height:1.5em}
+.listo .n{font-size:2rem}
+.dando .arriba .fila,.dando .ayuda,.dando #duda{display:none}
+
+/* Lo que ve el impermeabilizador en su celular */
+.llega{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--losa);color:#fff;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--sal),visibility 0s .45s;z-index:3;padding:22px 26px 24px;overflow-y:auto}
+.llega.on{transform:none;visibility:visible;transition:transform .45s var(--sal)}
+.llega h2{font-size:1.5rem;line-height:1.18;font-weight:800;outline:0;padding-right:44px}
+.llega>p{color:#CFC8BD;margin-top:6px}
+.cel{margin:18px 0;border-radius:14px;overflow:hidden;background:#EFE7DC;color:#111B21;flex:none}
+.cel header{background:#075E54;color:#fff;padding:12px 16px;font-weight:650;display:flex;justify-content:space-between;gap:12px}
+.cel header time{font-weight:400;opacity:.85;white-space:nowrap}
+.cel .msj{background:#fff;margin:14px 34px 16px 12px;padding:10px 13px 8px;border-radius:2px 10px 10px 10px;font-size:1rem;line-height:1.42;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.14)}
+.cel dl{display:grid;gap:3px;margin-top:6px}
+.cel dt,.cel dd{display:inline}
+.cel dt{font-weight:700}
+.llega .bt{width:100%;padding:12px 10px}
+.llega .liga{align-self:flex-start;color:#fff}
+.x{position:absolute;right:14px;top:12px;width:44px;height:44px;border:0;background:none;color:#fff;border-radius:50%}
+.x svg{width:20px;height:20px;display:block;margin:auto}
+
+/* Lo de abajo: el trabajo por capas, en el orden en que se hace */
+.abajo{padding:0 48px}
+.abajo section{padding:84px 0;max-width:1180px;margin:0 auto}
+.abajo h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;font-weight:850;letter-spacing:-.025em;font-stretch:108%;text-wrap:balance;max-width:18ch}
+.capas{list-style:none;margin-top:44px}
+.capas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:22px 26px;color:var(--ct,#fff);background:var(--cf)}
+.capas h3{font-size:1.375rem;font-weight:750;line-height:1.25}
+.capas p{max-width:58ch}
+.dudas .lista{columns:2;column-gap:64px;margin-top:40px}
+.dudas{padding-top:20px!important}
+.dudas article{break-inside:avoid;padding-bottom:30px}
+.dudas h3{font-size:1.1875rem;font-weight:750;line-height:1.3}
+.dudas article p{color:var(--gris);margin-top:4px;max-width:56ch}
+.pie{background:var(--losa);color:#CFC8BD;padding:48px}
+.pie>div{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:28px 64px;flex-wrap:wrap}
+.pie .g{color:#fff;font-size:1.5rem;font-weight:800;line-height:1.2}
+.pie .f{max-width:56ch}
+.pie :focus-visible{outline-color:#FFD98A}
+
+.precios{border:0;border-radius:10px;padding:26px 28px 28px;width:min(480px,calc(100vw - 32px));color:var(--losa);background:var(--cal);max-height:calc(100dvh - 32px);overflow:auto}
+.precios::backdrop{background:rgba(12,10,8,.66)}
+.precios h2{font-size:1.5rem;font-weight:800;line-height:1.2}
+.precios p{color:var(--gris);margin:4px 0 14px}
+.precios label{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0;font-weight:500}
+.precios input{width:122px;min-height:46px;text-align:right;border:1.5px solid #A79F93;border-radius:6px;background:#fff;padding:8px 12px;font-weight:650}
+.precios .fin{display:flex;gap:22px;align-items:center;margin-top:16px}
+.precios .ok{border:0;background:var(--losa);color:#fff;min-height:50px;padding:10px 24px;border-radius:6px;font-weight:700}
+
+@media (hover:hover) and (pointer:fine){.bt:hover{background:#3FE07B}.liga:hover,.cbar button:hover{text-decoration-thickness:2px}}
+
+@media (max-aspect-ratio:4/5){
+  .cbar{padding:4px 18px}.cbar .largo{display:none}.cbar .corto{display:inline}
+  .cabeza{padding:0 18px;height:46px}.cabeza .donde{display:none}.cabeza nav{gap:18px}
+  .azotea{height:calc(100svh - 80px);min-height:560px}
+  .sombra{background:linear-gradient(180deg,rgba(24,20,17,.84),rgba(24,20,17,.7) var(--a,44%),rgba(24,20,17,0) calc(var(--a,44%) + 9%),rgba(24,20,17,0) 60%,rgba(24,20,17,.84) 77%,rgba(24,20,17,.94))}
+  .col{left:18px;right:18px;width:auto;justify-content:space-between;padding:14px 0 max(14px,env(safe-area-inset-bottom))}
+  .col h1{font-size:1.1875rem}
+  .monto{margin:4px 0 0}
+  input[type=range]{margin:0}
+  .fila{gap:0 clamp(12px,4.4vw,20px);font-size:1rem}.fila label,.fila legend,.fila .eti{padding:8px 0}
+  .ayuda{background:var(--losa);border-radius:6px;padding:10px 14px;position:relative;z-index:2}
+  .res{margin:0;font-size:1rem;line-height:1.4}.res .n{font-size:1.375rem;margin-bottom:4px}
+  .accion{margin-top:12px}.accion .bt{width:100%}.accion small{display:none}
+  .datos .campo{margin-top:8px}.datos .campo input{min-height:48px;font-size:1rem}.datos .fila{margin-top:4px}
+  .accion.dos{gap:16px;flex-wrap:nowrap}.accion.dos .bt{flex:1;width:auto;padding:10px 8px;font-size:1.0625rem}
+  .dando #rango{display:none}
+  .llega{position:fixed;inset:0;width:100%;padding:18px 18px max(18px,env(safe-area-inset-bottom));transform:translateY(102%)}
+  .abajo{padding:0 18px}.abajo section{padding:56px 0}
+  .capas{margin:28px -18px 0}.capas li{grid-template-columns:1fr;padding:18px}
+  .dudas .lista{columns:1;margin-top:28px}
+  .pie{padding:40px 18px}
+}
+@media (max-aspect-ratio:4/5) and (max-height:700px){
+  .col{padding-top:8px}.col h1{font-size:1.0625rem}
+  input[type=range]{height:36px}.fila label,.fila legend,.fila .eti{padding:4px 0}#duda{padding:4px 0}
+  .res .n{font-size:1.25rem}.res{font-size:.9375rem}.bt{min-height:50px}
+  .dando #p2 .res{display:none}.datos .campo{margin-top:6px}.datos .campo input{min-height:44px;margin-top:2px}.datos .mal:empty{display:none}.datos .accion{margin-top:8px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+
+<div class="cbar"><span><b>Demo</b><span class="corto">, empresa ficticia</span><span class="largo"> con una empresa ficticia y foto hecha con IA. Pruébala: nada se envía a nadie</span></span><button type="button" data-precios>Cambiar los precios</button></div>
+<header class="cabeza"><p><b>Aguacero</b><span class="donde"> impermeabilización en Monterrey</span></p><nav aria-label="Secciones"><a href="#trabajo">El trabajo</a><a href="#dudas">Dudas</a></nav></header>
+
+<main>
+<section class="azotea" id="azotea" aria-label="Cotiza tu techo">
+  <div class="foto" id="foto" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio:4/5)" srcset="img/concreto-c.webp"><img src="img/concreto.webp" alt="" fetchpriority="high"></picture>
+    <div class="mano on" data-c="rojo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/rojo-c.webp"><img src="img/rojo.webp" alt=""></picture></div>
+    <div class="mano" data-c="blanco"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/blanco-c.webp"><img src="img/blanco.webp" alt=""></picture></div>
+  </div>
+  <div class="sombra"></div>
+  <span class="mide" id="mide" aria-hidden="true"></span>
+
+  <div class="col" id="col">
+    <div class="arriba">
+      <h1><label for="metros">¿Cuánto mide tu techo?</label></h1>
+      <div class="monto" id="monto"><input id="metros" inputmode="numeric" autocomplete="off" maxlength="4" value="120"><span>m²</span></div>
+      <input type="range" id="rango" aria-label="Metros cuadrados del techo">
+      <button type="button" class="liga" id="duda" aria-expanded="false" aria-controls="ayuda">No sé cuánto mide</button>
+      <p class="ayuda" id="ayuda" hidden>Camínalo: un paso largo es casi un metro. Cuenta los pasos de largo y de ancho, y multiplícalos.</p>
+      <fieldset class="fila"><legend>Garantía</legend>
+        <label><input type="radio" name="g" value="0"><span>5 años</span></label>
+        <label><input type="radio" name="g" value="1" checked><span>7 años</span></label>
+        <label><input type="radio" name="g" value="2"><span>10 años</span></label>
+      </fieldset>
+      <fieldset class="fila"><legend>Color</legend>
+        <label><input type="radio" name="c" value="rojo" checked><span>Rojo</span></label>
+        <label><input type="radio" name="c" value="blanco"><span>Blanco</span></label>
+      </fieldset>
+    </div>
+
+    <div class="abajo-col" id="p1">
+      <p class="res"><span class="n" id="n"></span><span id="det"></span></p>
+      <div class="accion"><button type="button" class="bt" id="pedir">Pedir esta cotización</button><small>Es un estimado. El precio final sale de la visita.</small></div>
+    </div>
+
+    <form class="abajo-col datos" id="p2" hidden novalidate>
+      <p class="res"><span class="n" id="n2"></span></p>
+      <label class="campo">¿A nombre de quién?<input id="nombre" autocomplete="name" maxlength="60"></label>
+      <label class="campo">¿En qué colonia?<input id="colonia" autocomplete="address-level3" maxlength="60"></label>
+      <fieldset class="fila"><legend>¿Ya tiene goteras?</legend>
+        <label><input type="radio" name="gota" value="Sí"><span>Sí</span></label>
+        <label><input type="radio" name="gota" value="No" checked><span>No</span></label>
+      </fieldset>
+      <p class="mal" id="mal" role="alert"></p>
+      <div class="accion dos" style="margin-top:0"><button class="bt"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar por WhatsApp</button><button type="button" class="liga" id="atras">Regresar</button></div>
+    </form>
+
+    <div class="abajo-col listo" id="p3" hidden>
+      <p class="res"><span class="n" id="gracias"></span>En la página real, aquí se abre WhatsApp con todo escrito y el cliente solo le da enviar.</p>
+      <div class="accion"><button type="button" class="liga" id="otra">Hacer otra cotización</button></div>
+    </div>
+  </div>
+
+  <aside class="llega" id="llega" aria-labelledby="tll" role="dialog">
+    <button type="button" class="x" id="cierra" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <h2 id="tll" tabindex="-1">Esto le llega a tu negocio</h2>
+    <p>Antes de contestar ya sabes cuánto mide, dónde es y qué precio vio.</p>
+    <div class="cel">
+      <header><span id="de"></span><time id="hora"></time></header>
+      <div class="msj">Hola, quiero impermeabilizar mi techo.<dl id="msj"></dl></div>
+    </div>
+    <a class="bt" id="cta" target="_blank" rel="noopener" href="https://wa.me/528345348507?text=Hola%2C%20vi%20la%20muestra%20de%20la%20p%C3%A1gina%20que%20cotiza%20techos.%20Me%20interesa%20una%20para%20mi%20negocio."><svg aria-hidden="true"><use href="#wa"/></svg>Quiero una para mi negocio</a>
+    <button type="button" class="liga" data-precios>Ponerle mis precios</button>
+  </aside>
+</section>
+
+<div class="abajo">
+  <section id="trabajo">
+    <h2>Lo que lleva tu techo, de abajo hacia arriba</h2>
+    <ol class="capas">
+      <li style="--cf:#6F6A62"><h3>Limpieza</h3><p>Se barre, se lava y se quita lo que ya está suelto o ampollado.</p></li>
+      <li style="--cf:#5A554E"><h3>Grietas y puntos críticos</h3><p>Se resanan grietas, bajadas de agua, base del tinaco y soportes de los climas, que es por donde más se mete.</p></li>
+      <li style="--cf:#E9E2D3;--ct:#1F1C19"><h3>Sellador y malla</h3><p>El sellador hace que pegue. La malla va en los puntos críticos en 5 y 7 años, y en todo el techo en 10 años.</p></li>
+      <li style="--cf:#A84C37"><h3>Dos manos de impermeabilizante</h3><p>Cruzadas, una a lo largo y otra a lo ancho. La segunda se da cuando la primera ya secó.</p></li>
+    </ol>
+  </section>
+  <section class="dudas" id="dudas">
+    <h2>Lo que preguntan antes de contratar</h2>
+    <div class="lista">
+      <article><h3>¿Rojo o blanco?</h3><p>Los dos tapan igual. El blanco refleja más el sol, así que el cuarto de abajo se calienta menos en verano.</p></article>
+      <article><h3>¿Y si llueve a media obra?</h3><p>Se para y se sigue cuando la losa esté seca. Sobre mojado no pega.</p></article>
+      <article><h3>¿Se puede encima del que ya tengo?</h3><p>Si está bien pegado, sí. Donde esté ampollado o levantado se quita primero.</p></article>
+      <article><h3>¿Qué cubre la garantía?</h3><p>Goteras por el material o por cómo se aplicó, por escrito. No cubre si después alguien perfora la losa.</p></article>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="pie"><div>
+  <p><span class="g">Aguacero</span><br>Monterrey y área metropolitana<br>Lunes a sábado de 8 a 6</p>
+  <p class="f">La empresa y los precios de esta demo son inventados, y la foto se hizo con IA. Hecha por <a href="https://crusol.com.mx/">crusol</a>.</p>
+</div></footer>
+
+<dialog class="precios" id="precios" aria-labelledby="tp">
+  <form method="dialog">
+    <h2 id="tp">Aquí van tus precios</h2>
+    <p>Cámbialos y la página cotiza con ellos. Precio por metro cuadrado, con material, mano de obra e IVA.</p>
+    <label>Con 5 años de garantía<input inputmode="numeric" data-p="0"></label>
+    <label>Con 7 años de garantía<input inputmode="numeric" data-p="1"></label>
+    <label>Con 10 años de garantía<input inputmode="numeric" data-p="2"></label>
+    <label>Lo mínimo que cobras por ir<input inputmode="numeric" data-p="min"></label>
+    <div class="fin"><button class="ok" value="ok">Listo</button><button type="button" class="liga" id="fabrica">Volver a los del ejemplo</button></div>
+  </form>
+</dialog>
+
+<script>
+(()=>{
+const EJEMPLO={precio:[119,149,198],min:6500},CFG={precio:[...EJEMPLO.precio],min:EJEMPLO.min,anios:[5,7,10],de:30,a:600};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=n=>Math.round(n).toLocaleString('es-MX'),num=s=>+String(s).replace(/\D/g,'')||0;
+const az=$('#azotea'),foto=$('#foto'),col=$('#col'),campo=$('#metros'),rango=$('#rango'),monto=$('#monto'),mide=$('#mide'),pan=$('#llega');
+const parada=matchMedia('(max-aspect-ratio:4/5)');
+let m2=120,g=1,color='rojo',c={};
+
+// La barra avanza parejo en los techos de casa y más rápido en los grandes
+const aRango=m=>Math.sqrt((m-CFG.de)/(CFG.a-CFG.de))*1000,deRango=v=>{const m=CFG.de+(v/1000)**2*(CFG.a-CFG.de);return Math.round(m/5)*5};
+rango.min=0;rango.max=1000;rango.step=1;
+
+function calcula(){
+  const solo=m2*CFG.precio[g],total=Math.max(CFG.min,solo);
+  return {total,minimo:solo<CFG.min,dias:1+Math.max(1,Math.ceil(m2/100))};
+}
+
+// ---- La mano de pintura: franjas de rodillo que avanzan de derecha a izquierda (en celular, de abajo hacia arriba) ----
+const FR=16,TI=Array.from({length:FR},(_,i)=>Math.sin(i*2.4)*.6+Math.sin(i*5.1+1)*.4);
+function mano(k){
+  const izq=t=>[104-45*t,39+932*t],der=t=>[1446+30*t,39+932*t],P=[];
+  for(let i=0;i<=FR;i++)P.push(der(i/FR));
+  for(let i=FR-1;i>=0;i--){
+    const e=k<=0?0:k>=1?1:Math.min(1,Math.max(.02,k+TI[i]*.035));
+    for(const t of [(i+1)/FR,i/FR]){const a=der(t),b=izq(t);P.push([a[0]+(b[0]-a[0])*e,a[1]])}
+  }
+  return 'polygon('+P.map(([x,y])=>parada.matches?[1024-y,x]:[x,y]).map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
+}
+const avance=()=>Math.min(1,.3+.7*aRango(m2)/1000);
+function pintaTecho(){$$('.mano').forEach(e=>e.style.clipPath=mano(avance()))}
+function cambiaColor(n){
+  const e=$(`.mano[data-c=${n}]`),v=$('.mano.on');if(e===v)return;
+  v.classList.remove('on');e.classList.add('on');
+  e.style.transition='none';e.style.clipPath=mano(0);e.offsetWidth;e.style.transition='';e.style.clipPath=mano(avance());
+}
+
+function acomoda(){
+  const W=az.clientWidth,H=az.clientHeight,v=parada.matches,iw=v?1024:1536,ih=v?1536:1024,s=Math.max(W/iw,H/ih);
+  const ox=v?Math.min(0,Math.max(W-iw*s,-138*s)):(W-iw*s)/2,oy=(H-ih*s)*(v?.5:.3);
+  foto.style.cssText=`width:${iw}px;height:${ih}px;transform:translate(${ox}px,${oy}px) scale(${s})`;
+  if(!v)col.style.setProperty('--col',Math.min(480,Math.max(300,W*.42-48))+'px');
+}
+// ---- El número llena el ancho: entre más dígitos, más angosta la letra ----
+function letra(){
+  const w=col.clientWidth*(parada.matches?.72:1),tam=Math.min(144,w*(parada.matches?.34:.31)),t=campo.value||'0';
+  mide.style.fontSize=tam+'px';mide.innerHTML='';mide.append(t);const u=document.createElement('span');u.style.marginLeft='.12em';u.textContent='m²';mide.append(u);
+  let a=62,b=125;for(let i=0;i<7;i++){const k=(a+b)/2;mide.style.fontStretch=k+'%';mide.offsetWidth<w?a=k:b=k}
+  mide.style.fontStretch=a+'%';monto.style.fontSize=tam+'px';monto.style.fontStretch=a+'%';
+  mide.textContent=t;campo.style.width=mide.offsetWidth+4+'px';
+}
+function pinta(escribe=true){
+  c=calcula();rango.value=aRango(m2);rango.style.setProperty('--v',aRango(m2)/10+'%');rango.setAttribute('aria-valuetext',m2+' metros cuadrados, $'+f(c.total));
+  if(escribe)campo.value=m2;
+  letra();
+  $('#n').textContent='$'+f(c.total)+' ya con todo';
+  $('#det').textContent=(c.minimo?'Es el precio mínimo por ir. ':'')+'Material, mano de obra e IVA. '+CFG.anios[g]+' años de garantía por escrito. Queda en unos '+c.dias+' días.';
+  $('#n2').textContent=f(m2)+' m², $'+f(c.total);
+  if(pan.classList.contains('on'))mensaje();
+  pintaTecho();
+}
+function todo(){acomoda();pinta(document.activeElement!==campo)}
+
+rango.addEventListener('input',()=>{m2=deRango(+rango.value);const v=rango.value;pinta();rango.value=v;rango.style.setProperty('--v',v/10+'%')});
+rango.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:25,PageDown:-25}[e.key];if(d){e.preventDefault();m2=Math.min(CFG.a,Math.max(CFG.de,m2+d));pinta()}});
+campo.addEventListener('focus',()=>campo.select());
+monto.addEventListener('click',e=>{if(e.target!==campo)campo.focus()});
+campo.addEventListener('input',()=>{const v=num(campo.value);campo.value=v||'';if(v>=CFG.de){m2=Math.min(v,CFG.a);pinta(false)}else letra()});
+campo.addEventListener('change',()=>{m2=Math.min(CFG.a,Math.max(CFG.de,num(campo.value)||120));pinta()});
+campo.addEventListener('keydown',e=>{if(e.key==='Enter')campo.blur()});
+$$('[name=g]').forEach(r=>r.addEventListener('change',()=>{g=+r.value;pinta()}));
+$$('[name=c]').forEach(r=>r.addEventListener('change',()=>{color=r.value;cambiaColor(color);if(pan.classList.contains('on'))mensaje()}));
+$('#duda').addEventListener('click',()=>{const a=$('#ayuda');a.hidden=!a.hidden;$('#duda').setAttribute('aria-expanded',!a.hidden)});
+
+function paso(k){$('#p1').hidden=k!==1;$('#p2').hidden=k!==2;$('#p3').hidden=k!==3;col.classList.toggle('dando',k!==1);pan.classList.toggle('on',k===3)}
+$('#pedir').addEventListener('click',()=>{paso(2);$('#mal').textContent='';$('#nombre').focus({preventScroll:true})});
+const otra=()=>{paso(1);$('#pedir').focus({preventScroll:true})};
+$('#atras').addEventListener('click',otra);$('#otra').addEventListener('click',otra);
+$('#p2').addEventListener('submit',e=>{
+  e.preventDefault();const no=$('#nombre').value.trim(),co=$('#colonia').value.trim();
+  if(!no||!co){$('#mal').textContent=!no?'Falta tu nombre.':'Falta tu colonia.';$(!no?'#nombre':'#colonia').focus();return}
+  $('#gracias').textContent='Listo, '+no.split(/\s+/)[0]+'.';
+  mensaje();paso(3);setTimeout(()=>$('#tll').focus({preventScroll:true}),60);
+});
+$$('#nombre,#colonia').forEach(i=>i.addEventListener('input',()=>{$('#mal').textContent=''}));
+function mensaje(){
+  const no=$('#nombre').value.trim(),d=$('#msj');$('#de').textContent=no;
+  $('#hora').textContent=new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});d.textContent='';
+  for(const [k,v] of [['Nombre',no],['Colonia',$('#colonia').value.trim()],['Techo',f(m2)+' m²'],['Garantía',CFG.anios[g]+' años, en '+color],['Ya tiene goteras',$('[name=gota]:checked').value],['Precio que vio','$'+f(c.total)+' con IVA']]){
+    const r=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k+': ';b.textContent=v;r.append(a,b);d.append(r)}
+}
+$('#cierra').addEventListener('click',()=>{if(parada.matches)otra();else{pan.classList.remove('on');$('#otra').focus({preventScroll:true})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pan.classList.contains('on')&&!$('#precios').open)$('#cierra').click()});
+
+const dlg=$('#precios'),campos=$$('[data-p]'),llena=()=>campos.forEach(i=>i.value=f(i.dataset.p==='min'?CFG.min:CFG.precio[i.dataset.p]));
+$$('[data-precios]').forEach(b=>b.addEventListener('click',()=>{llena();dlg.showModal()}));
+campos.forEach(i=>{i.addEventListener('focus',()=>i.select());i.addEventListener('input',()=>{const v=num(i.value);i.value=v?f(v):'';
+  if(i.dataset.p==='min'){if(v<=100000)CFG.min=v}else if(v>=20&&v<=5000)CFG.precio[i.dataset.p]=v;pinta()})});
+dlg.addEventListener('close',llena);
+$('#fabrica').addEventListener('click',()=>{CFG.precio=[...EJEMPLO.precio];CFG.min=EJEMPLO.min;llena();pinta()});
+
+// En el celular la sombra llega hasta donde llegan los controles, para que se lean sobre el techo blanco
+new ResizeObserver(()=>{const a=$('.arriba');$('.sombra').style.setProperty('--a',Math.min(66,(a.offsetTop+a.offsetHeight)/az.clientHeight*100)+'%')}).observe($('.arriba'));
+let q=0;addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{if(document.activeElement&&/INPUT/.test(document.activeElement.tagName)&&parada.matches)return;todo()})});
+todo();(document.fonts?.ready||Promise.resolve()).then(todo);
+})();
+</script>
+</body>
+</html>

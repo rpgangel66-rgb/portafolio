@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paneles solares en Monterrey con precio al momento (demo) | crusol</title>
+<meta name="description" content="Demo de página que cotiza: el cliente pone cuánto paga de luz, ve cuántos paneles ocupa y su precio estimado, y al instalador le llega todo por WhatsApp.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://crusol.com.mx/sistemas/cotiza-paneles/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="crusol">
+<meta property="og:url" content="https://crusol.com.mx/sistemas/cotiza-paneles/">
+<meta property="og:title" content="¿Cuánto te llegó de luz? Mira cuántos paneles ocupas">
+<meta property="og:description" content="Muestra de una página que cotiza paneles solares: el cliente pone su pago de luz, ve el precio y a ti te llega por WhatsApp.">
+<meta property="og:image" content="https://crusol.com.mx/sistemas/cotiza-paneles/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg">
+<meta name="theme-color" content="#101B2B">
+<style>
+@font-face{font-family:"Archivo";src:url("archivo-var.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  /* impermeabilizante terracota de la azotea, muestreado de la foto */
+  --losa:#B96957; --losa-2:#7E3626; --losa-3:#4A1A10;
+  /* la celda del panel */
+  --celda:#101B2B; --celda-2:#22344F;
+  /* pintura de cal */
+  --cal:#F6F3EC; --cal-2:#E4DED1; --gris:#5A6272;
+  /* solo para mandar por WhatsApp */
+  --wa:#25D366; --wa-t:#04240F;
+  --sal:cubic-bezier(.16,1,.3,1);
+  --sobre:#fff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{margin:0;background:var(--cal);color:var(--celda);font:400 1.0625rem/1.5 "Archivo","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #FFD98A;outline-offset:3px;border-radius:4px}
+.abajo :focus-visible,.precios :focus-visible,.cabeza :focus-visible{outline-color:var(--losa-2)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--celda);color:#B4BFCF;font-size:.8125rem;line-height:1.35;padding:4px 48px;min-height:34px}
+.cbar b{color:#fff;font-weight:600}
+.cbar button,.cbar a{color:#fff;background:none;border:0;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+.cbar .corto{display:none}
+.cabeza{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 48px;height:52px;background:var(--cal)}
+.cabeza p{font-weight:500}
+.cabeza b{font-weight:850;font-stretch:112%;letter-spacing:-.01em}
+.cabeza nav{display:flex;gap:26px}
+.cabeza nav a{text-decoration:none;font-weight:500;padding:12px 0}
+.cabeza nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* La azotea es la página */
+.azotea{position:relative;height:calc(100svh - 86px);min-height:580px;overflow:hidden;background:var(--losa);color:var(--sobre);isolation:isolate}
+.foto{position:absolute;left:0;top:0;transform-origin:0 0;z-index:-2}
+.foto picture,.foto img{display:block}
+.foto .capa{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.foto .capa.on{opacity:1}
+.sombra{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(74,26,16,.72),rgba(74,26,16,.5) 34%,rgba(74,26,16,0) 56%);transition:opacity .5s}
+.negocio .sombra{background:linear-gradient(90deg,rgba(246,243,236,.94),rgba(246,243,236,.78) 36%,rgba(246,243,236,0) 54%)}
+.negocio{--sobre:var(--celda)}
+.panel{position:absolute;left:0;top:0;opacity:0;transform:translate(var(--x),var(--y)) scale(.86);transition:opacity .16s linear,transform .32s var(--sal);transition-delay:0s;background:#101B2B url("img/panel.svg") 0 0/100% 100%;filter:brightness(var(--b,1));box-shadow:var(--sx) var(--sy) var(--sd) rgba(45,12,5,.62)}
+.negocio .panel{box-shadow:var(--sx) var(--sy) var(--sd) rgba(20,26,36,.5)}
+.panel.on{opacity:1;transform:translate(var(--x),var(--y));transition-delay:var(--d,0s)}
+
+.col{position:absolute;left:48px;top:0;bottom:0;width:var(--col,460px);display:flex;flex-direction:column;justify-content:center;padding:18px 0}
+.col h1{font-size:1.375rem;line-height:1.2;font-weight:700}
+.monto{display:flex;align-items:baseline;font-weight:900;line-height:.92;letter-spacing:-.02em;margin:8px 0 6px;white-space:nowrap;cursor:text}
+.monto input{border:0;background:none;padding:0;margin:0;font:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;height:.98em;min-width:0;border-radius:0}
+.monto input:focus{outline:0;box-shadow:0 5px 0 -1px currentColor}
+.mide{position:absolute;visibility:hidden;white-space:nowrap;font-weight:900;letter-spacing:-.02em;pointer-events:none}
+.cada{font-weight:500;opacity:.92}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 6px;background:none;cursor:grab;touch-action:pan-y}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sobre) var(--v,40%),color-mix(in srgb,var(--sobre) 32%,transparent) var(--v,40%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--sobre) var(--v,40%),color-mix(in srgb,var(--sobre) 32%,transparent) var(--v,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--sobre);border:0;box-shadow:0 2px 6px rgba(30,8,3,.5);transition:transform .16s var(--sal)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--sobre);border:0;box-shadow:0 2px 6px rgba(30,8,3,.5)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+.tarifas{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+.tarifas label{position:relative;cursor:pointer;padding:10px 0;font-weight:500}
+.tarifas input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.tarifas span{display:block;opacity:.85;border-bottom:3px solid transparent;padding-bottom:1px}
+.tarifas input:checked+span{opacity:1;font-weight:750;border-color:currentColor}
+.tarifas input:focus-visible+span{outline:3px solid #FFD98A;outline-offset:3px}
+.liga{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.tarifas .liga{padding:10px 0 14px}
+.ayuda{font-size:1rem;margin:2px 0 4px;max-width:44ch}
+.res{margin-top:20px;font-size:1.0625rem;line-height:1.45;max-width:44ch}
+.res .n{display:block;font-size:1.75rem;line-height:1.16;font-weight:800;margin-bottom:8px;letter-spacing:-.01em;text-wrap:balance}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border:0;border-radius:6px;background:var(--wa);color:var(--wa-t);font-weight:750;font-size:1.125rem;text-decoration:none;transition:transform .12s ease-out,background-color .16s}
+.bt svg{width:24px;height:24px;flex:none}
+.bt:active{transform:scale(.97)}
+.accion{margin-top:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.accion small{font-size:.9375rem;opacity:.9}
+.datos label{display:block;font-weight:600;margin-top:14px}
+.datos input{display:block;width:100%;min-height:52px;margin-top:5px;padding:10px 14px;border:0;border-radius:6px;background:var(--cal);color:var(--celda);font-size:1.0625rem}
+.negocio .datos input{box-shadow:inset 0 0 0 1.5px var(--celda-2);background:#fff}
+.datos .mal{font-weight:600;margin-top:8px;min-height:1.5em}
+.listo .n{font-size:2rem}
+
+/* Lo que ve el instalador en su celular */
+.llega{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--celda);color:#fff;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--sal),visibility 0s .45s;z-index:3;padding:22px 26px 24px;overflow-y:auto}
+.llega.on{transform:none;visibility:visible;transition:transform .45s var(--sal)}
+.llega h2{font-size:1.5rem;line-height:1.18;font-weight:800;outline:0}
+.llega>p{color:#B9C5D6;margin-top:6px}
+.cel{margin:18px 0;border-radius:14px;overflow:hidden;background:#EFE7DC;color:#111B21;flex:none}
+.cel header{background:#075E54;color:#fff;padding:12px 16px;font-weight:650;display:flex;justify-content:space-between;gap:12px}
+.cel header time{font-weight:400;opacity:.85;white-space:nowrap}
+.cel .msj{background:#fff;margin:14px 34px 16px 12px;padding:10px 13px 8px;border-radius:2px 10px 10px 10px;font-size:1rem;line-height:1.42;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.14)}
+.cel dl{display:grid;gap:3px;margin-top:6px}
+.cel dt,.cel dd{display:inline}
+.cel dt{font-weight:700}
+.llega .bt{width:100%;padding:12px 10px}
+.llega .liga{align-self:flex-start;color:#fff}
+.x{position:absolute;right:14px;top:12px;width:44px;height:44px;border:0;background:none;color:#fff;border-radius:50%}
+.x svg{width:20px;height:20px;display:block;margin:auto}
+.llega h2{padding-right:44px}
+
+/* Lo de abajo */
+.abajo{padding:0 48px}
+.abajo section{padding:84px 0;max-width:1180px;margin:0 auto}
+.abajo h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;font-weight:850;letter-spacing:-.025em;font-stretch:108%;text-wrap:balance}
+.incluye{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px}
+.incluye dl div{padding:0 0 28px}
+.incluye dt{font-size:1.375rem;font-weight:750;line-height:1.25}
+.incluye dd{color:#3C4657;max-width:56ch;margin-top:4px}
+.dudas{border-top:2px solid var(--celda)}
+.dudas .lista{columns:2;column-gap:64px;margin-top:40px}
+.dudas article{break-inside:avoid;padding-bottom:30px}
+.dudas h3{font-size:1.1875rem;font-weight:750;line-height:1.3}
+.dudas article p{color:#3C4657;margin-top:4px;max-width:56ch}
+.pie{background:var(--celda);color:#C9D3E1;padding:48px}
+.pie>div{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:28px 64px;flex-wrap:wrap}
+.pie .g{color:#fff;font-size:1.5rem;font-weight:800;line-height:1.2}
+.pie details{max-width:62ch}
+.pie summary{cursor:pointer;color:#fff;font-weight:600;padding:8px 0}
+.pie :focus-visible{outline-color:#FFD98A}
+
+/* Los precios son del instalador */
+.precios{border:0;border-radius:10px;padding:26px 28px 28px;width:min(480px,calc(100vw - 32px));color:var(--celda);background:var(--cal);max-height:calc(100dvh - 32px);overflow:auto}
+.precios::backdrop{background:rgba(9,14,24,.62)}
+.precios h2{font-size:1.5rem;font-weight:800;line-height:1.2}
+.precios p{color:#3C4657;margin:4px 0 14px}
+.precios label{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0;font-weight:500}
+.precios input{width:122px;min-height:46px;text-align:right;border:1.5px solid #9AA3B1;border-radius:6px;background:#fff;padding:8px 12px;font-weight:650}
+.precios .fila{display:flex;gap:22px;align-items:center;margin-top:16px}
+.precios .ok{border:0;background:var(--celda);color:#fff;min-height:50px;padding:10px 24px;border-radius:6px;font-weight:700}
+
+@media (hover:hover) and (pointer:fine){.bt:hover{background:#3FE07B}.liga:hover,.cbar button:hover,.cbar a:hover{text-decoration-thickness:2px}}
+
+/* Celular: la foto va girada y los paneles quedan entre la pregunta y el precio */
+@media (max-aspect-ratio:4/5){
+  .cbar{padding:4px 18px;font-size:.8125rem}.cbar .largo{display:none}.cbar .corto{display:inline}
+  .cabeza{padding:0 18px;height:46px}.cabeza .donde{display:none}.cabeza nav{gap:18px}
+  .azotea{height:calc(100svh - 80px);min-height:560px}
+  .sombra{background:linear-gradient(180deg,rgba(74,26,16,.66),rgba(74,26,16,.42) 34%,rgba(74,26,16,0) 46%,rgba(74,26,16,0) 58%,rgba(60,20,12,.82) 76%,rgba(50,16,9,.92))}
+  .negocio .sombra{background:linear-gradient(180deg,rgba(246,243,236,.92),rgba(246,243,236,.72) 34%,rgba(246,243,236,0) 46%,rgba(246,243,236,0) 60%,rgba(246,243,236,.92) 76%,var(--cal))}
+  .col{left:18px;right:18px;width:auto;justify-content:space-between;padding:14px 0 max(14px,env(safe-area-inset-bottom))}
+  .col h1{font-size:1.1875rem}
+  .monto{margin:4px 0 0}
+  .cada{font-size:1rem}
+  input[type=range]{margin:0}
+  .dando #rango,.dando .tarifas,.dando .ayuda{display:none}
+  .tarifas{gap:0 clamp(11px,4vw,18px);font-size:1rem}.tarifas label{padding:9px 0}
+  .ayuda{background:var(--celda);color:#fff;border-radius:6px;padding:10px 14px;position:relative;z-index:2}
+  .res{margin:0;font-size:1rem;line-height:1.4}.res .n{font-size:1.375rem;margin-bottom:4px}
+  .accion{margin-top:12px}.accion .bt{width:100%}.accion small{display:none}
+  .datos label{margin-top:8px}.datos input{min-height:48px;font-size:1rem}.datos .mal{margin-top:4px}
+  .accion.dos{gap:16px;flex-wrap:nowrap}.accion.dos .bt{flex:1;width:auto;padding:10px 8px;font-size:1.0625rem}
+  .llega{position:fixed;inset:0;width:100%;padding:18px 18px max(18px,env(safe-area-inset-bottom));transform:translateY(102%)}
+  .abajo{padding:0 18px}.abajo section{padding:56px 0}
+  .incluye{grid-template-columns:1fr}.dudas .lista{columns:1;margin-top:28px}
+  .pie{padding:40px 18px}
+}
+@media (max-aspect-ratio:4/5) and (max-height:700px){
+  .col{padding-top:8px}.col h1{font-size:1.0625rem}.cada{font-size:.9375rem;line-height:1.2}
+  input[type=range]{height:38px}.tarifas label{padding:5px 0}.tarifas .liga{padding:5px 0 9px}
+  .res .n{font-size:1.25rem}.res{font-size:.9375rem}.bt{min-height:50px}
+  .dando .res,.datos .mal:empty{display:none}.listo .res{display:block}.datos label{margin-top:6px}.datos input{min-height:46px;margin-top:2px}.datos .mal{min-height:0}.datos .accion{margin-top:10px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+
+<div class="cbar"><span><b>Demo</b><span class="corto">, empresa ficticia</span><span class="largo"> con una empresa ficticia y fotos hechas con IA. Pruébala: nada se envía a nadie</span></span><button type="button" data-precios>Cambiar los precios</button></div>
+<header class="cabeza"><p><b>Resolana</b><span class="donde"> paneles solares en Monterrey</span></p><nav aria-label="Secciones"><a href="#incluye">Qué incluye</a><a href="#dudas">Dudas</a></nav></header>
+
+<main>
+<section class="azotea" id="azotea" aria-label="Calcula tus paneles">
+  <div class="foto" id="foto" aria-hidden="true">
+    <div class="capa on" data-t="casa"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/casa-c.webp"><img src="img/casa.webp" alt="" fetchpriority="high"></picture></div>
+    <div class="capa" data-t="nave"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/nave-c.webp"><img src="img/nave.webp" alt=""></picture></div>
+    <div id="paneles"></div>
+  </div>
+  <div class="sombra"></div>
+  <span class="mide" id="mide" aria-hidden="true"></span>
+
+  <div class="col" id="col">
+    <div class="arriba">
+      <h1><label for="pago">¿Cuánto te llegó de luz?</label></h1>
+      <div class="monto" id="monto"><span aria-hidden="true">$</span><input id="pago" inputmode="numeric" autocomplete="off" maxlength="7" value="4,200" aria-describedby="cada"></div>
+      <p class="cada" id="cada">cada dos meses</p>
+      <input type="range" id="rango" aria-label="Pago de luz cada dos meses, en pesos">
+      <fieldset class="tarifas"><legend class="vh">Tipo de recibo</legend>
+        <label><input type="radio" name="t" value="casa" checked><span>Casa</span></label>
+        <label><input type="radio" name="t" value="dac"><span>Casa en DAC</span></label>
+        <label><input type="radio" name="t" value="negocio"><span>Negocio</span></label>
+        <button type="button" class="liga" id="duda" aria-expanded="false" aria-controls="ayuda">¿Cuál soy?</button>
+      </fieldset>
+      <p class="ayuda" id="ayuda" hidden>Busca la palabra <b>Tarifa</b> en tu recibo. Si dice 1, 1A, 1B o 1C, es casa. Si dice DAC, ya te cobran sin subsidio. Si dice PDBT, es negocio.</p>
+    </div>
+
+    <div class="abajo-col" id="p1">
+      <p class="res"><span class="n" id="n"></span><span id="det"></span></p>
+      <div class="accion"><button type="button" class="bt" id="pedir">Pedir esta cotización</button><small>Es un estimado. El precio final sale de la visita.</small></div>
+    </div>
+
+    <form class="abajo-col datos" id="p2" hidden novalidate>
+      <p class="res"><span class="n" id="n2"></span></p>
+      <label>¿A nombre de quién?<input id="nombre" autocomplete="name" maxlength="60"></label>
+      <label>¿En qué colonia?<input id="colonia" autocomplete="address-level3" maxlength="60"></label>
+      <p class="mal" id="mal" role="alert"></p>
+      <div class="accion dos" style="margin-top:0"><button class="bt"><svg aria-hidden="true"><use href="#wa"/></svg>Mandar por WhatsApp</button><button type="button" class="liga" id="atras">Regresar</button></div>
+    </form>
+
+    <div class="abajo-col listo" id="p3" hidden>
+      <p class="res"><span class="n" id="gracias"></span>En la página real, aquí se abre WhatsApp con todo escrito y el cliente solo le da enviar.</p>
+      <div class="accion"><button type="button" class="liga" id="otra">Hacer otra cotización</button></div>
+    </div>
+  </div>
+
+  <aside class="llega" id="llega" aria-labelledby="tll" role="dialog">
+    <button type="button" class="x" id="cierra" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <h2 id="tll" tabindex="-1">Esto le llega al instalador</h2>
+    <p>Ya sabe cuánto paga, cuántos paneles ocupa y si le alcanza, antes de contestar.</p>
+    <div class="cel">
+      <header><span id="de"></span><time id="hora"></time></header>
+      <div class="msj">Hola, quiero cotizar paneles solares.<dl id="msj"></dl></div>
+    </div>
+    <a class="bt" id="cta" target="_blank" rel="noopener" href="https://wa.me/528345348507?text=Hola%2C%20vi%20la%20muestra%20de%20la%20p%C3%A1gina%20que%20cotiza%20paneles.%20Me%20interesa%20una%20para%20mi%20empresa."><svg aria-hidden="true"><use href="#wa"/></svg>Quiero una para mi empresa</a>
+    <button type="button" class="liga" data-precios>Ponerle mis precios</button>
+  </aside>
+</section>
+
+<div class="abajo">
+  <section class="incluye" id="incluye">
+    <h2>El precio ya trae todo esto</h2>
+    <dl>
+      <div><dt>Paneles e inversor</dt><dd>Paneles de <span data-w>580</span> watts con 25 años de garantía de generación, e inversor con 10 años.</dd></div>
+      <div><dt>Instalación en dos días</dt><dd>Estructura de aluminio anclada a la losa. Cada perforación se sella y se vuelve a impermeabilizar.</dd></div>
+      <div><dt>El trámite con CFE</dt><dd>Hacemos el contrato de interconexión y pedimos el cambio de medidor. La fecha del medidor la pone CFE.</dd></div>
+      <div><dt>La visita a tu techo</dt><dd>Medimos, vemos qué sombra dan el tinaco y la casa de junto, y ahí te damos el precio final por escrito.</dd></div>
+    </dl>
+  </section>
+  <section class="dudas" id="dudas">
+    <h2>Lo que preguntan antes de comprar</h2>
+    <div class="lista">
+      <article><h3>¿Voy a tener luz cuando haya apagón?</h3><p>Con paneles solos, no: se desconectan por seguridad de quienes reparan la línea. Para tener luz en un apagón se agregan baterías y se cotizan aparte.</p></article>
+      <article><h3>¿Y los días nublados?</h3><p>Generan menos. El cálculo es un promedio del año, con los nublados ya contados.</p></article>
+      <article><h3>¿Por qué cambia tanto con la tarifa?</h3><p>En DAC y en negocio cada kilowatt cuesta más caro, así que con el mismo pago gastas menos luz y ocupas menos paneles.</p></article>
+      <article><h3>¿Y si me cambio de casa?</h3><p>Se pueden desmontar e instalar en la nueva. El traslado se cotiza cuando sepas a dónde te vas.</p></article>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="pie"><div>
+  <p><span class="g">Resolana</span><br>Monterrey y área metropolitana<br>Lunes a viernes de 9 a 6, sábado de 9 a 1</p>
+  <details><summary>Cómo se calcula</summary><p>El pago se convierte en consumo con las cuotas de CFE de 2026 más IVA: tarifa 1C (promedio de verano y fuera de verano), DAC región Noreste y PDBT en Monterrey. Un panel de 580 watts da unos 155 kWh cada dos meses. Se calcula que el recibo baja 95%. Empresa, precios y fotos de esta demo son inventados. Hecha por <a href="https://crusol.com.mx/">crusol</a>.</p></details>
+</div></footer>
+
+<dialog class="precios" id="precios" aria-labelledby="tp">
+  <form method="dialog">
+    <h2 id="tp">Aquí van los precios del instalador</h2>
+    <p>Cámbialos y la página cotiza con los tuyos. Precio por panel, instalado y con IVA.</p>
+    <label>De 1 a 4 paneles<input inputmode="numeric" data-p="0"></label>
+    <label>De 5 a 8 paneles<input inputmode="numeric" data-p="1"></label>
+    <label>De 9 a 14 paneles<input inputmode="numeric" data-p="2"></label>
+    <label>De 15 en adelante<input inputmode="numeric" data-p="3"></label>
+    <label>Watts de cada panel<input inputmode="numeric" data-p="w"></label>
+    <div class="fila"><button class="ok" value="ok">Listo</button><button type="button" class="liga" id="fabrica">Volver a los del ejemplo</button></div>
+  </form>
+</dialog>
+
+<script>
+(()=>{
+const EJEMPLO={hasta:[4,8,14,1/0],precio:[9600,8900,8500,8200],w:580};
+const CFG={iva:1.16,kwh580:155,ahorro:.95,hasta:EJEMPLO.hasta,precio:[...EJEMPLO.precio],w:EJEMPLO.w,
+  // CFE, cuotas de julio y diciembre de 2026 (pesos por kWh, sin IVA)
+  t:{
+    casa:{min:800,max:6000,paso:100,ini:4200,nom:'casa',costo:k=>(bloques(k,[[300,1.010],[300,1.171],[300,1.505],[1/0,4.016]])+bloques(k,[[150,1.148],[200,1.393],[1/0,4.08]]))/2},
+    dac:{min:3000,max:18000,paso:200,ini:8400,nom:'casa en tarifa DAC',costo:k=>2*148.43+k*6.24},
+    negocio:{min:3000,max:48000,paso:500,ini:21500,nom:'negocio',costo:k=>2*50.2+k*3.43}
+  }};
+function bloques(k,b){let s=0;for(const [n,p] of b){const x=Math.min(k,n);s+=x*p;k-=x;if(k<=0)break}return s}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=n=>Math.round(n).toLocaleString('es-MX'),num=s=>+String(s).replace(/\D/g,'')||0;
+const az=$('#azotea'),foto=$('#foto'),caja=$('#paneles'),col=$('#col'),pagoI=$('#pago'),rango=$('#rango'),monto=$('#monto'),mide=$('#mide');
+const pan=$('#llega'),parada=matchMedia('(max-aspect-ratio:4/5)');
+let t='casa',pago=4200,c={},lug=[],esc=1;
+
+function kwh(p){const g=CFG.t[t].costo;let a=0,b=60000;for(let i=0;i<42;i++){const m=(a+b)/2;g(m)*CFG.iva<p?a=m:b=m}return a}
+function calcula(){
+  const n=Math.max(2,Math.ceil(kwh(pago)/(CFG.kwh580*CFG.w/580)-.15));
+  const pu=CFG.precio[CFG.hasta.findIndex(h=>n<=h)],total=n*pu,queda=Math.max(60,Math.round(pago*(1-CFG.ahorro)/10)*10);
+  const meses=Math.round(total/((pago-queda)/2)),a=Math.floor(meses/12),m=meses%12;
+  const tiempo=[a?a+(a>1?' años':' año'):'',m?m+(m>1?' meses':' mes'):''].filter(Boolean).join(' y ');
+  return {n,total,queda,tiempo};
+}
+
+// ---- La foto cubre la sección y los paneles se acomodan en lo que se ve del techo ----
+// En el celular los paneles crecen si caben en menos renglones
+const renglones=()=>t==='negocio'?Math.max(3,Math.ceil(c.n/16)):Math.max(2,Math.ceil(c.n/6));
+let filasV=0,topeV=0;
+function acomoda(){
+  filasV=renglones();topeV=$('.abajo-col:not([hidden])').offsetTop;
+  const W=az.clientWidth,H=az.clientHeight,v=parada.matches,neg=t==='negocio';
+  const iw=v?1024:1536,ih=v?1536:1024,s=esc=Math.max(W/iw,H/ih);
+  const ox=v?Math.min(0,Math.max(W-iw*s,-(neg?120:138)*s)):(W-iw*s)/2,oy=(H-ih*s)*.46;
+  foto.style.cssText=`width:${iw}px;height:${ih}px;transform:translate(${ox}px,${oy}px) scale(${s})`;
+  const ve=(x,y)=>[(x-ox)/s,(y-oy)/s];
+  let R,cols,filas;
+  if(v){ // entre los controles de arriba y el precio de abajo
+    const a=$('.arriba').getBoundingClientRect().bottom,o=az.getBoundingClientRect().top,b=$('.abajo-col:not([hidden])').getBoundingClientRect().top;
+    const [x0,y0]=ve(18,a-o+14),[x1,y1]=ve(W-18,b-o-16);
+    R=[Math.max(x0,neg?20:92),y0,x1,y1];cols=neg?16:6;filas=filasV;
+  }else{
+    const w=Math.min(500,Math.max(300,(Math.max(650,1536*.42)*s+ox)-48-36));col.style.setProperty('--col',w+'px');
+    const [,y0]=ve(0,16),[x1,y1]=ve(W-20,H-16),[x0]=ve(48+w+34,0);
+    R=[x0,Math.max(y0,neg?262:182),Math.min(x1,neg?1440:1402),Math.min(y1,neg?1000:932)];[cols,filas]=neg?[14,6]:[6,3];
+  }
+  const g=neg?4:6,rw=R[2]-R[0],rh=R[3]-R[1];
+  const alto=Math.min(neg?105:v?186:240,(rh-g*(filas-1))/filas,((rw-g*(cols-1))/cols)*2.02),ancho=alto/2.02;
+  const tw=cols*(ancho+g)-g,th=filas*(alto+g)-g;
+  const x0=v?R[0]+(rw-tw)/2:R[2]-tw,y0=R[1]+(rh-th)/(neg||v?2:3);
+  lug=[];
+  if(v)for(let r=0;r<filas;r++)for(let k=0;k<cols;k++)lug.push([x0+k*(ancho+g),y0+r*(alto+g)]);
+  else for(let k=cols-1;k>=0;k--)for(let r=0;r<filas;r++)lug.push([x0+k*(ancho+g),y0+r*(alto+g)]);
+  while(caja.children.length<lug.length){const e=document.createElement('i');e.className='panel';e.style.setProperty('--b',(.93+(caja.children.length*37%11)/70).toFixed(3));caja.append(e)}
+  [...caja.children].forEach((e,i)=>{const p=lug[i];if(!p){e.classList.remove('on');return}
+    e.style.width=ancho+'px';e.style.height=alto+'px';
+    for(const [k,val] of [['--x',p[0]],['--y',p[1]],['--sx',ancho*.07],['--sy',ancho*.085],['--sd',ancho*.05]])e.style.setProperty(k,val.toFixed(2)+'px')});
+}
+// ---- El pago siempre llena el ancho: entre más dígitos, más angosta la letra ----
+function letra(){
+  const w=col.clientWidth*(parada.matches?.74:1),tam=Math.min(150,w*(parada.matches?.33:.31));
+  const txt='$'+pagoI.value||'$0';mide.textContent=txt;mide.style.fontSize=tam+'px';
+  let a=62,b=125;for(let i=0;i<7;i++){const m=(a+b)/2;mide.style.fontStretch=m+'%';mide.offsetWidth<w?a=m:b=m}
+  mide.style.fontStretch=a+'%';monto.style.fontSize=tam+'px';monto.style.fontStretch=a+'%';
+  mide.textContent=pagoI.value||'0';pagoI.style.width=mide.offsetWidth+6+'px';
+}
+function pinta(escribe=true){
+  const T=CFG.t[t];c=calcula();
+  rango.min=T.min;rango.max=T.max;rango.step=T.paso;rango.value=pago;
+  rango.style.setProperty('--v',Math.min(100,Math.max(0,(pago-T.min)/(T.max-T.min)*100))+'%');
+  rango.setAttribute('aria-valuetext','$'+f(pago)+', '+c.n+' paneles');
+  if(escribe)pagoI.value=f(pago);
+  letra();
+  $('#n').textContent=c.n+' paneles, $'+f(c.total)+' instalados';
+  $('#det').textContent='Tu recibo bajaría a unos $'+f(c.queda)+'. Los paneles se pagan solos en '+c.tiempo+'. Precio con IVA.';
+  $('#n2').textContent=c.n+' paneles, $'+f(c.total);
+  if(parada.matches&&(renglones()!==filasV||Math.abs($('.abajo-col:not([hidden])').offsetTop-topeV)>1))acomoda();
+  if(pan.classList.contains('on'))mensaje();
+  let nuevos=0;
+  [...caja.children].forEach((e,i)=>{const on=i<Math.min(c.n,lug.length);if(on&&!e.classList.contains('on'))e.style.setProperty('--d',Math.min(nuevos++*(t==='negocio'?.006:.035),.5)+'s');e.classList.toggle('on',on)});
+}
+function todo(){c=calcula();letra();acomoda();pinta(document.activeElement!==pagoI)}
+
+rango.addEventListener('input',()=>{pago=+rango.value;pinta()});
+pagoI.addEventListener('focus',()=>pagoI.select());
+monto.addEventListener('click',e=>{if(e.target!==pagoI)pagoI.focus()});
+pagoI.addEventListener('input',()=>{
+  const v=num(pagoI.value);pagoI.value=v?f(v):'';
+  const T=CFG.t[t];if(v>=T.min/2){pago=Math.min(v,T.max);pinta(false)}else letra();
+});
+pagoI.addEventListener('change',()=>{const T=CFG.t[t];pago=Math.min(T.max,Math.max(T.min,num(pagoI.value)||T.ini));pinta()});
+pagoI.addEventListener('keydown',e=>{if(e.key==='Enter')pagoI.blur()});
+$$('[name=t]').forEach(r=>r.addEventListener('change',()=>{
+  t=r.value;pago=CFG.t[t].ini;const neg=t==='negocio';
+  az.classList.toggle('negocio',neg);$$('.capa').forEach(e=>e.classList.toggle('on',(e.dataset.t==='nave')===neg));
+  todo();
+}));
+$('#duda').addEventListener('click',()=>{const a=$('#ayuda');a.hidden=!a.hidden;$('#duda').setAttribute('aria-expanded',!a.hidden)});
+
+function paso(k){
+  $('#p1').hidden=k!==1;$('#p2').hidden=k!==2;$('#p3').hidden=k!==3;
+  col.classList.toggle('dando',k!==1);
+  if(k!==3)llega(false);
+  acomoda();
+}
+function llega(v){pan.classList.toggle('on',v)}
+$('#pedir').addEventListener('click',()=>{paso(2);$('#mal').textContent='';$('#nombre').focus({preventScroll:true})});
+$('#atras').addEventListener('click',()=>{paso(1);$('#pedir').focus({preventScroll:true})});
+const otra=()=>{paso(1);$('#pedir').focus({preventScroll:true})};
+$('#otra').addEventListener('click',otra);
+$('#p2').addEventListener('submit',e=>{
+  e.preventDefault();const no=$('#nombre').value.trim(),co=$('#colonia').value.trim();
+  if(!no||!co){$('#mal').textContent=!no?'Falta tu nombre.':'Falta tu colonia.';$(!no?'#nombre':'#colonia').focus();return}
+  $('#gracias').textContent='Listo, '+no.split(/\s+/)[0]+'.';
+  mensaje();paso(3);llega(true);setTimeout(()=>$('#tll').focus({preventScroll:true}),60);
+});
+$$('#nombre,#colonia').forEach(i=>i.addEventListener('input',()=>{$('#mal').textContent=''}));
+function mensaje(){
+  const no=$('#nombre').value.trim(),co=$('#colonia').value.trim();
+  $('#de').textContent=no;
+  $('#hora').textContent=new Date().toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+  const d=$('#msj');d.textContent='';
+  for(const [k,v] of [['Nombre',no],['Colonia',co],['Paga de luz','$'+f(pago)+' cada dos meses ('+CFG.t[t].nom+')'],['Estimado',c.n+' paneles de '+f(CFG.w)+' watts'],['Precio que vio','$'+f(c.total)+' con IVA'],['Se paga en',c.tiempo]]){
+    const r=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k+': ';b.textContent=v;r.append(a,b);d.append(r)}
+}
+$('#cierra').addEventListener('click',()=>{llega(false);if(parada.matches)otra();else $('#otra').focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pan.classList.contains('on')&&!$('#precios').open)$('#cierra').click()});
+
+// ---- Precios del instalador ----
+const dlg=$('#precios'),campos=$$('[data-p]');
+const llena=()=>campos.forEach(i=>i.value=f(i.dataset.p==='w'?CFG.w:CFG.precio[i.dataset.p]));
+$$('[data-precios]').forEach(b=>b.addEventListener('click',()=>{llena();dlg.showModal()}));
+campos.forEach(i=>{i.addEventListener('focus',()=>i.select());i.addEventListener('input',()=>{const v=num(i.value);i.value=v?f(v):'';
+  if(i.dataset.p==='w'){if(v>=300&&v<=900)CFG.w=v}else if(v>=1000&&v<=60000)CFG.precio[i.dataset.p]=v;aplica()})});
+function aplica(){$$('[data-w]').forEach(e=>e.textContent=f(CFG.w));pinta()}
+dlg.addEventListener('close',llena);
+$('#fabrica').addEventListener('click',()=>{CFG.precio=[...EJEMPLO.precio];CFG.w=EJEMPLO.w;llena();aplica()});
+
+let q=0;addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{if(document.activeElement&&/INPUT/.test(document.activeElement.tagName)&&parada.matches)return;todo()})});
+todo();(document.fonts?.ready||Promise.resolve()).then(todo);
+})();
+</script>
+</body>
+</html>
