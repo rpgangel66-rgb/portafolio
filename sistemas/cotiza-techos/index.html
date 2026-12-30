@@ -39,7 +39,7 @@ button{cursor:pointer;touch-action:manipulation}
 a{color:inherit}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #FFD98A;outline-offset:3px;border-radius:4px}
-.abajo :focus-visible,.precios :focus-visible,.cabeza :focus-visible{outline-color:var(--rojo)}
+.abajo :focus-visible,.precios :focus-visible,.cabeza :focus-visible,.col :focus-visible{outline-color:var(--rojo)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .cbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--losa);color:#C9C2B7;font-size:.8125rem;line-height:1.35;padding:4px 48px;min-height:34px}
@@ -53,68 +53,86 @@ a{color:inherit}
 .cabeza nav a{text-decoration:none;font-weight:500;padding:12px 0}
 .cabeza nav a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* La azotea es la página: concreto, y la pintura avanza con los metros */
-.azotea{position:relative;height:calc(100svh - 86px);min-height:580px;overflow:hidden;background:var(--concreto);color:#fff;isolation:isolate}
-.foto{position:absolute;left:0;top:0;transform-origin:0 0;z-index:-2}
-.foto picture,.foto img{display:block}
-.mano{position:absolute;inset:0;transition:clip-path .5s var(--sal)}
+/* El techo se pinta conforme suben los metros; al lado (o abajo, en celular) se escoge y se ve el precio */
+.azotea{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 440px;height:calc(100svh - 86px);min-height:580px;overflow:hidden;--pint:var(--rojo);--sobre:#fff}
+.azotea:has([name=c][value=blanco]:checked){--pint:#fff;--sobre:var(--losa)}
+.techo{position:relative;overflow:hidden;background:var(--concreto);isolation:isolate;min-height:0}
+.foto{position:absolute;left:0;top:0;width:1536px;height:1024px;transform-origin:0 0;z-index:-1}
+.foto img{display:block;width:1536px;height:1024px}
+.mano{position:absolute;inset:0;clip-path:polygon(104px 39px,1446px 39px,1477px 971px,58px 971px);-webkit-mask:var(--brocha) 0 1024px/1536px 1240px no-repeat;mask:var(--brocha) 0 1024px/1536px 1240px no-repeat;transition:-webkit-mask-position .7s var(--sal),mask-position .7s var(--sal)}
 .mano.on{z-index:1}
-.sombra{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(24,20,17,.86),rgba(24,20,17,.68) 32%,rgba(24,20,17,0) 56%)}
-
-.col{position:absolute;left:48px;top:0;bottom:0;width:var(--col,460px);display:flex;flex-direction:column;justify-content:center;padding:18px 0}
-.col h1{font-size:1.375rem;line-height:1.2;font-weight:700}
-.monto{display:flex;align-items:baseline;font-weight:900;line-height:.92;letter-spacing:-.02em;margin:8px 0 2px;white-space:nowrap;cursor:text}
-.monto input{border:0;background:none;padding:0;margin:0;font:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;height:.98em;min-width:0;border-radius:0}
-.monto input:focus{outline:0;box-shadow:0 5px 0 -1px currentColor}
+.arrastra .mano{transition-duration:.18s}
+.cuanto{position:absolute;left:48px;right:48px;bottom:44px;color:var(--sobre);transition:color .3s}
+.cuanto h1{font-size:1.5rem;line-height:1.2;font-weight:750}
+.monto{display:flex;align-items:baseline;width:max-content;font-weight:900;line-height:.92;letter-spacing:-.02em;margin-top:6px;white-space:nowrap;cursor:text}
+.monto input{border:0;background:none;padding:0;margin:0;font:inherit;font-stretch:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;height:.94em;min-width:0;border-radius:0;box-shadow:0 3px 0 0 currentColor}
+.monto input:focus{outline:0;box-shadow:0 7px 0 0 currentColor}
 .monto span{margin-left:.12em}
 .mide{position:absolute;visibility:hidden;white-space:nowrap;font-weight:900;letter-spacing:-.02em;pointer-events:none}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 4px;background:none;cursor:grab;touch-action:pan-y}
+
+.col{display:flex;flex-direction:column;justify-content:center;padding:24px 36px;background:var(--cal);min-width:0;overflow-y:auto}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:0;background:none;cursor:grab;touch-action:pan-y}
 input[type=range]:active{cursor:grabbing}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,40%),rgba(255,255,255,.32) var(--v,40%))}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,40%),rgba(255,255,255,.32) var(--v,40%))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .16s var(--sal)}
-input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 6px rgba(0,0,0,.5)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--losa) var(--v,40%),#CFC7B9 var(--v,40%))}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--losa) var(--v,40%),#CFC7B9 var(--v,40%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-13px;border-radius:50%;background:var(--pint);border:4px solid var(--losa);transition:transform .16s var(--sal),background-color .3s}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--pint);border:4px solid var(--losa)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
 .fila{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
-.fila legend,.fila .eti{float:left;font-weight:500;padding:10px 0}
-.fila legend{transform:translateY(-2px)}
+.fila legend{float:left;font-weight:600;padding:10px 0}
 .fila label{position:relative;cursor:pointer;padding:10px 0;font-weight:500}
-.fila input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
-.fila label span{display:block;opacity:.85;border-bottom:3px solid transparent;padding-bottom:1px}
-.fila input:checked+span{opacity:1;font-weight:750;border-color:currentColor}
-.fila input:focus-visible+span{outline:3px solid #FFD98A;outline-offset:3px}
-/* Si los sistemas de la hoja no caben en un renglón, se vuelven una lista */
-.fila select{display:none;font:inherit;font-weight:750;color:#fff;background:none;border:0;border-bottom:3px solid #fff;border-radius:0;padding:6px 2px 5px;min-height:44px;max-width:100%;cursor:pointer}
-.fila select{text-overflow:ellipsis}.fila select option{color:var(--losa);background:var(--cal);font-weight:500}
-.fila.muchos select{display:block;flex:0 1 auto;min-width:0}
-.fila.muchos label{display:none}
+.fila input,.sis input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.fila label span{display:flex;align-items:center;gap:8px}
+.fila label span::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--losa);background:var(--m,var(--cal))}
+.fila input:checked+span{font-weight:750}
+.fila input:checked+span::before{box-shadow:inset 0 0 0 3px var(--cal),inset 0 0 0 12px var(--m,var(--losa))}
+.fila input:focus-visible+span,.sis input:focus-visible+span{outline:3px solid var(--rojo);outline-offset:3px;border-radius:6px}
+.junto{display:flex;justify-content:space-between;align-items:center;gap:0 16px;flex-wrap:wrap}
+.junto .fila{gap:0 16px}
+.junto [value=blanco]:checked+span::before{box-shadow:inset 0 0 0 3px var(--cal),inset 0 0 0 4px var(--losa),inset 0 0 0 12px #fff}
+/* Los sistemas con su garantía; si no caben, se vuelven una lista */
+.sis{display:flex;gap:8px;margin-top:14px}
+.sis legend{padding:0;font-weight:600;margin-bottom:8px}
+.sis label{position:relative;flex:1 1 0;min-width:0;cursor:pointer}
+.sis label span{display:block;height:100%;padding:9px 12px 10px;border:2px solid #BDB5A8;border-radius:6px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;transition:background-color .16s,color .16s,border-color .16s}
+.sis label small{display:block;font-size:.9375rem;font-weight:500}
+.sis input:checked+span{background:var(--losa);border-color:var(--losa);color:#fff}
+.sis select{display:none;width:100%;font:inherit;font-weight:700;color:var(--losa);background:#fff;border:2px solid var(--losa);border-radius:6px;padding:8px 12px;min-height:50px;text-overflow:ellipsis;cursor:pointer}
+.sis.muchos select{display:block}.sis.muchos label{display:none}
 .esperando .res{opacity:0}
 .liga{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
 .ayuda{font-size:1rem;margin:0 0 6px;max-width:44ch}
-.res{margin-top:16px;line-height:1.45;max-width:44ch}
-.res .n{display:block;font-size:1.75rem;line-height:1.16;font-weight:800;margin-bottom:6px;letter-spacing:-.01em;text-wrap:balance}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border:0;border-radius:6px;background:var(--wa);color:var(--wa-t);font-weight:750;font-size:1.125rem;text-decoration:none;transition:transform .12s ease-out,background-color .16s}
+.res{margin-top:26px;line-height:1.45;color:var(--gris)}
+.res .n{color:var(--losa);font-size:3.5rem;line-height:1;font-weight:900;font-stretch:108%;letter-spacing:-.03em}
+.res .t{color:var(--losa);font-weight:700;font-size:1.125rem;margin-left:8px;white-space:nowrap}
+.res #det{display:block;margin-top:8px}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 26px;border:0;border-radius:6px;background:var(--wa);color:var(--wa-t);font-weight:750;font-size:1.125rem;text-decoration:none;transition:transform .12s ease-out,background-color .16s}
 .bt svg{width:24px;height:24px;flex:none}
 .bt:active{transform:scale(.97)}
-.accion{margin-top:18px;display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
-.accion small{font-size:.9375rem;opacity:.9}
-.datos .campo{display:block;font-weight:600;margin-top:12px}
-.datos .campo input{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 14px;border:0;border-radius:6px;background:var(--cal);color:var(--losa);font-size:1.0625rem}
-.datos .fila{margin-top:8px}
-.datos .fila legend{font-weight:600}
-.datos .mal{font-weight:600;min-height:1.5em}
-.listo .n{font-size:2rem}
-.dando .arriba .fila,.dando .ayuda,.dando #duda{display:none}
+.accion{margin-top:18px;display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.accion .bt{flex:1 1 auto}
+#p1 .bt{width:100%}
+.accion small{font-size:.9375rem;color:var(--gris)}
+.datos .res,.listo .res{margin-top:0}
+.datos .res .n{font-size:1.75rem;letter-spacing:-.015em;font-weight:850}
+.datos .campo{display:block;font-weight:600;margin-top:14px}
+.datos .campo input{display:block;width:100%;min-height:52px;margin-top:5px;padding:10px 14px;border:2px solid #8F877B;border-radius:6px;background:#fff;color:var(--losa);font-size:1.0625rem}
+.datos .fila{margin-top:10px}
+.datos .mal{font-weight:600;min-height:1.5em;color:#9A2F1B}
+.listo .res .n{display:block;font-size:2.25rem;margin-bottom:8px}
+.dando .arriba{display:none}
 
 /* Lo que ve el impermeabilizador en su celular */
 .llega{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--losa);color:#fff;display:flex;flex-direction:column;transform:translateX(102%);visibility:hidden;transition:transform .45s var(--sal),visibility 0s .45s;z-index:3;padding:22px 26px 24px;overflow-y:auto}
 .llega.on{transform:none;visibility:visible;transition:transform .45s var(--sal)}
 .llega h2{font-size:1.5rem;line-height:1.18;font-weight:800;outline:0;padding-right:44px}
 .llega>p{color:#CFC8BD;margin-top:6px}
-.cel{margin:18px 0;border-radius:14px;overflow:hidden;background:#EFE7DC;color:#111B21;flex:none}
+.cel{margin:18px 0;border-radius:14px;overflow:hidden;background:#EFE7DC;color:#111B21;flex:0 0 auto;min-height:min(400px,52svh)}
+.llega.on .msj{animation:llego .42s .22s var(--sal) both}
+@keyframes llego{from{opacity:0;transform:translateY(14px) scale(.96)}}
 .cel header{background:#075E54;color:#fff;padding:12px 16px;font-weight:650;display:flex;justify-content:space-between;gap:12px}
 .cel header time{font-weight:400;opacity:.85;white-space:nowrap}
-.cel .msj{background:#fff;margin:14px 34px 16px 12px;padding:10px 13px 8px;border-radius:2px 10px 10px 10px;font-size:1rem;line-height:1.42;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.14)}
+.cel .msj{background:#fff;margin:14px 34px 16px 12px;padding:10px 13px 8px;border-radius:2px 10px 10px 10px;transform-origin:0 0;font-size:1rem;line-height:1.42;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.14)}
 .cel dl{display:grid;gap:3px;margin-top:6px}
 .cel dt,.cel dd{display:inline}
 .cel dt{font-weight:700}
@@ -127,10 +145,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 .abajo{padding:0 48px}
 .abajo section{padding:84px 0;max-width:1180px;margin:0 auto}
 .abajo h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;font-weight:850;letter-spacing:-.025em;font-stretch:108%;text-wrap:balance;max-width:18ch}
-.capas{list-style:none;margin-top:44px}
-.capas li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:22px 26px;color:var(--ct,#fff);background:var(--cf)}
-.capas h3{font-size:1.375rem;font-weight:750;line-height:1.25}
-.capas p{max-width:58ch}
+/* Cada capa trae la textura de la misma azotea, y se recorre un poco para que se vea la de abajo */
+.capas{list-style:none;margin:44px 0 0;padding:0}
+.capas li{position:relative;overflow:hidden;isolation:isolate;margin-left:calc(var(--i)*5%);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 40px;align-items:center;min-height:128px;padding:22px 30px;color:var(--ct,#fff);background:var(--cf)}
+.capas li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tx) -165px calc(-330px - var(--i)*110px)/1536px auto;opacity:var(--o,.55)}
+.capas .malla::after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(31,28,25,.13) 0 1px,transparent 1px 7px),repeating-linear-gradient(90deg,rgba(31,28,25,.13) 0 1px,transparent 1px 7px)}
+.capas h3{font-size:1.5rem;font-weight:800;line-height:1.2}
+.capas p{max-width:54ch;font-weight:500}
 .dudas .lista{columns:2;column-gap:64px;margin-top:40px}
 .dudas{padding-top:20px!important}
 .dudas article{break-inside:avoid;padding-bottom:30px}
@@ -162,33 +183,36 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 @media (max-aspect-ratio:4/5){
   .cbar{padding:4px 18px}.cbar .largo{display:none}.cbar .corto{display:inline}
   .cabeza{padding:0 18px;height:46px}.cabeza .donde{display:none}.cabeza nav{gap:18px}
-  .azotea{height:calc(100svh - 80px);min-height:560px}
-  .sombra{background:linear-gradient(180deg,rgba(24,20,17,.84),rgba(24,20,17,.7) var(--a,44%),rgba(24,20,17,0) calc(var(--a,44%) + 9%),rgba(24,20,17,0) 60%,rgba(24,20,17,.84) 77%,rgba(24,20,17,.94))}
-  .col{left:18px;right:18px;width:auto;justify-content:space-between;padding:14px 0 max(14px,env(safe-area-inset-bottom))}
-  .col h1{font-size:1.1875rem}
-  .monto{margin:4px 0 0}
-  input[type=range]{margin:0}
-  .fila{gap:0 clamp(12px,4.4vw,20px);font-size:1rem}.fila label,.fila legend,.fila .eti{padding:8px 0}
-  .ayuda{background:var(--losa);border-radius:6px;padding:10px 14px;position:relative;z-index:2}
-  .res{margin:0;font-size:1rem;line-height:1.4}.res .n{font-size:1.375rem;margin-bottom:4px}
-  .accion{margin-top:12px}.accion .bt{width:100%}.accion small{display:none}
-  .datos .campo{margin-top:8px}.datos .campo input{min-height:48px;font-size:1rem}.datos .fila{margin-top:4px}
-  .accion.dos{gap:16px;flex-wrap:nowrap}.accion.dos .bt{flex:1;width:auto;padding:10px 8px;font-size:1.0625rem}
-  .dando #rango{display:none}
+  .azotea{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(150px,1fr) auto;height:auto;min-height:calc(100svh - 80px)}
+  .cuanto{left:18px;right:18px;bottom:22px}.cuanto h1{font-size:1.25rem}
+  .monto{margin-top:3px}.monto input{box-shadow:0 2px 0 0 currentColor}.monto input:focus{box-shadow:0 5px 0 0 currentColor}
+  .col{padding:8px 18px max(16px,env(safe-area-inset-bottom));overflow:visible;justify-content:flex-start}
+  .sis{margin-top:6px}.sis label span{padding:7px 10px 8px}.sis label small{font-size:.875rem}
+  .res{margin-top:16px;font-size:1rem;line-height:1.4}.res .n{font-size:2.875rem}.res #det{margin-top:4px}
+  .accion{margin-top:14px}#p1 small{display:none}
+  .datos,.listo{padding-top:12px}.datos .res .n{font-size:1.5rem}
+  .accion.dos{gap:16px;flex-wrap:nowrap}.accion.dos .bt{padding:10px 8px;font-size:1.0625rem}
   .llega{position:fixed;inset:0;width:100%;padding:18px 18px max(18px,env(safe-area-inset-bottom));transform:translateY(102%)}
   .abajo{padding:0 18px}.abajo section{padding:56px 0}
-  .capas{margin:28px -18px 0}.capas li{grid-template-columns:1fr;padding:18px}
+  .capas{margin:28px -18px 0}.capas li{grid-template-columns:1fr;align-content:center;padding:20px 18px;margin-left:calc(var(--i)*14px)}.capas h3{font-size:1.25rem}
   .dudas .lista{columns:1;margin-top:28px}
   .pie{padding:40px 18px}
   .precios{padding:20px 16px}.hoja .c2{width:76px}.hoja .c3{width:80px}.hoja th{padding:7px 8px;font-size:.875rem}.hoja input,.hoja .fijo td:first-child{padding:8px}
 }
 @media (max-aspect-ratio:4/5) and (max-height:700px){
-  .col{padding-top:8px}.col h1{font-size:1.0625rem}
-  input[type=range]{height:36px}.fila label,.fila legend,.fila .eti{padding:4px 0}.fila select{min-height:36px;padding:2px}#duda{padding:4px 0}
-  .res .n{font-size:1.25rem}.res{font-size:.9375rem}.bt{min-height:50px}
-  .dando #p2 .res{display:none}.datos .campo{margin-top:6px}.datos .campo input{min-height:44px;margin-top:2px}.datos .mal:empty{display:none}.datos .accion{margin-top:8px!important}
+  .cuanto{bottom:16px}.cuanto h1{font-size:1.125rem}
+  .col{padding-top:2px;padding-bottom:12px}input[type=range]{height:42px}.liga,.fila label,.fila legend{padding:6px 0}
+  .sis{margin-top:2px}.sis legend{margin-bottom:4px}.sis label span{padding:4px 9px 5px}
+  .res{margin-top:10px;font-size:.9375rem}.res .n{font-size:2.375rem}.accion{margin-top:10px}.bt{min-height:50px}
+  .junto,.junto .fila{gap:0 12px}.junto{font-size:.9375rem}.fila label span{gap:6px}.sis{gap:6px}.sis label span{font-size:.9375rem}
+  .datos .res .n{font-size:1.375rem}.datos .campo{margin-top:8px}.datos .campo input{min-height:46px;margin-top:2px}.datos .fila{margin-top:4px}.datos .mal:empty{display:none}.datos .accion{margin-top:8px!important}
 }
-@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+/* Pantallas anchas pero bajitas: laptop chica o ventana a medias */
+@media (min-aspect-ratio:4/5) and (max-height:720px){
+  .azotea{min-height:540px}.col{padding:12px 32px}.res{margin-top:16px}.res .n{font-size:3rem}.accion{margin-top:12px}.sis{margin-top:8px}
+}
+@media (min-aspect-ratio:4/5) and (max-width:900px){.azotea{grid-template-columns:minmax(0,1fr) 370px}.col{padding-left:22px;padding-right:22px}.cuanto{left:22px;right:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -199,30 +223,35 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
 
 <main>
 <section class="azotea" id="azotea" aria-label="Cotiza tu techo">
-  <div class="foto" id="foto" aria-hidden="true">
-    <picture><source media="(max-aspect-ratio:4/5)" srcset="img/concreto-c.webp"><img src="img/concreto.webp" alt="" fetchpriority="high"></picture>
-    <div class="mano on" data-c="rojo"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/rojo-c.webp"><img src="img/rojo.webp" alt=""></picture></div>
-    <div class="mano" data-c="blanco"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/blanco-c.webp"><img src="img/blanco.webp" alt=""></picture></div>
+  <div class="techo" id="techo">
+    <div class="foto" id="foto" aria-hidden="true">
+      <img src="img/concreto.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      <div class="mano on" data-c="rojo"><img src="img/rojo.webp" alt="" width="1536" height="1024"></div>
+      <div class="mano" data-c="blanco"><img src="img/blanco.webp" alt="" width="1536" height="1024"></div>
+    </div>
+    <div class="cuanto" id="cuanto">
+      <h1><label for="metros">¿Cuánto mide tu techo?</label></h1>
+      <div class="monto" id="monto"><input id="metros" inputmode="numeric" autocomplete="off" maxlength="4" value="120"><span>m²</span></div>
+    </div>
+    <span class="mide" id="mide" aria-hidden="true"></span>
   </div>
-  <div class="sombra"></div>
-  <span class="mide" id="mide" aria-hidden="true"></span>
 
   <div class="col" id="col">
     <div class="arriba">
-      <h1><label for="metros">¿Cuánto mide tu techo?</label></h1>
-      <div class="monto" id="monto"><input id="metros" inputmode="numeric" autocomplete="off" maxlength="4" value="120"><span>m²</span></div>
       <input type="range" id="rango" aria-label="Metros cuadrados del techo">
-      <button type="button" class="liga" id="duda" aria-expanded="false" aria-controls="ayuda">No sé cuánto mide</button>
+      <div class="junto">
+        <button type="button" class="liga" id="duda" aria-expanded="false" aria-controls="ayuda">No sé cuánto mide</button>
+        <fieldset class="fila" id="colores"><legend class="vh">Color</legend>
+          <label style="--m:var(--rojo)"><input type="radio" name="c" value="rojo" checked><span>Rojo</span></label>
+          <label style="--m:#fff"><input type="radio" name="c" value="blanco"><span>Blanco</span></label>
+        </fieldset>
+      </div>
       <p class="ayuda" id="ayuda" hidden>Camínalo: un paso largo es casi un metro. Cuenta los pasos de largo y de ancho, y multiplícalos.</p>
-      <fieldset class="fila" id="sistemas"><legend>Sistema</legend><select id="lista" aria-label="Sistema"></select></fieldset>
-      <fieldset class="fila"><legend>Color</legend>
-        <label><input type="radio" name="c" value="rojo" checked><span>Rojo</span></label>
-        <label><input type="radio" name="c" value="blanco"><span>Blanco</span></label>
-      </fieldset>
+      <fieldset class="sis" id="sistemas"><legend>Sistema y garantía</legend><select id="lista" aria-label="Sistema"></select></fieldset>
     </div>
 
     <div class="abajo-col" id="p1">
-      <p class="res"><span class="n" id="n"></span><span id="det"></span></p>
+      <p class="res"><span class="n" id="n"></span><span class="t" id="nt"></span><span id="det"></span></p>
       <div class="accion"><button type="button" class="bt" id="pedir">Pedir esta cotización</button><small>Es un estimado. El precio final sale de la visita.</small></div>
     </div>
 
@@ -261,10 +290,10 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
   <section id="trabajo">
     <h2>Lo que lleva tu techo, de abajo hacia arriba</h2>
     <ol class="capas">
-      <li style="--cf:#6F6A62"><h3>Limpieza</h3><p>Se barre, se lava y se quita lo que ya está suelto o ampollado.</p></li>
-      <li style="--cf:#5A554E"><h3>Grietas y puntos críticos</h3><p>Se resanan grietas, bajadas de agua, base del tinaco y soportes de los climas, que es por donde más se mete.</p></li>
-      <li style="--cf:#E9E2D3;--ct:#1F1C19"><h3>Sellador y malla</h3><p>El sellador hace que pegue. La malla va en los puntos críticos, y en todo el techo si escoges malla total.</p></li>
-      <li style="--cf:#A84C37"><h3>Dos manos de impermeabilizante</h3><p>Cruzadas, una a lo largo y otra a lo ancho. La segunda se da cuando la primera ya secó.</p></li>
+      <li style="--i:0;--cf:#5E5952;--tx:url(img/concreto.webp);--o:.3"><h3>Limpieza</h3><p>Se barre, se lava y se quita lo que ya está suelto o ampollado.</p></li>
+      <li style="--i:1;--cf:#47423C;--tx:url(img/concreto.webp);--o:.22"><h3>Grietas y puntos críticos</h3><p>Se resanan grietas, bajadas de agua, base del tinaco y soportes de los climas, que es por donde más se mete.</p></li>
+      <li class="malla" style="--i:2;--cf:#F1ECE1;--ct:#1F1C19;--tx:url(img/blanco.webp);--o:.6"><h3>Sellador y malla</h3><p>El sellador hace que pegue. La malla va en los puntos críticos, y en todo el techo si escoges malla total.</p></li>
+      <li style="--i:3;--cf:#A3452F;--tx:url(img/rojo.webp);--o:.5"><h3>Dos manos de impermeabilizante</h3><p>Cruzadas, una a lo largo y otra a lo ancho. La segunda se da cuando la primera ya secó.</p></li>
     </ol>
   </section>
   <section class="dudas" id="dudas">
@@ -306,7 +335,7 @@ const EJEMPLO={filas:[{n:'Básico',a:5,p:119},{n:'Reforzado',a:7,p:149},{n:'Mall
 const copia=e=>({filas:e.filas.map(x=>({...x})),min:e.min}),CFG={...copia(EJEMPLO),de:30,a:600};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const f=n=>Math.round(n).toLocaleString('es-MX'),num=s=>+String(s).replace(/\D/g,'')||0;
-const az=$('#azotea'),foto=$('#foto'),col=$('#col'),campo=$('#metros'),rango=$('#rango'),monto=$('#monto'),mide=$('#mide'),pan=$('#llega');
+const az=$('#azotea'),foto=$('#foto'),col=$('#col'),campo=$('#metros'),rango=$('#rango'),monto=$('#monto'),mide=$('#mide'),techo=$('#techo'),pan=$('#llega');
 const parada=matchMedia('(max-aspect-ratio:4/5)');
 let m2=120,g=1,color='rojo',c={},pendiente=null;
 
@@ -350,23 +379,32 @@ function calcula(){
   return {total,minimo:solo<CFG.min,dias:1+Math.max(1,Math.ceil(m2/100))};
 }
 
-// ---- La mano de pintura: franjas de rodillo que avanzan de derecha a izquierda (en celular, de abajo hacia arriba) ----
-const FR=16,TI=Array.from({length:FR},(_,i)=>Math.sin(i*2.4)*.6+Math.sin(i*5.1+1)*.4);
-function mano(k){
-  const izq=t=>[104-45*t,39+932*t],der=t=>[1446+30*t,39+932*t],P=[];
-  for(let i=0;i<=FR;i++)P.push(der(i/FR));
-  for(let i=FR-1;i>=0;i--){
-    const e=k<=0?0:k>=1?1:Math.min(1,Math.max(.02,k+TI[i]*.035));
-    for(const t of [(i+1)/FR,i/FR]){const a=der(t),b=izq(t);P.push([a[0]+(b[0]-a[0])*e,a[1]])}
+// ---- La mano de pintura: una orilla de rodillo, hecha una vez, que sube con los metros ----
+const ORILLA=210;let borde=0,esc=1,oy=0;
+(()=>{
+  const W=768,H=620,E=ORILLA/2,l=document.createElement('canvas'),x=l.getContext('2d');l.width=W;l.height=H;
+  let s=7;const az=()=>(s=(s*16807)%2147483647)/2147483647,R=Array.from({length:4096},az),r=(i,j)=>R[(i*131+j*977)&4095];
+  const suave=t=>t*t*(3-2*t),ruido=(u,v)=>{const i=Math.floor(u),j=Math.floor(v),a=suave(u-i),b=suave(v-j);return (r(i,j)*(1-a)+r(i+1,j)*a)*(1-b)+(r(i,j+1)*(1-a)+r(i+1,j+1)*a)*b};
+  const D=x.createImageData(W,H),an=W/15;
+  for(let i=0;i<W;i++){
+    const f=Math.floor(i/an),u=i/an-f,sale=r(f,3)*46+Math.pow(Math.abs(u*2-1),6)*5+ruido(i/9,5)*5;
+    for(let y=0;y<H;y++){
+      const t=(y-sale)/44,g=ruido(i/1.6,y/26)*.62+ruido(i/5,y/60+40)*.38;
+      D.data[(y*W+i)*4+3]=y>=E||t>=1?255:t<=0?0:255*suave(Math.min(1,Math.max(0,(t-g*.86)/.14)));
+    }
   }
-  return 'polygon('+P.map(([x,y])=>parada.matches?[1024-y,x]:[x,y]).map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
+  x.putImageData(D,0,0);foto.style.setProperty('--brocha','url('+l.toDataURL()+')');
+})();
+// Con 30 m² la pintura apenas tapa el número; con 600 llega hasta arriba
+const pone=(e,y)=>{e.style.webkitMaskPosition=e.style.maskPosition='0 '+y.toFixed(1)+'px'};
+function pintaTecho(){
+  const abajo=(techo.clientHeight-$('#cuanto').offsetHeight-parseFloat(getComputedStyle($('#cuanto')).bottom)-oy)/esc-ORILLA*.75,t=aRango(m2)/1000;
+  borde=abajo+(-ORILLA-abajo)*t;pone($('.mano.on'),borde);
 }
-const avance=()=>Math.min(1,.3+.7*aRango(m2)/1000);
-function pintaTecho(){$$('.mano').forEach(e=>e.style.clipPath=mano(avance()))}
 function cambiaColor(n){
   const e=$(`.mano[data-c=${n}]`),v=$('.mano.on');if(e===v)return;
   v.classList.remove('on');e.classList.add('on');
-  e.style.transition='none';e.style.clipPath=mano(0);e.offsetWidth;e.style.transition='';e.style.clipPath=mano(avance());
+  e.style.transition='none';pone(e,1024);e.offsetWidth;e.style.transition='';pone(e,borde);
 }
 
 // ---- Los sistemas: a la vista si caben en un renglón; si no, en una lista ----
@@ -374,7 +412,7 @@ function sistemas(){
   const s=$('#sistemas'),l=$('#lista');s.querySelectorAll('label').forEach(e=>e.remove());l.textContent='';
   CFG.filas.forEach((x,i)=>{
     const e=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span');
-    r.type='radio';r.name='g';r.value=i;r.checked=i===g;t.textContent=x.n;e.append(r,t);s.append(e);
+    r.type='radio';r.name='g';r.value=i;r.checked=i===g;t.textContent=x.n;if(x.a&&!/año/i.test(x.n)){const y=document.createElement('small');y.textContent=x.a+(x.a===1?' año':' años');t.append(y)}e.append(r,t);s.append(e);
     l.append(new Option(x.n,i,false,i===g));
   });
   caben();
@@ -382,18 +420,18 @@ function sistemas(){
 function caben(){
   const s=$('#sistemas');if(!s.offsetParent)return;
   s.classList.remove('muchos');const L=[...s.querySelectorAll('label')];
-  s.classList.toggle('muchos',L.at(-1).offsetTop>L[0].offsetTop+4||L[0].offsetTop>s.offsetTop+s.querySelector('legend').offsetHeight*.7||s.scrollWidth>s.clientWidth+1);
+  s.classList.toggle('muchos',L.length>4||L.some(e=>e.offsetTop>L[0].offsetTop+4||e.firstChild.nextSibling.scrollWidth>e.clientWidth));
 }
+// La foto llena su lugar y se corta justo en el pretil de abajo
 function acomoda(){
   caben();
-  const W=az.clientWidth,H=az.clientHeight,v=parada.matches,iw=v?1024:1536,ih=v?1536:1024,s=Math.max(W/iw,H/ih);
-  const ox=v?Math.min(0,Math.max(W-iw*s,-138*s)):(W-iw*s)/2,oy=(H-ih*s)*(v?.5:.3);
-  foto.style.cssText=`width:${iw}px;height:${ih}px;transform:translate(${ox}px,${oy}px) scale(${s})`;
-  if(!v)col.style.setProperty('--col',Math.min(480,Math.max(300,W*.42-48))+'px');
+  const W=techo.clientWidth,H=techo.clientHeight;esc=Math.max(W/1536,H/1024*1.06);
+  oy=Math.min(0,H-969*esc);
+  foto.style.transform=`translate(${(W-1536*esc)/2}px,${oy}px) scale(${esc})`;
 }
 // ---- El número llena el ancho: entre más dígitos, más angosta la letra ----
 function letra(){
-  const w=col.clientWidth*(parada.matches?.72:1),tam=Math.min(144,w*(parada.matches?.34:.31)),t=campo.value||'0';
+  const w=$('#cuanto').clientWidth,tam=Math.min(210,w*.36,techo.clientHeight*.42),t=campo.value||'0';
   mide.style.fontSize=tam+'px';mide.innerHTML='';mide.append(t);const u=document.createElement('span');u.style.marginLeft='.12em';u.textContent='m²';mide.append(u);
   let a=62,b=125;for(let i=0;i<7;i++){const k=(a+b)/2;mide.style.fontStretch=k+'%';mide.offsetWidth<w?a=k:b=k}
   mide.style.fontStretch=a+'%';monto.style.fontSize=tam+'px';monto.style.fontStretch=a+'%';
@@ -404,7 +442,7 @@ function pinta(escribe=true){
   c=calcula();rango.value=aRango(m2);rango.style.setProperty('--v',aRango(m2)/10+'%');rango.setAttribute('aria-valuetext',m2+' metros cuadrados, $'+f(c.total));
   if(escribe)campo.value=m2;
   letra();
-  $('#n').textContent='$'+f(c.total)+' ya con todo';
+  $('#n').textContent='$'+f(c.total);$('#nt').textContent=' ya con todo';
   $('#det').textContent=(c.minimo?'Es el precio mínimo por ir. ':'')+'Material, mano de obra e IVA. '+(CFG.filas[g].a?anios()+' de garantía por escrito. ':'')+'Queda en unos '+c.dias+' días.';
   $('#n2').textContent=f(m2)+' m², $'+f(c.total);
   if(pan.classList.contains('on'))mensaje();
@@ -412,7 +450,8 @@ function pinta(escribe=true){
 }
 function todo(){acomoda();pinta(document.activeElement!==campo)}
 
-rango.addEventListener('input',()=>{m2=deRango(+rango.value);const v=rango.value;pinta();rango.value=v;rango.style.setProperty('--v',v/10+'%')});
+rango.addEventListener('input',()=>{az.classList.add('arrastra');m2=deRango(+rango.value);const v=rango.value;pinta();rango.value=v;rango.style.setProperty('--v',v/10+'%')});
+rango.addEventListener('change',()=>az.classList.remove('arrastra'));
 rango.addEventListener('keydown',e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5,PageUp:25,PageDown:-25}[e.key];if(d){e.preventDefault();m2=Math.min(CFG.a,Math.max(CFG.de,m2+d));pinta()}});
 campo.addEventListener('focus',()=>campo.select());
 monto.addEventListener('click',e=>{if(e.target!==campo)campo.focus()});
@@ -423,7 +462,7 @@ $('#sistemas').addEventListener('change',e=>{g=+e.target.value;$('#lista').value
 $$('[name=c]').forEach(r=>r.addEventListener('change',()=>{color=r.value;cambiaColor(color);if(pan.classList.contains('on'))mensaje()}));
 $('#duda').addEventListener('click',()=>{const a=$('#ayuda');a.hidden=!a.hidden;$('#duda').setAttribute('aria-expanded',!a.hidden)});
 
-function paso(k){$('#p1').hidden=k!==1;$('#p2').hidden=k!==2;$('#p3').hidden=k!==3;col.classList.toggle('dando',k!==1);pan.classList.toggle('on',k===3)}
+function paso(k){$('#p1').hidden=k!==1;$('#p2').hidden=k!==2;$('#p3').hidden=k!==3;col.classList.toggle('dando',k!==1);pan.classList.toggle('on',k===3);acomoda();letra();pintaTecho()}
 $('#pedir').addEventListener('click',()=>{paso(2);$('#mal').textContent='';$('#nombre').focus({preventScroll:true})});
 const otra=()=>{paso(1);if(pendiente){usa(pendiente);pendiente=null}else caben();$('#pedir').focus({preventScroll:true})};
 $('#atras').addEventListener('click',otra);$('#otra').addEventListener('click',otra);
@@ -463,8 +502,8 @@ dlg.addEventListener('input',e=>{if(e.target===pm||e.target.dataset.k==='p'){con
 $('#agrega').addEventListener('click',()=>{const r=renglon({n:''},tb.rows.length);r.querySelector('input').focus();$('#agrega').hidden=tb.rows.length>=8});
 $('#fabrica').addEventListener('click',()=>{Object.assign(CFG,copia(EJEMPLO));g=1;sistemas();todo();llena()});
 
-// En el celular la sombra llega hasta donde llegan los controles, para que se lean sobre el techo blanco
-new ResizeObserver(()=>{const a=$('.arriba');$('.sombra').style.setProperty('--a',Math.min(66,(a.offsetTop+a.offsetHeight)/az.clientHeight*100)+'%')}).observe($('.arriba'));
+// En celular el techo cambia de alto cuando abajo hay más o menos cosas
+new ResizeObserver(()=>{acomoda();letra();pintaTecho()}).observe(techo);
 let q=0;addEventListener('resize',()=>{cancelAnimationFrame(q);q=requestAnimationFrame(()=>{if(document.activeElement&&/INPUT/.test(document.activeElement.tagName)&&parada.matches)return;todo()})});
 sistemas();todo();(document.fonts?.ready||Promise.resolve()).then(todo);
 // Mientras llega la hoja no se enseña un precio que puede cambiar; a los 2.5 segundos se sigue con los guardados
